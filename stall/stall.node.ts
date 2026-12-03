@@ -25,7 +25,7 @@ namespace $ {
 		@ $mol_mem_key
 		Stand( round: number ) {
 			$mol_wire_solid()
-			return new $bog_bazabench_stall_stand( this.port(), process.cwd() )
+			return new $bog_bazabench_stand( 3, this.port(), process.cwd() )
 		}
 
 		@ $mol_mem_key
@@ -64,9 +64,9 @@ namespace $ {
 		}
 
 		@ $mol_action
-		bury( stand: $bog_bazabench_stall_stand ) {
+		bury( stand: $bog_bazabench_stand ) {
 			stand.destructor()
-			while( stand.alive() ) this.$.$mol_wait_timeout( 50 )
+			while( stand.kids.some( ( _, index )=> stand.alive( index ) ) ) this.$.$mol_wait_timeout( 50 )
 		}
 
 		@ $mol_action

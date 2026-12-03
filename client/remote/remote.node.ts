@@ -12,6 +12,10 @@ namespace $ {
 			return 0
 		}
 
+		fallback() {
+			return [] as readonly string[]
+		}
+
 		dir( kind: string ) {
 			const dir = $node.path.resolve( '.bazabench', kind, String( this.index() ) )
 			$node.fs.rmSync( dir, { recursive: true, force: true } )
@@ -30,7 +34,7 @@ namespace $ {
 		}
 
 		masters() {
-			return this.offline() ? [] : [ this.master() ]
+			return this.offline() ? [] : [ this.master(), ... this.fallback() ]
 		}
 
 		@ $mol_action

@@ -25,7 +25,7 @@ namespace $ {
 		}
 
 		static inventory() {
-			const stand = JSON.parse( $node.fs.readFileSync( this.arg( 'stand', 'bazabench.json' ), 'utf8' ) ) as $bog_bazabench_stand
+			const stand = JSON.parse( $node.fs.readFileSync( this.arg( 'stand', 'bazabench.json' ), 'utf8' ) ) as $bog_bazabench_inventory_stand
 			$bog_bazabench_report( $bog_bazabench_inventory( stand ) )
 		}
 

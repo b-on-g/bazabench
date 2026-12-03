@@ -1,6 +1,6 @@
 namespace $ {
 
-	export type $bog_bazabench_stand = {
+	export type $bog_bazabench_inventory_stand = {
 		name: string
 		tag?: string
 		hosts: readonly {
@@ -11,13 +11,13 @@ namespace $ {
 		}[]
 	}
 
-	export function $bog_bazabench_inventory( stand: $bog_bazabench_stand ) {
+	export function $bog_bazabench_inventory( stand: $bog_bazabench_inventory_stand ) {
 
 		for( const name of [ stand.name, ... stand.hosts.map( host => host.name ) ] ) {
 			if( !/^[a-z0-9-]+$/.test( name ) ) $mol_fail( new Error( `Имя «${ name }» не годится для домена` ) )
 		}
 
-		const domain = ( host: $bog_bazabench_stand['hosts'][number] )=> `${ stand.name }-${ host.name }.${ host.ip }.ip.giper.dev`
+		const domain = ( host: $bog_bazabench_inventory_stand['hosts'][number] )=> `${ stand.name }-${ host.name }.${ host.ip }.ip.giper.dev`
 
 		const masters = $bog_bazabench_topology( stand.hosts.map( host => ({
 			name: host.name,

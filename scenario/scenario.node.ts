@@ -34,14 +34,18 @@ namespace $ {
 			return this.masters()[ index % this.masters().length ]
 		}
 
+		fallback( index: number ) {
+			return [] as readonly string[]
+		}
+
 		@ $mol_mem_key
 		Client( index: number ) {
-			return $bog_bazabench_client_remote_make( this.kind(), this.master_of( index ), index )
+			return $bog_bazabench_client_remote_make( this.kind(), this.master_of( index ), index, this.fallback( index ) )
 		}
 
 		@ $mol_mem_key
 		Node( index: number ) {
-			return $bog_bazabench_client_remote_make( 'node', this.master_of( index ), index )
+			return $bog_bazabench_client_remote_make( 'node', this.master_of( index ), index, this.fallback( index ) )
 		}
 
 		report( phase: string, line: object ) {
