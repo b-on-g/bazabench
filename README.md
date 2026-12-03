@@ -29,10 +29,10 @@
 ```sh
 npx mam giper/baza/app/run
 npx mam bog/bazabench/run
-node bog/bazabench/run/-/node.js local count=3 port=9100
+node bog/bazabench/run/-/node.js local count=3 port=9100 log
 ```
 
-Поднимает N мастеров на `127.0.0.1:9100…`, у каждого свои `.bazabench/<имя>/.baza` и ключ узла.
+Поднимает N мастеров на `127.0.0.1:9100…`, у каждого свои `.bazabench/<имя>/.baza` и ключ узла. `log` включает подробные логи синхронизации (`giper_baza_log`).
 
 ## На серверах
 
@@ -146,5 +146,6 @@ node bog/bazabench/run/-/node.js monitor client=node layout=host masters=<url>,<
 5. Сценарий «Совместная работа».
 6. Сценарий «Запись на слот» с арбитром.
 7. Сценарий «Мониторинг».
-8. Сценарий «Сбой мастера».
+8a. Воспроизведение зависания пересылки между мастерами: `stall`, см. `stall/README.md`.
+8b. Сценарий «Сбой мастера».
 9. Сводка: отчёт с меткой времени и версией Базы на GitHub Pages.

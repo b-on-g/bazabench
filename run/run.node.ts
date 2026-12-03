@@ -9,6 +9,7 @@ namespace $ {
 				collab: $bog_bazabench_collab,
 				slot: $bog_bazabench_slot,
 				monitor: $bog_bazabench_monitor,
+				stall: $bog_bazabench_stall,
 			} as Record< string, typeof $bog_bazabench_scenario >
 		}
 
@@ -17,7 +18,10 @@ namespace $ {
 		}
 
 		static local() {
-			$bog_bazabench_local( Number( this.arg( 'count', '3' ) ), Number( this.arg( 'port', '9100' ) ), process.cwd() )
+			const kids = $bog_bazabench_local( Number( this.arg( 'count', '3' ) ), Number( this.arg( 'port', '9100' ) ), process.cwd(), this.$.$mol_state_arg.value( 'log' ) !== null )
+			const stop = ()=> { for( const kid of kids ) kid.kill(); process.exit( 0 ) }
+			process.on( 'SIGINT', stop )
+			process.on( 'SIGTERM', stop )
 		}
 
 		static inventory() {
