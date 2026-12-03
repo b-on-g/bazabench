@@ -89,10 +89,29 @@ namespace $ {
 			process.exit( 0 )
 		}
 
+		@ $mol_mem
+		static Monitor() {
+			return $bog_bazabench_monitor.make({
+				masters: $mol_const( this.arg( 'masters' ).split( ',' ) ),
+				hosts: $mol_const( Number( this.arg( 'hosts', '10' ) ) ),
+				agents: $mol_const( Number( this.arg( 'agents', '10' ) ) ),
+				ticks: $mol_const( Number( this.arg( 'ticks', '10' ) ) ),
+				interval: $mol_const( Number( this.arg( 'interval', '1000' ) ) ),
+				layout: $mol_const( this.arg( 'layout', 'shared' ) as 'shared' | 'agent' | 'host' ),
+				kind: $mol_const( this.arg( 'client', 'node' ) as $bog_bazabench_client_kind ),
+			})
+		}
+
+		@ $mol_action
+		static monitor() {
+			this.Monitor().run()
+			process.exit( 0 )
+		}
+
 	}
 
-	const command = process.argv[ 2 ] as 'local' | 'inventory' | 'client' | 'delivery' | 'catalog' | 'collab' | 'slot'
-	if( ![ 'local', 'inventory', 'client', 'delivery', 'catalog', 'collab', 'slot' ].includes( command ) ) $mol_fail( new Error( 'Команды: local, inventory, client, delivery, catalog, collab, slot' ) )
+	const command = process.argv[ 2 ] as 'local' | 'inventory' | 'client' | 'delivery' | 'catalog' | 'collab' | 'slot' | 'monitor'
+	if( ![ 'local', 'inventory', 'client', 'delivery', 'catalog', 'collab', 'slot', 'monitor' ].includes( command ) ) $mol_fail( new Error( 'Команды: local, inventory, client, delivery, catalog, collab, slot, monitor' ) )
 
 	$mol_wire_async( $bog_bazabench_run )[ command ]()
 

@@ -30,6 +30,11 @@ namespace $ {
 		}
 
 		@ $mol_mem
+		Monitor() {
+			return new $bog_bazabench_monitor_client
+		}
+
+		@ $mol_mem
 		arbiter( next = null as null | { requests: string, schedule: string } ) {
 			return next
 		}
@@ -70,6 +75,8 @@ namespace $ {
 				case 'collab_opened': return this.Collab().opened( String( wait.land ), Number( wait.items ) )
 				case 'collab_has': return this.Collab().has( String( wait.land ), JSON.parse( String( wait.edits ) ) )
 				case 'slot_ready': return this.Slot().writable( String( wait.requests ) )
+				case 'monitor_ready': return this.Monitor().writable( String( wait.board ) )
+				case 'monitor_fresh': return this.Monitor().fresh( String( wait.board ), Number( wait.agents ), Number( wait.tick ) )
 				case 'slot_decided': return this.Slot().winner( String( wait.schedule ), Number( wait.slot ) ) !== null
 			}
 			return $mol_fail( new Error( `Нечего ждать в ${ wait.cmd }` ) )
@@ -129,6 +136,14 @@ namespace $ {
 					return { land: land.link().str, ... this.save([ land ]), started }
 				}
 				case 'collab_edit': return { ... this.save([ this.Collab().edit( text( 'land' ), JSON.parse( text( 'edits' ) ) ) ]), started }
+				case 'monitor_board': {
+					const board = this.Monitor().create()
+					return { board: board.link().str, ... this.save([ board ]), started }
+				}
+				case 'monitor_ready': this.keep([ text( 'board' ) ]); return this.wait( command )
+				case 'monitor_join': return { ... this.save( this.Monitor().join( text( 'board' ), text( 'host' ), num( 'agents' ), text( 'layout' ) as 'shared' | 'agent' | 'host' ) ), started }
+				case 'monitor_tick': return { ... this.save( this.Monitor().tick( text( 'board' ), num( 'tick' ) ) ), started }
+				case 'monitor_fresh': this.keep( this.Monitor().lands( text( 'board' ) ) ); return this.wait( command )
 				case 'slot_setup': {
 					const [ schedule, requests ] = this.Slot().setup( num( 'slots' ) )
 					this.keep([ schedule.link().str, requests.link().str ])
