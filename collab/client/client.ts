@@ -30,6 +30,10 @@ namespace $ {
 			return this.$.$giper_baza_glob.Land( new $giper_baza_link( land ) )
 		}
 
+		read( land: string, index: number, field: $bog_bazabench_collab_edit['field'] ) {
+			return this.tasks( land )[ index ]?.[ field ]()?.val() ?? null
+		}
+
 		opened( land: string, items: number ) {
 			const tasks = this.tasks( land )
 			return tasks.length >= items && tasks.every( task => task.Title()?.val() !== undefined )

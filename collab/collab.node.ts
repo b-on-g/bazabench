@@ -18,6 +18,10 @@ namespace $ {
 			return 10
 		}
 
+		offline() {
+			return 2
+		}
+
 		kind(): $bog_bazabench_client_kind {
 			return 'node'
 		}
@@ -82,18 +86,75 @@ namespace $ {
 		}
 
 		@ $mol_action
+		titles( land: string ) {
+			for( let attempt = 0; attempt < 50; ++ attempt ) {
+				const read = { cmd: 'collab_read', land, index: 0, field: 'Title' }
+				const titles = $mol_wire_race( ... this.member_list().map( member => ()=> member.call( read ) as string ) )
+				if( new Set( titles ).size === 1 ) return titles
+				this.$.$mol_wait_timeout( 100 )
+			}
+			return $mol_wire_race( ... this.member_list().map( member => ()=> member.call({ cmd: 'collab_read', land, index: 0, field: 'Title' }) as string ) )
+		}
+
+		@ $mol_action
+		away( land: string ) {
+
+			const members = this.member_list()
+			const away = Math.max( 1, Math.min( this.offline(), this.members() - 1 ) )
+			const gone = members.slice( - away )
+			$mol_wire_race( ... gone.map( member => ()=> member.reconnect( true ) ) )
+
+			const edits = members.map( ( _, member ): $bog_bazabench_collab_edit => ({
+				index: ( this.rounds() * this.members() + member ) % this.items(),
+				field: 'Note',
+				value: `away m${ member }`,
+			}) )
+
+			$mol_wire_race( ... members.map( ( member, index )=> ()=> member.call({
+				cmd: 'collab_edit', land, edits: JSON.stringify([ edits[ index ], { index: 0, field: 'Title', value: `conflict m${ index }` } ]),
+			}) ) )
+
+			const has = { cmd: 'collab_has', land, edits: JSON.stringify( edits ) }
+			$mol_wire_race( ... members.map( member => ()=> member.call( has ) ) )
+
+			this.$.$mol_wait_timeout( 300 )
+			const hidden = edits[ this.members() - 1 ]
+			const leaked = $mol_wire_race( ... members.slice( 0, - away ).map( member => ()=> member.call({
+				cmd: 'collab_read', land, index: hidden.index, field: hidden.field,
+			}) === hidden.value ) ).filter( Boolean ).length
+
+			const back = $mol_wire_race( ... gone.map( member => ()=> member.reconnect( false ) ) )
+			const started = Math.max( ... back )
+			$mol_wire_race( ... gone.map( member => ()=> member.call( has ) ) )
+
+			const seen = $mol_wire_race( ... members.map( member => ()=> member.wait( has, 60000, 50 ) ) )
+			const converge = seen.map( stamp => Math.max( 0, stamp - started ) )
+			const titles = this.titles( land )
+
+			this.report( 'offline', {
+				away,
+				converge: $bog_bazabench_stats( converge ),
+				leaked,
+				conflict: { consistent: new Set( titles ).size === 1, winner: titles[ 0 ] },
+			} )
+			return converge
+		}
+
+		@ $mol_action
 		run() {
 
 			$mol_wire_race( ... this.member_list().map( member => ()=> member.ready( 60000 ) ) )
 
 			const land = this.open()
 			const rounds = Array.from( { length: this.rounds() }, ( _, round )=> this.round( land, round ) )
+			const away = this.away( land )
 
 			this.report( 'summary', {
 				members: this.members(),
 				masters: this.masters().length,
 				items: this.items(),
 				converge: $bog_bazabench_stats( rounds.flat() ),
+				offline: $bog_bazabench_stats( away ),
 			} )
 
 		}

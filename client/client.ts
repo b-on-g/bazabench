@@ -109,6 +109,7 @@ namespace $ {
 					return { land: land.link().str, ... this.save([ land ]), started }
 				}
 				case 'collab_edit': return { ... this.save([ this.Collab().edit( text( 'land' ), JSON.parse( text( 'edits' ) ) ) ]), started }
+				case 'collab_read': return this.Collab().read( text( 'land' ), num( 'index' ), text( 'field' ) as $bog_bazabench_collab_edit[ 'field' ] )
 				case 'collab_opened':
 				case 'collab_has': this.keep([ text( 'land' ) ]); return this.wait( command )
 			}

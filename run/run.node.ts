@@ -60,6 +60,7 @@ namespace $ {
 			return $bog_bazabench_collab.make({
 				masters: $mol_const( this.arg( 'masters' ).split( ',' ) ),
 				members: $mol_const( Number( this.arg( 'members', '5' ) ) ),
+				offline: $mol_const( Number( this.arg( 'offline', '2' ) ) ),
 				items: $mol_const( Number( this.arg( 'items', '50' ) ) ),
 				rounds: $mol_const( Number( this.arg( 'rounds', '10' ) ) ),
 				kind: $mol_const( this.arg( 'client', 'node' ) as $bog_bazabench_client_kind ),

@@ -24,6 +24,15 @@ namespace $ {
 			return next
 		}
 
+		@ $mol_mem
+		offline( next = false ) {
+			return next
+		}
+
+		masters() {
+			return this.offline() ? [] : [ this.master() ]
+		}
+
 		@ $mol_action
 		stop() {
 			this.online( false )
@@ -34,6 +43,13 @@ namespace $ {
 			this.online( true )
 			this.ready( 60000 )
 			return $mol_wire_sync( Date ).now()
+		}
+
+		@ $mol_action
+		reconnect( offline: boolean ) {
+			this.stop()
+			this.offline( offline )
+			return this.start()
 		}
 
 		call( command: $bog_bazabench_command ): unknown {

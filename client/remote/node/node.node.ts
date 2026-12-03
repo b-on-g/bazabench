@@ -22,7 +22,7 @@ namespace $ {
 			$mol_wire_solid()
 			if( !this.online() ) return null
 
-			const args = [ process.argv[ 1 ], 'client', `port=${ this.port() }`, $bog_bazabench_topology_arg([ this.master() ]) ]
+			const args = [ process.argv[ 1 ], 'client', `port=${ this.port() }`, $bog_bazabench_topology_arg( this.masters() ) ]
 
 			return new $bog_bazabench_client_remote_node_kid( $node.child_process.spawn( process.execPath, args, {
 				cwd: this.store(),

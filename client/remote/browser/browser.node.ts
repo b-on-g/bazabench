@@ -35,7 +35,7 @@ namespace $ {
 
 		uri() {
 			const page = $bog_bazabench_client_remote_browser.site().uri( 'bog/bazabench/client/web/-/index.html' )
-			return `${ page }#!giper_baza_yard_masters=${ encodeURIComponent( this.master() ) }`
+			return `${ page }#!giper_baza_yard_masters=${ encodeURIComponent( this.masters().join( ',' ) ) }`
 		}
 
 		@ $mol_mem
