@@ -26,7 +26,7 @@ namespace $ {
 				from: $mol_const( this.arg( 'from' ) ),
 				to: $mol_const( this.arg( 'to' ) ),
 				rounds: $mol_const( Number( this.arg( 'rounds', '20' ) ) ),
-				kind: $mol_const( this.arg( 'client', 'node' ) as 'node' | 'browser' ),
+				kind: $mol_const( this.arg( 'client', 'node' ) as $bog_bazabench_client_kind ),
 			})
 		}
 
@@ -36,10 +36,28 @@ namespace $ {
 			process.exit( 0 )
 		}
 
+		@ $mol_mem
+		static Catalog() {
+			return $bog_bazabench_catalog.make({
+				masters: $mol_const( this.arg( 'masters' ).split( ',' ) ),
+				readers: $mol_const( Number( this.arg( 'readers', '10' ) ) ),
+				items: $mol_const( Number( this.arg( 'items', '100' ) ) ),
+				layout: $mol_const( this.arg( 'layout', 'node' ) as 'node' | 'area' ),
+				rounds: $mol_const( Number( this.arg( 'rounds', '10' ) ) ),
+				kind: $mol_const( this.arg( 'client', 'node' ) as $bog_bazabench_client_kind ),
+			})
+		}
+
+		@ $mol_action
+		static catalog() {
+			this.Catalog().run()
+			process.exit( 0 )
+		}
+
 	}
 
-	const command = process.argv[ 2 ] as 'local' | 'inventory' | 'client' | 'delivery'
-	if( ![ 'local', 'inventory', 'client', 'delivery' ].includes( command ) ) $mol_fail( new Error( 'Команды: local, inventory, client, delivery' ) )
+	const command = process.argv[ 2 ] as 'local' | 'inventory' | 'client' | 'delivery' | 'catalog'
+	if( ![ 'local', 'inventory', 'client', 'delivery', 'catalog' ].includes( command ) ) $mol_fail( new Error( 'Команды: local, inventory, client, delivery, catalog' ) )
 
 	$mol_wire_async( $bog_bazabench_run )[ command ]()
 

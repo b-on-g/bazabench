@@ -1,5 +1,7 @@
 namespace $ {
 
+	export type $bog_bazabench_client_saved = { started: number, saved: number }
+
 	export class $bog_bazabench_client_remote extends $mol_object {
 
 		master() {
@@ -17,10 +19,11 @@ namespace $ {
 			return dir
 		}
 
-		call( body: Record< string, string > ): unknown {
+		call( command: $bog_bazabench_command ): unknown {
 			return $mol_fail( new Error( 'Клиент без транспорта' ) )
 		}
 
+		@ $mol_action
 		ready( limit = 10000 ) {
 			for( let spent = 0; spent < limit; spent += 100 ) {
 				try {
@@ -33,25 +36,14 @@ namespace $ {
 			return $mol_fail( new Error( `Клиент ${ this } не поднялся за ${ limit } мс` ) )
 		}
 
-		make() {
-			return this.call({ cmd: 'make' }) as string
-		}
-
-		write( land: string, key: string, value: string ) {
-			return this.call({ cmd: 'write', land, key, value }) as { started: number, saved: number }
-		}
-
-		watch( land: string, key: string, value: string ) {
-			return this.call({ cmd: 'watch', land, key, value }) as number | null
-		}
-
-		wait( land: string, key: string, value: string, limit = 30000 ) {
-			for( let spent = 0; spent < limit; spent += 16 ) {
-				const seen = this.watch( land, key, value )
+		@ $mol_action
+		wait( command: $bog_bazabench_command, limit = 30000, step = 16 ) {
+			for( let spent = 0; spent < limit; spent += step ) {
+				const seen = this.call( command ) as number | null
 				if( seen ) return seen
-				this.$.$mol_wait_timeout( 16 )
+				this.$.$mol_wait_timeout( step )
 			}
-			return $mol_fail( new Error( `Значение не дошло до ${ this } за ${ limit } мс` ) )
+			return $mol_fail( new Error( `${ command.cmd } не дождался в ${ this } за ${ limit } мс` ) )
 		}
 
 	}

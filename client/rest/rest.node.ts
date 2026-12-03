@@ -12,8 +12,7 @@ namespace $ {
 		}
 
 		POST( msg: $mol_rest_message ) {
-			const { cmd, land, key, value } = msg.data() as Record< string, string >
-			msg.reply({ result: this.Client().command( cmd, land, key, value ) })
+			msg.reply({ result: this.Client().command( msg.data() as $bog_bazabench_command ) })
 		}
 
 	}

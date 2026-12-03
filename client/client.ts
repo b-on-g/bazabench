@@ -1,5 +1,7 @@
 namespace $ {
 
+	export type $bog_bazabench_command = { cmd: string } & Record< string, string | number >
+
 	export class $bog_bazabench_client extends $mol_object2 {
 
 		@ $mol_mem
@@ -10,6 +12,11 @@ namespace $ {
 		@ $mol_mem
 		waits( next = [] as readonly string[] ) {
 			return next
+		}
+
+		@ $mol_mem
+		Catalog() {
+			return new $bog_bazabench_catalog_client
 		}
 
 		Land( link: string ) {
@@ -29,46 +36,68 @@ namespace $ {
 		seen( wait: string ): number | null {
 			const prev = $mol_wire_probe( ()=> this.seen( wait ) )
 			if( prev ) return prev
-			const { land, key, value } = JSON.parse( wait )
-			const actual = this.Land( land ).Data( $giper_baza_dict ).dive( key, $giper_baza_atom_text )?.val()
-			return actual === value ? Date.now() : null
+			return this.check( JSON.parse( wait ) ) ? Date.now() : null
 		}
 
-		keep( link: string ) {
-			if( !this.lands().includes( link ) ) this.lands([ ... this.lands(), link ])
+		check( wait: $bog_bazabench_command ) {
+			switch( wait.cmd ) {
+				case 'watch': return this.Land( String( wait.land ) ).Data( $giper_baza_dict ).dive( String( wait.key ), $giper_baza_atom_text )?.val() === wait.value
+				case 'catalog_opened': return this.Catalog().opened( String( wait.land ), Number( wait.items ) )
+				case 'catalog_priced': return this.Catalog().priced( String( wait.land ), Number( wait.index ), Number( wait.value ) )
+			}
+			return $mol_fail( new Error( `Нечего ждать в ${ wait.cmd }` ) )
 		}
 
-		make() {
-			this.$.$giper_baza_auth.current().pass()
-			const link = this.$.$giper_baza_glob.land_grab([[ null, $giper_baza_rank_post( 'just' ) ]]).link().str
-			this.keep( link )
-			return link
+		keep( links: readonly string[] ) {
+			const lands = new Set([ ... this.lands(), ... links ])
+			if( lands.size > this.lands().length ) this.lands([ ... lands ])
 		}
 
-		write( land: string, key: string, value: string ) {
-			const started = $mol_wire_sync( Date ).now()
-			this.keep( land )
-			this.Land( land ).Data( $giper_baza_dict ).dive( key, $giper_baza_atom_text, null )!.val( value )
-			this.Land( land ).units_saving()
-			return { started, saved: Date.now() }
-		}
-
-		watch( land: string, key: string, value: string ) {
-			this.keep( land )
-			const wait = JSON.stringify({ land, key, value })
+		wait( command: $bog_bazabench_command ) {
+			const wait = JSON.stringify( command )
 			if( !this.waits().includes( wait ) ) this.waits([ ... this.waits(), wait ])
 			return this.seen( wait )
 		}
 
+		save( lands: readonly $giper_baza_land[] ) {
+			this.keep( lands.map( land => land.link().str ) )
+			for( const land of lands ) land.units_saving()
+			return { saved: Date.now() }
+		}
+
 		@ $mol_action
-		command( cmd: string, land: string, key: string, value: string ) {
-			switch( cmd ) {
+		write( land: string, key: string, value: string ) {
+			this.Land( land ).Data( $giper_baza_dict ).dive( key, $giper_baza_atom_text, null )!.val( value )
+			return [ this.Land( land ) ]
+		}
+
+		@ $mol_action
+		command( command: $bog_bazabench_command ) {
+
+			const started = $mol_wire_sync( Date ).now()
+			const text = ( name: string )=> String( command[ name ] )
+			const num = ( name: string )=> Number( command[ name ] )
+
+			switch( command.cmd ) {
 				case 'ping': return true
-				case 'make': return this.make()
-				case 'write': return this.write( land, key, value )
-				case 'watch': return this.watch( land, key, value )
+				case 'make': {
+					this.$.$giper_baza_auth.current().pass()
+					const link = this.$.$giper_baza_glob.land_grab([[ null, $giper_baza_rank_post( 'just' ) ]]).link().str
+					this.keep([ link ])
+					return link
+				}
+				case 'write': return { ... this.save( this.write( text( 'land' ), text( 'key' ), text( 'value' ) ) ), started }
+				case 'catalog_fill': {
+					const lands = this.Catalog().fill( num( 'items' ), text( 'layout' ) as 'node' | 'area' )
+					return { land: lands[ 0 ].link().str, ... this.save( lands ), started }
+				}
+				case 'catalog_price': return { ... this.save([ this.Catalog().price( text( 'land' ), num( 'index' ), num( 'value' ) ) ]), started }
+				case 'watch':
+				case 'catalog_opened':
+				case 'catalog_priced': return this.wait( command )
 			}
-			return $mol_fail( new Error( `Нет команды ${ cmd }` ) )
+
+			return $mol_fail( new Error( `Нет команды ${ command.cmd }` ) )
 		}
 
 	}

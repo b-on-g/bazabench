@@ -24,12 +24,12 @@ namespace $ {
 		}
 
 		@ $mol_action
-		call( body: Record< string, string > ) {
+		call( command: $bog_bazabench_command ) {
 			this.kid()
 			const reply = this.$.$mol_fetch.json( `http://127.0.0.1:${ this.port() }/`, {
 				method: 'POST',
 				headers: { 'content-type': 'application/json' },
-				body: JSON.stringify( body ),
+				body: JSON.stringify( command ),
 			} ) as { result: unknown }
 			return reply.result
 		}

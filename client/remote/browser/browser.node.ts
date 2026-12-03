@@ -35,9 +35,8 @@ namespace $ {
 		}
 
 		@ $mol_action
-		call( body: Record< string, string > ) {
-			const args = [ body.cmd, body.land, body.key, body.value ].map( arg => JSON.stringify( arg ?? '' ) ).join( ', ' )
-			const script = `return $.$mol_wire_async( $.$bog_bazabench_client_web.Root( 0 ).Client() ).command( ${ args } )`
+		call( command: $bog_bazabench_command ) {
+			const script = `return $.$mol_wire_async( $.$bog_bazabench_client_web.Root( 0 ).Client() ).command( ${ JSON.stringify( command ) } )`
 			return $mol_wire_sync( this.page() ).evaluate( script, 30000 )
 		}
 
