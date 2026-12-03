@@ -42,7 +42,7 @@ namespace $ {
 
 		@ $mol_action
 		static scenario( name: string ) {
-			this.Scenario( name ).run()
+			this.Scenario( name ).go()
 			process.exit( 0 )
 		}
 

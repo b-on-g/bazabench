@@ -1,0 +1,18 @@
+- name: Снимок ресурсов мастеров
+  hosts: all
+  become: true
+  gather_facts: false
+  tasks:
+
+    - name: CPU, память и диск контейнера Базы
+      ansible.builtin.script: snapshot.sh
+      register: snapshot
+      changed_when: false
+
+    - name: Все снимки одним JSON на машине раннера
+      ansible.builtin.copy:
+        content: "{{ dict( ansible_play_hosts | zip( ansible_play_hosts | map( 'extract', hostvars, [ 'snapshot', 'stdout' ] ) | map( 'from_json' ) ) ) | to_json }}"
+        dest: '{{ out }}'
+      delegate_to: localhost
+      run_once: true
+      become: false

@@ -82,6 +82,28 @@ namespace $ {
 			this.Journal().write( record )
 		}
 
+		@ $mol_action
+		snapshot( moment: string ) {
+
+			const inventory = this.$.$mol_state_arg.value( 'stats' )
+			if( !inventory ) return null
+
+			const out = $node.path.resolve( '.bazabench', `stats-${ moment }.json` )
+			const playbook = $node.path.resolve( 'bog/bazabench/ansible/stats.yml' )
+			const done = $mol_run_spawn_sync( 'ansible-playbook', [ '-i', inventory, playbook, '-e', `out=${ out }` ], { encoding: 'utf8' } )
+			if( done.status !== 0 ) $mol_fail( new Error( `stats.yml: ${ done.error?.message ?? ( done.stderr || done.stdout ) }` ) )
+
+			return JSON.parse( $node.fs.readFileSync( out, 'utf8' ) ) as Record< string, $bog_bazabench_cost_snapshot >
+		}
+
+		@ $mol_action
+		go() {
+			const before = this.snapshot( 'before' )
+			this.run()
+			const after = this.snapshot( 'after' )
+			if( before && after ) this.report( 'stats', { masters: $bog_bazabench_cost( before, after ) } )
+		}
+
 		run(): void {
 			$mol_fail( new Error( `${ this.name() } без run` ) )
 		}
