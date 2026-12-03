@@ -6,6 +6,14 @@ namespace $ {
 			return this.$.$giper_baza_glob.Land( new $giper_baza_link( land ) ).Data( $bog_bazabench_catalog_shop )
 		}
 
+		products( land: string ) {
+			return this.Shop( land ).Products()?.remote_list() ?? []
+		}
+
+		lands( land: string ) {
+			return [ ... new Set([ land, ... this.products( land ).map( product => product.land().link().str ) ]) ]
+		}
+
 		fill( items: number, layout: 'node' | 'area' ) {
 
 			this.$.$giper_baza_auth.current().pass()
@@ -25,25 +33,22 @@ namespace $ {
 			return [ ... new Set([ land, ... products.map( product => product.land() ) ]) ]
 		}
 
-		product( land: string, index: number ) {
-			return this.Shop( land ).Products()?.remote_list()[ index ] ?? null
-		}
-
-		price( land: string, index: number, value: number ) {
-			this.product( land, index )!.Price( null )!.val( value )
-			return this.product( land, index )!.land()
+		reprice( land: string, from: number, count: number, base: number ) {
+			const products = this.products( land ).slice( from, from + count )
+			for( const [ index, product ] of products.entries() ) product.Price( null )!.val( base + index )
+			return [ ... new Set( products.map( product => product.land() ) ) ]
 		}
 
 		opened( land: string, items: number ) {
-			const products = this.Shop( land ).Products()?.remote_list() ?? []
+			const products = this.products( land )
 			if( products.length < items ) return false
 			return products.every( product => product.land().sync() && product.Price()?.val() !== undefined )
 		}
 
-		priced( land: string, index: number, value: number ) {
-			const product = this.product( land, index )
-			product?.land().sync()
-			return product?.Price()?.val() === value
+		repriced( land: string, from: number, count: number, base: number ) {
+			const products = this.products( land ).slice( from, from + count )
+			if( products.length < count ) return false
+			return products.every( ( product, index )=> product.land().sync() && product.Price()?.val() === base + index )
 		}
 
 	}

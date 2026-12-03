@@ -43,14 +43,16 @@ namespace $ {
 			switch( wait.cmd ) {
 				case 'watch': return this.Land( String( wait.land ) ).Data( $giper_baza_dict ).dive( String( wait.key ), $giper_baza_atom_text )?.val() === wait.value
 				case 'catalog_opened': return this.Catalog().opened( String( wait.land ), Number( wait.items ) )
-				case 'catalog_priced': return this.Catalog().priced( String( wait.land ), Number( wait.index ), Number( wait.value ) )
+				case 'catalog_repriced': return this.Catalog().repriced( String( wait.land ), Number( wait.from ), Number( wait.count ), Number( wait.base ) )
 			}
 			return $mol_fail( new Error( `Нечего ждать в ${ wait.cmd }` ) )
 		}
 
 		keep( links: readonly string[] ) {
 			const lands = new Set([ ... this.lands(), ... links ])
-			if( lands.size > this.lands().length ) this.lands([ ... lands ])
+			if( lands.size === this.lands().length ) return
+			for( const link of links ) this.Land( link ).persisted( true )
+			this.lands([ ... lands ])
 		}
 
 		wait( command: $bog_bazabench_command ) {
@@ -91,10 +93,10 @@ namespace $ {
 					const lands = this.Catalog().fill( num( 'items' ), text( 'layout' ) as 'node' | 'area' )
 					return { land: lands[ 0 ].link().str, ... this.save( lands ), started }
 				}
-				case 'catalog_price': return { ... this.save([ this.Catalog().price( text( 'land' ), num( 'index' ), num( 'value' ) ) ]), started }
-				case 'watch':
+				case 'catalog_reprice': return { ... this.save( this.Catalog().reprice( text( 'land' ), num( 'from' ), num( 'count' ), num( 'base' ) ) ), started }
 				case 'catalog_opened':
-				case 'catalog_priced': return this.wait( command )
+				case 'catalog_repriced': this.keep( this.Catalog().lands( text( 'land' ) ) ); return this.wait( command )
+				case 'watch': return this.wait( command )
 			}
 
 			return $mol_fail( new Error( `Нет команды ${ command.cmd }` ) )

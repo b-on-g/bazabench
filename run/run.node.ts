@@ -44,6 +44,7 @@ namespace $ {
 				items: $mol_const( Number( this.arg( 'items', '100' ) ) ),
 				layout: $mol_const( this.arg( 'layout', 'node' ) as 'node' | 'area' ),
 				rounds: $mol_const( Number( this.arg( 'rounds', '10' ) ) ),
+				changes: $mol_const( Number( this.arg( 'changes', '10' ) ) ),
 				kind: $mol_const( this.arg( 'client', 'node' ) as $bog_bazabench_client_kind ),
 			})
 		}

@@ -19,6 +19,23 @@ namespace $ {
 			return dir
 		}
 
+		@ $mol_mem
+		online( next = true ) {
+			return next
+		}
+
+		@ $mol_action
+		stop() {
+			this.online( false )
+		}
+
+		@ $mol_action
+		start() {
+			this.online( true )
+			this.ready( 60000 )
+			return $mol_wire_sync( Date ).now()
+		}
+
 		call( command: $bog_bazabench_command ): unknown {
 			return $mol_fail( new Error( 'Клиент без транспорта' ) )
 		}
