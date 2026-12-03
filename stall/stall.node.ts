@@ -35,6 +35,7 @@ namespace $ {
 				clients: ()=> this.clients(),
 				slots: ()=> this.clients(),
 				kind: ()=> 'node',
+				Journal: ()=> this.Journal(),
 			})
 		}
 
@@ -44,6 +45,7 @@ namespace $ {
 				master_of: ( index: number )=> this.masters()[ index ? 2 : 1 ],
 				rounds: ()=> 3,
 				kind: ()=> 'node',
+				Journal: ()=> this.Journal(),
 			})
 		}
 

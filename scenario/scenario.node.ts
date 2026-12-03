@@ -48,8 +48,38 @@ namespace $ {
 			return $bog_bazabench_client_remote_make( 'node', this.master_of( index ), index, this.fallback( index ) )
 		}
 
+		baza() {
+			const given = this.$.$mol_state_arg.value( 'baza' )
+			if( given ) return given
+			const git = $mol_run_spawn_sync( 'git', [ 'rev-parse', '--short', 'HEAD' ], { cwd: $node.path.resolve( 'giper/baza' ) } )
+			return git.status === 0 ? String( git.stdout ).trim() : 'unknown'
+		}
+
+		machine() {
+			const cpus = $node.os.cpus()
+			return {
+				platform: process.platform,
+				cpu: cpus[ 0 ]?.model ?? '',
+				cores: cpus.length,
+				memory: Math.round( $node.os.totalmem() / 2 ** 30 ),
+				node: process.version,
+			}
+		}
+
+		@ $mol_mem
+		Journal() {
+			$mol_wire_solid()
+			const out = this.arg( 'out', 'bog/bazabench/reports' )
+			return $bog_bazabench_journal.make({
+				dir: ()=> out === '-' ? '' : out,
+				meta: ()=> ({ scenario: this.name(), baza: this.baza(), args: process.argv.slice( 3 ), machine: this.machine() }),
+			})
+		}
+
 		report( phase: string, line: object ) {
-			$bog_bazabench_report({ scenario: this.name(), client: this.kind(), ... this.tags(), phase, ... line })
+			const record = { scenario: this.name(), client: this.kind(), ... this.tags(), phase, ... line }
+			$bog_bazabench_report( record )
+			this.Journal().write( record )
 		}
 
 		run(): void {
