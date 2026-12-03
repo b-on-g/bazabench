@@ -2,50 +2,66 @@ namespace $ {
 
 	export class $bog_bazabench_slot_client extends $mol_object2 {
 
-		Dict( land: string ) {
-			return this.$.$giper_baza_glob.Land( new $giper_baza_link( land ) ).Data( $giper_baza_dict )
+		Schedule( land: string ) {
+			return this.$.$giper_baza_glob.Land( new $giper_baza_link( land ) ).Data( $bog_bazabench_slot_schedule )
 		}
 
-		setup() {
+		Queue( land: string ) {
+			return this.$.$giper_baza_glob.Land( new $giper_baza_link( land ) ).Data( $bog_bazabench_slot_queue )
+		}
+
+		places( schedule: string ) {
+			return this.Schedule( schedule ).Places()?.remote_list() ?? []
+		}
+
+		setup( places: number ) {
+
 			this.$.$giper_baza_auth.current().pass()
 			const schedule = this.$.$giper_baza_glob.land_grab([[ null, $giper_baza_rank_read ]])
 			const requests = this.$.$giper_baza_glob.land_grab([[ null, $giper_baza_rank_post( 'just' ) ]])
+
+			const list = schedule.Data( $bog_bazabench_slot_schedule ).Places( null )!
+			for( let index = 0; index < places; ++ index ) list.make( null ).Title( null )!.val( `Место ${ index }` )
+			requests.Data( $bog_bazabench_slot_queue ).Requests( null )
+
 			return [ schedule, requests ]
 		}
 
-		request( requests: string, key: string, slot: number ) {
-			this.Dict( requests ).dive( key, $giper_baza_atom_text, null )!.val( String( slot ) )
-			return this.Dict( requests ).land()
+		request( requests: string, key: string, place: number ) {
+			const request = this.Queue( requests ).Requests( null )!.make( null )
+			request.Place( null )!.val( place )
+			request.Who( null )!.val( key )
+			return request.land()
 		}
 
 		arbitrate( requests: string, schedule: string ) {
 
-			const dict = this.Dict( requests )
-			const pending = dict.keys().map( key => {
-				const atom = dict.dive( key, $giper_baza_atom_text )!
-				return { key: String( key ), slot: atom.val(), time: atom.last_change()?.valueOf() ?? Infinity }
-			} ).sort( ( a, b )=> a.time - b.time || a.key.localeCompare( b.key ) )
+			const pending = ( this.Queue( requests ).Requests()?.remote_list() ?? [] ).map( request => ({
+				key: request.Who()?.val() ?? '',
+				place: request.Place()?.val() ?? -1,
+				time: request.last_change()?.valueOf() ?? Infinity,
+			}) ).sort( ( a, b )=> a.time - b.time || a.key.localeCompare( b.key ) )
 
-			const table = this.Dict( schedule )
-			for( const { key, slot } of pending ) {
-				if( !slot || table.dive( `slot${ slot }`, $giper_baza_atom_text )?.val() ) continue
-				table.dive( `slot${ slot }`, $giper_baza_atom_text, null )!.val( key )
+			const places = this.places( schedule )
+			for( const { key, place } of pending ) {
+				if( !key || !places[ place ] || places[ place ].Owner()?.val() ) continue
+				places[ place ].Owner( null )!.val( key )
 			}
 
-			return table.land()
+			return this.Schedule( schedule ).land()
 		}
 
 		writable( requests: string ) {
-			return this.Dict( requests ).can_change()
+			return this.Queue( requests ).can_change()
 		}
 
-		winner( schedule: string, slot: number ) {
-			return this.Dict( schedule ).dive( `slot${ slot }`, $giper_baza_atom_text )?.val() ?? null
+		winner( schedule: string, place: number ) {
+			return this.places( schedule )[ place ]?.Owner()?.val() ?? null
 		}
 
-		forge( schedule: string, slot: number, key: string ) {
+		forge( schedule: string, place: number, key: string ) {
 			try {
-				this.Dict( schedule ).dive( `slot${ slot }`, $giper_baza_atom_text, null )!.val( key )
+				this.places( schedule )[ place ].Owner( null )!.val( key )
 				return 'accepted'
 			} catch( error ) {
 				if( $mol_promise_like( error ) ) $mol_fail_hidden( error )

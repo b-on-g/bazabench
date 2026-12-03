@@ -130,7 +130,7 @@ namespace $ {
 				}
 				case 'collab_edit': return { ... this.save([ this.Collab().edit( text( 'land' ), JSON.parse( text( 'edits' ) ) ) ]), started }
 				case 'slot_setup': {
-					const [ schedule, requests ] = this.Slot().setup()
+					const [ schedule, requests ] = this.Slot().setup( num( 'slots' ) )
 					this.keep([ schedule.link().str, requests.link().str ])
 					this.arbiter({ requests: requests.link().str, schedule: schedule.link().str })
 					return { ... this.arbiter()!, ... this.save([ schedule, requests ]), started }

@@ -75,7 +75,7 @@ namespace $ {
 			this.Arbiter().ready()
 			$mol_wire_race( ... this.client_list().map( client => ()=> client.ready( 60000 ) ) )
 
-			const { requests, schedule } = this.Arbiter().call({ cmd: 'slot_setup' }) as { requests: string, schedule: string }
+			const { requests, schedule } = this.Arbiter().call({ cmd: 'slot_setup', slots: this.slots() }) as { requests: string, schedule: string }
 
 			const ready = { cmd: 'slot_ready', requests }
 			$mol_wire_race( ... this.client_list().map( client => ()=> client.wait( ready, 30000, 20 ) ) )
