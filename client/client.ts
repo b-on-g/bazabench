@@ -24,6 +24,23 @@ namespace $ {
 			return new $bog_bazabench_collab_client
 		}
 
+		@ $mol_mem
+		Slot() {
+			return new $bog_bazabench_slot_client
+		}
+
+		@ $mol_mem
+		arbiter( next = null as null | { requests: string, schedule: string } ) {
+			return next
+		}
+
+		@ $mol_mem
+		arbitrate() {
+			const arbiter = this.arbiter()
+			if( !arbiter ) return null
+			return this.Slot().arbitrate( arbiter.requests, arbiter.schedule )
+		}
+
 		Land( link: string ) {
 			return this.$.$giper_baza_glob.Land( new $giper_baza_link( link ) )
 		}
@@ -33,6 +50,7 @@ namespace $ {
 			$mol_wire_watch()
 			this.$.$giper_baza_glob.yard().sync()
 			for( const link of this.lands() ) this.Land( link ).sync()
+			this.arbitrate()
 			for( const wait of this.waits() ) this.seen( wait )
 			return null
 		}
@@ -51,6 +69,8 @@ namespace $ {
 				case 'catalog_repriced': return this.Catalog().repriced( String( wait.land ), Number( wait.from ), Number( wait.count ), Number( wait.base ) )
 				case 'collab_opened': return this.Collab().opened( String( wait.land ), Number( wait.items ) )
 				case 'collab_has': return this.Collab().has( String( wait.land ), JSON.parse( String( wait.edits ) ) )
+				case 'slot_ready': return this.Slot().writable( String( wait.requests ) )
+				case 'slot_decided': return this.Slot().winner( String( wait.schedule ), Number( wait.slot ) ) !== null
 			}
 			return $mol_fail( new Error( `Нечего ждать в ${ wait.cmd }` ) )
 		}
@@ -109,6 +129,17 @@ namespace $ {
 					return { land: land.link().str, ... this.save([ land ]), started }
 				}
 				case 'collab_edit': return { ... this.save([ this.Collab().edit( text( 'land' ), JSON.parse( text( 'edits' ) ) ) ]), started }
+				case 'slot_setup': {
+					const [ schedule, requests ] = this.Slot().setup()
+					this.keep([ schedule.link().str, requests.link().str ])
+					this.arbiter({ requests: requests.link().str, schedule: schedule.link().str })
+					return { ... this.arbiter()!, ... this.save([ schedule, requests ]), started }
+				}
+				case 'slot_request': this.keep([ text( 'schedule' ) ]); return { ... this.save([ this.Slot().request( text( 'requests' ), text( 'key' ), num( 'slot' ) ) ]), started }
+				case 'slot_decided': this.keep([ text( 'schedule' ) ]); return this.wait( command )
+				case 'slot_ready': this.keep([ text( 'requests' ) ]); return this.wait( command )
+				case 'slot_winner': return this.Slot().winner( text( 'schedule' ), num( 'slot' ) )
+				case 'slot_forge': return this.Slot().forge( text( 'schedule' ), num( 'slot' ), text( 'key' ) )
 				case 'collab_read': return this.Collab().read( text( 'land' ), num( 'index' ), text( 'field' ) as $bog_bazabench_collab_edit[ 'field' ] )
 				case 'collab_opened':
 				case 'collab_has': this.keep([ text( 'land' ) ]); return this.wait( command )

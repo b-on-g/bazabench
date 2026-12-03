@@ -73,10 +73,26 @@ namespace $ {
 			process.exit( 0 )
 		}
 
+		@ $mol_mem
+		static Slot() {
+			return $bog_bazabench_slot.make({
+				masters: $mol_const( this.arg( 'masters' ).split( ',' ) ),
+				clients: $mol_const( Number( this.arg( 'clients', '20' ) ) ),
+				slots: $mol_const( Number( this.arg( 'slots', '5' ) ) ),
+				kind: $mol_const( this.arg( 'client', 'node' ) as $bog_bazabench_client_kind ),
+			})
+		}
+
+		@ $mol_action
+		static slot() {
+			this.Slot().run()
+			process.exit( 0 )
+		}
+
 	}
 
-	const command = process.argv[ 2 ] as 'local' | 'inventory' | 'client' | 'delivery' | 'catalog' | 'collab'
-	if( ![ 'local', 'inventory', 'client', 'delivery', 'catalog', 'collab' ].includes( command ) ) $mol_fail( new Error( 'Команды: local, inventory, client, delivery, catalog, collab' ) )
+	const command = process.argv[ 2 ] as 'local' | 'inventory' | 'client' | 'delivery' | 'catalog' | 'collab' | 'slot'
+	if( ![ 'local', 'inventory', 'client', 'delivery', 'catalog', 'collab', 'slot' ].includes( command ) ) $mol_fail( new Error( 'Команды: local, inventory, client, delivery, catalog, collab, slot' ) )
 
 	$mol_wire_async( $bog_bazabench_run )[ command ]()
 
