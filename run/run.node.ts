@@ -55,10 +55,27 @@ namespace $ {
 			process.exit( 0 )
 		}
 
+		@ $mol_mem
+		static Collab() {
+			return $bog_bazabench_collab.make({
+				masters: $mol_const( this.arg( 'masters' ).split( ',' ) ),
+				members: $mol_const( Number( this.arg( 'members', '5' ) ) ),
+				items: $mol_const( Number( this.arg( 'items', '50' ) ) ),
+				rounds: $mol_const( Number( this.arg( 'rounds', '10' ) ) ),
+				kind: $mol_const( this.arg( 'client', 'node' ) as $bog_bazabench_client_kind ),
+			})
+		}
+
+		@ $mol_action
+		static collab() {
+			this.Collab().run()
+			process.exit( 0 )
+		}
+
 	}
 
-	const command = process.argv[ 2 ] as 'local' | 'inventory' | 'client' | 'delivery' | 'catalog'
-	if( ![ 'local', 'inventory', 'client', 'delivery', 'catalog' ].includes( command ) ) $mol_fail( new Error( 'Команды: local, inventory, client, delivery, catalog' ) )
+	const command = process.argv[ 2 ] as 'local' | 'inventory' | 'client' | 'delivery' | 'catalog' | 'collab'
+	if( ![ 'local', 'inventory', 'client', 'delivery', 'catalog', 'collab' ].includes( command ) ) $mol_fail( new Error( 'Команды: local, inventory, client, delivery, catalog, collab' ) )
 
 	$mol_wire_async( $bog_bazabench_run )[ command ]()
 

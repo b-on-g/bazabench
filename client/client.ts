@@ -19,6 +19,11 @@ namespace $ {
 			return new $bog_bazabench_catalog_client
 		}
 
+		@ $mol_mem
+		Collab() {
+			return new $bog_bazabench_collab_client
+		}
+
 		Land( link: string ) {
 			return this.$.$giper_baza_glob.Land( new $giper_baza_link( link ) )
 		}
@@ -44,6 +49,8 @@ namespace $ {
 				case 'watch': return this.Land( String( wait.land ) ).Data( $giper_baza_dict ).dive( String( wait.key ), $giper_baza_atom_text )?.val() === wait.value
 				case 'catalog_opened': return this.Catalog().opened( String( wait.land ), Number( wait.items ) )
 				case 'catalog_repriced': return this.Catalog().repriced( String( wait.land ), Number( wait.from ), Number( wait.count ), Number( wait.base ) )
+				case 'collab_opened': return this.Collab().opened( String( wait.land ), Number( wait.items ) )
+				case 'collab_has': return this.Collab().has( String( wait.land ), JSON.parse( String( wait.edits ) ) )
 			}
 			return $mol_fail( new Error( `Нечего ждать в ${ wait.cmd }` ) )
 		}
@@ -97,6 +104,13 @@ namespace $ {
 				case 'catalog_opened':
 				case 'catalog_repriced': this.keep( this.Catalog().lands( text( 'land' ) ) ); return this.wait( command )
 				case 'watch': return this.wait( command )
+				case 'collab_fill': {
+					const land = this.Collab().fill( num( 'items' ) )
+					return { land: land.link().str, ... this.save([ land ]), started }
+				}
+				case 'collab_edit': return { ... this.save([ this.Collab().edit( text( 'land' ), JSON.parse( text( 'edits' ) ) ) ]), started }
+				case 'collab_opened':
+				case 'collab_has': this.keep([ text( 'land' ) ]); return this.wait( command )
 			}
 
 			return $mol_fail( new Error( `Нет команды ${ command.cmd }` ) )
