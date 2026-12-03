@@ -17,7 +17,7 @@ namespace $ {
 
 		static client() {
 			process.stdin.on( 'end', ()=> process.exit( 0 ) ).resume()
-			$bog_bazabench_client.serve()
+			$bog_bazabench_client_rest.serve()
 		}
 
 		@ $mol_mem
@@ -26,6 +26,7 @@ namespace $ {
 				from: $mol_const( this.arg( 'from' ) ),
 				to: $mol_const( this.arg( 'to' ) ),
 				rounds: $mol_const( Number( this.arg( 'rounds', '20' ) ) ),
+				kind: $mol_const( this.arg( 'client', 'node' ) as 'node' | 'browser' ),
 			})
 		}
 

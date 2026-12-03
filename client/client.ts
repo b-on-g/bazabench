@@ -1,6 +1,6 @@
 namespace $ {
 
-	export class $bog_bazabench_client extends $mol_rest_resource {
+	export class $bog_bazabench_client extends $mol_object2 {
 
 		@ $mol_mem
 		lands( next = [] as readonly string[] ) {
@@ -16,15 +16,17 @@ namespace $ {
 			return this.$.$giper_baza_glob.Land( new $giper_baza_link( link ) )
 		}
 
-		_auto() {
+		@ $mol_mem
+		auto() {
 			$mol_wire_watch()
 			this.$.$giper_baza_glob.yard().sync()
 			for( const link of this.lands() ) this.Land( link ).sync()
 			for( const wait of this.waits() ) this.seen( wait )
+			return null
 		}
 
 		@ $mol_mem_key
-		seen( wait: string ) {
+		seen( wait: string ): number | null {
 			const prev = $mol_wire_probe( ()=> this.seen( wait ) )
 			if( prev ) return prev
 			const { land, key, value } = JSON.parse( wait )
@@ -58,6 +60,7 @@ namespace $ {
 			return this.seen( wait )
 		}
 
+		@ $mol_action
 		command( cmd: string, land: string, key: string, value: string ) {
 			switch( cmd ) {
 				case 'ping': return true
@@ -66,11 +69,6 @@ namespace $ {
 				case 'watch': return this.watch( land, key, value )
 			}
 			return $mol_fail( new Error( `Нет команды ${ cmd }` ) )
-		}
-
-		POST( msg: $mol_rest_message ) {
-			const { cmd, land, key, value } = msg.data() as Record< string, string >
-			msg.reply({ result: this.command( cmd, land, key, value ) })
 		}
 
 	}

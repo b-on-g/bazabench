@@ -18,14 +18,23 @@ namespace $ {
 			return 20
 		}
 
+		kind() {
+			return 'node' as 'node' | 'browser'
+		}
+
+		Client( master: string, index: number ) {
+			const Client = this.kind() === 'browser' ? $bog_bazabench_client_remote_browser : $bog_bazabench_client_remote_node
+			return Client.make({ master: ()=> master, index: ()=> index })
+		}
+
 		@ $mol_mem
 		Writer() {
-			return $bog_bazabench_client_proc.make({ master: ()=> this.from(), port: ()=> 9200 })
+			return this.Client( this.from(), 0 )
 		}
 
 		@ $mol_mem
 		Reader() {
-			return $bog_bazabench_client_proc.make({ master: ()=> this.to(), port: ()=> 9201 })
+			return this.Client( this.to(), 1 )
 		}
 
 		@ $mol_action
@@ -37,7 +46,7 @@ namespace $ {
 			const written = this.Writer().write( land, 'value', value )
 			const delivery = this.Reader().wait( land, 'value', value ) - written.started
 
-			$bog_bazabench_report({ scenario: 'delivery', round, from: this.from(), to: this.to(), write: written.saved - written.started, delivery })
+			$bog_bazabench_report({ scenario: 'delivery', client: this.kind(), round, from: this.from(), to: this.to(), write: written.saved - written.started, delivery })
 			return delivery
 		}
 
@@ -51,7 +60,7 @@ namespace $ {
 			const times = Array.from( { length: this.rounds() }, ( _, round )=> this.round( land, round ) ).slice( 1 ).sort( ( a, b )=> a - b )
 
 			const at = ( share: number )=> times[ Math.min( times.length - 1, Math.floor( times.length * share ) ) ]
-			$bog_bazabench_report({ scenario: 'delivery', from: this.from(), to: this.to(), rounds: this.rounds(), median: at( .5 ), p95: at( .95 ), max: at( 1 ) })
+			$bog_bazabench_report({ scenario: 'delivery', client: this.kind(), from: this.from(), to: this.to(), rounds: this.rounds(), median: at( .5 ), p95: at( .95 ), max: at( 1 ) })
 
 		}
 
