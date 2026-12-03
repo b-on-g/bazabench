@@ -10,6 +10,7 @@ namespace $ {
 				slot: $bog_bazabench_slot,
 				monitor: $bog_bazabench_monitor,
 				stall: $bog_bazabench_stall,
+				failover: $bog_bazabench_failover,
 			} as Record< string, typeof $bog_bazabench_scenario >
 		}
 

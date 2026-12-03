@@ -10,6 +10,7 @@ namespace $ {
 				collab: $bog_bazabench_collab_client,
 				slot: $bog_bazabench_slot_client,
 				monitor: $bog_bazabench_monitor_client,
+				failover: $bog_bazabench_failover_client,
 			} as Record< string, typeof $bog_bazabench_part >
 		}
 
