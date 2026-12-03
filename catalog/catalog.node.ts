@@ -1,55 +1,41 @@
 namespace $ {
 
-	export class $bog_bazabench_catalog extends $mol_object {
-
-		masters() {
-			return [] as readonly string[]
-		}
+	export class $bog_bazabench_catalog extends $bog_bazabench_scenario {
 
 		readers() {
-			return 10
+			return this.num( 'readers', 10 )
 		}
 
 		items() {
-			return 100
+			return this.num( 'items', 100 )
 		}
 
 		rounds() {
-			return 10
+			return this.num( 'rounds', 10 )
 		}
 
 		changes() {
-			return 10
+			return this.num( 'changes', 10 )
 		}
 
-		layout(): 'node' | 'area' {
-			return 'node'
+		layout() {
+			return this.arg( 'layout', 'node' ) as 'node' | 'area'
 		}
 
-		kind(): $bog_bazabench_client_kind {
-			return 'node'
+		tags() {
+			return { layout: this.layout() }
 		}
 
-		@ $mol_mem
 		Writer() {
-			return $bog_bazabench_client_remote_make( this.kind(), this.masters()[ 0 ], 0 )
+			return this.Client( 0 )
 		}
 
-		master_of( reader: number ) {
-			return this.masters()[ reader % this.masters().length ]
-		}
-
-		@ $mol_mem_key
 		Reader( index: number ) {
-			return $bog_bazabench_client_remote_make( this.kind(), this.master_of( index ), index + 1 )
+			return this.Client( index + 1 )
 		}
 
 		reader_list() {
 			return Array.from( { length: this.readers() }, ( _, index )=> this.Reader( index ) )
-		}
-
-		report( phase: string, line: object ) {
-			$bog_bazabench_report({ scenario: 'catalog', client: this.kind(), layout: this.layout(), phase, ... line })
 		}
 
 		@ $mol_action
@@ -125,7 +111,7 @@ namespace $ {
 			const back = this.back( land )
 
 			for( const master of this.masters() ) {
-				const mine = ( _: number, reader: number )=> this.master_of( reader ) === master
+				const mine = ( _: number, reader: number )=> this.master_of( reader + 1 ) === master
 				this.report( 'master', {
 					master,
 					open: $bog_bazabench_stats( open.filter( mine ) ),

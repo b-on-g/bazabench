@@ -1,6 +1,6 @@
 namespace $ {
 
-	export class $bog_bazabench_catalog_client extends $mol_object2 {
+	export class $bog_bazabench_catalog_client extends $bog_bazabench_part {
 
 		Shop( land: string ) {
 			return this.$.$giper_baza_glob.Land( new $giper_baza_link( land ) ).Data( $bog_bazabench_catalog_shop )
@@ -49,6 +49,29 @@ namespace $ {
 			const products = this.products( land ).slice( from, from + count )
 			if( products.length < count ) return false
 			return products.every( ( product, index )=> product.land().sync() && product.Price()?.val() === base + index )
+		}
+
+		command( command: $bog_bazabench_command, started: number ) {
+			const land = this.text( command, 'land' )
+			switch( command.cmd ) {
+				case 'catalog_fill': {
+					const lands = this.fill( this.num( command, 'items' ), this.text( command, 'layout' ) as 'node' | 'area' )
+					return { land: lands[ 0 ].link().str, ... this.base().save( lands ), started }
+				}
+				case 'catalog_reprice': return { ... this.base().save( this.reprice( land, this.num( command, 'from' ), this.num( command, 'count' ), this.num( command, 'base' ) ) ), started }
+				case 'catalog_opened':
+				case 'catalog_repriced': this.base().keep( this.lands( land ) ); return this.base().wait( command )
+			}
+			return super.command( command, started )
+		}
+
+		check( wait: $bog_bazabench_command ) {
+			const land = this.text( wait, 'land' )
+			switch( wait.cmd ) {
+				case 'catalog_opened': return this.opened( land, this.num( wait, 'items' ) )
+				case 'catalog_repriced': return this.repriced( land, this.num( wait, 'from' ), this.num( wait, 'count' ), this.num( wait, 'base' ) )
+			}
+			return super.check( wait )
 		}
 
 	}

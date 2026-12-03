@@ -4,6 +4,26 @@ namespace $ {
 
 	export class $bog_bazabench_client extends $mol_object2 {
 
+		parts() {
+			return {
+				catalog: $bog_bazabench_catalog_client,
+				collab: $bog_bazabench_collab_client,
+				slot: $bog_bazabench_slot_client,
+				monitor: $bog_bazabench_monitor_client,
+			} as Record< string, typeof $bog_bazabench_part >
+		}
+
+		@ $mol_mem_key
+		Part( name: string ) {
+			$mol_wire_solid()
+			return this.parts()[ name ].make({ base: $mol_const( this ) })
+		}
+
+		part( cmd: string ) {
+			const name = cmd.split( '_' )[ 0 ]
+			return name in this.parts() ? this.Part( name ) : null
+		}
+
 		@ $mol_mem
 		lands( next = [] as readonly string[] ) {
 			return next
@@ -12,38 +32,6 @@ namespace $ {
 		@ $mol_mem
 		waits( next = [] as readonly string[] ) {
 			return next
-		}
-
-		@ $mol_mem
-		Catalog() {
-			return new $bog_bazabench_catalog_client
-		}
-
-		@ $mol_mem
-		Collab() {
-			return new $bog_bazabench_collab_client
-		}
-
-		@ $mol_mem
-		Slot() {
-			return new $bog_bazabench_slot_client
-		}
-
-		@ $mol_mem
-		Monitor() {
-			return new $bog_bazabench_monitor_client
-		}
-
-		@ $mol_mem
-		arbiter( next = null as null | { requests: string, schedule: string } ) {
-			return next
-		}
-
-		@ $mol_mem
-		arbitrate() {
-			const arbiter = this.arbiter()
-			if( !arbiter ) return null
-			return this.Slot().arbitrate( arbiter.requests, arbiter.schedule )
 		}
 
 		Land( link: string ) {
@@ -55,7 +43,7 @@ namespace $ {
 			$mol_wire_watch()
 			this.$.$giper_baza_glob.yard().sync()
 			for( const link of this.lands() ) this.Land( link ).sync()
-			this.arbitrate()
+			for( const name of Object.keys( this.parts() ) ) $mol_wire_probe( ()=> this.Part( name ) )?.auto()
 			for( const wait of this.waits() ) this.seen( wait )
 			return null
 		}
@@ -68,18 +56,8 @@ namespace $ {
 		}
 
 		check( wait: $bog_bazabench_command ) {
-			switch( wait.cmd ) {
-				case 'watch': return this.Land( String( wait.land ) ).Data( $giper_baza_dict ).dive( String( wait.key ), $giper_baza_atom_text )?.val() === wait.value
-				case 'catalog_opened': return this.Catalog().opened( String( wait.land ), Number( wait.items ) )
-				case 'catalog_repriced': return this.Catalog().repriced( String( wait.land ), Number( wait.from ), Number( wait.count ), Number( wait.base ) )
-				case 'collab_opened': return this.Collab().opened( String( wait.land ), Number( wait.items ) )
-				case 'collab_has': return this.Collab().has( String( wait.land ), JSON.parse( String( wait.edits ) ) )
-				case 'slot_ready': return this.Slot().writable( String( wait.requests ) )
-				case 'monitor_ready': return this.Monitor().writable( String( wait.board ) )
-				case 'monitor_fresh': return this.Monitor().fresh( String( wait.board ), Number( wait.agents ), Number( wait.tick ) )
-				case 'slot_decided': return this.Slot().winner( String( wait.schedule ), Number( wait.slot ) ) !== null
-			}
-			return $mol_fail( new Error( `Нечего ждать в ${ wait.cmd }` ) )
+			if( wait.cmd !== 'watch' ) return ( this.part( wait.cmd ) ?? $mol_fail( new Error( `Нечего ждать в ${ wait.cmd }` ) ) ).check( wait )
+			return this.Land( String( wait.land ) ).Data( $giper_baza_dict ).dive( String( wait.key ), $giper_baza_atom_text )?.val() === wait.value
 		}
 
 		keep( links: readonly string[] ) {
@@ -111,8 +89,6 @@ namespace $ {
 		command( command: $bog_bazabench_command ) {
 
 			const started = $mol_wire_sync( Date ).now()
-			const text = ( name: string )=> String( command[ name ] )
-			const num = ( name: string )=> Number( command[ name ] )
 
 			switch( command.cmd ) {
 				case 'ping': return true
@@ -122,45 +98,12 @@ namespace $ {
 					this.keep([ link ])
 					return link
 				}
-				case 'write': return { ... this.save( this.write( text( 'land' ), text( 'key' ), text( 'value' ) ) ), started }
-				case 'catalog_fill': {
-					const lands = this.Catalog().fill( num( 'items' ), text( 'layout' ) as 'node' | 'area' )
-					return { land: lands[ 0 ].link().str, ... this.save( lands ), started }
-				}
-				case 'catalog_reprice': return { ... this.save( this.Catalog().reprice( text( 'land' ), num( 'from' ), num( 'count' ), num( 'base' ) ) ), started }
-				case 'catalog_opened':
-				case 'catalog_repriced': this.keep( this.Catalog().lands( text( 'land' ) ) ); return this.wait( command )
+				case 'write': return { ... this.save( this.write( String( command.land ), String( command.key ), String( command.value ) ) ), started }
 				case 'watch': return this.wait( command )
-				case 'collab_fill': {
-					const land = this.Collab().fill( num( 'items' ) )
-					return { land: land.link().str, ... this.save([ land ]), started }
-				}
-				case 'collab_edit': return { ... this.save([ this.Collab().edit( text( 'land' ), JSON.parse( text( 'edits' ) ) ) ]), started }
-				case 'monitor_board': {
-					const board = this.Monitor().create()
-					return { board: board.link().str, ... this.save([ board ]), started }
-				}
-				case 'monitor_ready': this.keep([ text( 'board' ) ]); return this.wait( command )
-				case 'monitor_join': return { ... this.save( this.Monitor().join( text( 'board' ), text( 'host' ), num( 'agents' ), text( 'layout' ) as 'shared' | 'agent' | 'host' ) ), started }
-				case 'monitor_tick': return { ... this.save( this.Monitor().tick( text( 'board' ), num( 'tick' ) ) ), started }
-				case 'monitor_fresh': this.keep( this.Monitor().lands( text( 'board' ) ) ); return this.wait( command )
-				case 'slot_setup': {
-					const [ schedule, requests ] = this.Slot().setup( num( 'slots' ) )
-					this.keep([ schedule.link().str, requests.link().str ])
-					this.arbiter({ requests: requests.link().str, schedule: schedule.link().str })
-					return { ... this.arbiter()!, ... this.save([ schedule, requests ]), started }
-				}
-				case 'slot_request': this.keep([ text( 'schedule' ) ]); return { ... this.save([ this.Slot().request( text( 'requests' ), text( 'key' ), num( 'slot' ) ) ]), started }
-				case 'slot_decided': this.keep([ text( 'schedule' ) ]); return this.wait( command )
-				case 'slot_ready': this.keep([ text( 'requests' ) ]); return this.wait( command )
-				case 'slot_winner': return this.Slot().winner( text( 'schedule' ), num( 'slot' ) )
-				case 'slot_forge': return this.Slot().forge( text( 'schedule' ), num( 'slot' ), text( 'key' ) )
-				case 'collab_read': return this.Collab().read( text( 'land' ), num( 'index' ), text( 'field' ) as $bog_bazabench_collab_edit[ 'field' ] )
-				case 'collab_opened':
-				case 'collab_has': this.keep([ text( 'land' ) ]); return this.wait( command )
 			}
 
-			return $mol_fail( new Error( `Нет команды ${ command.cmd }` ) )
+			const part = this.part( command.cmd ) ?? $mol_fail( new Error( `Нет команды ${ command.cmd }` ) )
+			return part.command( command, started )
 		}
 
 	}

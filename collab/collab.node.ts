@@ -1,46 +1,29 @@
 namespace $ {
 
-	export class $bog_bazabench_collab extends $mol_object {
-
-		masters() {
-			return [] as readonly string[]
-		}
+	export class $bog_bazabench_collab extends $bog_bazabench_scenario {
 
 		members() {
-			return 5
+			return this.num( 'members', 5 )
 		}
 
 		items() {
-			return 50
+			return this.num( 'items', 50 )
 		}
 
 		rounds() {
-			return 10
+			return this.num( 'rounds', 10 )
 		}
 
 		offline() {
-			return 2
+			return this.num( 'offline', 2 )
 		}
 
-		kind(): $bog_bazabench_client_kind {
-			return 'node'
-		}
-
-		master_of( member: number ) {
-			return this.masters()[ member % this.masters().length ]
-		}
-
-		@ $mol_mem_key
 		Member( index: number ) {
-			return $bog_bazabench_client_remote_make( this.kind(), this.master_of( index ), index )
+			return this.Client( index )
 		}
 
 		member_list() {
 			return Array.from( { length: this.members() }, ( _, index )=> this.Member( index ) )
-		}
-
-		report( phase: string, line: object ) {
-			$bog_bazabench_report({ scenario: 'collab', client: this.kind(), phase, ... line })
 		}
 
 		@ $mol_action

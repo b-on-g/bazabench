@@ -1,6 +1,21 @@
 namespace $ {
 
-	export class $bog_bazabench_slot_client extends $mol_object2 {
+	export class $bog_bazabench_slot_client extends $bog_bazabench_part {
+
+		@ $mol_mem
+		arbiter( next = null as null | { requests: string, schedule: string } ) {
+			return next
+		}
+
+		@ $mol_mem
+		arbitration() {
+			const arbiter = this.arbiter()
+			return arbiter ? this.arbitrate( arbiter.requests, arbiter.schedule ) : null
+		}
+
+		auto() {
+			this.arbitration()
+		}
 
 		Schedule( land: string ) {
 			return this.$.$giper_baza_glob.Land( new $giper_baza_link( land ) ).Data( $bog_bazabench_slot_schedule )
@@ -67,6 +82,31 @@ namespace $ {
 				if( $mol_promise_like( error ) ) $mol_fail_hidden( error )
 				return 'rejected'
 			}
+		}
+
+		command( command: $bog_bazabench_command, started: number ) {
+			const schedule = this.text( command, 'schedule' )
+			switch( command.cmd ) {
+				case 'slot_setup': {
+					const [ made, requests ] = this.setup( this.num( command, 'slots' ) )
+					this.arbiter({ requests: requests.link().str, schedule: made.link().str })
+					return { ... this.arbiter()!, ... this.base().save([ made, requests ]), started }
+				}
+				case 'slot_request': this.base().keep([ schedule ]); return { ... this.base().save([ this.request( this.text( command, 'requests' ), this.text( command, 'key' ), this.num( command, 'slot' ) ) ]), started }
+				case 'slot_winner': return this.winner( schedule, this.num( command, 'slot' ) )
+				case 'slot_forge': return this.forge( schedule, this.num( command, 'slot' ), this.text( command, 'key' ) )
+				case 'slot_decided': this.base().keep([ schedule ]); return this.base().wait( command )
+				case 'slot_ready': this.base().keep([ this.text( command, 'requests' ) ]); return this.base().wait( command )
+			}
+			return super.command( command, started )
+		}
+
+		check( wait: $bog_bazabench_command ) {
+			switch( wait.cmd ) {
+				case 'slot_decided': return this.winner( this.text( wait, 'schedule' ), this.num( wait, 'slot' ) ) !== null
+				case 'slot_ready': return this.writable( this.text( wait, 'requests' ) )
+			}
+			return super.check( wait )
 		}
 
 	}

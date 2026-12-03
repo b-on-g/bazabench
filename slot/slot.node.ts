@@ -1,35 +1,25 @@
 namespace $ {
 
-	export class $bog_bazabench_slot extends $mol_object {
-
-		masters() {
-			return [] as readonly string[]
-		}
+	export class $bog_bazabench_slot extends $bog_bazabench_scenario {
 
 		clients() {
-			return 20
+			return this.num( 'clients', 20 )
 		}
 
 		slots() {
-			return 5
+			return this.num( 'slots', 5 )
 		}
 
-		kind(): $bog_bazabench_client_kind {
-			return 'node'
-		}
-
-		@ $mol_mem
 		Arbiter() {
-			return $bog_bazabench_client_remote_make( 'node', this.masters()[ 0 ], 0 )
+			return this.Node( 0 )
 		}
 
-		@ $mol_mem_key
-		Client( index: number ) {
-			return $bog_bazabench_client_remote_make( this.kind(), this.masters()[ index % this.masters().length ], index + 1 )
+		Booker( index: number ) {
+			return this.Client( index + 1 )
 		}
 
 		client_list() {
-			return Array.from( { length: this.clients() }, ( _, index )=> this.Client( index ) )
+			return Array.from( { length: this.clients() }, ( _, index )=> this.Booker( index ) )
 		}
 
 		slot_of( client: number ) {
@@ -40,13 +30,9 @@ namespace $ {
 			return `c${ client }`
 		}
 
-		report( phase: string, line: object ) {
-			$bog_bazabench_report({ scenario: 'slot', client: this.kind(), phase, ... line })
-		}
-
 		@ $mol_action
 		view( index: number, schedule: string ) {
-			const slots = Array.from( { length: this.slots() }, ( _, slot )=> this.Client( index ).call({ cmd: 'slot_winner', schedule, slot }) )
+			const slots = Array.from( { length: this.slots() }, ( _, slot )=> this.Booker( index ).call({ cmd: 'slot_winner', schedule, slot }) )
 			return slots.join( ',' )
 		}
 
@@ -62,7 +48,7 @@ namespace $ {
 			if( loser < 0 ) return { local: 'no loser', visible: 0 }
 
 			const slot = this.slot_of( loser )
-			const local = this.Client( loser ).call({ cmd: 'slot_forge', schedule, slot, key: this.key_of( loser ) }) as string
+			const local = this.Booker( loser ).call({ cmd: 'slot_forge', schedule, slot, key: this.key_of( loser ) }) as string
 			this.$.$mol_wait_timeout( 500 )
 
 			const seen = $mol_wire_race( ... this.client_list().map( ( client, index )=> ()=> index === loser ? null : client.call({ cmd: 'slot_winner', schedule, slot }) ) )

@@ -1,55 +1,45 @@
 namespace $ {
 
-	export class $bog_bazabench_monitor extends $mol_object {
-
-		masters() {
-			return [] as readonly string[]
-		}
+	export class $bog_bazabench_monitor extends $bog_bazabench_scenario {
 
 		hosts() {
-			return 10
+			return this.num( 'hosts', 10 )
 		}
 
 		agents() {
-			return 10
+			return this.num( 'agents', 10 )
 		}
 
 		ticks() {
-			return 10
+			return this.num( 'ticks', 10 )
 		}
 
 		interval() {
-			return 1000
+			return this.num( 'interval', 1000 )
 		}
 
-		layout(): 'shared' | 'agent' | 'host' {
-			return 'shared'
+		layout() {
+			return this.arg( 'layout', 'shared' ) as 'shared' | 'agent' | 'host'
 		}
 
-		kind(): $bog_bazabench_client_kind {
-			return 'node'
+		tags() {
+			return { layout: this.layout() }
 		}
 
 		total() {
 			return this.hosts() * this.agents()
 		}
 
-		@ $mol_mem
 		Dashboard() {
-			return $bog_bazabench_client_remote_make( this.kind(), this.masters()[ 0 ], 0 )
+			return this.Client( 0 )
 		}
 
-		@ $mol_mem_key
 		Host( index: number ) {
-			return $bog_bazabench_client_remote_make( 'node', this.masters()[ ( index + 1 ) % this.masters().length ], index + 1 )
+			return this.Node( index + 1 )
 		}
 
 		host_list() {
 			return Array.from( { length: this.hosts() }, ( _, index )=> this.Host( index ) )
-		}
-
-		report( phase: string, line: object ) {
-			$bog_bazabench_report({ scenario: 'monitor', client: this.kind(), layout: this.layout(), phase, ... line })
 		}
 
 		@ $mol_action

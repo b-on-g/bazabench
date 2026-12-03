@@ -1,6 +1,6 @@
 namespace $ {
 
-	export class $bog_bazabench_monitor_client extends $mol_object2 {
+	export class $bog_bazabench_monitor_client extends $bog_bazabench_part {
 
 		Board( land: string ) {
 			return this.$.$giper_baza_glob.Land( new $giper_baza_link( land ) ).Data( $bog_bazabench_monitor_board )
@@ -66,6 +66,30 @@ namespace $ {
 
 		lands( board: string ) {
 			return [ ... new Set([ board, ... this.checks( board ).map( check => check.land().link().str ) ]) ]
+		}
+
+		command( command: $bog_bazabench_command, started: number ) {
+			const board = this.text( command, 'board' )
+			switch( command.cmd ) {
+				case 'monitor_board': {
+					const made = this.create()
+					return { board: made.link().str, ... this.base().save([ made ]), started }
+				}
+				case 'monitor_join': return { ... this.base().save( this.join( board, this.text( command, 'host' ), this.num( command, 'agents' ), this.text( command, 'layout' ) as 'shared' | 'agent' | 'host' ) ), started }
+				case 'monitor_tick': return { ... this.base().save( this.tick( board, this.num( command, 'tick' ) ) ), started }
+				case 'monitor_ready': this.base().keep([ board ]); return this.base().wait( command )
+				case 'monitor_fresh': this.base().keep( this.lands( board ) ); return this.base().wait( command )
+			}
+			return super.command( command, started )
+		}
+
+		check( wait: $bog_bazabench_command ) {
+			const board = this.text( wait, 'board' )
+			switch( wait.cmd ) {
+				case 'monitor_ready': return this.writable( board )
+				case 'monitor_fresh': return this.fresh( board, this.num( wait, 'agents' ), this.num( wait, 'tick' ) )
+			}
+			return super.check( wait )
 		}
 
 	}
