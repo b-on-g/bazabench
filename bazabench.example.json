@@ -1,0 +1,10 @@
+{
+	"name": "bench",
+	"tag": "master",
+	"hosts": [
+		{ "name": "root", "ip": "0.0.0.1" },
+		{ "name": "ru", "ip": "0.0.0.2" },
+		{ "name": "de", "ip": "0.0.0.3", "upstream": [ "ru" ] },
+		{ "name": "far", "ip": "0.0.0.4", "netem": "delay 150ms 20ms" }
+	]
+}

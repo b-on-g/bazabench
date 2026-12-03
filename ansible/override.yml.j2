@@ -1,0 +1,8 @@
+services:
+
+  baza:
+    image: ghcr.io/giper-dev/baza:{{ baza_tag }}
+    command: [ "giper_baza_yard_masters={{ baza_masters }}" ]
+
+  watchtower:
+    profiles: [ watchtower ]

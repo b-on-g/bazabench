@@ -1,0 +1,56 @@
+- name: Мастер Базы по официальному гайду
+  hosts: all
+  become: true
+  vars:
+    baza_dir: /opt/bazabench
+    baza_compose: https://raw.githubusercontent.com/giper-dev/baza/refs/heads/master/app/run/docker-compose.yml
+  tasks:
+
+    - name: Домен в /etc/environment
+      ansible.builtin.lineinfile:
+        path: /etc/environment
+        regexp: '^GIPER_BAZA_DOMAIN='
+        line: 'GIPER_BAZA_DOMAIN={{ baza_domain }}'
+
+    - name: Docker через get.docker.com
+      ansible.builtin.shell: curl -fsSL https://get.docker.com | sh
+      args:
+        creates: /usr/bin/docker
+
+    - name: Docker запущен
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Каталог стенда
+      ansible.builtin.file:
+        path: '{{ baza_dir }}'
+        state: directory
+
+    - name: Официальный docker-compose.yml
+      ansible.builtin.get_url:
+        url: '{{ baza_compose }}'
+        dest: '{{ baza_dir }}/docker-compose.yml'
+        force: true
+
+    - name: Соседи, тег образа, без watchtower
+      ansible.builtin.template:
+        src: override.yml.j2
+        dest: '{{ baza_dir }}/docker-compose.override.yml'
+
+    - name: Сервисы
+      ansible.builtin.command: docker compose up -d --pull always --remove-orphans
+      args:
+        chdir: '{{ baza_dir }}'
+      environment:
+        GIPER_BAZA_DOMAIN: '{{ baza_domain }}'
+
+    - name: Задержка сети
+      ansible.builtin.command: tc qdisc replace dev {{ ansible_default_ipv4.interface }} root netem {{ netem }}
+      when: netem is defined
+
+    - name: Без задержки
+      ansible.builtin.command: tc qdisc del dev {{ ansible_default_ipv4.interface }} root
+      when: netem is not defined
+      failed_when: false

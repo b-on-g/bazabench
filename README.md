@@ -28,11 +28,25 @@
 
 ```sh
 npx mam giper/baza/app/run
-npx mam bog/bazabench/local/run
-node bog/bazabench/local/run/-/node.js count=3 port=9100
+npx mam bog/bazabench/run
+node bog/bazabench/run/-/node.js local count=3 port=9100
 ```
 
 Поднимает N мастеров на `127.0.0.1:9100…`, у каждого свои `.bazabench/<имя>/.baza` и ключ узла.
+
+## На серверах
+
+Debian или Ubuntu, доступ по SSH под root или с sudo. Стенд описывается в `bazabench.json` (пример в `bazabench.example.json`):
+
+- `name` — префикс доменов, `tag` — тег образа `ghcr.io/giper-dev/baza`, один на весь стенд;
+- у сервера `name`, `ip`, необязательные `upstream` и `netem` (например `delay 150ms 20ms`).
+
+```sh
+node bog/bazabench/run/-/node.js inventory stand=bazabench.json > inventory.json
+ansible-playbook -i inventory.json bog/bazabench/ansible/master.yml
+```
+
+Плейбук повторяет [официальный гайд](https://github.com/giper-dev/baza): домен `<стенд>-<сервер>.<ip>.ip.giper.dev` в `/etc/environment`, Docker через `get.docker.com`, официальный `docker-compose.yml`. Сверху кладётся `docker-compose.override.yml`: соседи из топологии, тег образа и выключенный watchtower, чтобы образ не обновился посреди замера. Затем выставляется или снимается `tc netem`.
 
 ## Что меряем в каждом сценарии
 
