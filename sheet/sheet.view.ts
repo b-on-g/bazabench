@@ -27,30 +27,47 @@ namespace $.$$ {
 			return $bog_bazabench_digest.split( this.lines_of( this.file() ), this.scenarios() )
 		}
 
+		@ $mol_mem
+		cost_figures() {
+			return $bog_bazabench_digest.cost( this.lines_of( this.file() ), this.scenarios() )
+		}
+
+		scene_count() {
+			return this.sections().length + ( this.cost_figures().length ? 1 : 0 )
+		}
+
 		blocks() {
 			return [
 				this.Info(),
 				... this.runs().length > 1 ? [ this.Versus_field() ] : [],
 				this.Brief(),
 				... this.versus_meta() ? [ this.Compare() ] : [],
-				... this.sections().map( ( _, index )=> this.Scene( index ) ),
+				... Array.from( { length: this.scene_count() }, ( _, index )=> this.Scene( index ) ),
 			]
 		}
 
 		brief_text() {
-			return this.sections().flatMap( section => $bog_bazabench_digest.brief( section ) ).map( note => '- ' + note ).join( '\n' )
+			return $bog_bazabench_digest.summary( this.sections() ).map( note => '- ' + note ).join( '\n' )
 		}
 
 		scene_scenario( index: number ) {
-			return this.sections()[ index ].scenario
+			return this.sections()[ index ]?.scenario ?? 'cost'
 		}
 
 		scene_lines( index: number ) {
-			return this.sections()[ index ].lines
+			return this.sections()[ index ]?.lines ?? this.lines_of( this.file() ).filter( line => line.phase === 'stats' )
 		}
 
-		scene_notes( index: number ) {
-			return $bog_bazabench_digest.detail( this.sections()[ index ] )
+		@ $mol_mem_key
+		scene_facts( index: number ) {
+			const section = this.sections()[ index ]
+			return section ? $bog_bazabench_digest.facts( section ) : []
+		}
+
+		@ $mol_mem_key
+		scene_figures( index: number ) {
+			const section = this.sections()[ index ]
+			return section ? $bog_bazabench_digest.figures( section ) : this.cost_figures()
 		}
 
 		versus( next?: string ) {
@@ -77,11 +94,33 @@ namespace $.$$ {
 		}
 
 		@ $mol_mem
-		compare_records() {
+		compare_metrics() {
 			const other_meta = this.versus_meta()
-			if( !other_meta ) return {}
-			const mine = $bog_bazabench_digest.metrics( this.lines_of( this.file() ), this.scenarios() )
-			const other = $bog_bazabench_digest.metrics( this.lines_of( String( other_meta.file ) ), ( other_meta.scenarios ?? [] ) as string[] )
+			if( !other_meta ) return null
+			return {
+				mine: $bog_bazabench_digest.metrics( this.lines_of( this.file() ), this.scenarios() ),
+				other: $bog_bazabench_digest.metrics( this.lines_of( String( other_meta.file ) ), ( other_meta.scenarios ?? [] ) as string[] ),
+			}
+		}
+
+		@ $mol_mem
+		compare_figure() {
+			const both = this.compare_metrics()
+			return ( both && $bog_bazabench_digest.versus( both.mine, both.other ) ) ?? {}
+		}
+
+		compare_blocks() {
+			return [
+				... 'title' in this.compare_figure() ? [ this.Compare_figure() ] : [],
+				this.Compare_table(),
+			]
+		}
+
+		@ $mol_mem
+		compare_records() {
+			const both = this.compare_metrics()
+			if( !both ) return {}
+			const { mine, other } = both
 			const keys = [ ... new Set([ ... mine, ... other ].map( metric => metric.key )) ]
 			return Object.fromEntries( keys.map( key => {
 				const a = mine.find( metric => metric.key === key )

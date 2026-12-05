@@ -15,21 +15,24 @@ $bog_bazabench_sheet $mol_page
 					dictionary <= versus_options *
 		<= Brief $mol_section
 			level 3
-			title @ \Сводка
+			title @ \Главное
 			content /
 				<= Brief_text $mol_text
 					text <= brief_text \
 		<= Compare $mol_section
 			level 3
 			title <= compare_title \
-			content /
-				<= Compare_table $mol_grid
-					records <= compare_records *
-					col_ids <= compare_cols /
+			content <= compare_blocks /
+	Compare_figure $bog_bazabench_figure
+		figure <= compare_figure *
+	Compare_table $mol_grid
+		records <= compare_records *
+		col_ids <= compare_cols /
 	Scene* $bog_bazabench_scene
 		scenario <= scene_scenario* \
 		lines <= scene_lines* /
-		notes <= scene_notes* /string
+		facts <= scene_facts* /string
+		figures <= scene_figures* /
 	Info_row* $mol_labeler
 		title <= info_title* \
 		content /

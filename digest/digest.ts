@@ -5,6 +5,7 @@ namespace $ {
 	type Metric = {
 		key: string
 		title: string
+		short: string
 		value: number
 		unit: string
 		lower: boolean
@@ -13,6 +14,33 @@ namespace $ {
 	type Section = {
 		scenario: string
 		lines: Line[]
+	}
+
+	export type $bog_bazabench_digest_series = {
+		title: string
+		type: 'bar' | 'line' | 'limit'
+		values: number[]
+	}
+
+	export type $bog_bazabench_digest_figure = {
+		title: string
+		unit: string
+		labels: string[]
+		series: $bog_bazabench_digest_series[]
+		note: string
+	}
+
+	type Figure = $bog_bazabench_digest_figure
+
+	const titles: Record< string, string > = {
+		delivery: 'Доставка',
+		catalog: 'Каталог',
+		collab: 'Совместная работа',
+		monitor: 'Мониторинг',
+		slot: 'Запись на слот',
+		failover: 'Сбой мастера',
+		stall: 'Зависание пересылки',
+		cost: 'Цена мастеров',
 	}
 
 	function get( line: Line | undefined, path: string ): unknown {
@@ -29,9 +57,35 @@ namespace $ {
 		return typeof value === 'number' && Number.isFinite( value ) ? value : null
 	}
 
+	function nums( lines: Line[], path: string ) {
+		return lines.map( line => num( line, path ) ).filter( ( value ): value is number => value !== null )
+	}
+
 	function show( value: number | null ) {
 		if( value === null ) return '?'
-		return String( Math.round( value * 10 ) / 10 )
+		const rounded = Math.abs( value ) >= 100 ? Math.round( value ) : Math.round( value * 10 ) / 10
+		const [ whole, part ] = String( Math.abs( rounded ) ).split( '.' )
+		const grouped = whole.length > 4 ? whole.replace( /\B(?=(\d{3})+$)/g, ' ' ) : whole
+		return ( rounded < 0 ? '-' : '' ) + grouped + ( part ? ',' + part : '' )
+	}
+
+	function ms( value: number | null ) {
+		return `${ show( value ) } мс`
+	}
+
+	function count( value: number | null, forms: readonly [ string, string, string ] ) {
+		if( value === null ) return `? ${ forms[2] }`
+		return `${ show( value ) } ${ $bog_bazabench_plural( value, forms ) }`
+	}
+
+	function times( big: number | null, small: number | null ) {
+		if( big === null || !small ) return '?'
+		return 'в ' + count( Math.round( big / small * 10 ) / 10, [ 'раз', 'раза', 'раз' ] )
+	}
+
+	function slower( big: number | null, small: number | null, than: string ) {
+		if( big !== null && small && big / small < 1.1 ) return `за то же время, ${ than.replace( 'чем', 'что и' ) }`
+		return `${ times( big, small ) } дольше, ${ than }`
 	}
 
 	function median( list: number[] ) {
@@ -44,6 +98,13 @@ namespace $ {
 		return String( uri ?? '' ).replace( /^\w+:\/\//, '' ).replace( /\/$/, '' )
 	}
 
+	function short_host( uri: unknown ) {
+		const full = host( uri )
+		const name = full.split( '.' )[0]
+		if( /^\d+$/.test( name ) ) return ':' + full.split( ':' ).pop()
+		return name.split( '-' ).pop()!
+	}
+
 	function phase( lines: Line[], name: string ) {
 		return lines.filter( line => line.phase === name )
 	}
@@ -52,9 +113,20 @@ namespace $ {
 		return lines.find( line => line.phase === name )
 	}
 
-	function spread( line: Line | undefined, path = '' ) {
-		const prefix = path ? path + '.' : ''
-		return `медиана ${ show( num( line, prefix + 'median' ) ) } мс, p95 ${ show( num( line, prefix + 'p95' ) ) } мс`
+	function own( scenario: string, lines: Line[] ) {
+		return lines.filter( line => line.scenario === scenario )
+	}
+
+	function nested( scenario: string, lines: Line[] ) {
+		return lines.filter( line => line.scenario !== scenario && line.phase !== 'stats' )
+	}
+
+	function errors( lines: Line[] ) {
+		return [ ... new Set( phase( lines, 'error' ).map( line => String( line.message ?? '' ) ) ) ]
+	}
+
+	function title( scenario: string ) {
+		return titles[ scenario ] ?? scenario
 	}
 
 	function split( lines: Line[], scenarios: string[] ) {
@@ -65,6 +137,7 @@ namespace $ {
 
 		for( const line of lines ) {
 			if( line.phase === 'meta' ) continue
+			if( line.phase === 'stats' && !scenarios.includes( String( line.scenario ) ) ) continue
 			const index = scenarios.indexOf( String( line.scenario ) , current < 0 ? 0 : current )
 			if( index > current ) {
 				current = index
@@ -86,182 +159,270 @@ namespace $ {
 		return sections
 	}
 
-	function own( scenario: string, lines: Line[] ) {
-		return lines.filter( line => line.scenario === scenario )
+	function figure( title: string, unit: string, labels: string[], series: $bog_bazabench_digest_series[], note: string ): Figure {
+		return { title, unit, labels, series, note }
 	}
 
-	function nested( scenario: string, lines: Line[] ) {
-		return lines.filter( line => line.scenario !== scenario && line.phase !== 'stats' )
+	function bar( title: string, values: number[] ) {
+		return { title, type: 'bar', values } as $bog_bazabench_digest_series
 	}
 
-	const briefs: Record< string, ( lines: Line[] )=> string[] > = {
-
-		delivery: lines => {
-			const sum = first( lines, 'summary' )
-			return [ `Доставка между мастерами: ${ spread( sum ) }.` ]
-		},
-
-		catalog: lines => {
-			const sum = first( lines, 'summary' )
-			return [
-				`Каталог, ${ show( num( sum, 'readers' ) ) } читателей, ${ show( num( sum, 'items' ) ) } товаров: первое открытие за ${ show( num( sum, 'open.median' ) ) } мс, правка цены доходит до всех за ${ show( num( sum, 'update.median' ) ) } мс (p95 ${ show( num( sum, 'update.p95' ) ) } мс).`,
-			]
-		},
-
-		collab: lines => {
-			const sum = first( lines, 'summary' )
-			const offline = first( lines, 'offline' )
-			const consistent = get( offline, 'conflict.consistent' )
-			return [
-				`Совместная работа, ${ show( num( sum, 'members' ) ) } участников: правки сходятся за ${ show( num( sum, 'converge.median' ) ) } мс (p95 ${ show( num( sum, 'converge.p95' ) ) } мс).`,
-				... offline ? [ consistent ? 'Конфликт офлайн-правок разрешился у всех одинаково.' : 'Конфликт офлайн-правок разрешился у участников по-разному.' ] : [],
-			]
-		},
-
-		monitor: lines => {
-			const sum = first( lines, 'summary' )
-			const keeps = get( sum, 'keeps_up' ) ? 'успевает' : 'не успевает'
-			return [
-				`Мониторинг, ${ show( num( sum, 'agents' ) ) } агентов: дашборд видит свежие значения за ${ show( num( sum, 'lag.median' ) ) } мс (p95 ${ show( num( sum, 'lag.p95' ) ) } мс), ${ keeps } за тактом ${ show( num( sum, 'interval' ) ) } мс.`,
-			]
-		},
-
-		slot: lines => {
-			const sum = first( lines, 'summary' )
-			const same = get( sum, 'consistent' ) ? 'расписание у всех одинаковое' : 'расписание у клиентов расходится'
-			return [
-				`Запись на слот, ${ show( num( sum, 'clients' ) ) } клиентов на ${ show( num( sum, 'slots' ) ) } слотов: решение арбитра за ${ show( num( sum, 'decision.median' ) ) } мс (p95 ${ show( num( sum, 'decision.p95' ) ) } мс), занято ${ show( num( sum, 'booked' ) ) }, ${ same }.`,
-			]
-		},
-
-		failover: lines => {
-			const peer = first( lines, 'peer_down' )
-			const root = first( lines, 'root_down' )
-			const rejoin = first( lines, 'rejoin' )
-			const lost = ( num( peer, 'lost' ) ?? 0 ) + ( num( root, 'lost' ) ?? 0 )
-			return [
-				`Сбой мастера: читатели переключаются за ${ show( num( peer, 'switch.median' ) ) } мс при падении ${ get( peer, 'master' ) ?? '?' } и за ${ show( num( root, 'switch.median' ) ) } мс при падении корня ${ get( root, 'master' ) ?? '?' }, потерь ${ lost }.`,
-				... rejoin ? [ get( rejoin, 'lost' )
-					? `Вернувшийся корневой мастер остаётся изолированным: новый клиент на нём не получил ${ show( num( rejoin, 'values' ) ) } значений.`
-					: `Вернувшийся корневой мастер отдал новому клиенту ${ show( num( rejoin, 'values' ) ) } значений за ${ show( num( rejoin, 'ms' ) ) } мс.`
-				] : [],
-			]
-		},
-
-		stall: lines => {
-			const sum = first( own( 'stall', lines ), 'summary' )
-			return [
-				`Зависание пересылки: сломано ${ show( num( sum, 'broken' ) ) } из ${ show( num( sum, 'rounds' ) ) } раундов, неотвеченные грани в ${ show( num( sum, 'stalled' ) ) }, совпало в ${ show( num( sum, 'both' ) ) }.`,
-			]
-		},
-
+	function line( title: string, values: number[] ) {
+		return { title, type: 'line', values } as $bog_bazabench_digest_series
 	}
 
-	const details: Record< string, ( lines: Line[] )=> string[] > = {
+	function limit( title: string, value: number, size: number ) {
+		return { title, type: 'limit', values: Array.from( { length: size }, ()=> value ) } as $bog_bazabench_digest_series
+	}
+
+	function cold_slow( cold: number | null, sum: Line | undefined ) {
+		return cold !== null && cold > 3 * ( num( sum, 'p95' ) ?? Infinity )
+	}
+
+	function spread_bars( lines: Line[], prefix: string ) {
+		return [
+			bar( 'медиана', lines.map( one => num( one, prefix + 'median' ) ?? 0 ) ),
+			bar( 'p95', lines.map( one => num( one, prefix + 'p95' ) ?? 0 ) ),
+		]
+	}
+
+	const charts: Record< string, ( lines: Line[] )=> Figure[] > = {
 
 		delivery: lines => {
 			const rounds = phase( lines, 'round' )
-			const writes = rounds.slice( 1 ).map( line => num( line, 'write' ) ).filter( ( value ): value is number => value !== null )
+			const warm = rounds.slice( 1 )
+			if( !warm.length ) return []
+			const sum = first( lines, 'summary' )
+			const deliveries = nums( warm, 'delivery' )
+			const writes = nums( warm, 'write' )
+			const worst = warm.reduce( ( a, b )=> ( num( b, 'delivery' ) ?? 0 ) > ( num( a, 'delivery' ) ?? 0 ) ? b : a )
+			const labels = warm.map( one => String( ( num( one, 'round' ) ?? 0 ) + 1 ) )
+			const mid = num( sum, 'median' ) ?? median( deliveries )
+			const cold = num( rounds[0], 'delivery' )
 			return [
-				`Кругов ${ rounds.length }, первый холодный: ${ show( num( rounds[0], 'delivery' ) ) } мс, в статистику не входит.`,
-				`Худший тёплый круг: ${ show( num( first( lines, 'summary' ), 'max' ) ) } мс.`,
-				`Локальная запись с подписью: медиана ${ show( median( writes ) ) } мс.`,
+				figure( 'Доставка по кругам', 'мс', labels, [ line( 'доставка', deliveries ) ],
+					`Худший круг ${ show( ( num( worst, 'round' ) ?? 0 ) + 1 ) } занял ${ ms( num( worst, 'delivery' ) ) }, ${ times( num( worst, 'delivery' ), mid ) } дольше медианы. Первый, холодный круг на графике не показан${ cold_slow( cold, sum ) ? '' : `, он занял ${ ms( cold ) }` }.`,
+				),
+				figure( 'Запись с подписью по кругам', 'мс', labels, [ line( 'запись', writes ) ],
+					`Медиана ${ ms( median( writes ) ) }, максимум ${ ms( Math.max( ... writes ) ) }. Запись занимает ${ show( Math.round( ( median( writes ) ?? 0 ) / ( mid || 1 ) * 100 ) ) }% медианы доставки, остальное время уходит на пересылку через мастера.`,
+				),
 			]
 		},
 
 		catalog: lines => {
 			const sum = first( lines, 'summary' )
 			const masters = phase( lines, 'master' )
-			const slow = [ ... masters ].sort( ( a, b )=> ( num( b, 'open.median' ) ?? 0 ) - ( num( a, 'open.median' ) ?? 0 ) )[0]
-			return [
-				`Заполнение каталога автором: ${ show( num( first( lines, 'fill' ), 'ms' ) ) } мс.`,
-				`Первое открытие: p95 ${ show( num( sum, 'open.p95' ) ) } мс, максимум ${ show( num( sum, 'open.max' ) ) } мс.`,
-				`Возврат после ${ show( num( sum, 'changes' ) ) } правок: каталог из локальной копии за ${ show( num( sum, 'show.median' ) ) } мс, новые цены за ${ show( num( sum, 'caught.median' ) ) } мс (p95 ${ show( num( sum, 'caught.p95' ) ) } мс).`,
-				... slow ? [ `Дольше всех открывают читатели на ${ host( slow.master ) }: медиана ${ show( num( slow, 'open.median' ) ) } мс.` ] : [],
-			]
+			const updates = phase( lines, 'update' )
+			const back = first( lines, 'back' )
+			const list = [] as Figure[]
+			if( masters.length ) {
+				const sorted = [ ... masters ].sort( ( a, b )=> ( num( a, 'open.median' ) ?? 0 ) - ( num( b, 'open.median' ) ?? 0 ) )
+				const fast = sorted[0]
+				const slow = sorted[ sorted.length - 1 ]
+				list.push( figure( 'Первое открытие по мастерам', 'мс', masters.map( one => short_host( one.master ) ), spread_bars( masters, 'open.' ),
+					`p95 по всем читателям ${ ms( num( sum, 'open.p95' ) ) }. Дольше всех открывают на ${ short_host( slow.master ) }: ${ ms( num( slow, 'open.median' ) ) }, быстрее всех на ${ short_host( fast.master ) }: ${ ms( num( fast, 'open.median' ) ) }.`,
+				) )
+			}
+			if( updates.length ) {
+				list.push( figure( 'Правка цены по раундам', 'мс', updates.map( one => String( ( num( one, 'round' ) ?? 0 ) + 1 ) ),
+					[ line( 'медиана', nums( updates, 'median' ) ), line( 'p95', nums( updates, 'p95' ) ) ],
+					`Медиана по раундам от ${ ms( Math.min( ... nums( updates, 'median' ) ) ) } до ${ ms( Math.max( ... nums( updates, 'median' ) ) ) }, худший читатель ждал ${ ms( num( sum, 'update.max' ) ) }. Запись автора занимает ${ ms( median( nums( updates, 'write' ) ) ) }.`,
+				) )
+			}
+			if( back ) {
+				const shown = num( back, 'show.median' )
+				const caught = num( back, 'caught.median' )
+				list.push( figure( 'Возврат покупателя', 'мс', [ 'каталог из локальной копии', 'все новые цены' ], spread_bars( [ get( back, 'show' ) as Line, get( back, 'caught' ) as Line ], '' ),
+					`Из локальной копии каталог показывается ${ times( num( sum, 'open.median' ), shown ) } быстрее первого открытия, ${ count( num( back, 'changes' ), [ 'новая цена догоняется', 'новые цены догоняются', 'новых цен догоняются' ] ) } ещё за ${ ms( caught === null || shown === null ? null : caught - shown ) }.`,
+				) )
+			}
+			return list
 		},
 
 		collab: lines => {
-			const open = first( lines, 'open' )
+			const sum = first( lines, 'summary' )
+			const rounds = phase( lines, 'round' )
 			const offline = first( lines, 'offline' )
-			const writes = phase( lines, 'round' ).map( line => num( line, 'write.median' ) ).filter( ( value ): value is number => value !== null )
-			return [
-				`Открытие доски: ${ spread( open ) }, заполнение ${ show( num( open, 'fill' ) ) } мс.`,
-				`Запись правки: медиана ${ show( median( writes ) ) } мс.`,
-				... offline ? [
-					`Офлайн-участников ${ show( num( offline, 'away' ) ) }: после возврата всё сошлось за ${ show( num( offline, 'converge.median' ) ) } мс (p95 ${ show( num( offline, 'converge.p95' ) ) } мс).`,
-					`Офлайн-правок, видных онлайн до возврата: ${ show( num( offline, 'leaked' ) ) }. Победила правка «${ get( offline, 'conflict.winner' ) ?? '?' }».`,
-				] : [],
-			]
+			const list = [] as Figure[]
+			if( rounds.length ) {
+				list.push( figure( 'Сходимость по раундам', 'мс', rounds.map( one => String( ( num( one, 'round' ) ?? 0 ) + 1 ) ),
+					[ line( 'медиана', nums( rounds, 'converge.median' ) ), line( 'p95', nums( rounds, 'converge.p95' ) ) ],
+					`p95 по всем раундам ${ ms( num( sum, 'converge.p95' ) ) }, худший участник ждал ${ ms( num( sum, 'converge.max' ) ) }. Запись правки занимает ${ ms( median( nums( rounds, 'write.median' ) ) ) }.`,
+				) )
+			}
+			if( offline && sum ) {
+				list.push( figure( 'Онлайн и после офлайна', 'мс', [ 'онлайн', 'после офлайна' ], spread_bars( [ get( sum, 'converge' ) as Line, get( offline, 'converge' ) as Line ], '' ),
+					`После возврата ${ count( num( offline, 'away' ), [ 'офлайн-участника', 'офлайн-участников', 'офлайн-участников' ] ) } правки сходятся ${ slower( num( offline, 'converge.median' ), num( sum, 'converge.median' ), 'чем онлайн' ) }, p95 ${ ms( num( offline, 'converge.p95' ) ) }. Офлайн-правок, видных онлайн до возврата: ${ show( num( offline, 'leaked' ) ) }.`,
+				) )
+			}
+			return list
 		},
 
 		monitor: lines => {
 			const sum = first( lines, 'summary' )
-			const join = first( lines, 'join' )
-			const writes = phase( lines, 'tick' ).map( line => num( line, 'write.median' ) ).filter( ( value ): value is number => value !== null )
+			const ticks = phase( lines, 'tick' )
+			if( !ticks.length ) return []
+			const interval = num( sum, 'interval' ) ?? 0
+			const lags = nums( ticks, 'lag' )
+			const over = lags.filter( lag => lag > interval ).length
 			return [
-				`Раскладка ${ get( lines[0], 'layout' ) ?? '?' }, хостов ${ show( num( sum, 'hosts' ) ) }, мастеров ${ show( num( sum, 'masters' ) ) }.`,
-				`Все агенты видны дашборду через ${ show( num( join, 'discover' ) ) } мс после входа.`,
-				`Запись такта хостом: медиана ${ show( median( writes ) ) } мс. Худший такт дашборда: ${ show( num( sum, 'lag.max' ) ) } мс.`,
+				figure( 'Отставание дашборда по тактам', 'мс', ticks.map( one => String( num( one, 'tick' ) ) ),
+					[ line( 'отставание', lags ), limit( `такт ${ show( interval ) } мс`, interval, lags.length ) ],
+					`Отставание выше такта в ${ over } из ${ count( lags.length, [ 'такта', 'тактов', 'тактов' ] ) }, худший такт ${ ms( Math.max( ... lags ) ) }. Запись такта хостом занимает ${ ms( median( nums( ticks, 'write.median' ) ) ) }.`,
+				),
 			]
 		},
 
 		slot: lines => {
-			const sum = first( lines, 'summary' )
-			const local = get( sum, 'forge.local' )
+			const sum = first( own( 'slot', lines ), 'summary' )
+			if( !sum ) return []
 			return [
-				`Дольше всех ждали решения ${ show( num( sum, 'decision.max' ) ) } мс.`,
-				local === 'no loser'
-					? 'Проигравших нет, подделку расписания не проверяли.'
-					: `Подделка мимо арбитра: своя База ${ local === 'accepted' ? 'приняла' : 'не приняла' } запись, у других клиентов видна у ${ show( num( sum, 'forge.visible' ) ) }.`,
+				figure( 'Решение арбитра', 'мс', [ 'медиана', 'p95', 'максимум' ],
+					[ bar( 'решение', [ num( sum, 'decision.median' ) ?? 0, num( sum, 'decision.p95' ) ?? 0, num( sum, 'decision.max' ) ?? 0 ] ) ],
+					`На ${ count( num( sum, 'slots' ), [ 'слот', 'слота', 'слотов' ] ) } претендовали ${ count( num( sum, 'clients' ), [ 'клиент', 'клиента', 'клиентов' ] ) }, дольше всех ждали ${ ms( num( sum, 'decision.max' ) ) }. Расписание у всех клиентов ${ get( sum, 'consistent' ) ? 'одинаковое' : 'расходится' }.`,
+				),
 			]
 		},
 
 		failover: lines => {
-			const base = first( lines, 'baseline' )
 			const downs = [ ... phase( lines, 'peer_down' ), ... phase( lines, 'root_down' ) ]
+			if( !downs.length ) return []
 			return [
-				... base ? [ get( base, 'ok' ) ? 'Исходная доставка до сбоев работает.' : 'Исходная доставка до сбоев не работает.' ] : [],
-				... downs.map( line => `Падение ${ get( line, 'master' ) }: ${ show( num( line, 'writes' ) ) } записей, переключение p95 ${ show( num( line, 'switch.p95' ) ) } мс, догон после последней записи ${ spread( line, 'complete' ) }, потеряно у ${ show( num( line, 'lost' ) ) }.` ),
+				figure( 'Падение мастера', 'мс', downs.map( one => `${ one.phase === 'root_down' ? 'корень' : 'узел' } ${ one.master }` ),
+					[ bar( 'переключение', downs.map( one => num( one, 'switch.median' ) ?? 0 ) ), bar( 'догон после последней записи', downs.map( one => num( one, 'complete.median' ) ?? 0 ) ) ],
+					`${ downs.map( one => `При падении ${ one.phase === 'root_down' ? 'корня' : 'узла' } ${ one.master } переключение заняло ${ ms( num( one, 'switch.median' ) ) }, догон после последней записи ${ ms( num( one, 'complete.median' ) ) }.` ).join( ' ' ) } Переключение дольше догона ${ times( Math.min( ... nums( downs, 'switch.median' ) ), Math.max( ... nums( downs, 'complete.median' ) ) ) }.`,
+				),
 			]
 		},
 
 		stall: lines => {
 			const rounds = phase( own( 'stall', lines ), 'round' )
-			const inner = nested( 'stall', lines )
-			const decisions = phase( inner, 'summary' ).filter( line => line.scenario === 'slot' ).map( line => num( line, 'decision.median' ) ).filter( ( value ): value is number => value !== null )
-			const deliveries = phase( inner, 'summary' ).filter( line => line.scenario === 'delivery' ).map( line => num( line, 'median' ) ).filter( ( value ): value is number => value !== null )
+			if( !rounds.length ) return []
+			const broken = rounds.map( one => one.slot !== 'ok' || one.delivery !== 'ok' ? 1 : 0 )
+			const faces = rounds.map( one => ( ( get( one, 'unanswered' ) ?? [] ) as unknown[] ).length )
+			const told = rounds.filter( ( _, index )=> broken[ index ] || faces[ index ] ).map( one => {
+				const list = ( get( one, 'unanswered' ) ?? [] ) as Line[]
+				const masters = [ ... new Set( list.map( face => face.master ) ) ].join( ', ' )
+				return `Раунд ${ show( ( num( one, 'round' ) ?? 0 ) + 1 ) }: ${ one.slot === 'ok' && one.delivery === 'ok' ? 'прошёл' : 'сломан' }, ${ count( list.length, [ 'неотвеченная грань', 'неотвеченные грани', 'неотвеченных граней' ] ) }${ masters ? ` на ${ masters }` : '' }.`
+			} )
 			return [
-				... rounds.filter( line => line.slot !== 'ok' || line.delivery !== 'ok' || ( get( line, 'unanswered' ) as unknown[] ?? [] ).length ).map( line => {
-					const faces = ( get( line, 'unanswered' ) ?? [] ) as Line[]
-					const masters = [ ... new Set( faces.map( face => face.master ) ) ].join( ', ' ) || 'нет'
-					return `Раунд ${ show( num( line, 'round' ) ) }: слот ${ line.slot === 'ok' ? 'прошёл' : 'не прошёл' }, доставка ${ line.delivery === 'ok' ? 'прошла' : 'не прошла' }, неотвеченных граней ${ faces.length } (мастера: ${ masters }).`
-				} ),
-				... decisions.length ? [ `Вложенная запись на слот в ${ decisions.length } целых раундах: решение за ${ show( median( decisions ) ) } мс (медиана медиан).` ] : [],
-				... deliveries.length ? [ `Вложенная доставка в ${ deliveries.length } целых раундах: ${ show( median( deliveries ) ) } мс (медиана медиан).` ] : [],
+				figure( 'Раунды пересылки', 'шт.', rounds.map( one => String( ( num( one, 'round' ) ?? 0 ) + 1 ) ),
+					[ bar( 'сломан', broken ), bar( 'неотвеченных граней', faces ) ],
+					[ ... told, `Целых раундов без граней: ${ broken.filter( ( flag, index )=> !flag && !faces[ index ] ).length } из ${ rounds.length }.` ].join( ' ' ),
+				),
 			]
 		},
 
 	}
 
-	function cost( lines: Line[] ) {
-		const stats = phase( lines, 'stats' ).flatMap( line => Object.values( ( line.masters ?? {} ) as Record< string, Line > ) )
+	const facts: Record< string, ( lines: Line[] )=> string[] > = {
+
+		catalog: lines => {
+			const fill = first( lines, 'fill' )
+			return fill ? [ `Автор заполнил каталог из ${ count( num( fill, 'items' ), [ 'товара', 'товаров', 'товаров' ] ) } за ${ ms( num( fill, 'ms' ) ) }.` ] : []
+		},
+
+		collab: lines => {
+			const open = first( lines, 'open' )
+			const offline = first( lines, 'offline' )
+			return [
+				... open ? [ `Доска из ${ count( num( open, 'items' ), [ 'задачи', 'задач', 'задач' ] ) } открывается у участников за ${ ms( num( open, 'median' ) ) }, p95 ${ ms( num( open, 'p95' ) ) }.` ] : [],
+				... offline ? [ `Конфликт правок одного поля разрешился ${ get( offline, 'conflict.consistent' ) ? 'у всех одинаково' : 'у участников по-разному' }, победила правка «${ get( offline, 'conflict.winner' ) ?? '?' }».` ] : [],
+			]
+		},
+
+		monitor: lines => {
+			const join = first( lines, 'join' )
+			return join ? [ `Раскладка ${ get( join, 'layout' ) ?? '?' }: все ${ count( num( join, 'agents' ), [ 'агент виден', 'агента видны', 'агентов видны' ] ) } дашборду через ${ ms( num( join, 'discover' ) ) } после входа.` ] : []
+		},
+
+		slot: lines => {
+			const sum = first( own( 'slot', lines ), 'summary' )
+			const local = get( sum, 'forge.local' )
+			if( !sum ) return []
+			if( local === 'no loser' ) return [ 'Проигравших нет, подделку расписания не проверяли.' ]
+			return [ `Проигравший записал себя в расписание мимо арбитра: своя База запись ${ local === 'accepted' ? 'приняла' : 'не приняла' }, подделка видна у ${ count( num( sum, 'forge.visible' ), [ 'другого клиента', 'других клиентов', 'других клиентов' ] ) }.` ]
+		},
+
+		failover: lines => {
+			const base = first( lines, 'baseline' )
+			const rejoin = first( lines, 'rejoin' )
+			return [
+				... base && !get( base, 'ok' ) ? [ 'Доставка до сбоев не работала.' ] : [],
+				... rejoin ? [ get( rejoin, 'lost' )
+					? `Вернувшийся корень ${ rejoin.master } не отдал новому клиенту ${ count( num( rejoin, 'values' ), [ 'значение', 'значения', 'значений' ] ) } за ${ ms( num( rejoin, 'limit' ) ) }.`
+					: `Вернувшийся корень ${ rejoin.master } отдал новому клиенту ${ count( num( rejoin, 'values' ), [ 'значение', 'значения', 'значений' ] ) } за ${ ms( num( rejoin, 'ms' ) ) }.`
+				] : [],
+			]
+		},
+
+		stall: lines => {
+			const inner = nested( 'stall', lines )
+			const decisions = nums( phase( inner, 'summary' ).filter( one => one.scenario === 'slot' ), 'decision.median' )
+			const deliveries = nums( phase( inner, 'summary' ).filter( one => one.scenario === 'delivery' ), 'median' )
+			return [
+				... decisions.length ? [ `В целых раундах арбитр решает за ${ ms( median( decisions ) ) }, доставка идёт за ${ ms( median( deliveries ) ) } (медианы по раундам).` ] : [],
+			]
+		},
+
+	}
+
+	function stats_of( lines: Line[], scenarios: string[] ) {
+		const all = phase( lines, 'stats' )
+		const suite = all.find( one => !scenarios.includes( String( one.scenario ) ) )
+		const parts = all.filter( one => scenarios.includes( String( one.scenario ) ) )
+		return { suite, parts }
+	}
+
+	function masters_of( line: Line | undefined ) {
+		return ( line?.masters ?? {} ) as Record< string, Line >
+	}
+
+	function cost_total( lines: Line[] ) {
+		const stats = phase( lines, 'stats' ).flatMap( one => Object.values( masters_of( one ) ) )
 		if( !stats.length ) return null
-		const sum = ( path: string )=> stats.reduce( ( total, one )=> total + ( num( one, path ) ?? 0 ), 0 )
-		const max = ( path: string )=> Math.max( ... stats.map( one => num( one, path ) ?? 0 ) )
-		return { cpu: sum( 'cpu_s' ), memory: max( 'memory_mb' ), peak: max( 'peak_mb' ), disk: sum( 'disk_kb' ), count: stats.length }
+		return stats.reduce( ( total, one )=> total + ( num( one, 'cpu_s' ) ?? 0 ), 0 )
 	}
 
-	function cost_note( scenario: string, lines: Line[] ) {
-		const total = cost( lines )
-		if( !total ) return []
-		return [ `Цена мастеров (${ scenario }, ${ total.count } шт.): CPU ${ show( total.cpu ) } с, память до ${ show( total.memory ) } МБ, пик ${ show( total.peak ) } МБ, диск ${ total.disk >= 0 ? '+' : '' }${ show( total.disk ) } КБ.` ]
-	}
+	function cost( lines: Line[], scenarios: string[] ) {
 
-	function cost_detail( lines: Line[] ) {
-		return phase( lines, 'stats' ).flatMap( line => Object.entries( ( line.masters ?? {} ) as Record< string, Line > ).map( ([ name, one ])=>
-			`${ name }: CPU ${ show( num( one, 'cpu_s' ) ) } с, память ${ show( num( one, 'memory_mb' ) ) } МБ, пик ${ show( num( one, 'peak_mb' ) ) } МБ, диск ${ show( num( one, 'disk_kb' ) ) } КБ.`
-		) )
+		const { suite, parts } = stats_of( lines, scenarios )
+		if( !suite && !parts.length ) return []
+
+		const names = [ ... new Set( [ suite, ... parts ].flatMap( one => Object.keys( masters_of( one ) ) ) ) ].sort()
+		const total = ( name: string, path: string, join: ( a: number, b: number )=> number )=> suite
+			? num( masters_of( suite )[ name ], path ) ?? 0
+			: parts.reduce( ( acc, one )=> join( acc, num( masters_of( one )[ name ], path ) ?? 0 ), 0 )
+
+		const cpu = names.map( name => total( name, 'cpu_s', ( a, b )=> a + b ) )
+		const memory = names.map( name => total( name, 'memory_mb', Math.max ) )
+		const peak = names.map( name => total( name, 'peak_mb', Math.max ) )
+		const disk = names.map( name => total( name, 'disk_kb', ( a, b )=> a + b ) )
+		const pick = ( list: number[], dir: 1 | -1 )=> names[ list.indexOf( dir > 0 ? Math.max( ... list ) : Math.min( ... list ) ) ]
+		const sum = ( list: number[] )=> list.reduce( ( a, b )=> a + b, 0 )
+		const scope = suite ? 'весь прогон' : 'сценарии'
+
+		const list = [
+			figure( 'CPU мастеров', 'с', names, [ bar( 'CPU', cpu ) ],
+				`За ${ scope } мастера потратили ${ show( sum( cpu ) ) } с CPU. Больше всех ${ pick( cpu, 1 ) }: ${ show( Math.max( ... cpu ) ) } с, меньше всех ${ pick( cpu, -1 ) }: ${ show( Math.min( ... cpu ) ) } с.`,
+			),
+			figure( 'Память мастеров', 'МБ', names, [ bar( 'в конце', memory ), bar( 'пик', peak ) ],
+				`Пик памяти ${ show( Math.max( ... peak ) ) } МБ у ${ pick( peak, 1 ) }, в конце от ${ show( Math.min( ... memory ) ) } до ${ show( Math.max( ... memory ) ) } МБ.`,
+			),
+			figure( 'Диск мастеров', 'КБ', names, [ bar( 'прирост', disk ) ],
+				`Диск вырос на ${ show( sum( disk ) ) } КБ на всех мастерах, больше всех у ${ pick( disk, 1 ) }: ${ show( Math.max( ... disk ) ) } КБ.`,
+			),
+		]
+
+		if( parts.length > 1 ) {
+			const by = parts.map( one => Object.values( masters_of( one ) ).reduce( ( total, master )=> total + ( num( master, 'cpu_s' ) ?? 0 ), 0 ) )
+			const top = by.indexOf( Math.max( ... by ) )
+			list.push( figure( 'CPU мастеров по сценариям', 'с', parts.map( one => title( String( one.scenario ) ) ), [ bar( 'CPU', by ) ],
+				`Дороже всех по CPU ${ title( String( parts[ top ].scenario ) ).toLowerCase() }: ${ show( by[ top ] ) } с на всех мастерах.`,
+			) )
+		}
+
+		return list
 	}
 
 	function metrics_of( section: Section ) {
@@ -269,44 +430,119 @@ namespace $ {
 		const { scenario, lines } = section
 		const sum = first( own( scenario, lines ), 'summary' )
 		const list = [] as Metric[]
-		const add = ( key: string, title: string, value: number | null, unit = 'мс', lower = true )=> {
-			if( value !== null ) list.push({ key, title, value, unit, lower })
+		const add = ( key: string, title: string, short: string, value: number | null, unit = 'мс', lower = true )=> {
+			if( value !== null ) list.push({ key, title, short, value, unit, lower })
 		}
 
 		if( scenario === 'delivery' ) {
-			add( 'delivery.median', 'Доставка, медиана', num( sum, 'median' ) )
-			add( 'delivery.p95', 'Доставка, p95', num( sum, 'p95' ) )
+			add( 'delivery.median', 'Доставка, медиана', 'доставка', num( sum, 'median' ) )
+			add( 'delivery.p95', 'Доставка, p95', 'доставка p95', num( sum, 'p95' ) )
 		}
 		if( scenario === 'catalog' ) {
-			add( 'catalog.open', 'Каталог: первое открытие', num( sum, 'open.median' ) )
-			add( 'catalog.update', 'Каталог: правка цены', num( sum, 'update.median' ) )
-			add( 'catalog.caught', 'Каталог: новые цены после возврата', num( sum, 'caught.median' ) )
+			add( 'catalog.open', 'Каталог: первое открытие', 'открытие', num( sum, 'open.median' ) )
+			add( 'catalog.update', 'Каталог: правка цены', 'правка цены', num( sum, 'update.median' ) )
+			add( 'catalog.caught', 'Каталог: новые цены после возврата', 'возврат', num( sum, 'caught.median' ) )
 		}
 		if( scenario === 'collab' ) {
-			add( 'collab.converge', 'Совместная работа: сходимость', num( sum, 'converge.median' ) )
-			add( 'collab.offline', 'Совместная работа: после офлайна', num( sum, 'offline.median' ) )
+			add( 'collab.converge', 'Совместная работа: сходимость', 'сходимость', num( sum, 'converge.median' ) )
+			add( 'collab.offline', 'Совместная работа: после офлайна', 'офлайн', num( sum, 'offline.median' ) )
 		}
 		if( scenario === 'monitor' ) {
-			add( 'monitor.lag', 'Мониторинг: отставание, медиана', num( sum, 'lag.median' ) )
-			add( 'monitor.lag95', 'Мониторинг: отставание, p95', num( sum, 'lag.p95' ) )
+			add( 'monitor.lag', 'Мониторинг: отставание, медиана', 'дашборд', num( sum, 'lag.median' ) )
+			add( 'monitor.lag95', 'Мониторинг: отставание, p95', 'дашборд p95', num( sum, 'lag.p95' ) )
 		}
 		if( scenario === 'slot' ) {
-			add( 'slot.decision', 'Слот: решение арбитра', num( sum, 'decision.median' ) )
-			add( 'slot.booked', 'Слот: занято', num( sum, 'booked' ), 'шт.', false )
+			add( 'slot.decision', 'Слот: решение арбитра', 'арбитр', num( sum, 'decision.median' ) )
+			add( 'slot.booked', 'Слот: занято', 'занято', num( sum, 'booked' ), 'шт.', false )
 		}
 		if( scenario === 'failover' ) {
-			add( 'failover.peer', 'Сбой: переключение при падении узла', num( first( lines, 'peer_down' ), 'switch.median' ) )
-			add( 'failover.root', 'Сбой: переключение при падении корня', num( first( lines, 'root_down' ), 'switch.median' ) )
-			add( 'failover.lost', 'Сбой: потери', ( num( first( lines, 'peer_down' ), 'lost' ) ?? 0 ) + ( num( first( lines, 'root_down' ), 'lost' ) ?? 0 ), 'шт.' )
+			add( 'failover.peer', 'Сбой: переключение при падении узла', 'падение узла', num( first( lines, 'peer_down' ), 'switch.median' ) )
+			add( 'failover.root', 'Сбой: переключение при падении корня', 'падение корня', num( first( lines, 'root_down' ), 'switch.median' ) )
+			add( 'failover.lost', 'Сбой: потери', 'потери', ( num( first( lines, 'peer_down' ), 'lost' ) ?? 0 ) + ( num( first( lines, 'root_down' ), 'lost' ) ?? 0 ), 'шт.' )
 		}
 		if( scenario === 'stall' ) {
-			add( 'stall.broken', 'Зависание: сломанных раундов', num( sum, 'broken' ), 'шт.' )
+			add( 'stall.broken', 'Зависание: сломанных раундов', 'зависания', num( sum, 'broken' ), 'шт.' )
 		}
 
-		const total = cost( lines )
-		if( total ) add( scenario + '.cpu', `Цена ${ scenario }: CPU мастеров`, total.cpu, 'с' )
+		const total = cost_total( lines )
+		if( total !== null ) add( scenario + '.cpu', `Цена ${ scenario }: CPU мастеров`, 'CPU ' + scenario, total, 'с' )
 
 		return list
+	}
+
+	function summary( sections: Section[] ) {
+
+		const lines = sections.flatMap( one => own( one.scenario, one.lines ) )
+		const find = ( scenario: string, name: string )=> first( own( scenario, lines ), name )
+		const done = ( scenario: string )=> sections.some( one => one.scenario === scenario )
+		const notes = [] as string[]
+		const problems = [] as string[]
+
+		for( const section of sections ) {
+			const list = errors( own( section.scenario, section.lines ) )
+			if( list.length ) problems.push( `сценарий «${ title( section.scenario ) }» не прошёл: ${ list.join( '; ' ) }` )
+		}
+
+		const delivery = find( 'delivery', 'summary' )
+		if( delivery ) {
+			const cold = num( find( 'delivery', 'round' ), 'delivery' )
+			const slow = cold_slow( cold, delivery )
+			notes.push( `Запись доходит до клиента на другом мастере за ${ ms( num( delivery, 'median' ) ) } в медиане, p95 ${ ms( num( delivery, 'p95' ) ) }.${ slow ? ` Первая запись после подключения шла ${ ms( cold ) }.` : '' }` )
+		}
+
+		const catalog = find( 'catalog', 'summary' )
+		if( catalog ) notes.push( `Первый визит в каталог из ${ count( num( catalog, 'items' ), [ 'товара', 'товаров', 'товаров' ] ) } занимает ${ ms( num( catalog, 'open.median' ) ) }, вернувшийся покупатель видит каталог из локальной копии за ${ ms( num( catalog, 'show.median' ) ) }, правка цены доходит до ${ count( num( catalog, 'readers' ), [ 'читателя', 'читателей', 'читателей' ] ) } за ${ ms( num( catalog, 'update.median' ) ) }.` )
+
+		const collab = find( 'collab', 'summary' )
+		const offline = find( 'collab', 'offline' )
+		if( collab ) notes.push( `Команда из ${ count( num( collab, 'members' ), [ 'человека', 'человек', 'человек' ] ) } видит правки друг друга за ${ ms( num( collab, 'converge.median' ) ) }${ offline ? `, после офлайна всё сходится за ${ ms( num( offline, 'converge.median' ) ) }` : '' }.` )
+		if( offline && !get( offline, 'conflict.consistent' ) ) problems.push( 'конфликт офлайн-правок разрешился у участников по-разному' )
+		if( offline && num( offline, 'leaked' ) ) problems.push( `офлайн-правки видны онлайн до возврата: ${ show( num( offline, 'leaked' ) ) }` )
+
+		const slot = find( 'slot', 'summary' )
+		if( slot ) notes.push( `Арбитр подтверждает запись на слот за ${ ms( num( slot, 'decision.median' ) ) }, p95 ${ ms( num( slot, 'decision.p95' ) ) }, занято ${ count( num( slot, 'booked' ), [ 'место', 'места', 'мест' ] ) } из ${ show( num( slot, 'slots' ) ) }.` )
+		if( slot && !get( slot, 'consistent' ) ) problems.push( 'расписание слотов у клиентов расходится' )
+		if( slot && num( slot, 'forge.visible' ) ) problems.push( `подделка расписания мимо арбитра видна у ${ count( num( slot, 'forge.visible' ), [ 'клиента', 'клиентов', 'клиентов' ] ) }` )
+
+		const monitor = find( 'monitor', 'summary' )
+		if( monitor ) notes.push( `Дашборд на ${ count( num( monitor, 'agents' ), [ 'агенте', 'агентах', 'агентах' ] ) } отстаёт на ${ ms( num( monitor, 'lag.median' ) ) }, p95 ${ ms( num( monitor, 'lag.p95' ) ) } при такте ${ ms( num( monitor, 'interval' ) ) }, по p95 ${ get( monitor, 'keeps_up' ) ? 'успевает' : 'не успевает' }.` )
+
+		const downs = [ find( 'failover', 'peer_down' ), find( 'failover', 'root_down' ) ].filter( ( one ): one is Line => !!one )
+		if( downs.length ) {
+			const lost = downs.reduce( ( total, one )=> total + ( num( one, 'lost' ) ?? 0 ), 0 )
+			notes.push( `При падении мастера клиенты переключаются на запасной за ${ ms( Math.max( ... nums( downs, 'switch.median' ) ) ) }, читателей с потерями: ${ lost }.` )
+		}
+		const rejoin = find( 'failover', 'rejoin' )
+		if( rejoin && get( rejoin, 'lost' ) ) problems.push( `вернувшийся корневой мастер не отдал новому клиенту ${ count( num( rejoin, 'values' ), [ 'значение', 'значения', 'значений' ] ) } за ${ ms( num( rejoin, 'limit' ) ) }` )
+
+		const stall = find( 'stall', 'summary' )
+		if( stall && num( stall, 'broken' ) ) problems.push( `пересылка между мастерами зависла в ${ show( num( stall, 'broken' ) ) } из ${ count( num( stall, 'rounds' ), [ 'раунда', 'раундов', 'раундов' ] ) }, неотвеченные грани совпали со сломанными в ${ show( num( stall, 'both' ) ) }` )
+
+		if( problems.length ) notes.push( `Найдены проблемы: ${ problems.join( '; ' ) }.` )
+		else if( done( 'failover' ) || done( 'stall' ) ) notes.push( 'Проблем Базы в этом прогоне не найдено.' )
+
+		return notes
+	}
+
+	function versus( mine: Metric[], other: Metric[] ): Figure | null {
+
+		const pairs = mine
+			.filter( one => one.unit === 'мс' )
+			.map( one => ({ one, two: other.find( two => two.key === one.key ) }) )
+			.filter( ( pair ): pair is { one: Metric, two: Metric } => !!pair.two && pair.two.value > 0 && pair.one.value > 0 )
+		if( !pairs.length ) return null
+
+		const ratios = pairs.map( ({ one, two })=> Math.round( one.value / two.value * 100 ) / 100 )
+		const order = ratios.map( ( _, index )=> index ).sort( ( a, b )=> ratios[ b ] - ratios[ a ] )
+		const worst = order[0]
+		const best = order[ order.length - 1 ]
+		const slower = ratios.filter( ratio => ratio > 1 ).length
+		const tell = ( index: number )=> `метрика «${ pairs[ index ].one.short }»: ${ ms( pairs[ index ].one.value ) } против ${ ms( pairs[ index ].two.value ) }`
+
+		return figure( 'Время этого прогона к сравниваемому', 'раз', pairs.map( pair => pair.one.short ),
+			[ bar( 'этот / сравниваемый', ratios ), limit( 'одинаково', 1, ratios.length ) ],
+			`Дольше в этом прогоне ${ slower } из ${ count( ratios.length, [ 'метрики', 'метрик', 'метрик' ] ) }. Сильнее всего выросла ${ tell( worst ) }, ${ times( pairs[ worst ].one.value, pairs[ worst ].two.value ) }.${ ratios[ best ] < 1 ? ` Сильнее всего сократилась ${ tell( best ) }.` : '' }`,
+		)
 	}
 
 	export class $bog_bazabench_digest {
@@ -315,19 +551,33 @@ namespace $ {
 			return split( lines, scenarios )
 		}
 
-		static brief( section: Section ) {
-			const brief = briefs[ section.scenario ]
-			const main = brief ? brief( section.lines ) : [ `${ section.scenario }: строк отчёта ${ section.lines.length }.` ]
-			return [ ... main, ... cost_note( section.scenario, section.lines ) ]
+		static title( scenario: string ) {
+			return title( scenario )
 		}
 
-		static detail( section: Section ) {
-			const detail = details[ section.scenario ]
-			return [ ... detail ? detail( section.lines ) : [], ... cost_detail( section.lines ) ]
+		static summary( sections: Section[] ) {
+			return summary( sections )
+		}
+
+		static figures( section: Section ): Figure[] {
+			return charts[ section.scenario ]?.( section.lines ) ?? []
+		}
+
+		static facts( section: Section ) {
+			const list = errors( own( section.scenario, section.lines ) ).map( message => `Сценарий не прошёл: ${ message }.` )
+			return [ ... list, ... facts[ section.scenario ]?.( section.lines ) ?? [] ]
+		}
+
+		static cost( lines: Line[], scenarios: string[] ): Figure[] {
+			return cost( lines, scenarios )
 		}
 
 		static metrics( lines: Line[], scenarios: string[] ) {
 			return split( lines, scenarios ).flatMap( metrics_of )
+		}
+
+		static versus( mine: Metric[], other: Metric[] ) {
+			return versus( mine, other )
 		}
 
 		static diff( metric: Metric, other: Metric | undefined ) {

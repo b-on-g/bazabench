@@ -11,8 +11,24 @@ namespace $.$$ {
 
 	export class $bog_bazabench_scene extends $.$bog_bazabench_scene {
 
-		notes_text() {
-			return this.notes().map( note => '- ' + note ).join( '\n' )
+		scene_title() {
+			return $bog_bazabench_digest.title( this.scenario() )
+		}
+
+		blocks() {
+			return [
+				... this.facts().length ? [ this.Facts() ] : [],
+				... this.figures().map( ( _, index )=> this.Figure( index ) ),
+				... this.lines().length ? [ this.Raw() ] : [],
+			]
+		}
+
+		facts_text() {
+			return this.facts().map( note => '- ' + note ).join( '\n' )
+		}
+
+		figure( index: number ) {
+			return this.figures()[ index ] as Record< string, unknown >
 		}
 
 		@ $mol_mem

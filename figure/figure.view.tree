@@ -1,0 +1,31 @@
+$bog_bazabench_figure $mol_section
+	figure *
+	level 4
+	title <= figure_title \
+	content /
+		<= Chart $mol_chart
+			graphs <= graphs /
+		<= Note $mol_text
+			text <= note \
+	Bar* $mol_plot_bar
+		title <= series_title* \
+		series_x <= series_x* /number
+		series_y <= series_y* /number
+	Line* $mol_plot_group
+		title <= series_title* \
+		series_x <= series_x* /number
+		series_y <= series_y* /number
+		graphs /
+			<= Curve* $mol_plot_line
+			<= Dots* $mol_plot_dot
+	Limit* $mol_plot_line
+		type \dashed
+		title <= series_title* \
+		series_x <= series_x* /number
+		series_y <= series_y* /number
+	Zero $mol_plot_graph
+		series_x /number 0
+		series_y /number 0
+	Vert $mol_plot_ruler_vert
+	Hor $mol_plot_mark_hor
+		labels <= labels /string

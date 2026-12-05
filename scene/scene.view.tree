@@ -1,12 +1,18 @@
 $bog_bazabench_scene $mol_section
 	scenario \
 	lines /
-	notes /string
+	facts /string
+	figures /
 	level 3
-	title <= scenario
-	content /
-		<= Notes $mol_text
-			text <= notes_text \
-		<= Table $mol_grid
-			records <= records *
-			col_ids <= col_ids /
+	title <= scene_title \
+	content <= blocks /
+	Facts $mol_text
+		text <= facts_text \
+	Figure* $bog_bazabench_figure
+		figure <= figure* *
+	Raw $mol_expander
+		title <= raw_title @ \Строки отчёта
+		content /
+			<= Table $mol_grid
+				records <= records *
+				col_ids <= col_ids /
