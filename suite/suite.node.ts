@@ -76,13 +76,18 @@ namespace $ {
 		}
 
 		@ $mol_action
+		failed( name: string, message: string ) {
+			this.Part( name ).report( 'error', { message } )
+		}
+
+		@ $mol_action
 		part( name: string ) {
 			const part = this.Part( name )
 			try {
 				part.go()
 			} catch( error: any ) {
 				if( $mol_promise_like( error ) ) $mol_fail_hidden( error )
-				part.report( 'error', { message: String( error?.message ?? error ) } )
+				this.failed( name, String( error?.message ?? error ) )
 			}
 			part.halt()
 		}
