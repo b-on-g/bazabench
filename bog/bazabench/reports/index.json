@@ -30,5 +30,40 @@
 			"memory": 24,
 			"node": "v24.12.0"
 		}
+	},
+	{
+		"file": "2026-12-05T16-52-33-832Z-servers-312b3f5.jsonl",
+		"stamp": "2026-12-05T16:52:33.832Z",
+		"version": "312b3f5 2026-12-05",
+		"label": "servers",
+		"baza": "312b3f5",
+		"place": "servers",
+		"masters": [
+			"https://bench-h0.176.53.174.44.ip.giper.dev/",
+			"https://bench-h1.176.53.174.54.ip.giper.dev/",
+			"https://bench-h2.176.53.174.47.ip.giper.dev/",
+			"https://bench-h3.176.53.174.57.ip.giper.dev/"
+		],
+		"scenarios": [
+			"delivery",
+			"catalog",
+			"collab",
+			"monitor",
+			"slot"
+		],
+		"args": [
+			"user@176.53.174.44",
+			"user@176.53.174.54",
+			"user@176.53.174.47",
+			"user@176.53.174.57",
+			"jump=debian@nebula.sbx.devspond.pro"
+		],
+		"machine": {
+			"platform": "darwin",
+			"cpu": "Apple M4 Pro",
+			"cores": 12,
+			"memory": 24,
+			"node": "v24.12.0"
+		}
 	}
 ]

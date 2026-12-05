@@ -147,4 +147,5 @@
 \/mol/view
 	include \/mol/view/tree/test
 \/bog/bazabench/app
+	include \/mol/offline/install
 	deploy \/bog/bazabench/reports

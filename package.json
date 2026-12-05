@@ -252,7 +252,9 @@
     "$mol_error_enriched",
     "$mol_error_fence",
     "$mol_dom_parse",
-    "$bog_bazabench_digest"
+    "$bog_bazabench_digest",
+    "$mol_offline_install",
+    "$mol_offline"
   ],
   "dependencies": {
     "autoinstall": "*",

@@ -6066,6 +6066,13 @@ declare namespace $.$$ {
 }
 
 declare namespace $ {
+    function $mol_offline(): void;
+}
+
+declare namespace $ {
+}
+
+declare namespace $ {
 
 	type $mol_view__sub_bog_bazabench_app_1 = $mol_type_enforce<
 		readonly(any)[]
