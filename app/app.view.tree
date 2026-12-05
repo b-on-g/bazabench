@@ -9,5 +9,7 @@ $bog_bazabench_app $yuf_catalog
 	plugins /
 		<= Theme $yuf_theme_plugin
 	Sheet* $bog_bazabench_sheet
-		uri <= sheet_uri* \
+		reports <= reports \
+		file <= sheet_file* \
 		meta <= sheet_meta* *
+		runs <= runs /

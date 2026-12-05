@@ -1,0 +1,12 @@
+$bog_bazabench_scene $mol_section
+	scenario \
+	lines /
+	notes /string
+	level 3
+	title <= scenario
+	content /
+		<= Notes $mol_text
+			text <= notes_text \
+		<= Table $mol_grid
+			records <= records *
+			col_ids <= col_ids /

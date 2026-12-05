@@ -1,14 +1,42 @@
 $bog_bazabench_sheet $mol_page
-	uri \
+	reports \
+	file \
 	meta *
-	title <= heading \
-	body /
+	runs /
+	title <= label \
+	body <= blocks /
 		<= Info $mol_list
 			rows <= info_rows /
-		<= Table $mol_grid
-			records <= records *
-			col_ids <= col_ids /
+		<= Versus_field $mol_labeler
+			title @ \Сравнить с прогоном
+			content /
+				<= Versus $mol_select
+					value? <=> versus? \
+					dictionary <= versus_options *
+		<= Brief $mol_section
+			level 3
+			title @ \Сводка
+			content /
+				<= Brief_text $mol_text
+					text <= brief_text \
+		<= Compare $mol_section
+			level 3
+			title <= compare_title \
+			content /
+				<= Compare_table $mol_grid
+					records <= compare_records *
+					col_ids <= compare_cols /
+	Scene* $bog_bazabench_scene
+		scenario <= scene_scenario* \
+		lines <= scene_lines* /
+		notes <= scene_notes* /string
 	Info_row* $mol_labeler
 		title <= info_title* \
 		content /
 			<= info_value* \
+	compare_prefix @ \Сравнение с
+	no_versus @ \Не сравнивать
+	col_metric @ \Метрика
+	col_this @ \Этот прогон
+	col_other @ \Сравниваемый
+	col_diff @ \Разница

@@ -32,8 +32,8 @@ namespace $.$$ {
 			return Object.fromEntries( this.runs().map( run => [ String( run.file ), this.Sheet( String( run.file ) ) ] ) )
 		}
 
-		sheet_uri( file: string ) {
-			return this.reports() + file
+		sheet_file( file: string ) {
+			return file
 		}
 
 		sheet_meta( file: string ) {
