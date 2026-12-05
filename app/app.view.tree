@@ -1,0 +1,13 @@
+$bog_bazabench_app $yuf_catalog
+	param_base \run
+	menu_title @ \Стенд Гипер Базы
+	menu_tools /
+		<= Lights $yuf_lights_toggle
+	Menu_links_empty $mol_view
+		sub /
+			<= empty_text @ \Прогонов пока нет
+	plugins /
+		<= Theme $yuf_theme_plugin
+	Sheet* $bog_bazabench_sheet
+		uri <= sheet_uri* \
+		meta <= sheet_meta* *

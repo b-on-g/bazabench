@@ -30,6 +30,23 @@ namespace $ {
 			$bog_bazabench_report( $bog_bazabench_inventory( stand ) )
 		}
 
+		static up() {
+
+			const hosts = $bog_bazabench_targets( process.argv.slice( 3 ) )
+			if( !hosts.length ) $mol_fail( new Error( 'Укажи серверы: up root@1.2.3.4 root@5.6.7.8 …' ) )
+
+			const inventory = $bog_bazabench_inventory({ name: this.arg( 'name', 'bench' ), tag: this.arg( 'tag', 'master' ), hosts })
+			const masters = Object.values( inventory.all.hosts ).map( host => `https://${ host.baza_domain }/` )
+
+			const dir = $node.path.resolve( '.bazabench' )
+			$node.fs.mkdirSync( dir, { recursive: true } )
+			$node.fs.writeFileSync( $node.path.join( dir, 'inventory.json' ), JSON.stringify( inventory, null, '\t' ) )
+			$node.fs.writeFileSync( $node.path.join( dir, 'masters.json' ), JSON.stringify( masters, null, '\t' ) )
+
+			$bog_bazabench_ansible( [ '-i', $node.path.join( dir, 'inventory.json' ), $bog_bazabench_ansible_playbook( 'master.yml' ) ], true )
+			for( const master of masters ) process.stdout.write( master + '\n' )
+		}
+
 		static client() {
 			process.stdin.on( 'end', ()=> process.exit( 0 ) ).resume()
 			$bog_bazabench_client_rest.serve()
@@ -48,10 +65,11 @@ namespace $ {
 
 		static main( command: string ) {
 			if( command in this.scenarios() ) return $mol_wire_async( this ).scenario( command )
+			if( command === 'up' ) return this.up()
 			if( command === 'local' ) return this.local()
 			if( command === 'inventory' ) return this.inventory()
 			if( command === 'client' ) return this.client()
-			return $mol_fail( new Error( `Команды: local, inventory, client, ${ Object.keys( this.scenarios() ).join( ', ' ) }` ) )
+			return $mol_fail( new Error( `Команды: up, local, inventory, client, ${ Object.keys( this.scenarios() ).join( ', ' ) }` ) )
 		}
 
 	}

@@ -16,6 +16,11 @@ namespace $ {
 			} } } )
 		},
 
+		'ssh user goes to ansible_user'() {
+			const inventory = $bog_bazabench_inventory({ name: 'bench', hosts: [ { name: 'a', ip: '1.1.1.1', user: 'ubuntu' } ] })
+			$mol_assert_equal( ( inventory.all.hosts.a as Record< string, unknown > ).ansible_user, 'ubuntu' )
+		},
+
 		'tag pins image for every host'() {
 			const inventory = $bog_bazabench_inventory({ name: 'bench', tag: 'sha-2e6100b', hosts: [ { name: 'a', ip: '1.1.1.1' } ] })
 			$mol_assert_equal( inventory.all.hosts.a.baza_tag, 'sha-2e6100b' )

@@ -14,8 +14,24 @@ namespace $ {
 			return Number( this.arg( name, String( fallback ) ) )
 		}
 
+		stand_file( name: string ) {
+			return $node.path.resolve( '.bazabench', name )
+		}
+
 		masters() {
-			return this.arg( 'masters' ).split( ',' ) as readonly string[]
+			const given = this.$.$mol_state_arg.value( 'masters' )
+			if( given ) return given.split( ',' ) as readonly string[]
+			const file = this.stand_file( 'masters.json' )
+			if( !$node.fs.existsSync( file ) ) return $mol_fail( new Error( 'Нужен masters=… или сначала up root@ip …' ) )
+			return JSON.parse( $node.fs.readFileSync( file, 'utf8' ) ) as readonly string[]
+		}
+
+		inventory() {
+			const given = this.$.$mol_state_arg.value( 'stats' )
+			if( given ) return given
+			if( this.$.$mol_state_arg.value( 'masters' ) ) return null
+			const file = this.stand_file( 'inventory.json' )
+			return $node.fs.existsSync( file ) ? file : null
 		}
 
 		kind() {
@@ -85,13 +101,11 @@ namespace $ {
 		@ $mol_action
 		snapshot( moment: string ) {
 
-			const inventory = this.$.$mol_state_arg.value( 'stats' )
+			const inventory = this.inventory()
 			if( !inventory ) return null
 
-			const out = $node.path.resolve( '.bazabench', `stats-${ moment }.json` )
-			const playbook = $node.path.resolve( 'bog/bazabench/ansible/stats.yml' )
-			const done = $mol_run_spawn_sync( 'ansible-playbook', [ '-i', inventory, playbook, '-e', `out=${ out }` ], { encoding: 'utf8' } )
-			if( done.status !== 0 ) $mol_fail( new Error( `stats.yml: ${ done.error?.message ?? ( done.stderr || done.stdout ) }` ) )
+			const out = this.stand_file( `stats-${ moment }.json` )
+			$bog_bazabench_ansible([ '-i', inventory, $bog_bazabench_ansible_playbook( 'stats.yml' ), '-e', `out=${ out }` ])
 
 			return JSON.parse( $node.fs.readFileSync( out, 'utf8' ) ) as Record< string, $bog_bazabench_cost_snapshot >
 		}

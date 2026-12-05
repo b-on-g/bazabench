@@ -6,6 +6,32 @@
 
 Здесь меряется синхронизация между клиентами через сеть  мастеров.
 
+## Запуск на серверах
+
+Серверы: Debian или Ubuntu, вход по SSH-ключу под root или пользователем с sudo, открыты порты 80 и 443. Сколько угодно, первый станет корнем сети.
+
+Машина, с которой запускаешь: Node 22+, git, Ansible или [uv](https://docs.astral.sh/uv/) (тогда Ansible подтянется сам).
+
+```sh
+git clone https://github.com/hyoo-ru/mam.git && cd mam && npm install
+npx mam bog/bazabench/run
+
+node bog/bazabench/run/-/node.js up root@1.2.3.4 root@5.6.7.8 ubuntu@9.10.11.12
+```
+
+`up` ставит на каждый сервер Docker и мастер Базы по официальному гайду, связывает мастеров друг с другом и запоминает их в `.bazabench/`. Повторный `up` с тем же списком ничего не ломает.
+
+Дальше сценарии, мастеров подставлять не нужно:
+
+```sh
+node bog/bazabench/run/-/node.js catalog readers=50
+node bog/bazabench/run/-/node.js collab members=10
+node bog/bazabench/run/-/node.js slot clients=20
+node bog/bazabench/run/-/node.js monitor layout=host hosts=5 agents=200
+```
+
+Каждый прогон печатает строки JSON, снимает CPU, память и диск мастеров и пишет отчёт в `bog/bazabench/reports/`. Чтобы отчёт появился в сводке на <https://b-on-g.github.io/bazabench/>, закоммить и запушь `reports/`.
+
 
 ## Стенд
 
@@ -34,9 +60,9 @@ node bog/bazabench/run/-/node.js local count=3 port=9100 log
 
 Поднимает N мастеров на `127.0.0.1:9100…`, у каждого свои `.bazabench/<имя>/.baza` и ключ узла. `log` включает подробные логи синхронизации (`giper_baza_log`).
 
-## На серверах
+## Тонкая настройка серверов
 
-Debian или Ubuntu, доступ по SSH под root или с sudo. Стенд описывается в `bazabench.json` (пример в `bazabench.example.json`):
+Когда нужна своя топология или задержка сети, стенд описывается в `bazabench.json` (пример в `bazabench.example.json`):
 
 - `name` — префикс доменов, `tag` — тег образа `ghcr.io/giper-dev/baza`, один на весь стенд;
 - у сервера `name`, `ip`, необязательные `upstream` и `netem` (например `delay 150ms 20ms`).
@@ -133,9 +159,7 @@ node bog/bazabench/run/-/node.js failover readers=3 writes=20 interval=100
 
 ## Отчёты
 
-Каждый прогон сценария пишет строки отчёта в stdout и в `bog/bazabench/reports/<время>-<сценарий>.jsonl` (путь от корня MAM, менять через `out=<папка>`, отключать через `out=-`). Первая строка — шапка `phase: meta`: время, версия прогона `<коммит Базы> <дата>`, сценарий, аргументы, коммит Базы (`git rev-parse` в `giper/baza` или `baza=<версия>`), машина. Коммит Базы есть и в имени файла. Все прогоны перечислены в `reports/index.json`, его читает страница сводки. Отчёты коммитятся в репо.
-
-Цена прогона для мастеров: с `stats=inventory.json` раннер до и после сценария запускает `ansible/stats.yml`. Он снимает с контейнера Базы на каждом сервере CPU (`usage_usec` из `cpu.stat`), память (`memory.current`, `memory.peak`) и размер `.baza`. В журнал попадает строка `phase: stats`: по каждому мастеру секунды CPU за прогон, память сейчас и пик, прирост диска.
+Каждый прогон сценария пишет строки отчёта в stdout и в `bog/bazabench/reports/<время>-<сценарий>.jsonl` (путь от корня MAM, менять через `out=<папка>`, отключать через `out=-`). Первая строка — шапка `phase: meta`: время, сценарий, аргументы, версия Базы (`git rev-parse` в `giper/baza` или `baza=<версия>`), машина. Все прогоны перечислены в `reports/index.json`, его читает страница сводки. Отчёты коммитятся в репо.
 
 ## Что меряем в каждом сценарии
 

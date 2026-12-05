@@ -1,0 +1,14 @@
+$bog_bazabench_sheet $mol_page
+	uri \
+	meta *
+	title <= heading \
+	body /
+		<= Info $mol_list
+			rows <= info_rows /
+		<= Table $mol_grid
+			records <= records *
+			col_ids <= col_ids /
+	Info_row* $mol_labeler
+		title <= info_title* \
+		content /
+			<= info_value* \

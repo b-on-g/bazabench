@@ -6,6 +6,7 @@ namespace $ {
 		hosts: readonly {
 			name: string
 			ip: string
+			user?: string
 			upstream?: readonly string[]
 			netem?: string
 		}[]
@@ -27,6 +28,7 @@ namespace $ {
 
 		const hosts = Object.fromEntries( stand.hosts.map( host => [ host.name, {
 			ansible_host: host.ip,
+			... host.user ? { ansible_user: host.user } : {},
 			baza_domain: domain( host ),
 			baza_masters: masters.get( host.name )!.join( ',' ),
 			baza_tag: stand.tag ?? 'master',
