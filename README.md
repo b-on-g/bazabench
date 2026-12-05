@@ -19,18 +19,18 @@ npx mam bog/bazabench/run
 node bog/bazabench/run/-/node.js up root@1.2.3.4 root@5.6.7.8 ubuntu@9.10.11.12
 ```
 
-`up` ставит на каждый сервер Docker и мастер Базы по официальному гайду, связывает мастеров друг с другом и запоминает их в `.bazabench/`. Повторный `up` с тем же списком ничего не ломает.
+Одна команда делает всё:
 
-Дальше сценарии, мастеров подставлять не нужно:
+- ставит на каждый сервер Docker и мастер Базы по официальному гайду и связывает мастеров друг с другом;
+- ждёт, пока мастера ответят;
+- прогоняет сценарии доставки, каталога, совместной работы, мониторинга и записи на слот, снимает CPU, память и диск мастеров;
+- пишет один отчёт в `bog/bazabench/reports/`.
 
-```sh
-node bog/bazabench/run/-/node.js catalog readers=50
-node bog/bazabench/run/-/node.js collab members=10
-node bog/bazabench/run/-/node.js slot clients=20
-node bog/bazabench/run/-/node.js monitor layout=host hosts=5 agents=200
-```
+Чтобы отчёт появился в сводке на <https://b-on-g.github.io/bazabench/>, закоммить и запушь `reports/`.
 
-Каждый прогон печатает строки JSON, снимает CPU, память и диск мастеров и пишет отчёт в `bog/bazabench/reports/`. Чтобы отчёт появился в сводке на <https://b-on-g.github.io/bazabench/>, закоммить и запушь `reports/`.
+Если до серверов SSH доходит только через промежуточную машину: `up … jump=user@host`. Повторить прогон на уже поднятых мастерах: `node bog/bazabench/run/-/node.js suite`. Отдельный сценарий: `node bog/bazabench/run/-/node.js catalog readers=50`.
+
+Без серверов `suite` сам поднимает три мастера на этой машине и добавляет сценарии сбоя мастера и зависания пересылки.
 
 
 ## Стенд

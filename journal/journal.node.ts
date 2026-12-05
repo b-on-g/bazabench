@@ -20,7 +20,7 @@ namespace $ {
 			const given = this.meta()
 			const baza = String( given.baza ?? 'unknown' )
 			const meta = { stamp, version: `${ baza } ${ stamp.slice( 0, 10 ) }`, ... given }
-			const name = `${ stamp.replace( /[:.]/g, '-' ) }-${ given.scenario ?? 'run' }-${ baza }.jsonl`
+			const name = `${ stamp.replace( /[:.]/g, '-' ) }-${ given.label ?? given.scenario ?? 'run' }-${ baza }.jsonl`
 			const file = $node.path.join( this.dir(), name )
 
 			$node.fs.mkdirSync( this.dir(), { recursive: true } )

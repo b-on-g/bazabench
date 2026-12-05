@@ -77,10 +77,10 @@ namespace $ {
 
 			const started = Math.min( ... written.map( saved => saved.started ) )
 			const lag = seen - started
-			this.report( 'tick', { tick, write: $bog_bazabench_stats( written.map( saved => saved.saved - saved.started ) ), lag } )
-
 			const rest = this.interval() - ( $mol_wire_sync( Date ).now() - started )
 			if( rest > 0 ) this.$.$mol_wait_timeout( rest )
+
+			this.report( 'tick', { tick, write: $bog_bazabench_stats( written.map( saved => saved.saved - saved.started ) ), lag } )
 			return lag
 		}
 

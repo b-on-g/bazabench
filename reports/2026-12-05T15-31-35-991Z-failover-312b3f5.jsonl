@@ -1,5 +1,0 @@
-{"phase":"meta","stamp":"2026-12-05T15:31:35.991Z","version":"312b3f5 2026-12-05","scenario":"failover","baza":"312b3f5","args":["readers=3","writes=20"],"machine":{"platform":"darwin","cpu":"Apple M4 Pro","cores":12,"memory":24,"node":"v24.12.0"}}
-{"scenario":"failover","client":"node","phase":"baseline","ok":true}
-{"scenario":"failover","client":"node","phase":"peer_down","master":"m1","writes":20,"switch":{"count":3,"median":1039,"p95":1040,"max":1040},"complete":{"count":3,"median":22,"p95":23,"max":23},"lost":0}
-{"scenario":"failover","client":"node","phase":"root_down","master":"m0","writes":20,"switch":{"count":4,"median":1028,"p95":1061,"max":1061},"complete":{"count":4,"median":18,"p95":24,"max":24},"lost":0}
-{"scenario":"failover","client":"node","phase":"rejoin","master":"m0","values":41,"ms":null,"lost":true}

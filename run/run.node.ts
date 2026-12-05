@@ -3,15 +3,7 @@ namespace $ {
 	export class $bog_bazabench_run extends $mol_object2 {
 
 		static scenarios() {
-			return {
-				delivery: $bog_bazabench_delivery,
-				catalog: $bog_bazabench_catalog,
-				collab: $bog_bazabench_collab,
-				slot: $bog_bazabench_slot,
-				monitor: $bog_bazabench_monitor,
-				stall: $bog_bazabench_stall,
-				failover: $bog_bazabench_failover,
-			} as Record< string, typeof $bog_bazabench_scenario >
+			return { ... $bog_bazabench_scenarios(), suite: $bog_bazabench_suite } as Record< string, typeof $bog_bazabench_scenario >
 		}
 
 		static arg( name: string, fallback?: string ) {
@@ -36,6 +28,8 @@ namespace $ {
 			if( !hosts.length ) $mol_fail( new Error( 'Укажи серверы: up root@1.2.3.4 root@5.6.7.8 …' ) )
 
 			const inventory = $bog_bazabench_inventory({ name: this.arg( 'name', 'bench' ), tag: this.arg( 'tag', 'master' ), hosts })
+			const jump = this.$.$mol_state_arg.value( 'jump' )
+			if( jump ) for( const host of Object.values( inventory.all.hosts ) ) Object.assign( host, { ansible_ssh_common_args: `-o ProxyJump=${ jump }` } )
 			const masters = Object.values( inventory.all.hosts ).map( host => `https://${ host.baza_domain }/` )
 
 			const dir = $node.path.resolve( '.bazabench' )
@@ -45,9 +39,12 @@ namespace $ {
 
 			$bog_bazabench_ansible( [ '-i', $node.path.join( dir, 'inventory.json' ), $bog_bazabench_ansible_playbook( 'master.yml' ) ], true )
 			for( const master of masters ) process.stdout.write( master + '\n' )
+
+			return $mol_wire_async( this ).scenario( 'suite' )
 		}
 
 		static client() {
+			process.on( 'unhandledRejection', error => $mol_fail_log( error ) )
 			process.stdin.on( 'end', ()=> process.exit( 0 ) ).resume()
 			$bog_bazabench_client_rest.serve()
 		}

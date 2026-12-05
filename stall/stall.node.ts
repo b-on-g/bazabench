@@ -60,7 +60,7 @@ namespace $ {
 		}
 
 		@ $mol_action
-		halt( clients: readonly $bog_bazabench_client_remote[] ) {
+		quiet( clients: readonly $bog_bazabench_client_remote[] ) {
 			const alive = clients.filter( client => $mol_wire_probe( ()=> ( client as $bog_bazabench_client_remote_node ).kid() )?.alive() )
 			$mol_wire_race( ... alive.map( client => ()=> client.stop() ) )
 		}
@@ -78,10 +78,10 @@ namespace $ {
 			this.$.$mol_wait_timeout( 8000 )
 
 			const slot = this.attempt( ()=> this.Slot( round ).run() )
-			this.halt([ this.Slot( round ).Arbiter(), ... this.Slot( round ).client_list() ])
+			this.quiet([ this.Slot( round ).Arbiter(), ... this.Slot( round ).client_list() ])
 
 			const delivery = this.attempt( ()=> this.Delivery( round ).run() )
-			this.halt([ this.Delivery( round ).Client( 0 ), this.Delivery( round ).Client( 1 ) ])
+			this.quiet([ this.Delivery( round ).Client( 0 ), this.Delivery( round ).Client( 1 ) ])
 
 			this.bury( stand )
 

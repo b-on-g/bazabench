@@ -54,14 +54,26 @@ namespace $ {
 			return [] as readonly string[]
 		}
 
+		readonly made = new Set< $bog_bazabench_client_remote >()
+
 		@ $mol_mem_key
 		Client( index: number ) {
-			return $bog_bazabench_client_remote_make( this.kind(), this.master_of( index ), index, this.fallback( index ) )
+			const client = $bog_bazabench_client_remote_make( this.kind(), this.master_of( index ), index, this.fallback( index ) )
+			this.made.add( client )
+			return client
 		}
 
 		@ $mol_mem_key
 		Node( index: number ) {
-			return $bog_bazabench_client_remote_make( 'node', this.master_of( index ), index, this.fallback( index ) )
+			const client = $bog_bazabench_client_remote_make( 'node', this.master_of( index ), index, this.fallback( index ) )
+			this.made.add( client )
+			return client
+		}
+
+		@ $mol_action
+		halt() {
+			const alive = [ ... this.made ].filter( client => $mol_wire_probe( ()=> ( client as $bog_bazabench_client_remote_node ).kid?.() )?.alive() )
+			$mol_wire_race( ... alive.map( client => ()=> client.stop() ) )
 		}
 
 		baza() {

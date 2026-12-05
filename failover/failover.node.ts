@@ -145,7 +145,7 @@ namespace $ {
 			rejoiner.ready( 60000 )
 			const started = $mol_wire_sync( Date ).now()
 			const rejoined = this.seen( rejoiner, { cmd: 'failover_has', land, count: root }, 20000 )
-			this.report( 'rejoin', { master: 'm0', values: root, ms: rejoined === null ? null : rejoined - started, lost: rejoined === null } )
+			this.report( 'rejoin', { master: 'm0', values: root, limit: 20000, ms: rejoined === null ? null : rejoined - started, lost: rejoined === null } )
 
 			this.Stand().destructor()
 
