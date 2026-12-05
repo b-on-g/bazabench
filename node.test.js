@@ -12715,14 +12715,3292 @@ var $;
 })($ || ($ = {}));
 
 ;
-	($.$bog_bazabench_scene) = class $bog_bazabench_scene extends ($.$mol_section) {
-		notes_text(){
+	($.$mol_gallery) = class $mol_gallery extends ($.$mol_view) {
+		items(){
+			return [];
+		}
+		side_size(id){
+			return "1";
+		}
+		side_items(id){
+			return [];
+		}
+		sub(){
+			return (this.items());
+		}
+		Side(id){
+			const obj = new this.$.$mol_gallery();
+			(obj.style) = () => ({"flexGrow": (this.side_size(id))});
+			(obj.items) = () => ((this.side_items(id)));
+			return obj;
+		}
+	};
+	($mol_mem_key(($.$mol_gallery.prototype), "Side"));
+
+
+;
+"use strict";
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    var $$;
+    (function ($$) {
+        /**
+         * @see https://mol.hyoo.ru/#!section=demos/demo=mol_gallery_demo
+         */
+        class $mol_gallery extends $.$mol_gallery {
+            sub() {
+                const items = this.items();
+                if (items.length <= 3)
+                    return items;
+                return [
+                    this.Side(0),
+                    this.Side(1),
+                ];
+            }
+            side_items(id) {
+                const items = this.items();
+                const middle = items.length % 2
+                    ? Math.ceil(items.length / 3)
+                    : items.length / 2;
+                return id
+                    ? items.slice(middle)
+                    : items.slice(0, middle);
+            }
+            side_size(id) {
+                return String(this.side_items(id).length);
+            }
+        }
+        __decorate([
+            $mol_mem
+        ], $mol_gallery.prototype, "sub", null);
+        __decorate([
+            $mol_mem_key
+        ], $mol_gallery.prototype, "side_items", null);
+        $$.$mol_gallery = $mol_gallery;
+    })($$ = $.$$ || ($.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_style_attach("mol/gallery/gallery.view.css", "[mol_gallery] {\n\tflex-wrap: wrap;\n\tflex: 1 1 auto;\n\talign-items: stretch;\n    align-content: stretch;\n}\n");
+})($ || ($ = {}));
+
+;
+	($.$mol_chart_legend) = class $mol_chart_legend extends ($.$mol_scroll) {
+		graph_legends(){
+			return [];
+		}
+		Gallery(){
+			const obj = new this.$.$mol_gallery();
+			(obj.items) = () => ((this.graph_legends()));
+			return obj;
+		}
+		Graph_sample(id){
+			return null;
+		}
+		Graph_sample_box(id){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.Graph_sample(id))]);
+			return obj;
+		}
+		graph_title(id){
 			return "";
 		}
-		Notes(){
-			const obj = new this.$.$mol_text();
-			(obj.text) = () => ((this.notes_text()));
+		Graph_title(id){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.graph_title(id))]);
 			return obj;
+		}
+		graphs(){
+			return [];
+		}
+		graphs_front(){
+			return [];
+		}
+		sub(){
+			return [(this.Gallery())];
+		}
+		Graph_legend(id){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.Graph_sample_box(id)), (this.Graph_title(id))]);
+			return obj;
+		}
+	};
+	($mol_mem(($.$mol_chart_legend.prototype), "Gallery"));
+	($mol_mem_key(($.$mol_chart_legend.prototype), "Graph_sample_box"));
+	($mol_mem_key(($.$mol_chart_legend.prototype), "Graph_title"));
+	($mol_mem_key(($.$mol_chart_legend.prototype), "Graph_legend"));
+
+
+;
+	($.$mol_svg_group) = class $mol_svg_group extends ($.$mol_svg) {
+		dom_name(){
+			return "g";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $mol_vector extends Array {
+        get length() {
+            return super.length;
+        }
+        constructor(...values) { super(...values); }
+        map(convert, self) {
+            return super.map(convert, self);
+        }
+        merged(patches, combine) {
+            return this.map((value, index) => combine(value, patches[index]));
+        }
+        limited(limits) {
+            return this.merged(limits, (value, [min, max]) => (value < min) ? min : (value > max) ? max : value);
+        }
+        added0(diff) {
+            return this.map(value => value + diff);
+        }
+        added1(diff) {
+            return this.merged(diff, (a, b) => a + b);
+        }
+        substracted1(diff) {
+            return this.merged(diff, (a, b) => a - b);
+        }
+        multed0(mult) {
+            return this.map(value => value * mult);
+        }
+        multed1(mults) {
+            return this.merged(mults, (a, b) => a * b);
+        }
+        divided1(mults) {
+            return this.merged(mults, (a, b) => a / b);
+        }
+        powered0(mult) {
+            return this.map(value => value ** mult);
+        }
+        expanded1(point) {
+            return this.merged(point, (range, value) => range.expanded0(value));
+        }
+        expanded2(point) {
+            return this.merged(point, (range1, range2) => {
+                let next = range1;
+                const Range = range1.constructor;
+                if (range1[0] > range2[0])
+                    next = new Range(range2[0], next.max);
+                if (range1[1] < range2[1])
+                    next = new Range(next.min, range2[1]);
+                return next;
+            });
+        }
+        center() {
+            const Result = this[0].constructor;
+            return new Result(...this[0].map((_, i) => this.reduce((sum, point) => sum + point[i], 0) / this.length));
+        }
+        distance() {
+            let distance = 0;
+            for (let i = 1; i < this.length; ++i) {
+                distance += this[i - 1].reduce((sum, min, j) => sum + (min - this[i][j]) ** 2, 0) ** (1 / this[i].length);
+            }
+            return distance;
+        }
+        transponed() {
+            return this[0].map((_, i) => this.map(row => row[i]));
+        }
+        get x() { return this[0]; }
+        set x(next) { this[0] = next; }
+        get y() { return this[1]; }
+        set y(next) { this[1] = next; }
+        get z() { return this[2]; }
+        set z(next) { this[2] = next; }
+    }
+    $.$mol_vector = $mol_vector;
+    class $mol_vector_1d extends $mol_vector {
+    }
+    $.$mol_vector_1d = $mol_vector_1d;
+    class $mol_vector_2d extends $mol_vector {
+    }
+    $.$mol_vector_2d = $mol_vector_2d;
+    class $mol_vector_3d extends $mol_vector {
+    }
+    $.$mol_vector_3d = $mol_vector_3d;
+    class $mol_vector_range extends $mol_vector {
+        0;
+        1;
+        constructor(min, max = min) {
+            super(min, max);
+            this[0] = min;
+            this[1] = max;
+        }
+        get min() { return this[0]; }
+        set min(next) { this[0] = next; }
+        get max() { return this[1]; }
+        set max(next) { this[1] = next; }
+        get inversed() {
+            return new this.constructor(this.max, this.min);
+        }
+        expanded0(value) {
+            const Range = this.constructor;
+            let range = this;
+            if (value > range.max)
+                range = new Range(range.min, value);
+            if (value < range.min)
+                range = new Range(value, range.max);
+            return range;
+        }
+    }
+    $.$mol_vector_range = $mol_vector_range;
+    $.$mol_vector_range_full = new $mol_vector_range(Number.NEGATIVE_INFINITY, Number.POSITIVE_INFINITY);
+    class $mol_vector_matrix extends $mol_vector {
+        added2(diff) {
+            return this.merged(diff, (a, b) => a.map((a2, index) => a2 + b[index]));
+        }
+        multed2(diff) {
+            return this.merged(diff, (a, b) => a.map((a2, index) => a2 * b[index]));
+        }
+    }
+    $.$mol_vector_matrix = $mol_vector_matrix;
+})($ || ($ = {}));
+
+;
+	($.$mol_svg_title) = class $mol_svg_title extends ($.$mol_svg) {
+		dom_name(){
+			return "title";
+		}
+		sub(){
+			return [(this.title())];
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_plot_graph) = class $mol_plot_graph extends ($.$mol_svg_group) {
+		type(){
+			return "solid";
+		}
+		color(){
+			return "";
+		}
+		viewport_x(){
+			const obj = new this.$.$mol_vector_range(Infinity, -Infinity);
+			return obj;
+		}
+		viewport_y(){
+			const obj = new this.$.$mol_vector_range(Infinity, -Infinity);
+			return obj;
+		}
+		dimensions_pane_x(){
+			const obj = new this.$.$mol_vector_range(Infinity, -Infinity);
+			return obj;
+		}
+		dimensions_pane_y(){
+			const obj = new this.$.$mol_vector_range(Infinity, -Infinity);
+			return obj;
+		}
+		dimensions_x(){
+			const obj = new this.$.$mol_vector_range(Infinity, -Infinity);
+			return obj;
+		}
+		dimensions_y(){
+			const obj = new this.$.$mol_vector_range(Infinity, -Infinity);
+			return obj;
+		}
+		gap_x(){
+			const obj = new this.$.$mol_vector_range(0, 0);
+			return obj;
+		}
+		gap_y(){
+			const obj = new this.$.$mol_vector_range(0, 0);
+			return obj;
+		}
+		title(){
+			return "";
+		}
+		hint(){
+			return (this.title());
+		}
+		series_x(){
+			return [];
+		}
+		series_y(){
+			return [];
+		}
+		attr(){
+			return {...(super.attr()), "mol_plot_graph_type": (this.type())};
+		}
+		style(){
+			return {...(super.style()), "color": (this.color())};
+		}
+		viewport(){
+			const obj = new this.$.$mol_vector_2d((this.viewport_x()), (this.viewport_y()));
+			return obj;
+		}
+		shift(){
+			return [0, 0];
+		}
+		scale(){
+			return [1, 1];
+		}
+		cursor_position(){
+			const obj = new this.$.$mol_vector_2d(NaN, NaN);
+			return obj;
+		}
+		dimensions_pane(){
+			const obj = new this.$.$mol_vector_2d((this.dimensions_pane_x()), (this.dimensions_pane_y()));
+			return obj;
+		}
+		dimensions(){
+			const obj = new this.$.$mol_vector_2d((this.dimensions_x()), (this.dimensions_y()));
+			return obj;
+		}
+		size_real(){
+			const obj = new this.$.$mol_vector_2d(0, 0);
+			return obj;
+		}
+		gap(){
+			const obj = new this.$.$mol_vector_2d((this.gap_x()), (this.gap_y()));
+			return obj;
+		}
+		repos_x(id){
+			return 0;
+		}
+		repos_y(id){
+			return 0;
+		}
+		indexes(){
+			return [];
+		}
+		points(){
+			return [];
+		}
+		front(){
+			return [];
+		}
+		back(){
+			return [];
+		}
+		Hint(){
+			const obj = new this.$.$mol_svg_title();
+			(obj.title) = () => ((this.hint()));
+			return obj;
+		}
+		hue(next){
+			if(next !== undefined) return next;
+			return +NaN;
+		}
+		Sample(){
+			return null;
+		}
+	};
+	($mol_mem(($.$mol_plot_graph.prototype), "viewport_x"));
+	($mol_mem(($.$mol_plot_graph.prototype), "viewport_y"));
+	($mol_mem(($.$mol_plot_graph.prototype), "dimensions_pane_x"));
+	($mol_mem(($.$mol_plot_graph.prototype), "dimensions_pane_y"));
+	($mol_mem(($.$mol_plot_graph.prototype), "dimensions_x"));
+	($mol_mem(($.$mol_plot_graph.prototype), "dimensions_y"));
+	($mol_mem(($.$mol_plot_graph.prototype), "gap_x"));
+	($mol_mem(($.$mol_plot_graph.prototype), "gap_y"));
+	($mol_mem(($.$mol_plot_graph.prototype), "viewport"));
+	($mol_mem(($.$mol_plot_graph.prototype), "cursor_position"));
+	($mol_mem(($.$mol_plot_graph.prototype), "dimensions_pane"));
+	($mol_mem(($.$mol_plot_graph.prototype), "dimensions"));
+	($mol_mem(($.$mol_plot_graph.prototype), "size_real"));
+	($mol_mem(($.$mol_plot_graph.prototype), "gap"));
+	($mol_mem(($.$mol_plot_graph.prototype), "Hint"));
+	($mol_mem(($.$mol_plot_graph.prototype), "hue"));
+	($.$mol_plot_graph_sample) = class $mol_plot_graph_sample extends ($.$mol_view) {
+		type(){
+			return "solid";
+		}
+		color(){
+			return "black";
+		}
+		attr(){
+			return {...(super.attr()), "mol_plot_graph_type": (this.type())};
+		}
+		style(){
+			return {...(super.style()), "color": (this.color())};
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    var $$;
+    (function ($$) {
+        class $mol_plot_graph extends $.$mol_plot_graph {
+            viewport() {
+                const size = this.size_real();
+                return new this.$.$mol_vector_2d(new this.$.$mol_vector_range(0, size.x), new this.$.$mol_vector_range(0, size.y));
+            }
+            indexes() {
+                return this.series_x().map((_, i) => i);
+            }
+            repos_x(val) {
+                return val;
+            }
+            repos_y(val) {
+                return val;
+            }
+            points() {
+                const [shift_x, shift_y] = this.shift();
+                const [scale_x, scale_y] = this.scale();
+                const series_x = this.series_x();
+                const series_y = this.series_y();
+                return this.indexes().map(index => {
+                    let point_x = Math.round(shift_x + this.repos_x(series_x[index]) * scale_x);
+                    let point_y = Math.round(shift_y + this.repos_y(series_y[index]) * scale_y);
+                    point_x = Math.max(Number.MIN_SAFE_INTEGER, Math.min(point_x, Number.MAX_SAFE_INTEGER));
+                    point_y = Math.max(Number.MIN_SAFE_INTEGER, Math.min(point_y, Number.MAX_SAFE_INTEGER));
+                    return [point_x, point_y];
+                });
+            }
+            series_x() {
+                return this.series_y().map((val, index) => index);
+            }
+            dimensions() {
+                let next = new this.$.$mol_vector_2d($mol_vector_range_full.inversed, $mol_vector_range_full.inversed);
+                const series_x = this.series_x();
+                const series_y = this.series_y();
+                for (let i = 0; i < series_x.length; i++) {
+                    if (series_x[i] > next.x.max)
+                        next.x.max = this.repos_x(series_x[i]);
+                    if (series_x[i] < next.x.min)
+                        next.x.min = this.repos_x(series_x[i]);
+                    if (series_y[i] > next.y.max)
+                        next.y.max = this.repos_y(series_y[i]);
+                    if (series_y[i] < next.y.min)
+                        next.y.min = this.repos_y(series_y[i]);
+                }
+                return next;
+            }
+            color() {
+                const hue = this.hue();
+                return hue ? `hsl( ${hue} , 100% , 35% )` : '';
+            }
+            front() {
+                return [this];
+            }
+        }
+        __decorate([
+            $mol_mem
+        ], $mol_plot_graph.prototype, "indexes", null);
+        __decorate([
+            $mol_mem
+        ], $mol_plot_graph.prototype, "series_x", null);
+        __decorate([
+            $mol_mem
+        ], $mol_plot_graph.prototype, "dimensions", null);
+        $$.$mol_plot_graph = $mol_plot_graph;
+    })($$ = $.$$ || ($.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_style_attach("mol/plot/graph/graph.view.css", "[mol_plot_graph] {\n\tstroke: currentColor;\n}\n\n[mol_plot_graph_sample] {\n\tborder-width: 0;\n\tborder-style: solid;\n}\n\n[mol_plot_graph_type=\"dashed\"] {\n\tstroke-dasharray: 4 4;\n\tborder-style: dashed;\n}\n");
+})($ || ($ = {}));
+
+;
+"use strict";
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    var $$;
+    (function ($$) {
+        class $mol_chart_legend extends $.$mol_chart_legend {
+            graphs_front() {
+                return this.graphs().filter(graph => graph.Sample());
+            }
+            graph_legends() {
+                return this.graphs_front().map((graph, index) => this.Graph_legend(index));
+            }
+            graph_title(index) {
+                return this.graphs_front()[index].title();
+            }
+            Graph_sample(index) {
+                return this.graphs_front()[index].Sample();
+            }
+        }
+        __decorate([
+            $mol_mem
+        ], $mol_chart_legend.prototype, "graphs_front", null);
+        $$.$mol_chart_legend = $mol_chart_legend;
+    })($$ = $.$$ || ($.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_style_attach("mol/chart/legend/legend.view.css", "[mol_chart_legend] {\n\tdisplay: flex;\n\tflex-wrap: wrap;\n\tflex-direction: row;\n\tflex: 0 1 auto;\n}\n\n[mol_chart_legend_graph_legend] {\n\tdisplay: flex;\n\tjustify-content: flex-start;\n\tflex: 1 1 8rem;\n\tpadding: .5rem;\n}\n\n[mol_chart_legend_graph_title] {\n\tmargin: 0 .25rem;\n\tflex: 1 1 auto;\n}\n\n[mol_chart_legend_graph_sample_box] {\n\tposition: relative;\n\twidth: 1.5rem;\n\tflex: none;\n}\n");
+})($ || ($ = {}));
+
+;
+	($.$mol_touch) = class $mol_touch extends ($.$mol_plugin) {
+		event_start(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		event_move(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		event_end(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		event_leave(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		event_wheel(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		start_zoom(next){
+			if(next !== undefined) return next;
+			return 0;
+		}
+		start_distance(next){
+			if(next !== undefined) return next;
+			return 0;
+		}
+		zoom(next){
+			if(next !== undefined) return next;
+			return 1;
+		}
+		allow_draw(){
+			return true;
+		}
+		allow_pan(){
+			return true;
+		}
+		allow_zoom(){
+			return true;
+		}
+		action_type(next){
+			if(next !== undefined) return next;
+			return "";
+		}
+		action_point(next){
+			if(next !== undefined) return next;
+			const obj = new this.$.$mol_vector_2d(NaN, NaN);
+			return obj;
+		}
+		start_pan(next){
+			if(next !== undefined) return next;
+			return [0, 0];
+		}
+		pan(next){
+			if(next !== undefined) return next;
+			const obj = new this.$.$mol_vector_2d(0, 0);
+			return obj;
+		}
+		pointer_center(){
+			const obj = new this.$.$mol_vector_2d(NaN, NaN);
+			return obj;
+		}
+		start_pos(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		swipe_precision(){
+			return 16;
+		}
+		swipe_right(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		swipe_bottom(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		swipe_left(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		swipe_top(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		swipe_from_right(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		swipe_from_bottom(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		swipe_from_left(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		swipe_from_top(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		swipe_to_right(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		swipe_to_bottom(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		swipe_to_left(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		swipe_to_top(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		draw_start(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		draw(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		draw_end(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		style(){
+			return {
+				...(super.style()), 
+				"touch-action": "none", 
+				"overscroll-behavior": "none"
+			};
+		}
+		event(){
+			return {
+				...(super.event()), 
+				"pointerdown": (next) => (this.event_start(next)), 
+				"pointermove": (next) => (this.event_move(next)), 
+				"pointerup": (next) => (this.event_end(next)), 
+				"pointerleave": (next) => (this.event_leave(next)), 
+				"wheel": (next) => (this.event_wheel(next))
+			};
+		}
+	};
+	($mol_mem(($.$mol_touch.prototype), "event_start"));
+	($mol_mem(($.$mol_touch.prototype), "event_move"));
+	($mol_mem(($.$mol_touch.prototype), "event_end"));
+	($mol_mem(($.$mol_touch.prototype), "event_leave"));
+	($mol_mem(($.$mol_touch.prototype), "event_wheel"));
+	($mol_mem(($.$mol_touch.prototype), "start_zoom"));
+	($mol_mem(($.$mol_touch.prototype), "start_distance"));
+	($mol_mem(($.$mol_touch.prototype), "zoom"));
+	($mol_mem(($.$mol_touch.prototype), "action_type"));
+	($mol_mem(($.$mol_touch.prototype), "action_point"));
+	($mol_mem(($.$mol_touch.prototype), "start_pan"));
+	($mol_mem(($.$mol_touch.prototype), "pan"));
+	($mol_mem(($.$mol_touch.prototype), "pointer_center"));
+	($mol_mem(($.$mol_touch.prototype), "start_pos"));
+	($mol_mem(($.$mol_touch.prototype), "swipe_right"));
+	($mol_mem(($.$mol_touch.prototype), "swipe_bottom"));
+	($mol_mem(($.$mol_touch.prototype), "swipe_left"));
+	($mol_mem(($.$mol_touch.prototype), "swipe_top"));
+	($mol_mem(($.$mol_touch.prototype), "swipe_from_right"));
+	($mol_mem(($.$mol_touch.prototype), "swipe_from_bottom"));
+	($mol_mem(($.$mol_touch.prototype), "swipe_from_left"));
+	($mol_mem(($.$mol_touch.prototype), "swipe_from_top"));
+	($mol_mem(($.$mol_touch.prototype), "swipe_to_right"));
+	($mol_mem(($.$mol_touch.prototype), "swipe_to_bottom"));
+	($mol_mem(($.$mol_touch.prototype), "swipe_to_left"));
+	($mol_mem(($.$mol_touch.prototype), "swipe_to_top"));
+	($mol_mem(($.$mol_touch.prototype), "draw_start"));
+	($mol_mem(($.$mol_touch.prototype), "draw"));
+	($mol_mem(($.$mol_touch.prototype), "draw_end"));
+
+
+;
+"use strict";
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    var $$;
+    (function ($$) {
+        /**
+         * Plugin for touch gestures.
+         * @see [mol_plugin](../plugin/readme.md)
+         */
+        class $mol_touch extends $.$mol_touch {
+            auto() {
+                this.pointer_events();
+                this.start_pan();
+                this.start_pos();
+                this.start_distance();
+                this.start_zoom();
+                this.action_type();
+                this.view_rect();
+            }
+            pointer_events(next = []) {
+                return next;
+            }
+            pointer_coords() {
+                const events = this.pointer_events();
+                const touches = events.filter(e => e.pointerType === 'touch');
+                const pens = events.filter(e => e.pointerType === 'pen');
+                const mouses = events.filter(e => !e.pointerType || e.pointerType === 'mouse');
+                const choosen = touches.length ? touches : pens.length ? pens : mouses;
+                return new $mol_vector(...choosen.map(event => this.event_coords(event)));
+            }
+            pointer_center() {
+                const coords = this.pointer_coords();
+                return coords.length ? coords.center() : new $mol_vector_2d(NaN, NaN);
+            }
+            event_coords(event) {
+                const { left, top } = this.view_rect();
+                return new $mol_vector_2d(Math.round(event.pageX - left), Math.round(event.pageY - top));
+            }
+            action_point() {
+                const coord = this.pointer_center();
+                if (!coord)
+                    return null;
+                const zoom = this.zoom();
+                const pan = this.pan();
+                return new $mol_vector_2d((coord.x - pan.x) / zoom, (coord.y - pan.y) / zoom);
+            }
+            event_eat(event) {
+                if (event instanceof PointerEvent) {
+                    const events = this.pointer_events()
+                        .filter(e => e instanceof PointerEvent)
+                        .filter(e => e.pointerId !== event.pointerId);
+                    if (event.type !== 'pointerup' && event.type !== 'pointerleave')
+                        events.push(event);
+                    this.pointer_events(events);
+                    const touch_count = events.filter(e => e.pointerType === 'touch').length;
+                    if (this.allow_zoom() && touch_count === 2) {
+                        return this.action_type('zoom');
+                    }
+                    if (this.action_type() === 'zoom' && touch_count === 1) {
+                        return this.action_type('zoom');
+                    }
+                    let button;
+                    (function (button) {
+                        button[button["left"] = 1] = "left";
+                        button[button["right"] = 2] = "right";
+                        button[button["middle"] = 4] = "middle";
+                    })(button || (button = {}));
+                    if (events.length > 0) {
+                        if (event.ctrlKey && this.allow_zoom())
+                            return this.action_type('zoom');
+                        if (event.buttons === button.left && this.allow_draw())
+                            return this.action_type('draw');
+                        if (event.buttons && this.allow_pan())
+                            return this.action_type('pan');
+                    }
+                    return this.action_type('');
+                }
+                if (event instanceof WheelEvent) {
+                    this.pointer_events([event]);
+                    if (event.shiftKey)
+                        return this.action_type('pan');
+                    return this.action_type('zoom');
+                }
+                return this.action_type('');
+            }
+            event_start(event) {
+                if (event.defaultPrevented)
+                    return;
+                this.start_pan(this.pan());
+                const action_type = this.event_eat(event);
+                if (!action_type)
+                    return;
+                const coords = this.pointer_coords();
+                this.start_pos(coords.center());
+                if (action_type === 'draw') {
+                    this.draw_start(event);
+                    return;
+                }
+                this.start_distance(coords.distance());
+                this.start_zoom(this.zoom());
+            }
+            event_move(event) {
+                if (event.defaultPrevented)
+                    return;
+                const rect = this.view_rect();
+                if (!rect)
+                    return;
+                const start_pan = this.start_pan();
+                const action_type = this.event_eat(event);
+                const start_pos = this.start_pos();
+                let pos = this.pointer_center();
+                if (!action_type)
+                    return;
+                if (!start_pos)
+                    return;
+                if (action_type === 'draw') {
+                    const distance = new $mol_vector(start_pos, pos).distance();
+                    if (distance >= 4) {
+                        this.draw(event);
+                    }
+                    return;
+                }
+                if (action_type === 'pan') {
+                    this.dom_node().setPointerCapture(event.pointerId);
+                    this.pan(new $mol_vector_2d(start_pan[0] + pos[0] - start_pos[0], start_pan[1] + pos[1] - start_pos[1]));
+                }
+                const precision = this.swipe_precision();
+                if ((this.swipe_right !== $mol_touch.prototype.swipe_right
+                    || this.swipe_from_left !== $mol_touch.prototype.swipe_from_left
+                    || this.swipe_to_right !== $mol_touch.prototype.swipe_to_right)
+                    && pos[0] - start_pos[0] > precision * 2
+                    && Math.abs(pos[1] - start_pos[1]) < precision) {
+                    this.swipe_right(event);
+                }
+                if ((this.swipe_left !== $mol_touch.prototype.swipe_left
+                    || this.swipe_from_right !== $mol_touch.prototype.swipe_from_right
+                    || this.swipe_to_left !== $mol_touch.prototype.swipe_to_left)
+                    && start_pos[0] - pos[0] > precision * 2
+                    && Math.abs(pos[1] - start_pos[1]) < precision) {
+                    this.swipe_left(event);
+                }
+                if ((this.swipe_bottom !== $mol_touch.prototype.swipe_bottom
+                    || this.swipe_from_top !== $mol_touch.prototype.swipe_from_top
+                    || this.swipe_to_bottom !== $mol_touch.prototype.swipe_to_bottom)
+                    && pos[1] - start_pos[1] > precision * 2
+                    && Math.abs(pos[0] - start_pos[0]) < precision) {
+                    this.swipe_bottom(event);
+                }
+                if ((this.swipe_top !== $mol_touch.prototype.swipe_top
+                    || this.swipe_from_bottom !== $mol_touch.prototype.swipe_from_bottom
+                    || this.swipe_to_top !== $mol_touch.prototype.swipe_to_top)
+                    && start_pos[1] - pos[1] > precision * 2
+                    && Math.abs(pos[0] - start_pos[0]) < precision) {
+                    this.swipe_top(event);
+                }
+                if (action_type === 'zoom') {
+                    const coords = this.pointer_coords();
+                    const distance = coords.distance();
+                    const start_distance = this.start_distance();
+                    const center = coords.center();
+                    const start_zoom = this.start_zoom();
+                    let mult = Math.abs(distance - start_distance) < 32 ? 1 : distance / start_distance;
+                    this.zoom(start_zoom * mult);
+                    const pan = new $mol_vector_2d((start_pan[0] - center[0] + pos[0] - start_pos[0]) * mult + center[0], (start_pan[1] - center[1] + pos[1] - start_pos[1]) * mult + center[1]);
+                    this.pan(pan);
+                }
+            }
+            event_end(event) {
+                const action = this.action_type();
+                if (action === 'draw') {
+                    this.draw_end(event);
+                }
+                this.event_leave(event);
+            }
+            event_leave(event) {
+                this.event_eat(event);
+                this.dom_node().releasePointerCapture(event.pointerId);
+                this.start_pos(null);
+            }
+            swipe_left(event) {
+                if (this.view_rect().right - this.start_pos()[0] < this.swipe_precision() * 2)
+                    this.swipe_from_right(event);
+                else
+                    this.swipe_to_left(event);
+                this.event_end(event);
+            }
+            swipe_right(event) {
+                if (this.start_pos()[0] - this.view_rect().left < this.swipe_precision() * 2)
+                    this.swipe_from_left(event);
+                else
+                    this.swipe_to_right(event);
+                this.event_end(event);
+            }
+            swipe_top(event) {
+                if (this.view_rect().bottom - this.start_pos()[1] < this.swipe_precision() * 2)
+                    this.swipe_from_bottom(event);
+                else
+                    this.swipe_to_top(event);
+                this.event_end(event);
+            }
+            swipe_bottom(event) {
+                if (this.start_pos()[1] - this.view_rect().top < this.swipe_precision() * 2)
+                    this.swipe_from_top(event);
+                else
+                    this.swipe_to_bottom(event);
+                this.event_end(event);
+            }
+            event_wheel(event) {
+                if (event.defaultPrevented)
+                    return;
+                if (this.pan === $mol_touch.prototype.pan && this.zoom === $mol_touch.prototype.zoom)
+                    return;
+                if (this.pan !== $mol_touch.prototype.pan) {
+                    event.preventDefault();
+                }
+                const action_type = this.event_eat(event);
+                if (action_type === 'zoom') {
+                    const zoom_prev = this.zoom() || 0.001;
+                    let zoom_next = zoom_prev * (1 - .001 * Math.min(event.deltaY, 100));
+                    zoom_next = this.zoom(zoom_next);
+                    const mult = zoom_next / zoom_prev;
+                    const pan_prev = this.pan();
+                    const center = this.pointer_center();
+                    const pan_next = pan_prev.multed0(mult).added1(center.multed0(1 - mult));
+                    this.pan(pan_next);
+                }
+                if (action_type === 'pan') {
+                    const pan_prev = this.pan();
+                    const pan_next = new $mol_vector_2d(pan_prev.x - event.deltaX, pan_prev.y - event.deltaY);
+                    this.pan(pan_next);
+                }
+            }
+        }
+        __decorate([
+            $mol_mem
+        ], $mol_touch.prototype, "pointer_events", null);
+        __decorate([
+            $mol_mem
+        ], $mol_touch.prototype, "pointer_coords", null);
+        __decorate([
+            $mol_mem
+        ], $mol_touch.prototype, "pointer_center", null);
+        __decorate([
+            $mol_mem
+        ], $mol_touch.prototype, "action_point", null);
+        $$.$mol_touch = $mol_touch;
+    })($$ = $.$$ || ($.$$ = {}));
+})($ || ($ = {}));
+
+;
+	($.$mol_plot_pane) = class $mol_plot_pane extends ($.$mol_svg_root) {
+		gap_x(){
+			const obj = new this.$.$mol_vector_range((this.gap_left()), (this.gap_right()));
+			return obj;
+		}
+		gap_y(){
+			const obj = new this.$.$mol_vector_range((this.gap_bottom()), (this.gap_top()));
+			return obj;
+		}
+		shift_limit_x(){
+			const obj = new this.$.$mol_vector_range(0, 0);
+			return obj;
+		}
+		shift_limit_y(){
+			const obj = new this.$.$mol_vector_range(0, 0);
+			return obj;
+		}
+		scale_limit_x(){
+			const obj = new this.$.$mol_vector_range(0, Infinity);
+			return obj;
+		}
+		scale_limit_y(){
+			const obj = new this.$.$mol_vector_range(0, -Infinity);
+			return obj;
+		}
+		dimensions_x(){
+			const obj = new this.$.$mol_vector_range(Infinity, -Infinity);
+			return obj;
+		}
+		dimensions_y(){
+			const obj = new this.$.$mol_vector_range(Infinity, -Infinity);
+			return obj;
+		}
+		dimensions_viewport_x(){
+			const obj = new this.$.$mol_vector_range(Infinity, -Infinity);
+			return obj;
+		}
+		dimensions_viewport_y(){
+			const obj = new this.$.$mol_vector_range(Infinity, -Infinity);
+			return obj;
+		}
+		graphs_sorted(){
+			return [];
+		}
+		graphs(){
+			return [];
+		}
+		graphs_positioned(){
+			return (this.graphs());
+		}
+		graphs_visible(){
+			return (this.graphs_positioned());
+		}
+		zoom(next){
+			if(next !== undefined) return next;
+			return 1;
+		}
+		cursor_position(){
+			return (this.Touch().pointer_center());
+		}
+		allow_draw(){
+			return true;
+		}
+		allow_pan(){
+			return true;
+		}
+		allow_zoom(){
+			return true;
+		}
+		action_type(){
+			return (this.Touch().action_type());
+		}
+		action_point(){
+			return (this.Touch().action_point());
+		}
+		draw_start(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		draw(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		draw_end(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		Touch(){
+			const obj = new this.$.$mol_touch();
+			(obj.zoom) = (next) => ((this.zoom(next)));
+			(obj.pan) = (next) => ((this.shift(next)));
+			(obj.allow_draw) = () => ((this.allow_draw()));
+			(obj.allow_pan) = () => ((this.allow_pan()));
+			(obj.allow_zoom) = () => ((this.allow_zoom()));
+			(obj.draw_start) = (next) => ((this.draw_start(next)));
+			(obj.draw) = (next) => ((this.draw(next)));
+			(obj.draw_end) = (next) => ((this.draw_end(next)));
+			return obj;
+		}
+		aspect(){
+			return "none";
+		}
+		hue_base(next){
+			if(next !== undefined) return next;
+			return +NaN;
+		}
+		hue_shift(next){
+			if(next !== undefined) return next;
+			return 111;
+		}
+		gap_hor(){
+			return 48;
+		}
+		gap_vert(){
+			return 24;
+		}
+		gap_left(){
+			return (this.gap_hor());
+		}
+		gap_right(){
+			return (this.gap_hor());
+		}
+		gap_top(){
+			return (this.gap_vert());
+		}
+		gap_bottom(){
+			return (this.gap_vert());
+		}
+		gap(){
+			const obj = new this.$.$mol_vector_2d((this.gap_x()), (this.gap_y()));
+			return obj;
+		}
+		shift_limit(){
+			const obj = new this.$.$mol_vector_2d((this.shift_limit_x()), (this.shift_limit_y()));
+			return obj;
+		}
+		shift_default(){
+			const obj = new this.$.$mol_vector_2d(0, 0);
+			return obj;
+		}
+		shift(next){
+			if(next !== undefined) return next;
+			const obj = new this.$.$mol_vector_2d(0, 0);
+			return obj;
+		}
+		scale_limit(){
+			const obj = new this.$.$mol_vector_2d((this.scale_limit_x()), (this.scale_limit_y()));
+			return obj;
+		}
+		scale_default(){
+			const obj = new this.$.$mol_vector_2d(0, 0);
+			return obj;
+		}
+		scale(next){
+			if(next !== undefined) return next;
+			const obj = new this.$.$mol_vector_2d(1, -1);
+			return obj;
+		}
+		scale_x(next){
+			if(next !== undefined) return next;
+			return 1;
+		}
+		scale_y(next){
+			if(next !== undefined) return next;
+			return -1;
+		}
+		size(){
+			const obj = new this.$.$mol_vector_2d(0, 0);
+			return obj;
+		}
+		size_real(){
+			const obj = new this.$.$mol_vector_2d(1, 1);
+			return obj;
+		}
+		dimensions(){
+			const obj = new this.$.$mol_vector_2d((this.dimensions_x()), (this.dimensions_y()));
+			return obj;
+		}
+		dimensions_viewport(){
+			const obj = new this.$.$mol_vector_2d((this.dimensions_viewport_x()), (this.dimensions_viewport_y()));
+			return obj;
+		}
+		sub(){
+			return (this.graphs_sorted());
+		}
+		graphs_colored(){
+			return (this.graphs_visible());
+		}
+		plugins(){
+			return [...(super.plugins()), (this.Touch())];
+		}
+	};
+	($mol_mem(($.$mol_plot_pane.prototype), "gap_x"));
+	($mol_mem(($.$mol_plot_pane.prototype), "gap_y"));
+	($mol_mem(($.$mol_plot_pane.prototype), "shift_limit_x"));
+	($mol_mem(($.$mol_plot_pane.prototype), "shift_limit_y"));
+	($mol_mem(($.$mol_plot_pane.prototype), "scale_limit_x"));
+	($mol_mem(($.$mol_plot_pane.prototype), "scale_limit_y"));
+	($mol_mem(($.$mol_plot_pane.prototype), "dimensions_x"));
+	($mol_mem(($.$mol_plot_pane.prototype), "dimensions_y"));
+	($mol_mem(($.$mol_plot_pane.prototype), "dimensions_viewport_x"));
+	($mol_mem(($.$mol_plot_pane.prototype), "dimensions_viewport_y"));
+	($mol_mem(($.$mol_plot_pane.prototype), "zoom"));
+	($mol_mem(($.$mol_plot_pane.prototype), "draw_start"));
+	($mol_mem(($.$mol_plot_pane.prototype), "draw"));
+	($mol_mem(($.$mol_plot_pane.prototype), "draw_end"));
+	($mol_mem(($.$mol_plot_pane.prototype), "Touch"));
+	($mol_mem(($.$mol_plot_pane.prototype), "hue_base"));
+	($mol_mem(($.$mol_plot_pane.prototype), "hue_shift"));
+	($mol_mem(($.$mol_plot_pane.prototype), "gap"));
+	($mol_mem(($.$mol_plot_pane.prototype), "shift_limit"));
+	($mol_mem(($.$mol_plot_pane.prototype), "shift_default"));
+	($mol_mem(($.$mol_plot_pane.prototype), "shift"));
+	($mol_mem(($.$mol_plot_pane.prototype), "scale_limit"));
+	($mol_mem(($.$mol_plot_pane.prototype), "scale_default"));
+	($mol_mem(($.$mol_plot_pane.prototype), "scale"));
+	($mol_mem(($.$mol_plot_pane.prototype), "scale_x"));
+	($mol_mem(($.$mol_plot_pane.prototype), "scale_y"));
+	($mol_mem(($.$mol_plot_pane.prototype), "size"));
+	($mol_mem(($.$mol_plot_pane.prototype), "size_real"));
+	($mol_mem(($.$mol_plot_pane.prototype), "dimensions"));
+	($mol_mem(($.$mol_plot_pane.prototype), "dimensions_viewport"));
+
+
+;
+"use strict";
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    var $$;
+    (function ($$) {
+        /**
+         * Fastest plot lib for vector graphics.
+         * @see https://mol.hyoo.ru/#!section=demos/demo=mol_plot_demo
+         */
+        class $mol_plot_pane extends $.$mol_plot_pane {
+            dimensions() {
+                const graphs = this.graphs();
+                let next = new this.$.$mol_vector_2d($mol_vector_range_full.inversed, $mol_vector_range_full.inversed);
+                for (let graph of graphs) {
+                    next = next.expanded2(graph.dimensions());
+                }
+                return next;
+            }
+            size() {
+                const dims = this.dimensions();
+                return new this.$.$mol_vector_2d((dims.x.max - dims.x.min) || 1, (dims.y.max - dims.y.min) || 1);
+            }
+            graph_hue(index) {
+                return (360 + (this.hue_base() + this.hue_shift() * index) % 360) % 360;
+            }
+            graphs_colored() {
+                const graphs = this.graphs_visible();
+                for (let index = 0; index < graphs.length; index++) {
+                    graphs[index].hue(this.graph_hue(index));
+                }
+                return graphs;
+            }
+            size_real() {
+                const rect = this.view_rect();
+                if (!rect)
+                    return new this.$.$mol_vector_2d(1, 1);
+                return new this.$.$mol_vector_2d(rect.width, rect.height);
+            }
+            view_box() {
+                const size = this.size_real();
+                return `0 0 ${size.x} ${size.y}`;
+            }
+            scale_limit() {
+                const { x: { max: right }, y: { max: top } } = super.scale_limit();
+                const gap = this.gap();
+                const size = this.size();
+                const real = this.size_real();
+                const left = +(real.x - gap.x.min - gap.x.max) / size.x;
+                const bottom = -(real.y - gap.y.max - gap.y.min) / size.y;
+                return new this.$.$mol_vector_2d(new this.$.$mol_vector_range(left, right), new this.$.$mol_vector_range(top, bottom));
+            }
+            scale_default() {
+                const limits = this.scale_limit();
+                return new $mol_vector_2d(limits.x.min, limits.y.max);
+            }
+            scale(next) {
+                if (next === undefined) {
+                    if (!this.graph_touched)
+                        return this.scale_default();
+                    next = $mol_mem_cached(() => this.scale()) ?? this.scale_default();
+                }
+                this.graph_touched = true;
+                return next.limited(this.scale_limit());
+            }
+            scale_x(next) {
+                return this.scale(next === undefined
+                    ? undefined
+                    : new $mol_vector_2d(next, this.scale().y)).x;
+            }
+            scale_y(next) {
+                return this.scale(next === undefined
+                    ? undefined
+                    : new $mol_vector_2d(this.scale().x, next)).y;
+            }
+            shift_limit() {
+                const dims = this.dimensions();
+                const [scale_x, scale_y] = this.scale();
+                const size = this.size_real();
+                const gap = this.gap();
+                const left = gap.x.min - dims.x.min * scale_x;
+                const right = size.x - gap.x.max - dims.x.max * scale_x;
+                const top = gap.y.max - dims.y.max * scale_y;
+                const bottom = size.y - gap.y.min - dims.y.min * scale_y;
+                return new this.$.$mol_vector_2d(new this.$.$mol_vector_range(right, left), new this.$.$mol_vector_range(bottom, top));
+            }
+            shift_default() {
+                const limits = this.shift_limit();
+                return new $mol_vector_2d(limits.x.min, limits.y.min);
+            }
+            graph_touched = false;
+            shift(next) {
+                if (next === undefined) {
+                    if (!this.graph_touched)
+                        return this.shift_default();
+                    next = $mol_mem_cached(() => this.shift()) ?? this.shift_default();
+                }
+                this.graph_touched = true;
+                return next.limited(this.shift_limit());
+            }
+            reset(event) {
+                this.graph_touched = false;
+                this.scale(this.scale_default());
+                this.shift(this.shift_default());
+            }
+            graphs_visible() {
+                const viewport = this.dimensions_viewport();
+                const size_real = this.size_real();
+                const max_x = (viewport.x.max - viewport.x.min) / size_real.x;
+                const max_y = (viewport.y.max - viewport.y.min) / size_real.y;
+                return this.graphs_positioned().filter(graph => {
+                    const dims = graph.dimensions();
+                    if (dims.x.min > dims.x.max)
+                        return true;
+                    if (dims.y.min > dims.y.max)
+                        return true;
+                    const size_x = dims.x.max - dims.x.min;
+                    const size_y = dims.y.max - dims.y.min;
+                    if ((size_x || size_y) && size_x < max_x && size_y < max_y)
+                        return false;
+                    if (dims.x.min > viewport.x.max)
+                        return false;
+                    if (dims.x.max < viewport.x.min)
+                        return false;
+                    if (dims.y.min > viewport.y.max)
+                        return false;
+                    if (dims.y.max < viewport.y.min)
+                        return false;
+                    return true;
+                });
+            }
+            graphs_positioned() {
+                const graphs = this.graphs();
+                for (let graph of graphs) {
+                    graph.shift = () => this.shift();
+                    graph.scale = () => this.scale();
+                    graph.dimensions_pane = () => this.dimensions_viewport();
+                    graph.viewport = () => this.viewport();
+                    graph.size_real = () => this.size_real();
+                    graph.cursor_position = () => this.cursor_position();
+                    graph.gap = () => this.gap();
+                }
+                return graphs;
+            }
+            dimensions_viewport() {
+                const shift = this.shift().multed0(-1);
+                const scale = this.scale().powered0(-1);
+                return this.viewport().map((range, i) => range.added0(shift[i]).multed0(scale[i]).sort((a, b) => a - b));
+            }
+            viewport() {
+                const size = this.size_real();
+                return new this.$.$mol_vector_2d(new this.$.$mol_vector_range(0, size.x), new this.$.$mol_vector_range(0, size.y));
+            }
+            graphs_sorted() {
+                const graphs = this.graphs_colored();
+                const sorted = [];
+                for (let graph of graphs)
+                    sorted.push(...graph.back());
+                for (let graph of graphs)
+                    sorted.push(...graph.front());
+                return sorted;
+            }
+        }
+        __decorate([
+            $mol_mem
+        ], $mol_plot_pane.prototype, "dimensions", null);
+        __decorate([
+            $mol_mem
+        ], $mol_plot_pane.prototype, "size", null);
+        __decorate([
+            $mol_mem
+        ], $mol_plot_pane.prototype, "graphs_colored", null);
+        __decorate([
+            $mol_mem
+        ], $mol_plot_pane.prototype, "scale_limit", null);
+        __decorate([
+            $mol_mem
+        ], $mol_plot_pane.prototype, "scale", null);
+        __decorate([
+            $mol_mem
+        ], $mol_plot_pane.prototype, "shift_limit", null);
+        __decorate([
+            $mol_mem
+        ], $mol_plot_pane.prototype, "shift_default", null);
+        __decorate([
+            $mol_mem
+        ], $mol_plot_pane.prototype, "shift", null);
+        __decorate([
+            $mol_mem
+        ], $mol_plot_pane.prototype, "graphs_visible", null);
+        __decorate([
+            $mol_mem
+        ], $mol_plot_pane.prototype, "graphs_positioned", null);
+        __decorate([
+            $mol_mem
+        ], $mol_plot_pane.prototype, "dimensions_viewport", null);
+        __decorate([
+            $mol_mem
+        ], $mol_plot_pane.prototype, "viewport", null);
+        __decorate([
+            $mol_mem
+        ], $mol_plot_pane.prototype, "graphs_sorted", null);
+        $$.$mol_plot_pane = $mol_plot_pane;
+    })($$ = $.$$ || ($.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_style_attach("mol/plot/pane/pane.view.css", "[mol_plot_pane] {\n\tcolor: var(--mol_theme_control);\n\tflex: 1 1 auto;\n\talign-self: stretch;\n\tstroke-width: 2px;\n\tuser-select: none;\n}\n");
+})($ || ($ = {}));
+
+;
+	($.$mol_chart) = class $mol_chart extends ($.$mol_view) {
+		Legend(){
+			const obj = new this.$.$mol_chart_legend();
+			(obj.graphs) = () => ((this.graphs_colored()));
+			return obj;
+		}
+		zoom(next){
+			return (this.Plot().scale_x(next));
+		}
+		graphs_colored(){
+			return (this.Plot().graphs_colored());
+		}
+		hue_base(){
+			return 210;
+		}
+		hue_shift(){
+			return 163;
+		}
+		Plot(){
+			const obj = new this.$.$mol_plot_pane();
+			(obj.zoom) = (next) => ((this.zoom(next)));
+			(obj.gap_left) = () => ((this.gap_left()));
+			(obj.gap_right) = () => ((this.gap_right()));
+			(obj.gap_bottom) = () => ((this.gap_bottom()));
+			(obj.gap_top) = () => ((this.gap_top()));
+			(obj.graphs) = () => ((this.graphs()));
+			(obj.hue_base) = () => ((this.hue_base()));
+			(obj.hue_shift) = () => ((this.hue_shift()));
+			return obj;
+		}
+		gap_hor(){
+			return 48;
+		}
+		gap_vert(){
+			return 24;
+		}
+		gap_left(){
+			return (this.gap_hor());
+		}
+		gap_right(){
+			return (this.gap_hor());
+		}
+		gap_bottom(){
+			return (this.gap_vert());
+		}
+		gap_top(){
+			return (this.gap_vert());
+		}
+		graphs(){
+			return [];
+		}
+		sub(){
+			return [(this.Legend()), (this.Plot())];
+		}
+	};
+	($mol_mem(($.$mol_chart.prototype), "Legend"));
+	($mol_mem(($.$mol_chart.prototype), "Plot"));
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_style_attach("mol/chart/chart.view.css", "[mol_chart] {\n\tdisplay: flex;\n\tflex-direction: column;\n\talign-self: stretch;\n\tflex: 1 1 auto;\n\tmin-height: 0;\n}\n\n[mol_chart_plot] {\n\tflex: 1 0 50%;\n\tmargin: .5rem;\n}\n");
+})($ || ($ = {}));
+
+;
+"use strict";
+
+
+;
+	($.$mol_plot_line) = class $mol_plot_line extends ($.$mol_plot_graph) {
+		curve(){
+			return "";
+		}
+		threshold(){
+			return 1;
+		}
+		spacing(){
+			return 2;
+		}
+		color_fill(){
+			return "none";
+		}
+		dom_name(){
+			return "path";
+		}
+		attr(){
+			return {...(super.attr()), "d": (this.curve())};
+		}
+		sub(){
+			return [(this.Hint())];
+		}
+		Sample(){
+			const obj = new this.$.$mol_plot_graph_sample();
+			(obj.color) = () => ((this.color()));
+			(obj.type) = () => ((this.type()));
+			return obj;
+		}
+	};
+	($mol_mem(($.$mol_plot_line.prototype), "Sample"));
+
+
+;
+"use strict";
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    var $$;
+    (function ($$) {
+        class $mol_plot_line extends $.$mol_plot_line {
+            sub() {
+                return this.hint() ? super.sub() : [];
+            }
+            indexes() {
+                const threshold = this.threshold();
+                const { x: { min: viewport_left, max: viewport_right }, y: { min: viewport_bottom, max: viewport_top }, } = this.viewport();
+                const [shift_x, shift_y] = this.shift();
+                const [scale_x, scale_y] = this.scale();
+                const indexes = [];
+                let last = new $mol_vector_2d(Number.NEGATIVE_INFINITY, Number.NEGATIVE_INFINITY);
+                let last_zone = new $mol_vector_2d(0, 0);
+                const series_x = this.series_x();
+                const series_y = this.series_y();
+                const zone_of = (point) => new $mol_vector_2d(point.x < viewport_left ? -1
+                    : point.x > viewport_right ? 1
+                        : 0, point.y < viewport_bottom ? -1
+                    : point.y > viewport_top ? 1
+                        : 0);
+                for (let i = 0; i < series_x.length - 1; i++) {
+                    const scaled = new $mol_vector_2d(Math.round(shift_x + this.repos_x(series_x[i]) * scale_x), Math.round(shift_y + this.repos_y(series_y[i]) * scale_y));
+                    if (Math.abs(scaled.x - last.x) < threshold
+                        && Math.abs(scaled.y - last.y) < threshold)
+                        continue;
+                    const zone = zone_of(scaled);
+                    last = scaled;
+                    if (zone.x !== 0 && zone.x === last_zone.x || zone.y !== 0 && zone.y === last_zone.y) {
+                        continue;
+                    }
+                    if (last_zone.x !== 0 || last_zone.y !== 0) {
+                        indexes.push(i - 1);
+                    }
+                    last_zone = zone;
+                    indexes.push(i);
+                }
+                indexes.push(series_x.length - 1);
+                return indexes;
+            }
+            curve() {
+                const points = this.points();
+                if (points.length === 0)
+                    return '';
+                const main = points.map((point) => point.join(',')).join(' ');
+                return `M ${points[0].join(' ')} L ${main}`;
+            }
+        }
+        __decorate([
+            $mol_mem
+        ], $mol_plot_line.prototype, "indexes", null);
+        $$.$mol_plot_line = $mol_plot_line;
+    })($$ = $.$$ || ($.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_style_attach("mol/plot/line/line.view.css", "[mol_plot_line] {\n\tfill: none;\n\tstroke-linejoin: round;\n}\n\n[mol_plot_line_sample] {\n\theight: 0;\n\tleft: 0;\n\tright: 0;\n\tbottom: 0;\n\tborder-width: 2px 0 0;\n\tposition: absolute;\n\ttop: .75em;\n\ttransform: translateY(-50%);\n}\n");
+})($ || ($ = {}));
+
+;
+	($.$mol_plot_dot) = class $mol_plot_dot extends ($.$mol_plot_graph) {
+		diameter(){
+			return 8;
+		}
+		curve(){
+			return "";
+		}
+		Curve(){
+			const obj = new this.$.$mol_svg_path();
+			(obj.geometry) = () => ((this.curve()));
+			return obj;
+		}
+		points_max(){
+			return +Infinity;
+		}
+		aspect(){
+			return 1;
+		}
+		style(){
+			return {...(super.style()), "stroke-width": (this.diameter())};
+		}
+		sub(){
+			return [(this.Hint()), (this.Curve())];
+		}
+		Sample(){
+			const obj = new this.$.$mol_plot_graph_sample();
+			(obj.color) = () => ((this.color()));
+			return obj;
+		}
+	};
+	($mol_mem(($.$mol_plot_dot.prototype), "Curve"));
+	($mol_mem(($.$mol_plot_dot.prototype), "Sample"));
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    // 00 HHHHH HHHHH HHHHH LLLLL LLLLL LLLLL
+    const mask = 0b11111_11111_11111;
+    function $mol_coord_pack(high, low) {
+        return (high << 17 >>> 2) | (low & mask);
+    }
+    $.$mol_coord_pack = $mol_coord_pack;
+    function $mol_coord_high(pack) {
+        return pack << 2 >> 17;
+    }
+    $.$mol_coord_high = $mol_coord_high;
+    function $mol_coord_low(pack) {
+        return (pack << 17) >> 17;
+    }
+    $.$mol_coord_low = $mol_coord_low;
+})($ || ($ = {}));
+
+;
+"use strict";
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    var $$;
+    (function ($$) {
+        class $mol_plot_dot extends $.$mol_plot_dot {
+            filled() {
+                return new Set();
+            }
+            indexes() {
+                const radius = this.diameter() / 2;
+                // calculate by cpu
+                const points_max = this.points_max();
+                const viewport = this.viewport();
+                const viewport_left = viewport.x.min - radius;
+                const viewport_right = viewport.x.max + radius;
+                const viewport_bottom = viewport.y.min - radius;
+                const viewport_top = viewport.y.max + radius;
+                const [shift_x, shift_y] = this.shift();
+                const [scale_x, scale_y] = this.scale();
+                let last_x = Number.NEGATIVE_INFINITY;
+                let last_y = Number.NEGATIVE_INFINITY;
+                let spacing = 0;
+                let filled = this.filled();
+                let indexes;
+                const series_x = this.series_x();
+                const series_y = this.series_y();
+                do {
+                    indexes = [];
+                    for (let i = 0; i < series_x.length; i++) {
+                        const point_x = this.repos_x(series_x[i]);
+                        const point_y = this.repos_y(series_y[i]);
+                        const scaled_x = Math.round(shift_x + point_x * scale_x);
+                        const scaled_y = Math.round(shift_y + point_y * scale_y);
+                        if (Math.abs(scaled_x - last_x) < radius
+                            && Math.abs(scaled_y - last_y) < radius)
+                            continue;
+                        last_x = scaled_x;
+                        last_y = scaled_y;
+                        if (scaled_x < viewport_left)
+                            continue;
+                        if (scaled_y < viewport_bottom)
+                            continue;
+                        if (scaled_x > viewport_right)
+                            continue;
+                        if (scaled_y > viewport_top)
+                            continue;
+                        if (spacing !== 0) {
+                            const key = $mol_coord_pack(Math.round(point_x * scale_x / spacing) * spacing, Math.round(point_y * scale_y / spacing) * spacing);
+                            if (filled.has(key))
+                                continue;
+                            filled.add(key);
+                        }
+                        indexes.push(i);
+                        if (indexes.length > points_max)
+                            break;
+                    }
+                    spacing += Math.ceil(radius);
+                    filled.clear();
+                } while (indexes.length > points_max);
+                return indexes;
+            }
+            curve() {
+                const points = this.points();
+                if (points.length === 0)
+                    return '';
+                const diameter = this.diameter();
+                const aspect = this.aspect();
+                const shift_y = Math.max(0, Math.floor((aspect - 1) * diameter / 2));
+                const shift_x = Math.max(0, Math.floor((1 / aspect - 1) * diameter / 2));
+                const size_y = Math.max(0, Math.ceil((aspect - 1) * diameter));
+                const size_x = Math.max(0, Math.ceil((1 / aspect - 1) * diameter));
+                return points.map(point => `M ${point[0] - shift_x} ${point[1] - shift_y} l ${size_x} ${size_y}`).join(' ');
+            }
+        }
+        __decorate([
+            $mol_mem
+        ], $mol_plot_dot.prototype, "filled", null);
+        __decorate([
+            $mol_mem
+        ], $mol_plot_dot.prototype, "indexes", null);
+        $$.$mol_plot_dot = $mol_plot_dot;
+    })($$ = $.$$ || ($.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_style_attach("mol/plot/dot/dot.view.css", "[mol_plot_dot] {\n\tstroke-linecap: round;\n\tfill: none;\n}\n\n[mol_plot_dot_sample] {\n\twidth: .5rem;\n\theight: .5rem;\n\tborder-radius: 1rem;\n\tbackground: currentColor;\n\tposition: absolute;\n\ttop: .75em;\n\tleft: 50%;\n\ttransform: translate(-50%, -50%);\n}\n");
+})($ || ($ = {}));
+
+;
+	($.$mol_plot_bar) = class $mol_plot_bar extends ($.$mol_plot_graph) {
+		stroke_width(){
+			return "1rem";
+		}
+		curve(){
+			return "";
+		}
+		Curve(){
+			const obj = new this.$.$mol_svg_path();
+			(obj.geometry) = () => ((this.curve()));
+			return obj;
+		}
+		style(){
+			return {...(super.style()), "stroke-width": (this.stroke_width())};
+		}
+		sub(){
+			return [(this.Hint()), (this.Curve())];
+		}
+		Sample(){
+			const obj = new this.$.$mol_plot_graph_sample();
+			(obj.color) = () => ((this.color()));
+			return obj;
+		}
+	};
+	($mol_mem(($.$mol_plot_bar.prototype), "Curve"));
+	($mol_mem(($.$mol_plot_bar.prototype), "Sample"));
+
+
+;
+"use strict";
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    var $$;
+    (function ($$) {
+        class $mol_plot_bar extends $.$mol_plot_bar {
+            indexes() {
+                const { x: { min: viewport_left, max: viewport_right }, y: { min: viewport_bottom, max: viewport_top }, } = this.viewport();
+                const [shift_x, shift_y] = this.shift();
+                const [scale_x, scale_y] = this.scale();
+                const indexes = [];
+                const series_x = this.series_x();
+                const series_y = this.series_y();
+                let first_x = null;
+                let last_x = null;
+                for (let i = 0; i < series_x.length; i++) {
+                    const scaled = [
+                        Math.round(shift_x + series_x[i] * scale_x),
+                        Math.round(shift_y + series_y[i] * scale_y),
+                    ];
+                    if (scaled[0] < viewport_left) {
+                        first_x = i;
+                        continue;
+                    }
+                    if (scaled[0] > viewport_right) {
+                        if (last_x === null)
+                            last_x = i;
+                        continue;
+                    }
+                    if (scaled[1] < viewport_bottom)
+                        continue;
+                    if (scaled[1] > viewport_top)
+                        continue;
+                    if (first_x !== null)
+                        indexes.push(first_x);
+                    indexes.push(i);
+                    if (last_x !== null)
+                        indexes.push(last_x);
+                    first_x = last_x = null;
+                }
+                if (first_x !== null)
+                    indexes.push(first_x);
+                if (last_x !== null)
+                    indexes.push(last_x);
+                return indexes;
+            }
+            curve() {
+                const points = this.points();
+                if (points.length === 0)
+                    return '';
+                const [, shift_y] = this.shift();
+                return points.map(point => (Number.isFinite(point[0]) && Number.isFinite(point[1]))
+                    ? `M ${point[0]} ${shift_y} V ${point[1]}`
+                    : ``).join(' ');
+            }
+            stroke_width() {
+                return (8 / Math.sqrt(this.indexes().length)).toPrecision(2) + '%';
+            }
+            color() {
+                return `hsl( ${this.hue()} , 80% , 80% )`;
+            }
+            dimensions() {
+                let next = new this.$.$mol_vector_2d($mol_vector_range_full.inversed, new this.$.$mol_vector_range(0, 0));
+                const series_x = this.series_x();
+                const series_y = this.series_y();
+                for (let i = 0; i < series_x.length; i++) {
+                    next = next.expanded1([series_x[i], series_y[i]]);
+                }
+                const gap = (next.x.max - next.x.min) / series_x.length || 0.00000001;
+                next[0] = next.x.added1([-gap, gap]);
+                return next;
+            }
+        }
+        __decorate([
+            $mol_mem
+        ], $mol_plot_bar.prototype, "indexes", null);
+        __decorate([
+            $mol_mem
+        ], $mol_plot_bar.prototype, "dimensions", null);
+        $$.$mol_plot_bar = $mol_plot_bar;
+    })($$ = $.$$ || ($.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_style_attach("mol/plot/bar/bar.view.css", "[mol_plot_bar] {\n\tstroke-linecap: butt;\n\tstroke-width: 1rem;\n}\n\n[mol_plot_bar_sample] {\n\tbackground: currentColor;\n\tposition: absolute;\n\ttop:0;\n\tbottom: 0;\n\tleft: 0;\n\tright: 0;\n}\n");
+})($ || ($ = {}));
+
+;
+	($.$mol_plot_group) = class $mol_plot_group extends ($.$mol_plot_graph) {
+		graphs(){
+			return [];
+		}
+		graphs_enriched(){
+			return (this.graphs());
+		}
+		graph_samples(){
+			return [];
+		}
+		sub(){
+			return (this.graphs_enriched());
+		}
+		Sample(){
+			const obj = new this.$.$mol_plot_graph_sample();
+			(obj.sub) = () => ((this.graph_samples()));
+			return obj;
+		}
+	};
+	($mol_mem(($.$mol_plot_group.prototype), "Sample"));
+
+
+;
+"use strict";
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    var $$;
+    (function ($$) {
+        class $mol_plot_group extends $.$mol_plot_group {
+            graphs_enriched() {
+                const graphs = this.graphs();
+                for (let graph of graphs) {
+                    graph.shift = () => this.shift();
+                    graph.scale = () => this.scale();
+                    graph.size_real = () => this.size_real();
+                    graph.hue = () => this.hue();
+                    graph.series_x = () => this.series_x();
+                    graph.series_y = () => this.series_y();
+                    graph.dimensions_pane = () => this.dimensions_pane();
+                    graph.viewport = () => this.viewport();
+                    graph.cursor_position = () => this.cursor_position();
+                    graph.gap = () => this.gap();
+                    graph.title = () => this.title();
+                    graph.repos_x = val => this.repos_x(val);
+                    graph.repos_y = val => this.repos_y(val);
+                }
+                return graphs;
+            }
+            dimensions() {
+                const graphs = this.graphs_enriched();
+                let next = new this.$.$mol_vector_2d($mol_vector_range_full.inversed, $mol_vector_range_full.inversed);
+                for (let graph of graphs) {
+                    next = next.expanded2(graph.dimensions());
+                }
+                return next;
+            }
+            graph_samples() {
+                return this.graphs_enriched().map(graph => graph.Sample());
+            }
+            back() {
+                const graphs = this.graphs_enriched();
+                const next = [];
+                for (let graph of graphs)
+                    next.push(...graph.back());
+                return next;
+            }
+            front() {
+                const graphs = this.graphs_enriched();
+                const next = [];
+                for (let graph of graphs)
+                    next.push(...graph.front());
+                return next;
+            }
+        }
+        __decorate([
+            $mol_mem
+        ], $mol_plot_group.prototype, "graphs_enriched", null);
+        __decorate([
+            $mol_mem
+        ], $mol_plot_group.prototype, "dimensions", null);
+        __decorate([
+            $mol_mem
+        ], $mol_plot_group.prototype, "graph_samples", null);
+        $$.$mol_plot_group = $mol_plot_group;
+    })($$ = $.$$ || ($.$$ = {}));
+})($ || ($ = {}));
+
+;
+	($.$mol_svg_rect) = class $mol_svg_rect extends ($.$mol_svg) {
+		width(){
+			return "0";
+		}
+		height(){
+			return "0";
+		}
+		pos_x(){
+			return "";
+		}
+		pos_y(){
+			return "";
+		}
+		dom_name(){
+			return "rect";
+		}
+		pos(){
+			return [];
+		}
+		attr(){
+			return {
+				...(super.attr()), 
+				"width": (this.width()), 
+				"height": (this.height()), 
+				"x": (this.pos_x()), 
+				"y": (this.pos_y())
+			};
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    var $$;
+    (function ($$) {
+        class $mol_svg_rect extends $.$mol_svg_rect {
+            pos_x() {
+                return this.pos()[0];
+            }
+            pos_y() {
+                return this.pos()[1];
+            }
+        }
+        $$.$mol_svg_rect = $mol_svg_rect;
+    })($$ = $.$$ || ($.$$ = {}));
+})($ || ($ = {}));
+
+;
+	($.$mol_svg_text) = class $mol_svg_text extends ($.$mol_svg) {
+		pos_x(){
+			return "";
+		}
+		pos_y(){
+			return "";
+		}
+		align(){
+			return "middle";
+		}
+		align_hor(){
+			return (this.align());
+		}
+		align_vert(){
+			return "baseline";
+		}
+		text(){
+			return "";
+		}
+		dom_name(){
+			return "text";
+		}
+		pos(){
+			return [];
+		}
+		attr(){
+			return {
+				...(super.attr()), 
+				"x": (this.pos_x()), 
+				"y": (this.pos_y()), 
+				"text-anchor": (this.align_hor()), 
+				"alignment-baseline": (this.align_vert())
+			};
+		}
+		sub(){
+			return [(this.text())];
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    var $$;
+    (function ($$) {
+        class $mol_svg_text extends $.$mol_svg_text {
+            pos_x() {
+                return this.pos()[0];
+            }
+            pos_y() {
+                return this.pos()[1];
+            }
+        }
+        $$.$mol_svg_text = $mol_svg_text;
+    })($$ = $.$$ || ($.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_style_attach("mol/svg/text/text.view.css", "[mol_svg_text] {\n\tfill: currentColor;\n\tstroke: none;\n}\n");
+})($ || ($ = {}));
+
+;
+	($.$mol_plot_ruler) = class $mol_plot_ruler extends ($.$mol_plot_graph) {
+		background_x(){
+			return "0";
+		}
+		background_y(){
+			return "0";
+		}
+		background_width(){
+			return "100%";
+		}
+		background_height(){
+			return "14";
+		}
+		Background(){
+			const obj = new this.$.$mol_svg_rect();
+			(obj.pos_x) = () => ((this.background_x()));
+			(obj.pos_y) = () => ((this.background_y()));
+			(obj.width) = () => ((this.background_width()));
+			(obj.height) = () => ((this.background_height()));
+			return obj;
+		}
+		curve(){
+			return "";
+		}
+		Curve(){
+			const obj = new this.$.$mol_svg_path();
+			(obj.geometry) = () => ((this.curve()));
+			return obj;
+		}
+		labels_formatted(){
+			return [];
+		}
+		title_pos_x(){
+			return "0";
+		}
+		title_pos_y(){
+			return "100%";
+		}
+		title_align(){
+			return "start";
+		}
+		Title(){
+			const obj = new this.$.$mol_svg_text();
+			(obj.pos_x) = () => ((this.title_pos_x()));
+			(obj.pos_y) = () => ((this.title_pos_y()));
+			(obj.align) = () => ((this.title_align()));
+			(obj.text) = () => ((this.title()));
+			return obj;
+		}
+		label_pos_x(id){
+			return "";
+		}
+		label_pos_y(id){
+			return "";
+		}
+		label_pos(id){
+			return [(this.label_pos_x(id)), (this.label_pos_y(id))];
+		}
+		label_text(id){
+			return "";
+		}
+		label_align(){
+			return "";
+		}
+		step(){
+			return 0;
+		}
+		scale_axis(){
+			return 1;
+		}
+		scale_step(){
+			return 1;
+		}
+		shift_axis(){
+			return 1;
+		}
+		dimensions_axis(){
+			const obj = new this.$.$mol_vector_range(Infinity, -Infinity);
+			return obj;
+		}
+		viewport_axis(){
+			const obj = new this.$.$mol_vector_range(Infinity, -Infinity);
+			return obj;
+		}
+		axis_points(){
+			return [];
+		}
+		normalize(next){
+			if(next !== undefined) return next;
+			return 0;
+		}
+		precision(){
+			return 1;
+		}
+		sub(){
+			return [
+				(this.Background()), 
+				(this.Curve()), 
+				(this.labels_formatted()), 
+				(this.Title())
+			];
+		}
+		Label(id){
+			const obj = new this.$.$mol_svg_text();
+			(obj.pos) = () => ((this.label_pos(id)));
+			(obj.text) = () => ((this.label_text(id)));
+			(obj.align) = () => ((this.label_align()));
+			return obj;
+		}
+	};
+	($mol_mem(($.$mol_plot_ruler.prototype), "Background"));
+	($mol_mem(($.$mol_plot_ruler.prototype), "Curve"));
+	($mol_mem(($.$mol_plot_ruler.prototype), "Title"));
+	($mol_mem(($.$mol_plot_ruler.prototype), "dimensions_axis"));
+	($mol_mem(($.$mol_plot_ruler.prototype), "viewport_axis"));
+	($mol_mem(($.$mol_plot_ruler.prototype), "normalize"));
+	($mol_mem_key(($.$mol_plot_ruler.prototype), "Label"));
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    function $mol_math_round_expand(val, gap = 1) {
+        if (val === 0)
+            return 0;
+        const val_abs = Math.abs(val);
+        const val_sign = val ? Math.round(val / val_abs) : 0;
+        const digits = Math.floor(Math.log(val_abs) / Math.log(10));
+        const precission = Math.pow(10, digits - gap);
+        const val_expanded = precission * Math.ceil(val_abs / precission);
+        return val_sign * val_expanded;
+    }
+    $.$mol_math_round_expand = $mol_math_round_expand;
+})($ || ($ = {}));
+
+;
+"use strict";
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    var $$;
+    (function ($$) {
+        class $mol_plot_ruler extends $.$mol_plot_ruler {
+            labels_formatted() {
+                return this.axis_points().map((point, index) => this.Label(index));
+            }
+            step() {
+                const scale = Math.abs(this.scale_step());
+                const dims = this.dimensions_axis();
+                const range = dims.max - dims.min;
+                const min_width = (Math.abs(Math.log10(range)) + 2) * 15;
+                const size = $mol_math_round_expand(range, -1);
+                const count = Math.max(1, Math.pow(10, Math.floor(Math.log(size * scale / min_width) / Math.log(10))));
+                let step = size / count;
+                const step_max = min_width * 2 / scale;
+                if (step > step_max)
+                    step /= 2;
+                if (step > step_max)
+                    step /= 2;
+                return Math.max(step, Math.abs(dims.min) / 1e10, Math.abs(dims.max) / 1e10);
+            }
+            snap_to_grid(coord) {
+                const viewport = this.viewport_axis();
+                const scale = this.scale_axis();
+                const shift = this.shift_axis();
+                const step = this.step();
+                const val = Math.round(coord / step) * step;
+                if (scale == 0)
+                    return val;
+                const step_scaled = step * scale;
+                const scaled = val * scale + shift;
+                let count = 0;
+                if (scaled < viewport.min)
+                    count = (scaled - viewport.min) / step_scaled;
+                if (scaled > viewport.max)
+                    count = (scaled - viewport.max) / step_scaled;
+                return val - Math.floor(count) * step;
+            }
+            axis_points() {
+                const dims = this.dimensions_axis();
+                const start = this.snap_to_grid(dims.min);
+                const end = this.snap_to_grid(dims.max);
+                const step = this.step();
+                const next = [];
+                for (let val = start; val <= end; val += step) {
+                    next.push(val);
+                }
+                return next;
+            }
+            precision() {
+                const step = this.step();
+                return Math.max(0, Math.min(15, (step - Math.floor(step)).toString().length - 2));
+            }
+            label_text(index) {
+                const point = this.axis_points()[index];
+                return point.toFixed(this.precision());
+            }
+            font_size() {
+                return this.Background().font_size();
+            }
+            back() {
+                return [this.Curve()];
+            }
+            front() {
+                return [
+                    // this.Background(),
+                    ...this.labels_formatted(),
+                    this.Title()
+                ];
+            }
+        }
+        __decorate([
+            $mol_mem
+        ], $mol_plot_ruler.prototype, "step", null);
+        __decorate([
+            $mol_mem
+        ], $mol_plot_ruler.prototype, "axis_points", null);
+        __decorate([
+            $mol_mem
+        ], $mol_plot_ruler.prototype, "precision", null);
+        $$.$mol_plot_ruler = $mol_plot_ruler;
+    })($$ = $.$$ || ($.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_style_attach("mol/plot/ruler/ruler.view.css", "[mol_plot_ruler_curve] {\n\tcolor: var(--mol_theme_line);\n\tstroke-width: 1px;\n\tstroke: currentColor;\n}\n\n[mol_plot_ruler_label] {\n\tcolor: var(--mol_theme_text);\n\ttext-shadow: 0 -1px var(--mol_theme_back), 0px 1px var(--mol_theme_back);\n}\n\n[mol_plot_ruler_title] {\n\tcolor: var(--mol_theme_shade);\n\tbackground-color: var(--mol_theme_back);\n\ttext-shadow: 0 -1px var(--mol_theme_back), 0px 1px var(--mol_theme_back);\n}\n\n[mol_plot_ruler_background] {\n\tstroke: none;\n\tfill: var(--mol_theme_back);\n\topacity: 0.8;\n}\n");
+})($ || ($ = {}));
+
+;
+	($.$mol_plot_ruler_vert) = class $mol_plot_ruler_vert extends ($.$mol_plot_ruler) {
+		title_align(){
+			return "end";
+		}
+		label_align(){
+			return "end";
+		}
+		title_pos_y(){
+			return "14";
+		}
+		label_pos_x(id){
+			return (this.title_pos_x());
+		}
+		background_height(){
+			return "100%";
+		}
+		background_width(){
+			return (this.title_pos_x());
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    var $$;
+    (function ($$) {
+        class $mol_plot_ruler_vert extends $.$mol_plot_ruler_vert {
+            dimensions_axis() {
+                return this.dimensions_pane().y;
+            }
+            viewport_axis() {
+                return new this.$.$mol_vector_range(0, this.size_real().y);
+            }
+            scale_axis() {
+                return this.scale()[1];
+            }
+            scale_step() {
+                return -this.scale()[1];
+            }
+            shift_axis() {
+                return this.shift()[1];
+            }
+            curve() {
+                const [, shift] = this.shift();
+                const [, scale] = this.scale();
+                return this.axis_points().map(point => {
+                    let scaled = Math.round(point * scale + shift);
+                    scaled = Math.max(Number.MIN_SAFE_INTEGER, Math.min(scaled, Number.MAX_SAFE_INTEGER));
+                    return `M 0 ${scaled} H 2000`;
+                }).join(' ');
+            }
+            title_pos_x() {
+                return String(this.gap().x.min);
+            }
+            label_pos_y(index) {
+                return (this.axis_points()[index] * this.scale()[1] + this.shift()[1]).toFixed(3);
+            }
+        }
+        $$.$mol_plot_ruler_vert = $mol_plot_ruler_vert;
+    })($$ = $.$$ || ($.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_style_attach("mol/plot/ruler/vert/vert.view.css", "[mol_plot_ruler_vert_label] {\n\ttransform: translateY( 4px );\n}\n");
+})($ || ($ = {}));
+
+;
+	($.$mol_plot_ruler_hor) = class $mol_plot_ruler_hor extends ($.$mol_plot_ruler) {
+		title_align(){
+			return "start";
+		}
+		label_align(){
+			return "middle";
+		}
+		title_pos_x(){
+			return "0";
+		}
+		title_pos_y(){
+			return "100%";
+		}
+		label_pos_y(id){
+			return (this.title_pos_y());
+		}
+		background_width(){
+			return "100%";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    var $$;
+    (function ($$) {
+        class $mol_plot_ruler_hor extends $.$mol_plot_ruler_hor {
+            dimensions_axis() {
+                return this.dimensions_pane().x;
+            }
+            viewport_axis() {
+                return new this.$.$mol_vector_range(0, this.size_real().x);
+            }
+            scale_axis() {
+                return this.scale()[0];
+            }
+            scale_step() {
+                return this.scale()[0];
+            }
+            shift_axis() {
+                return this.shift()[0];
+            }
+            curve() {
+                const [shift] = this.shift();
+                const [scale] = this.scale();
+                return this.axis_points().map(point => {
+                    let scaled = Math.round(point * scale + shift);
+                    scaled = Math.max(Number.MIN_SAFE_INTEGER, Math.min(scaled, Number.MAX_SAFE_INTEGER));
+                    return `M ${scaled} 1000 V 0`;
+                }).join(' ');
+            }
+            label_pos_x(index) {
+                return (this.axis_points()[index] * this.scale()[0] + this.shift()[0]).toFixed(3);
+            }
+            background_y() {
+                return String(this.size_real()[1] - this.font_size());
+            }
+            title_pos_y() {
+                return String(this.size_real()[1]);
+            }
+            background_height() {
+                return String(this.font_size());
+            }
+        }
+        $$.$mol_plot_ruler_hor = $mol_plot_ruler_hor;
+    })($$ = $.$$ || ($.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_style_attach("mol/plot/ruler/hor/hor.view.css", "[mol_plot_ruler_hor_label] {\n\ttransform: translateY( -4px );\n}\n\n[mol_plot_ruler_hor_title] {\n\ttransform: translateY( -4px );\n}\n");
+})($ || ($ = {}));
+
+;
+	($.$mol_plot_mark_hor) = class $mol_plot_mark_hor extends ($.$mol_plot_ruler_hor) {
+		labels(){
+			return [];
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    var $$;
+    (function ($$) {
+        class $mol_plot_mark_hor extends $.$mol_plot_mark_hor {
+            series_x() {
+                return this.labels().map((val, index) => index);
+            }
+            labels() {
+                return this.series_x().map(val => String(val));
+            }
+            visible_indexes() {
+                const series_x = this.series_x();
+                const labels = this.labels();
+                const [shift_x,] = this.shift();
+                const [scale_x,] = this.scale();
+                let step = this.step() * scale_x;
+                const [[viewport_left, viewport_right]] = this.viewport();
+                const size_x = viewport_right - viewport_left;
+                const font_size = this.font_size();
+                let indexes;
+                let labels_width;
+                do {
+                    indexes = [];
+                    labels_width = 0;
+                    let last = 0;
+                    let current = 0;
+                    for (let i = 0; i < series_x.length; i++) {
+                        const point_x = series_x[i];
+                        const scaled_x = (shift_x + point_x * scale_x);
+                        if (scaled_x < viewport_left)
+                            continue;
+                        if (scaled_x > viewport_right)
+                            continue;
+                        if (current === 0)
+                            current = scaled_x;
+                        if (scaled_x < current) {
+                            last = i;
+                            continue;
+                        }
+                        indexes.push(i);
+                        current += step;
+                        last = 0;
+                        labels_width += font_size * (labels[i].length + 1);
+                        if (labels_width > size_x)
+                            break;
+                    }
+                    if (last !== 0) {
+                        indexes.push(last);
+                        labels_width += font_size * (labels[last].length + 1);
+                    }
+                    step *= 1.5;
+                } while (labels_width > size_x && indexes.length > 2);
+                return indexes;
+            }
+            curve() {
+                const [shift] = this.shift();
+                const [scale] = this.scale();
+                const series_x = this.series_x();
+                return this.visible_indexes().map(index => {
+                    const scaled = series_x[index] * scale + shift;
+                    return `M ${scaled.toFixed(3)} 1000 V 0`;
+                }).join(' ');
+            }
+            label_text(index) {
+                return this.labels()[index];
+            }
+            labels_formatted() {
+                return this.visible_indexes().map(index => this.Label(index));
+            }
+            label_pos_x(index) {
+                return (this.series_x()[index] * this.scale()[0] + this.shift()[0]).toFixed(3);
+            }
+            label_pos_y(index) {
+                return this.title_pos_y();
+            }
+        }
+        __decorate([
+            $mol_mem
+        ], $mol_plot_mark_hor.prototype, "series_x", null);
+        __decorate([
+            $mol_mem
+        ], $mol_plot_mark_hor.prototype, "labels", null);
+        __decorate([
+            $mol_mem
+        ], $mol_plot_mark_hor.prototype, "visible_indexes", null);
+        $$.$mol_plot_mark_hor = $mol_plot_mark_hor;
+    })($$ = $.$$ || ($.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_style_attach("mol/plot/mark/hor/hor.view.css", "[mol_plot_mark_hor_curve] {\n\tcolor: var(--mol_theme_line);\n\tstroke-width: .1%;\n\tstroke: currentColor;\n\tpointer-events: none;\n}\n\n[mol_plot_mark_hor_label] {\n\tcolor: var(--mol_theme_text);\n\ttransform: translateY( -4px );\n}\n\n[mol_plot_mark_hor_title] {\n\tcolor: var(--mol_theme_shade);\n\ttransform: translateY( -4px );\n}\n");
+})($ || ($ = {}));
+
+;
+	($.$bog_bazabench_figure) = class $bog_bazabench_figure extends ($.$mol_section) {
+		figure_title(){
+			return "";
+		}
+		graphs(){
+			return [];
+		}
+		Chart(){
+			const obj = new this.$.$mol_chart();
+			(obj.graphs) = () => ((this.graphs()));
+			return obj;
+		}
+		note(){
+			return "";
+		}
+		Note(){
+			const obj = new this.$.$mol_text();
+			(obj.text) = () => ((this.note()));
+			return obj;
+		}
+		series_title(id){
+			return "";
+		}
+		series_x(id){
+			return [];
+		}
+		series_y(id){
+			return [];
+		}
+		Curve(id){
+			const obj = new this.$.$mol_plot_line();
+			return obj;
+		}
+		Dots(id){
+			const obj = new this.$.$mol_plot_dot();
+			return obj;
+		}
+		labels(){
+			return [];
+		}
+		figure(){
+			return {};
+		}
+		level(){
+			return 4;
+		}
+		title(){
+			return (this.figure_title());
+		}
+		content(){
+			return [(this.Chart()), (this.Note())];
+		}
+		Bar(id){
+			const obj = new this.$.$mol_plot_bar();
+			(obj.title) = () => ((this.series_title(id)));
+			(obj.series_x) = () => ((this.series_x(id)));
+			(obj.series_y) = () => ((this.series_y(id)));
+			return obj;
+		}
+		Line(id){
+			const obj = new this.$.$mol_plot_group();
+			(obj.title) = () => ((this.series_title(id)));
+			(obj.series_x) = () => ((this.series_x(id)));
+			(obj.series_y) = () => ((this.series_y(id)));
+			(obj.graphs) = () => ([(this.Curve(id)), (this.Dots(id))]);
+			return obj;
+		}
+		Limit(id){
+			const obj = new this.$.$mol_plot_line();
+			(obj.type) = () => ("dashed");
+			(obj.title) = () => ((this.series_title(id)));
+			(obj.series_x) = () => ((this.series_x(id)));
+			(obj.series_y) = () => ((this.series_y(id)));
+			return obj;
+		}
+		Zero(){
+			const obj = new this.$.$mol_plot_graph();
+			(obj.series_x) = () => ([0]);
+			(obj.series_y) = () => ([0]);
+			return obj;
+		}
+		Vert(){
+			const obj = new this.$.$mol_plot_ruler_vert();
+			return obj;
+		}
+		Hor(){
+			const obj = new this.$.$mol_plot_mark_hor();
+			(obj.labels) = () => ((this.labels()));
+			return obj;
+		}
+	};
+	($mol_mem(($.$bog_bazabench_figure.prototype), "Chart"));
+	($mol_mem(($.$bog_bazabench_figure.prototype), "Note"));
+	($mol_mem_key(($.$bog_bazabench_figure.prototype), "Curve"));
+	($mol_mem_key(($.$bog_bazabench_figure.prototype), "Dots"));
+	($mol_mem_key(($.$bog_bazabench_figure.prototype), "Bar"));
+	($mol_mem_key(($.$bog_bazabench_figure.prototype), "Line"));
+	($mol_mem_key(($.$bog_bazabench_figure.prototype), "Limit"));
+	($mol_mem(($.$bog_bazabench_figure.prototype), "Zero"));
+	($mol_mem(($.$bog_bazabench_figure.prototype), "Vert"));
+	($mol_mem(($.$bog_bazabench_figure.prototype), "Hor"));
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    function $bog_bazabench_plural(count, forms) {
+        const whole = Math.abs(Math.round(count));
+        const tens = whole % 100;
+        const ones = whole % 10;
+        if (Math.round(count) !== count)
+            return forms[1];
+        if (tens >= 11 && tens <= 14)
+            return forms[2];
+        if (ones === 1)
+            return forms[0];
+        if (ones >= 2 && ones <= 4)
+            return forms[1];
+        return forms[2];
+    }
+    $.$bog_bazabench_plural = $bog_bazabench_plural;
+    function $bog_bazabench_plural_count(count, forms) {
+        return `${count} ${$bog_bazabench_plural(count, forms)}`;
+    }
+    $.$bog_bazabench_plural_count = $bog_bazabench_plural_count;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    const titles = {
+        delivery: 'Доставка',
+        catalog: 'Каталог',
+        collab: 'Совместная работа',
+        monitor: 'Мониторинг',
+        slot: 'Запись на слот',
+        failover: 'Сбой мастера',
+        stall: 'Зависание пересылки',
+        cost: 'Цена мастеров',
+    };
+    function get(line, path) {
+        let value = line;
+        for (const key of path.split('.')) {
+            if (!value || typeof value !== 'object')
+                return undefined;
+            value = value[key];
+        }
+        return value;
+    }
+    function num(line, path) {
+        const value = get(line, path);
+        return typeof value === 'number' && Number.isFinite(value) ? value : null;
+    }
+    function nums(lines, path) {
+        return lines.map(line => num(line, path)).filter((value) => value !== null);
+    }
+    function show(value) {
+        if (value === null)
+            return '?';
+        const rounded = Math.abs(value) >= 100 ? Math.round(value) : Math.round(value * 10) / 10;
+        const [whole, part] = String(Math.abs(rounded)).split('.');
+        const grouped = whole.length > 4 ? whole.replace(/\B(?=(\d{3})+$)/g, ' ') : whole;
+        return (rounded < 0 ? '-' : '') + grouped + (part ? ',' + part : '');
+    }
+    function ms(value) {
+        return `${show(value)} мс`;
+    }
+    function count(value, forms) {
+        if (value === null)
+            return `? ${forms[2]}`;
+        return `${show(value)} ${$bog_bazabench_plural(value, forms)}`;
+    }
+    function times(big, small) {
+        if (big === null || !small)
+            return '?';
+        return 'в ' + count(Math.round(big / small * 10) / 10, ['раз', 'раза', 'раз']);
+    }
+    function slower(big, small, than) {
+        if (big !== null && small && big / small < 1.1)
+            return `за то же время, ${than.replace('чем', 'что и')}`;
+        return `${times(big, small)} дольше, ${than}`;
+    }
+    function median(list) {
+        if (!list.length)
+            return null;
+        const sorted = [...list].sort((a, b) => a - b);
+        return sorted[Math.floor(sorted.length / 2)];
+    }
+    function host(uri) {
+        return String(uri ?? '').replace(/^\w+:\/\//, '').replace(/\/$/, '');
+    }
+    function short_host(uri) {
+        const full = host(uri);
+        const name = full.split('.')[0];
+        if (/^\d+$/.test(name))
+            return ':' + full.split(':').pop();
+        return name.split('-').pop();
+    }
+    function phase(lines, name) {
+        return lines.filter(line => line.phase === name);
+    }
+    function first(lines, name) {
+        return lines.find(line => line.phase === name);
+    }
+    function own(scenario, lines) {
+        return lines.filter(line => line.scenario === scenario);
+    }
+    function nested(scenario, lines) {
+        return lines.filter(line => line.scenario !== scenario && line.phase !== 'stats');
+    }
+    function errors(lines) {
+        return [...new Set(phase(lines, 'error').map(line => String(line.message ?? '')))];
+    }
+    function title(scenario) {
+        return titles[scenario] ?? scenario;
+    }
+    function split(lines, scenarios) {
+        const sections = scenarios.map(scenario => ({ scenario, lines: [] }));
+        let current = -1;
+        let pending = [];
+        for (const line of lines) {
+            if (line.phase === 'meta')
+                continue;
+            if (line.phase === 'stats' && !scenarios.includes(String(line.scenario)))
+                continue;
+            const index = scenarios.indexOf(String(line.scenario), current < 0 ? 0 : current);
+            if (index > current) {
+                current = index;
+                sections[current].lines.push(...pending, line);
+                pending = [];
+            }
+            else if (index === current) {
+                sections[current].lines.push(...pending, line);
+                pending = [];
+            }
+            else {
+                pending.push(line);
+            }
+        }
+        if (pending.length) {
+            if (current < 0)
+                current = 0;
+            sections[current]?.lines.push(...pending);
+        }
+        return sections;
+    }
+    function figure(title, unit, labels, series, note) {
+        return { title, unit, labels, series, note };
+    }
+    function bar(title, values) {
+        return { title, type: 'bar', values };
+    }
+    function line(title, values) {
+        return { title, type: 'line', values };
+    }
+    function limit(title, value, size) {
+        return { title, type: 'limit', values: Array.from({ length: size }, () => value) };
+    }
+    function cold_slow(cold, sum) {
+        return cold !== null && cold > 3 * (num(sum, 'p95') ?? Infinity);
+    }
+    function spread_bars(lines, prefix) {
+        return [
+            bar('медиана', lines.map(one => num(one, prefix + 'median') ?? 0)),
+            bar('p95', lines.map(one => num(one, prefix + 'p95') ?? 0)),
+        ];
+    }
+    const charts = {
+        delivery: lines => {
+            const rounds = phase(lines, 'round');
+            const warm = rounds.slice(1);
+            if (!warm.length)
+                return [];
+            const sum = first(lines, 'summary');
+            const deliveries = nums(warm, 'delivery');
+            const writes = nums(warm, 'write');
+            const worst = warm.reduce((a, b) => (num(b, 'delivery') ?? 0) > (num(a, 'delivery') ?? 0) ? b : a);
+            const labels = warm.map(one => String((num(one, 'round') ?? 0) + 1));
+            const mid = num(sum, 'median') ?? median(deliveries);
+            const cold = num(rounds[0], 'delivery');
+            return [
+                figure('Доставка по кругам', 'мс', labels, [line('доставка', deliveries)], `Худший круг ${show((num(worst, 'round') ?? 0) + 1)} занял ${ms(num(worst, 'delivery'))}, ${times(num(worst, 'delivery'), mid)} дольше медианы. Первый, холодный круг на графике не показан${cold_slow(cold, sum) ? '' : `, он занял ${ms(cold)}`}.`),
+                figure('Запись с подписью по кругам', 'мс', labels, [line('запись', writes)], `Медиана ${ms(median(writes))}, максимум ${ms(Math.max(...writes))}. Запись занимает ${show(Math.round((median(writes) ?? 0) / (mid || 1) * 100))}% медианы доставки, остальное время уходит на пересылку через мастера.`),
+            ];
+        },
+        catalog: lines => {
+            const sum = first(lines, 'summary');
+            const masters = phase(lines, 'master');
+            const updates = phase(lines, 'update');
+            const back = first(lines, 'back');
+            const list = [];
+            if (masters.length) {
+                const sorted = [...masters].sort((a, b) => (num(a, 'open.median') ?? 0) - (num(b, 'open.median') ?? 0));
+                const fast = sorted[0];
+                const slow = sorted[sorted.length - 1];
+                list.push(figure('Первое открытие по мастерам', 'мс', masters.map(one => short_host(one.master)), spread_bars(masters, 'open.'), `p95 по всем читателям ${ms(num(sum, 'open.p95'))}. Дольше всех открывают на ${short_host(slow.master)}: ${ms(num(slow, 'open.median'))}, быстрее всех на ${short_host(fast.master)}: ${ms(num(fast, 'open.median'))}.`));
+            }
+            if (updates.length) {
+                list.push(figure('Правка цены по раундам', 'мс', updates.map(one => String((num(one, 'round') ?? 0) + 1)), [line('медиана', nums(updates, 'median')), line('p95', nums(updates, 'p95'))], `Медиана по раундам от ${ms(Math.min(...nums(updates, 'median')))} до ${ms(Math.max(...nums(updates, 'median')))}, худший читатель ждал ${ms(num(sum, 'update.max'))}. Запись автора занимает ${ms(median(nums(updates, 'write')))}.`));
+            }
+            if (back) {
+                const shown = num(back, 'show.median');
+                const caught = num(back, 'caught.median');
+                list.push(figure('Возврат покупателя', 'мс', ['каталог из локальной копии', 'все новые цены'], spread_bars([get(back, 'show'), get(back, 'caught')], ''), `Из локальной копии каталог показывается ${times(num(sum, 'open.median'), shown)} быстрее первого открытия, ${count(num(back, 'changes'), ['новая цена догоняется', 'новые цены догоняются', 'новых цен догоняются'])} ещё за ${ms(caught === null || shown === null ? null : caught - shown)}.`));
+            }
+            return list;
+        },
+        collab: lines => {
+            const sum = first(lines, 'summary');
+            const rounds = phase(lines, 'round');
+            const offline = first(lines, 'offline');
+            const list = [];
+            if (rounds.length) {
+                list.push(figure('Сходимость по раундам', 'мс', rounds.map(one => String((num(one, 'round') ?? 0) + 1)), [line('медиана', nums(rounds, 'converge.median')), line('p95', nums(rounds, 'converge.p95'))], `p95 по всем раундам ${ms(num(sum, 'converge.p95'))}, худший участник ждал ${ms(num(sum, 'converge.max'))}. Запись правки занимает ${ms(median(nums(rounds, 'write.median')))}.`));
+            }
+            if (offline && sum) {
+                list.push(figure('Онлайн и после офлайна', 'мс', ['онлайн', 'после офлайна'], spread_bars([get(sum, 'converge'), get(offline, 'converge')], ''), `После возврата ${count(num(offline, 'away'), ['офлайн-участника', 'офлайн-участников', 'офлайн-участников'])} правки сходятся ${slower(num(offline, 'converge.median'), num(sum, 'converge.median'), 'чем онлайн')}, p95 ${ms(num(offline, 'converge.p95'))}. Офлайн-правок, видных онлайн до возврата: ${show(num(offline, 'leaked'))}.`));
+            }
+            return list;
+        },
+        monitor: lines => {
+            const sum = first(lines, 'summary');
+            const ticks = phase(lines, 'tick');
+            if (!ticks.length)
+                return [];
+            const interval = num(sum, 'interval') ?? 0;
+            const lags = nums(ticks, 'lag');
+            const over = lags.filter(lag => lag > interval).length;
+            return [
+                figure('Отставание дашборда по тактам', 'мс', ticks.map(one => String(num(one, 'tick'))), [line('отставание', lags), limit(`такт ${show(interval)} мс`, interval, lags.length)], `Отставание выше такта в ${over} из ${count(lags.length, ['такта', 'тактов', 'тактов'])}, худший такт ${ms(Math.max(...lags))}. Запись такта хостом занимает ${ms(median(nums(ticks, 'write.median')))}.`),
+            ];
+        },
+        slot: lines => {
+            const sum = first(own('slot', lines), 'summary');
+            if (!sum)
+                return [];
+            return [
+                figure('Решение арбитра', 'мс', ['медиана', 'p95', 'максимум'], [bar('решение', [num(sum, 'decision.median') ?? 0, num(sum, 'decision.p95') ?? 0, num(sum, 'decision.max') ?? 0])], `На ${count(num(sum, 'slots'), ['слот', 'слота', 'слотов'])} претендовали ${count(num(sum, 'clients'), ['клиент', 'клиента', 'клиентов'])}, дольше всех ждали ${ms(num(sum, 'decision.max'))}. Расписание у всех клиентов ${get(sum, 'consistent') ? 'одинаковое' : 'расходится'}.`),
+            ];
+        },
+        failover: lines => {
+            const downs = [...phase(lines, 'peer_down'), ...phase(lines, 'root_down')];
+            if (!downs.length)
+                return [];
+            return [
+                figure('Падение мастера', 'мс', downs.map(one => `${one.phase === 'root_down' ? 'корень' : 'узел'} ${one.master}`), [bar('переключение', downs.map(one => num(one, 'switch.median') ?? 0)), bar('догон после последней записи', downs.map(one => num(one, 'complete.median') ?? 0))], `${downs.map(one => `При падении ${one.phase === 'root_down' ? 'корня' : 'узла'} ${one.master} переключение заняло ${ms(num(one, 'switch.median'))}, догон после последней записи ${ms(num(one, 'complete.median'))}.`).join(' ')} Переключение дольше догона ${times(Math.min(...nums(downs, 'switch.median')), Math.max(...nums(downs, 'complete.median')))}.`),
+            ];
+        },
+        stall: lines => {
+            const rounds = phase(own('stall', lines), 'round');
+            if (!rounds.length)
+                return [];
+            const broken = rounds.map(one => one.slot !== 'ok' || one.delivery !== 'ok' ? 1 : 0);
+            const faces = rounds.map(one => (get(one, 'unanswered') ?? []).length);
+            const told = rounds.filter((_, index) => broken[index] || faces[index]).map(one => {
+                const list = (get(one, 'unanswered') ?? []);
+                const masters = [...new Set(list.map(face => face.master))].join(', ');
+                return `Раунд ${show((num(one, 'round') ?? 0) + 1)}: ${one.slot === 'ok' && one.delivery === 'ok' ? 'прошёл' : 'сломан'}, ${count(list.length, ['неотвеченная грань', 'неотвеченные грани', 'неотвеченных граней'])}${masters ? ` на ${masters}` : ''}.`;
+            });
+            return [
+                figure('Раунды пересылки', 'шт.', rounds.map(one => String((num(one, 'round') ?? 0) + 1)), [bar('сломан', broken), bar('неотвеченных граней', faces)], [...told, `Целых раундов без граней: ${broken.filter((flag, index) => !flag && !faces[index]).length} из ${rounds.length}.`].join(' ')),
+            ];
+        },
+    };
+    const facts = {
+        catalog: lines => {
+            const fill = first(lines, 'fill');
+            return fill ? [`Автор заполнил каталог из ${count(num(fill, 'items'), ['товара', 'товаров', 'товаров'])} за ${ms(num(fill, 'ms'))}.`] : [];
+        },
+        collab: lines => {
+            const open = first(lines, 'open');
+            const offline = first(lines, 'offline');
+            return [
+                ...open ? [`Доска из ${count(num(open, 'items'), ['задачи', 'задач', 'задач'])} открывается у участников за ${ms(num(open, 'median'))}, p95 ${ms(num(open, 'p95'))}.`] : [],
+                ...offline ? [`Конфликт правок одного поля разрешился ${get(offline, 'conflict.consistent') ? 'у всех одинаково' : 'у участников по-разному'}, победила правка «${get(offline, 'conflict.winner') ?? '?'}».`] : [],
+            ];
+        },
+        monitor: lines => {
+            const join = first(lines, 'join');
+            return join ? [`Раскладка ${get(join, 'layout') ?? '?'}: все ${count(num(join, 'agents'), ['агент виден', 'агента видны', 'агентов видны'])} дашборду через ${ms(num(join, 'discover'))} после входа.`] : [];
+        },
+        slot: lines => {
+            const sum = first(own('slot', lines), 'summary');
+            const local = get(sum, 'forge.local');
+            if (!sum)
+                return [];
+            if (local === 'no loser')
+                return ['Проигравших нет, подделку расписания не проверяли.'];
+            return [`Проигравший записал себя в расписание мимо арбитра: своя База запись ${local === 'accepted' ? 'приняла' : 'не приняла'}, подделка видна у ${count(num(sum, 'forge.visible'), ['другого клиента', 'других клиентов', 'других клиентов'])}.`];
+        },
+        failover: lines => {
+            const base = first(lines, 'baseline');
+            const rejoin = first(lines, 'rejoin');
+            return [
+                ...base && !get(base, 'ok') ? ['Доставка до сбоев не работала.'] : [],
+                ...rejoin ? [get(rejoin, 'lost')
+                        ? `Вернувшийся корень ${rejoin.master} не отдал новому клиенту ${count(num(rejoin, 'values'), ['значение', 'значения', 'значений'])} за ${ms(num(rejoin, 'limit'))}.`
+                        : `Вернувшийся корень ${rejoin.master} отдал новому клиенту ${count(num(rejoin, 'values'), ['значение', 'значения', 'значений'])} за ${ms(num(rejoin, 'ms'))}.`
+                ] : [],
+            ];
+        },
+        stall: lines => {
+            const inner = nested('stall', lines);
+            const decisions = nums(phase(inner, 'summary').filter(one => one.scenario === 'slot'), 'decision.median');
+            const deliveries = nums(phase(inner, 'summary').filter(one => one.scenario === 'delivery'), 'median');
+            return [
+                ...decisions.length ? [`В целых раундах арбитр решает за ${ms(median(decisions))}, доставка идёт за ${ms(median(deliveries))} (медианы по раундам).`] : [],
+            ];
+        },
+    };
+    function stats_of(lines, scenarios) {
+        const all = phase(lines, 'stats');
+        const suite = all.find(one => !scenarios.includes(String(one.scenario)));
+        const parts = all.filter(one => scenarios.includes(String(one.scenario)));
+        return { suite, parts };
+    }
+    function masters_of(line) {
+        return (line?.masters ?? {});
+    }
+    function cost_total(lines) {
+        const stats = phase(lines, 'stats').flatMap(one => Object.values(masters_of(one)));
+        if (!stats.length)
+            return null;
+        return stats.reduce((total, one) => total + (num(one, 'cpu_s') ?? 0), 0);
+    }
+    function cost(lines, scenarios) {
+        const { suite, parts } = stats_of(lines, scenarios);
+        if (!suite && !parts.length)
+            return [];
+        const names = [...new Set([suite, ...parts].flatMap(one => Object.keys(masters_of(one))))].sort();
+        const total = (name, path, join) => suite
+            ? num(masters_of(suite)[name], path) ?? 0
+            : parts.reduce((acc, one) => join(acc, num(masters_of(one)[name], path) ?? 0), 0);
+        const cpu = names.map(name => total(name, 'cpu_s', (a, b) => a + b));
+        const memory = names.map(name => total(name, 'memory_mb', Math.max));
+        const peak = names.map(name => total(name, 'peak_mb', Math.max));
+        const disk = names.map(name => total(name, 'disk_kb', (a, b) => a + b));
+        const pick = (list, dir) => names[list.indexOf(dir > 0 ? Math.max(...list) : Math.min(...list))];
+        const sum = (list) => list.reduce((a, b) => a + b, 0);
+        const scope = suite ? 'весь прогон' : 'сценарии';
+        const list = [
+            figure('CPU мастеров', 'с', names, [bar('CPU', cpu)], `За ${scope} мастера потратили ${show(sum(cpu))} с CPU. Больше всех ${pick(cpu, 1)}: ${show(Math.max(...cpu))} с, меньше всех ${pick(cpu, -1)}: ${show(Math.min(...cpu))} с.`),
+            figure('Память мастеров', 'МБ', names, [bar('в конце', memory), bar('пик', peak)], `Пик памяти ${show(Math.max(...peak))} МБ у ${pick(peak, 1)}, в конце от ${show(Math.min(...memory))} до ${show(Math.max(...memory))} МБ.`),
+            figure('Диск мастеров', 'КБ', names, [bar('прирост', disk)], `Диск вырос на ${show(sum(disk))} КБ на всех мастерах, больше всех у ${pick(disk, 1)}: ${show(Math.max(...disk))} КБ.`),
+        ];
+        if (parts.length > 1) {
+            const by = parts.map(one => Object.values(masters_of(one)).reduce((total, master) => total + (num(master, 'cpu_s') ?? 0), 0));
+            const top = by.indexOf(Math.max(...by));
+            list.push(figure('CPU мастеров по сценариям', 'с', parts.map(one => title(String(one.scenario))), [bar('CPU', by)], `Дороже всех по CPU ${title(String(parts[top].scenario)).toLowerCase()}: ${show(by[top])} с на всех мастерах.`));
+        }
+        return list;
+    }
+    function metrics_of(section) {
+        const { scenario, lines } = section;
+        const sum = first(own(scenario, lines), 'summary');
+        const list = [];
+        const add = (key, title, short, value, unit = 'мс', lower = true) => {
+            if (value !== null)
+                list.push({ key, title, short, value, unit, lower });
+        };
+        if (scenario === 'delivery') {
+            add('delivery.median', 'Доставка, медиана', 'доставка', num(sum, 'median'));
+            add('delivery.p95', 'Доставка, p95', 'доставка p95', num(sum, 'p95'));
+        }
+        if (scenario === 'catalog') {
+            add('catalog.open', 'Каталог: первое открытие', 'открытие', num(sum, 'open.median'));
+            add('catalog.update', 'Каталог: правка цены', 'правка цены', num(sum, 'update.median'));
+            add('catalog.caught', 'Каталог: новые цены после возврата', 'возврат', num(sum, 'caught.median'));
+        }
+        if (scenario === 'collab') {
+            add('collab.converge', 'Совместная работа: сходимость', 'сходимость', num(sum, 'converge.median'));
+            add('collab.offline', 'Совместная работа: после офлайна', 'офлайн', num(sum, 'offline.median'));
+        }
+        if (scenario === 'monitor') {
+            add('monitor.lag', 'Мониторинг: отставание, медиана', 'дашборд', num(sum, 'lag.median'));
+            add('monitor.lag95', 'Мониторинг: отставание, p95', 'дашборд p95', num(sum, 'lag.p95'));
+        }
+        if (scenario === 'slot') {
+            add('slot.decision', 'Слот: решение арбитра', 'арбитр', num(sum, 'decision.median'));
+            add('slot.booked', 'Слот: занято', 'занято', num(sum, 'booked'), 'шт.', false);
+        }
+        if (scenario === 'failover') {
+            add('failover.peer', 'Сбой: переключение при падении узла', 'падение узла', num(first(lines, 'peer_down'), 'switch.median'));
+            add('failover.root', 'Сбой: переключение при падении корня', 'падение корня', num(first(lines, 'root_down'), 'switch.median'));
+            add('failover.lost', 'Сбой: потери', 'потери', (num(first(lines, 'peer_down'), 'lost') ?? 0) + (num(first(lines, 'root_down'), 'lost') ?? 0), 'шт.');
+        }
+        if (scenario === 'stall') {
+            add('stall.broken', 'Зависание: сломанных раундов', 'зависания', num(sum, 'broken'), 'шт.');
+        }
+        const total = cost_total(lines);
+        if (total !== null)
+            add(scenario + '.cpu', `Цена ${scenario}: CPU мастеров`, 'CPU ' + scenario, total, 'с');
+        return list;
+    }
+    function summary(sections) {
+        const lines = sections.flatMap(one => own(one.scenario, one.lines));
+        const find = (scenario, name) => first(own(scenario, lines), name);
+        const done = (scenario) => sections.some(one => one.scenario === scenario);
+        const notes = [];
+        const problems = [];
+        for (const section of sections) {
+            const list = errors(own(section.scenario, section.lines));
+            if (list.length)
+                problems.push(`сценарий «${title(section.scenario)}» не прошёл: ${list.join('; ')}`);
+        }
+        const delivery = find('delivery', 'summary');
+        if (delivery) {
+            const cold = num(find('delivery', 'round'), 'delivery');
+            const slow = cold_slow(cold, delivery);
+            notes.push(`Запись доходит до клиента на другом мастере за ${ms(num(delivery, 'median'))} в медиане, p95 ${ms(num(delivery, 'p95'))}.${slow ? ` Первая запись после подключения шла ${ms(cold)}.` : ''}`);
+        }
+        const catalog = find('catalog', 'summary');
+        if (catalog)
+            notes.push(`Первый визит в каталог из ${count(num(catalog, 'items'), ['товара', 'товаров', 'товаров'])} занимает ${ms(num(catalog, 'open.median'))}, вернувшийся покупатель видит каталог из локальной копии за ${ms(num(catalog, 'show.median'))}, правка цены доходит до ${count(num(catalog, 'readers'), ['читателя', 'читателей', 'читателей'])} за ${ms(num(catalog, 'update.median'))}.`);
+        const collab = find('collab', 'summary');
+        const offline = find('collab', 'offline');
+        if (collab)
+            notes.push(`Команда из ${count(num(collab, 'members'), ['человека', 'человек', 'человек'])} видит правки друг друга за ${ms(num(collab, 'converge.median'))}${offline ? `, после офлайна всё сходится за ${ms(num(offline, 'converge.median'))}` : ''}.`);
+        if (offline && !get(offline, 'conflict.consistent'))
+            problems.push('конфликт офлайн-правок разрешился у участников по-разному');
+        if (offline && num(offline, 'leaked'))
+            problems.push(`офлайн-правки видны онлайн до возврата: ${show(num(offline, 'leaked'))}`);
+        const slot = find('slot', 'summary');
+        if (slot)
+            notes.push(`Арбитр подтверждает запись на слот за ${ms(num(slot, 'decision.median'))}, p95 ${ms(num(slot, 'decision.p95'))}, занято ${count(num(slot, 'booked'), ['место', 'места', 'мест'])} из ${show(num(slot, 'slots'))}.`);
+        if (slot && !get(slot, 'consistent'))
+            problems.push('расписание слотов у клиентов расходится');
+        if (slot && num(slot, 'forge.visible'))
+            problems.push(`подделка расписания мимо арбитра видна у ${count(num(slot, 'forge.visible'), ['клиента', 'клиентов', 'клиентов'])}`);
+        const monitor = find('monitor', 'summary');
+        if (monitor)
+            notes.push(`Дашборд на ${count(num(monitor, 'agents'), ['агенте', 'агентах', 'агентах'])} отстаёт на ${ms(num(monitor, 'lag.median'))}, p95 ${ms(num(monitor, 'lag.p95'))} при такте ${ms(num(monitor, 'interval'))}, по p95 ${get(monitor, 'keeps_up') ? 'успевает' : 'не успевает'}.`);
+        const downs = [find('failover', 'peer_down'), find('failover', 'root_down')].filter((one) => !!one);
+        if (downs.length) {
+            const lost = downs.reduce((total, one) => total + (num(one, 'lost') ?? 0), 0);
+            notes.push(`При падении мастера клиенты переключаются на запасной за ${ms(Math.max(...nums(downs, 'switch.median')))}, читателей с потерями: ${lost}.`);
+        }
+        const rejoin = find('failover', 'rejoin');
+        if (rejoin && get(rejoin, 'lost'))
+            problems.push(`вернувшийся корневой мастер не отдал новому клиенту ${count(num(rejoin, 'values'), ['значение', 'значения', 'значений'])} за ${ms(num(rejoin, 'limit'))}`);
+        const stall = find('stall', 'summary');
+        if (stall && num(stall, 'broken'))
+            problems.push(`пересылка между мастерами зависла в ${show(num(stall, 'broken'))} из ${count(num(stall, 'rounds'), ['раунда', 'раундов', 'раундов'])}, неотвеченные грани совпали со сломанными в ${show(num(stall, 'both'))}`);
+        if (problems.length)
+            notes.push(`Найдены проблемы: ${problems.join('; ')}.`);
+        else if (done('failover') || done('stall'))
+            notes.push('Проблем Базы в этом прогоне не найдено.');
+        return notes;
+    }
+    function versus(mine, other) {
+        const pairs = mine
+            .filter(one => one.unit === 'мс')
+            .map(one => ({ one, two: other.find(two => two.key === one.key) }))
+            .filter((pair) => !!pair.two && pair.two.value > 0 && pair.one.value > 0);
+        if (!pairs.length)
+            return null;
+        const ratios = pairs.map(({ one, two }) => Math.round(one.value / two.value * 100) / 100);
+        const order = ratios.map((_, index) => index).sort((a, b) => ratios[b] - ratios[a]);
+        const worst = order[0];
+        const best = order[order.length - 1];
+        const slower = ratios.filter(ratio => ratio > 1).length;
+        const tell = (index) => `метрика «${pairs[index].one.short}»: ${ms(pairs[index].one.value)} против ${ms(pairs[index].two.value)}`;
+        return figure('Время этого прогона к сравниваемому', 'раз', pairs.map(pair => pair.one.short), [bar('этот / сравниваемый', ratios), limit('одинаково', 1, ratios.length)], `Дольше в этом прогоне ${slower} из ${count(ratios.length, ['метрики', 'метрик', 'метрик'])}. Сильнее всего выросла ${tell(worst)}, ${times(pairs[worst].one.value, pairs[worst].two.value)}.${ratios[best] < 1 ? ` Сильнее всего сократилась ${tell(best)}.` : ''}`);
+    }
+    class $bog_bazabench_digest {
+        static split(lines, scenarios) {
+            return split(lines, scenarios);
+        }
+        static title(scenario) {
+            return title(scenario);
+        }
+        static summary(sections) {
+            return summary(sections);
+        }
+        static figures(section) {
+            return charts[section.scenario]?.(section.lines) ?? [];
+        }
+        static facts(section) {
+            const list = errors(own(section.scenario, section.lines)).map(message => `Сценарий не прошёл: ${message}.`);
+            return [...list, ...facts[section.scenario]?.(section.lines) ?? []];
+        }
+        static cost(lines, scenarios) {
+            return cost(lines, scenarios);
+        }
+        static metrics(lines, scenarios) {
+            return split(lines, scenarios).flatMap(metrics_of);
+        }
+        static versus(mine, other) {
+            return versus(mine, other);
+        }
+        static diff(metric, other) {
+            if (!other)
+                return '';
+            const delta = metric.value - other.value;
+            if (!delta)
+                return 'без изменений';
+            const percent = other.value ? ` (${delta > 0 ? '+' : ''}${Math.round(delta / other.value * 100)}%)` : '';
+            const better = (delta < 0) === metric.lower;
+            return `${delta > 0 ? '+' : ''}${show(delta)} ${metric.unit}${percent}, ${better ? 'лучше' : 'хуже'}`;
+        }
+    }
+    $.$bog_bazabench_digest = $bog_bazabench_digest;
+})($ || ($ = {}));
+
+;
+"use strict";
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    var $$;
+    (function ($$) {
+        class $bog_bazabench_figure extends $.$bog_bazabench_figure {
+            shape() {
+                return this.figure();
+            }
+            figure_title() {
+                return `${this.shape().title}, ${this.shape().unit}`;
+            }
+            note() {
+                return this.shape().note;
+            }
+            labels() {
+                return this.shape().labels;
+            }
+            graphs() {
+                return [
+                    this.Zero(),
+                    ...this.shape().series.map((one, index) => {
+                        if (one.type === 'bar')
+                            return this.Bar(index);
+                        if (one.type === 'limit')
+                            return this.Limit(index);
+                        return this.Line(index);
+                    }),
+                    this.Vert(),
+                    this.Hor(),
+                ];
+            }
+            series_title(index) {
+                return this.shape().series[index].title;
+            }
+            series_y(index) {
+                return this.shape().series[index].values;
+            }
+            series_x(index) {
+                const series = this.shape().series;
+                const one = series[index];
+                const total = series.filter(item => item.type === 'bar').length;
+                const place = series.slice(0, index).filter(item => item.type === 'bar').length;
+                const shift = one.type === 'bar' ? (place - (total - 1) / 2) * 0.3 : 0;
+                return one.values.map((_, x) => x + shift);
+            }
+        }
+        $$.$bog_bazabench_figure = $bog_bazabench_figure;
+    })($$ = $.$$ || ($.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    var $$;
+    (function ($$) {
+        $mol_style_define($bog_bazabench_figure, {
+            Chart: {
+                height: '18rem',
+            },
+        });
+    })($$ = $.$$ || ($.$$ = {}));
+})($ || ($ = {}));
+
+;
+	($.$bog_bazabench_scene) = class $bog_bazabench_scene extends ($.$mol_section) {
+		scene_title(){
+			return "";
+		}
+		blocks(){
+			return [];
+		}
+		facts_text(){
+			return "";
+		}
+		figure(id){
+			return {};
+		}
+		raw_title(){
+			return (this.$.$mol_locale.text("$bog_bazabench_scene_raw_title"));
 		}
 		records(){
 			return {};
@@ -12742,21 +16020,42 @@ var $;
 		lines(){
 			return [];
 		}
-		notes(){
+		facts(){
+			return [];
+		}
+		figures(){
 			return [];
 		}
 		level(){
 			return 3;
 		}
 		title(){
-			return (this.scenario());
+			return (this.scene_title());
 		}
 		content(){
-			return [(this.Notes()), (this.Table())];
+			return (this.blocks());
+		}
+		Facts(){
+			const obj = new this.$.$mol_text();
+			(obj.text) = () => ((this.facts_text()));
+			return obj;
+		}
+		Figure(id){
+			const obj = new this.$.$bog_bazabench_figure();
+			(obj.figure) = () => ((this.figure(id)));
+			return obj;
+		}
+		Raw(){
+			const obj = new this.$.$mol_expander();
+			(obj.title) = () => ((this.raw_title()));
+			(obj.content) = () => ([(this.Table())]);
+			return obj;
 		}
 	};
-	($mol_mem(($.$bog_bazabench_scene.prototype), "Notes"));
 	($mol_mem(($.$bog_bazabench_scene.prototype), "Table"));
+	($mol_mem(($.$bog_bazabench_scene.prototype), "Facts"));
+	($mol_mem_key(($.$bog_bazabench_scene.prototype), "Figure"));
+	($mol_mem(($.$bog_bazabench_scene.prototype), "Raw"));
 
 
 ;
@@ -12780,8 +16079,21 @@ var $;
             }));
         }
         class $bog_bazabench_scene extends $.$bog_bazabench_scene {
-            notes_text() {
-                return this.notes().map(note => '- ' + note).join('\n');
+            scene_title() {
+                return $bog_bazabench_digest.title(this.scenario());
+            }
+            blocks() {
+                return [
+                    ...this.facts().length ? [this.Facts()] : [],
+                    ...this.figures().map((_, index) => this.Figure(index)),
+                    ...this.lines().length ? [this.Raw()] : [],
+                ];
+            }
+            facts_text() {
+                return this.facts().map(note => '- ' + note).join('\n');
+            }
+            figure(index) {
+                return this.figures()[index];
             }
             table_rows() {
                 return this.lines().map(({ client, ...line }) => {
@@ -12894,23 +16206,14 @@ var $;
 		compare_title(){
 			return "";
 		}
-		compare_records(){
-			return {};
-		}
-		compare_cols(){
+		compare_blocks(){
 			return [];
-		}
-		Compare_table(){
-			const obj = new this.$.$mol_grid();
-			(obj.records) = () => ((this.compare_records()));
-			(obj.col_ids) = () => ((this.compare_cols()));
-			return obj;
 		}
 		Compare(){
 			const obj = new this.$.$mol_section();
 			(obj.level) = () => (3);
 			(obj.title) = () => ((this.compare_title()));
-			(obj.content) = () => ([(this.Compare_table())]);
+			(obj.content) = () => ((this.compare_blocks()));
 			return obj;
 		}
 		blocks(){
@@ -12921,13 +16224,25 @@ var $;
 				(this.Compare())
 			];
 		}
+		compare_figure(){
+			return {};
+		}
+		compare_records(){
+			return {};
+		}
+		compare_cols(){
+			return [];
+		}
 		scene_scenario(id){
 			return "";
 		}
 		scene_lines(id){
 			return [];
 		}
-		scene_notes(id){
+		scene_facts(id){
+			return [];
+		}
+		scene_figures(id){
 			return [];
 		}
 		info_title(id){
@@ -12954,11 +16269,23 @@ var $;
 		body(){
 			return (this.blocks());
 		}
+		Compare_figure(){
+			const obj = new this.$.$bog_bazabench_figure();
+			(obj.figure) = () => ((this.compare_figure()));
+			return obj;
+		}
+		Compare_table(){
+			const obj = new this.$.$mol_grid();
+			(obj.records) = () => ((this.compare_records()));
+			(obj.col_ids) = () => ((this.compare_cols()));
+			return obj;
+		}
 		Scene(id){
 			const obj = new this.$.$bog_bazabench_scene();
 			(obj.scenario) = () => ((this.scene_scenario(id)));
 			(obj.lines) = () => ((this.scene_lines(id)));
-			(obj.notes) = () => ((this.scene_notes(id)));
+			(obj.facts) = () => ((this.scene_facts(id)));
+			(obj.figures) = () => ((this.scene_figures(id)));
 			return obj;
 		}
 		Info_row(id){
@@ -12992,8 +16319,9 @@ var $;
 	($mol_mem(($.$bog_bazabench_sheet.prototype), "Versus_field"));
 	($mol_mem(($.$bog_bazabench_sheet.prototype), "Brief_text"));
 	($mol_mem(($.$bog_bazabench_sheet.prototype), "Brief"));
-	($mol_mem(($.$bog_bazabench_sheet.prototype), "Compare_table"));
 	($mol_mem(($.$bog_bazabench_sheet.prototype), "Compare"));
+	($mol_mem(($.$bog_bazabench_sheet.prototype), "Compare_figure"));
+	($mol_mem(($.$bog_bazabench_sheet.prototype), "Compare_table"));
 	($mol_mem_key(($.$bog_bazabench_sheet.prototype), "Scene"));
 	($mol_mem_key(($.$bog_bazabench_sheet.prototype), "Info_row"));
 
@@ -13270,302 +16598,6 @@ var $;
 
 ;
 "use strict";
-var $;
-(function ($) {
-    function get(line, path) {
-        let value = line;
-        for (const key of path.split('.')) {
-            if (!value || typeof value !== 'object')
-                return undefined;
-            value = value[key];
-        }
-        return value;
-    }
-    function num(line, path) {
-        const value = get(line, path);
-        return typeof value === 'number' && Number.isFinite(value) ? value : null;
-    }
-    function show(value) {
-        if (value === null)
-            return '?';
-        return String(Math.round(value * 10) / 10);
-    }
-    function median(list) {
-        if (!list.length)
-            return null;
-        const sorted = [...list].sort((a, b) => a - b);
-        return sorted[Math.floor(sorted.length / 2)];
-    }
-    function host(uri) {
-        return String(uri ?? '').replace(/^\w+:\/\//, '').replace(/\/$/, '');
-    }
-    function phase(lines, name) {
-        return lines.filter(line => line.phase === name);
-    }
-    function first(lines, name) {
-        return lines.find(line => line.phase === name);
-    }
-    function spread(line, path = '') {
-        const prefix = path ? path + '.' : '';
-        return `медиана ${show(num(line, prefix + 'median'))} мс, p95 ${show(num(line, prefix + 'p95'))} мс`;
-    }
-    function split(lines, scenarios) {
-        const sections = scenarios.map(scenario => ({ scenario, lines: [] }));
-        let current = -1;
-        let pending = [];
-        for (const line of lines) {
-            if (line.phase === 'meta')
-                continue;
-            const index = scenarios.indexOf(String(line.scenario), current < 0 ? 0 : current);
-            if (index > current) {
-                current = index;
-                sections[current].lines.push(...pending, line);
-                pending = [];
-            }
-            else if (index === current) {
-                sections[current].lines.push(...pending, line);
-                pending = [];
-            }
-            else {
-                pending.push(line);
-            }
-        }
-        if (pending.length) {
-            if (current < 0)
-                current = 0;
-            sections[current]?.lines.push(...pending);
-        }
-        return sections;
-    }
-    function own(scenario, lines) {
-        return lines.filter(line => line.scenario === scenario);
-    }
-    function nested(scenario, lines) {
-        return lines.filter(line => line.scenario !== scenario && line.phase !== 'stats');
-    }
-    const briefs = {
-        delivery: lines => {
-            const sum = first(lines, 'summary');
-            return [`Доставка между мастерами: ${spread(sum)}.`];
-        },
-        catalog: lines => {
-            const sum = first(lines, 'summary');
-            return [
-                `Каталог, ${show(num(sum, 'readers'))} читателей, ${show(num(sum, 'items'))} товаров: первое открытие за ${show(num(sum, 'open.median'))} мс, правка цены доходит до всех за ${show(num(sum, 'update.median'))} мс (p95 ${show(num(sum, 'update.p95'))} мс).`,
-            ];
-        },
-        collab: lines => {
-            const sum = first(lines, 'summary');
-            const offline = first(lines, 'offline');
-            const consistent = get(offline, 'conflict.consistent');
-            return [
-                `Совместная работа, ${show(num(sum, 'members'))} участников: правки сходятся за ${show(num(sum, 'converge.median'))} мс (p95 ${show(num(sum, 'converge.p95'))} мс).`,
-                ...offline ? [consistent ? 'Конфликт офлайн-правок разрешился у всех одинаково.' : 'Конфликт офлайн-правок разрешился у участников по-разному.'] : [],
-            ];
-        },
-        monitor: lines => {
-            const sum = first(lines, 'summary');
-            const keeps = get(sum, 'keeps_up') ? 'успевает' : 'не успевает';
-            return [
-                `Мониторинг, ${show(num(sum, 'agents'))} агентов: дашборд видит свежие значения за ${show(num(sum, 'lag.median'))} мс (p95 ${show(num(sum, 'lag.p95'))} мс), ${keeps} за тактом ${show(num(sum, 'interval'))} мс.`,
-            ];
-        },
-        slot: lines => {
-            const sum = first(lines, 'summary');
-            const same = get(sum, 'consistent') ? 'расписание у всех одинаковое' : 'расписание у клиентов расходится';
-            return [
-                `Запись на слот, ${show(num(sum, 'clients'))} клиентов на ${show(num(sum, 'slots'))} слотов: решение арбитра за ${show(num(sum, 'decision.median'))} мс (p95 ${show(num(sum, 'decision.p95'))} мс), занято ${show(num(sum, 'booked'))}, ${same}.`,
-            ];
-        },
-        failover: lines => {
-            const peer = first(lines, 'peer_down');
-            const root = first(lines, 'root_down');
-            const rejoin = first(lines, 'rejoin');
-            const lost = (num(peer, 'lost') ?? 0) + (num(root, 'lost') ?? 0);
-            return [
-                `Сбой мастера: читатели переключаются за ${show(num(peer, 'switch.median'))} мс при падении ${get(peer, 'master') ?? '?'} и за ${show(num(root, 'switch.median'))} мс при падении корня ${get(root, 'master') ?? '?'}, потерь ${lost}.`,
-                ...rejoin ? [get(rejoin, 'lost')
-                        ? `Вернувшийся корневой мастер остаётся изолированным: новый клиент на нём не получил ${show(num(rejoin, 'values'))} значений.`
-                        : `Вернувшийся корневой мастер отдал новому клиенту ${show(num(rejoin, 'values'))} значений за ${show(num(rejoin, 'ms'))} мс.`
-                ] : [],
-            ];
-        },
-        stall: lines => {
-            const sum = first(own('stall', lines), 'summary');
-            return [
-                `Зависание пересылки: сломано ${show(num(sum, 'broken'))} из ${show(num(sum, 'rounds'))} раундов, неотвеченные грани в ${show(num(sum, 'stalled'))}, совпало в ${show(num(sum, 'both'))}.`,
-            ];
-        },
-    };
-    const details = {
-        delivery: lines => {
-            const rounds = phase(lines, 'round');
-            const writes = rounds.slice(1).map(line => num(line, 'write')).filter((value) => value !== null);
-            return [
-                `Кругов ${rounds.length}, первый холодный: ${show(num(rounds[0], 'delivery'))} мс, в статистику не входит.`,
-                `Худший тёплый круг: ${show(num(first(lines, 'summary'), 'max'))} мс.`,
-                `Локальная запись с подписью: медиана ${show(median(writes))} мс.`,
-            ];
-        },
-        catalog: lines => {
-            const sum = first(lines, 'summary');
-            const masters = phase(lines, 'master');
-            const slow = [...masters].sort((a, b) => (num(b, 'open.median') ?? 0) - (num(a, 'open.median') ?? 0))[0];
-            return [
-                `Заполнение каталога автором: ${show(num(first(lines, 'fill'), 'ms'))} мс.`,
-                `Первое открытие: p95 ${show(num(sum, 'open.p95'))} мс, максимум ${show(num(sum, 'open.max'))} мс.`,
-                `Возврат после ${show(num(sum, 'changes'))} правок: каталог из локальной копии за ${show(num(sum, 'show.median'))} мс, новые цены за ${show(num(sum, 'caught.median'))} мс (p95 ${show(num(sum, 'caught.p95'))} мс).`,
-                ...slow ? [`Дольше всех открывают читатели на ${host(slow.master)}: медиана ${show(num(slow, 'open.median'))} мс.`] : [],
-            ];
-        },
-        collab: lines => {
-            const open = first(lines, 'open');
-            const offline = first(lines, 'offline');
-            const writes = phase(lines, 'round').map(line => num(line, 'write.median')).filter((value) => value !== null);
-            return [
-                `Открытие доски: ${spread(open)}, заполнение ${show(num(open, 'fill'))} мс.`,
-                `Запись правки: медиана ${show(median(writes))} мс.`,
-                ...offline ? [
-                    `Офлайн-участников ${show(num(offline, 'away'))}: после возврата всё сошлось за ${show(num(offline, 'converge.median'))} мс (p95 ${show(num(offline, 'converge.p95'))} мс).`,
-                    `Офлайн-правок, видных онлайн до возврата: ${show(num(offline, 'leaked'))}. Победила правка «${get(offline, 'conflict.winner') ?? '?'}».`,
-                ] : [],
-            ];
-        },
-        monitor: lines => {
-            const sum = first(lines, 'summary');
-            const join = first(lines, 'join');
-            const writes = phase(lines, 'tick').map(line => num(line, 'write.median')).filter((value) => value !== null);
-            return [
-                `Раскладка ${get(lines[0], 'layout') ?? '?'}, хостов ${show(num(sum, 'hosts'))}, мастеров ${show(num(sum, 'masters'))}.`,
-                `Все агенты видны дашборду через ${show(num(join, 'discover'))} мс после входа.`,
-                `Запись такта хостом: медиана ${show(median(writes))} мс. Худший такт дашборда: ${show(num(sum, 'lag.max'))} мс.`,
-            ];
-        },
-        slot: lines => {
-            const sum = first(lines, 'summary');
-            const local = get(sum, 'forge.local');
-            return [
-                `Дольше всех ждали решения ${show(num(sum, 'decision.max'))} мс.`,
-                local === 'no loser'
-                    ? 'Проигравших нет, подделку расписания не проверяли.'
-                    : `Подделка мимо арбитра: своя База ${local === 'accepted' ? 'приняла' : 'не приняла'} запись, у других клиентов видна у ${show(num(sum, 'forge.visible'))}.`,
-            ];
-        },
-        failover: lines => {
-            const base = first(lines, 'baseline');
-            const downs = [...phase(lines, 'peer_down'), ...phase(lines, 'root_down')];
-            return [
-                ...base ? [get(base, 'ok') ? 'Исходная доставка до сбоев работает.' : 'Исходная доставка до сбоев не работает.'] : [],
-                ...downs.map(line => `Падение ${get(line, 'master')}: ${show(num(line, 'writes'))} записей, переключение p95 ${show(num(line, 'switch.p95'))} мс, догон после последней записи ${spread(line, 'complete')}, потеряно у ${show(num(line, 'lost'))}.`),
-            ];
-        },
-        stall: lines => {
-            const rounds = phase(own('stall', lines), 'round');
-            const inner = nested('stall', lines);
-            const decisions = phase(inner, 'summary').filter(line => line.scenario === 'slot').map(line => num(line, 'decision.median')).filter((value) => value !== null);
-            const deliveries = phase(inner, 'summary').filter(line => line.scenario === 'delivery').map(line => num(line, 'median')).filter((value) => value !== null);
-            return [
-                ...rounds.filter(line => line.slot !== 'ok' || line.delivery !== 'ok' || (get(line, 'unanswered') ?? []).length).map(line => {
-                    const faces = (get(line, 'unanswered') ?? []);
-                    const masters = [...new Set(faces.map(face => face.master))].join(', ') || 'нет';
-                    return `Раунд ${show(num(line, 'round'))}: слот ${line.slot === 'ok' ? 'прошёл' : 'не прошёл'}, доставка ${line.delivery === 'ok' ? 'прошла' : 'не прошла'}, неотвеченных граней ${faces.length} (мастера: ${masters}).`;
-                }),
-                ...decisions.length ? [`Вложенная запись на слот в ${decisions.length} целых раундах: решение за ${show(median(decisions))} мс (медиана медиан).`] : [],
-                ...deliveries.length ? [`Вложенная доставка в ${deliveries.length} целых раундах: ${show(median(deliveries))} мс (медиана медиан).`] : [],
-            ];
-        },
-    };
-    function cost(lines) {
-        const stats = phase(lines, 'stats').flatMap(line => Object.values((line.masters ?? {})));
-        if (!stats.length)
-            return null;
-        const sum = (path) => stats.reduce((total, one) => total + (num(one, path) ?? 0), 0);
-        const max = (path) => Math.max(...stats.map(one => num(one, path) ?? 0));
-        return { cpu: sum('cpu_s'), memory: max('memory_mb'), peak: max('peak_mb'), disk: sum('disk_kb'), count: stats.length };
-    }
-    function cost_note(scenario, lines) {
-        const total = cost(lines);
-        if (!total)
-            return [];
-        return [`Цена мастеров (${scenario}, ${total.count} шт.): CPU ${show(total.cpu)} с, память до ${show(total.memory)} МБ, пик ${show(total.peak)} МБ, диск ${total.disk >= 0 ? '+' : ''}${show(total.disk)} КБ.`];
-    }
-    function cost_detail(lines) {
-        return phase(lines, 'stats').flatMap(line => Object.entries((line.masters ?? {})).map(([name, one]) => `${name}: CPU ${show(num(one, 'cpu_s'))} с, память ${show(num(one, 'memory_mb'))} МБ, пик ${show(num(one, 'peak_mb'))} МБ, диск ${show(num(one, 'disk_kb'))} КБ.`));
-    }
-    function metrics_of(section) {
-        const { scenario, lines } = section;
-        const sum = first(own(scenario, lines), 'summary');
-        const list = [];
-        const add = (key, title, value, unit = 'мс', lower = true) => {
-            if (value !== null)
-                list.push({ key, title, value, unit, lower });
-        };
-        if (scenario === 'delivery') {
-            add('delivery.median', 'Доставка, медиана', num(sum, 'median'));
-            add('delivery.p95', 'Доставка, p95', num(sum, 'p95'));
-        }
-        if (scenario === 'catalog') {
-            add('catalog.open', 'Каталог: первое открытие', num(sum, 'open.median'));
-            add('catalog.update', 'Каталог: правка цены', num(sum, 'update.median'));
-            add('catalog.caught', 'Каталог: новые цены после возврата', num(sum, 'caught.median'));
-        }
-        if (scenario === 'collab') {
-            add('collab.converge', 'Совместная работа: сходимость', num(sum, 'converge.median'));
-            add('collab.offline', 'Совместная работа: после офлайна', num(sum, 'offline.median'));
-        }
-        if (scenario === 'monitor') {
-            add('monitor.lag', 'Мониторинг: отставание, медиана', num(sum, 'lag.median'));
-            add('monitor.lag95', 'Мониторинг: отставание, p95', num(sum, 'lag.p95'));
-        }
-        if (scenario === 'slot') {
-            add('slot.decision', 'Слот: решение арбитра', num(sum, 'decision.median'));
-            add('slot.booked', 'Слот: занято', num(sum, 'booked'), 'шт.', false);
-        }
-        if (scenario === 'failover') {
-            add('failover.peer', 'Сбой: переключение при падении узла', num(first(lines, 'peer_down'), 'switch.median'));
-            add('failover.root', 'Сбой: переключение при падении корня', num(first(lines, 'root_down'), 'switch.median'));
-            add('failover.lost', 'Сбой: потери', (num(first(lines, 'peer_down'), 'lost') ?? 0) + (num(first(lines, 'root_down'), 'lost') ?? 0), 'шт.');
-        }
-        if (scenario === 'stall') {
-            add('stall.broken', 'Зависание: сломанных раундов', num(sum, 'broken'), 'шт.');
-        }
-        const total = cost(lines);
-        if (total)
-            add(scenario + '.cpu', `Цена ${scenario}: CPU мастеров`, total.cpu, 'с');
-        return list;
-    }
-    class $bog_bazabench_digest {
-        static split(lines, scenarios) {
-            return split(lines, scenarios);
-        }
-        static brief(section) {
-            const brief = briefs[section.scenario];
-            const main = brief ? brief(section.lines) : [`${section.scenario}: строк отчёта ${section.lines.length}.`];
-            return [...main, ...cost_note(section.scenario, section.lines)];
-        }
-        static detail(section) {
-            const detail = details[section.scenario];
-            return [...detail ? detail(section.lines) : [], ...cost_detail(section.lines)];
-        }
-        static metrics(lines, scenarios) {
-            return split(lines, scenarios).flatMap(metrics_of);
-        }
-        static diff(metric, other) {
-            if (!other)
-                return '';
-            const delta = metric.value - other.value;
-            if (!delta)
-                return 'без изменений';
-            const percent = other.value ? ` (${delta > 0 ? '+' : ''}${Math.round(delta / other.value * 100)}%)` : '';
-            const better = (delta < 0) === metric.lower;
-            return `${delta > 0 ? '+' : ''}${show(delta)} ${metric.unit}${percent}, ${better ? 'лучше' : 'хуже'}`;
-        }
-    }
-    $.$bog_bazabench_digest = $bog_bazabench_digest;
-})($ || ($ = {}));
-
-;
-"use strict";
 
 
 ;
@@ -13591,26 +16623,37 @@ var $;
             sections() {
                 return $bog_bazabench_digest.split(this.lines_of(this.file()), this.scenarios());
             }
+            cost_figures() {
+                return $bog_bazabench_digest.cost(this.lines_of(this.file()), this.scenarios());
+            }
+            scene_count() {
+                return this.sections().length + (this.cost_figures().length ? 1 : 0);
+            }
             blocks() {
                 return [
                     this.Info(),
                     ...this.runs().length > 1 ? [this.Versus_field()] : [],
                     this.Brief(),
                     ...this.versus_meta() ? [this.Compare()] : [],
-                    ...this.sections().map((_, index) => this.Scene(index)),
+                    ...Array.from({ length: this.scene_count() }, (_, index) => this.Scene(index)),
                 ];
             }
             brief_text() {
-                return this.sections().flatMap(section => $bog_bazabench_digest.brief(section)).map(note => '- ' + note).join('\n');
+                return $bog_bazabench_digest.summary(this.sections()).map(note => '- ' + note).join('\n');
             }
             scene_scenario(index) {
-                return this.sections()[index].scenario;
+                return this.sections()[index]?.scenario ?? 'cost';
             }
             scene_lines(index) {
-                return this.sections()[index].lines;
+                return this.sections()[index]?.lines ?? this.lines_of(this.file()).filter(line => line.phase === 'stats');
             }
-            scene_notes(index) {
-                return $bog_bazabench_digest.detail(this.sections()[index]);
+            scene_facts(index) {
+                const section = this.sections()[index];
+                return section ? $bog_bazabench_digest.facts(section) : [];
+            }
+            scene_figures(index) {
+                const section = this.sections()[index];
+                return section ? $bog_bazabench_digest.figures(section) : this.cost_figures();
             }
             versus(next) {
                 return this.$.$mol_state_arg.value('versus', next) ?? '';
@@ -13632,12 +16675,30 @@ var $;
             compare_title() {
                 return `${this.compare_prefix()} ${label(this.versus_meta() ?? {})}`;
             }
-            compare_records() {
+            compare_metrics() {
                 const other_meta = this.versus_meta();
                 if (!other_meta)
+                    return null;
+                return {
+                    mine: $bog_bazabench_digest.metrics(this.lines_of(this.file()), this.scenarios()),
+                    other: $bog_bazabench_digest.metrics(this.lines_of(String(other_meta.file)), (other_meta.scenarios ?? [])),
+                };
+            }
+            compare_figure() {
+                const both = this.compare_metrics();
+                return (both && $bog_bazabench_digest.versus(both.mine, both.other)) ?? {};
+            }
+            compare_blocks() {
+                return [
+                    ...'title' in this.compare_figure() ? [this.Compare_figure()] : [],
+                    this.Compare_table(),
+                ];
+            }
+            compare_records() {
+                const both = this.compare_metrics();
+                if (!both)
                     return {};
-                const mine = $bog_bazabench_digest.metrics(this.lines_of(this.file()), this.scenarios());
-                const other = $bog_bazabench_digest.metrics(this.lines_of(String(other_meta.file)), (other_meta.scenarios ?? []));
+                const { mine, other } = both;
                 const keys = [...new Set([...mine, ...other].map(metric => metric.key))];
                 return Object.fromEntries(keys.map(key => {
                     const a = mine.find(metric => metric.key === key);
@@ -13684,8 +16745,38 @@ var $;
         ], $bog_bazabench_sheet.prototype, "sections", null);
         __decorate([
             $mol_mem
+        ], $bog_bazabench_sheet.prototype, "cost_figures", null);
+        __decorate([
+            $mol_mem_key
+        ], $bog_bazabench_sheet.prototype, "scene_facts", null);
+        __decorate([
+            $mol_mem_key
+        ], $bog_bazabench_sheet.prototype, "scene_figures", null);
+        __decorate([
+            $mol_mem
+        ], $bog_bazabench_sheet.prototype, "compare_metrics", null);
+        __decorate([
+            $mol_mem
+        ], $bog_bazabench_sheet.prototype, "compare_figure", null);
+        __decorate([
+            $mol_mem
         ], $bog_bazabench_sheet.prototype, "compare_records", null);
         $$.$bog_bazabench_sheet = $bog_bazabench_sheet;
+    })($$ = $.$$ || ($.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    var $$;
+    (function ($$) {
+        $mol_style_define($bog_bazabench_sheet, {
+            flex: {
+                basis: '60rem',
+                grow: 1,
+            },
+        });
     })($$ = $.$$ || ($.$$ = {}));
 })($ || ($ = {}));
 
@@ -17525,15 +20616,114 @@ var $;
 ;
 "use strict";
 var $;
-(function ($_1) {
-    var $$;
-    (function ($$) {
-        $mol_test({
-            async "Get and parse"($) {
-                $mol_assert_equal(await $mol_wire_async($mol_fetch).text('data:text/plain,foo'), 'foo');
-            },
-        });
-    })($$ = $_1.$$ || ($_1.$$ = {}));
+(function ($) {
+    $mol_test({
+        'Vector limiting'() {
+            let point = new $mol_vector_3d(7, 10, 13);
+            const res = point.limited([[1, 5], [15, 20], [5, 10]]);
+            $mol_assert_equal(res.x, 5);
+            $mol_assert_equal(res.y, 15);
+            $mol_assert_equal(res.z, 10);
+        },
+        'Vector adding scalar'() {
+            let point = new $mol_vector_3d(1, 2, 3);
+            let res = point.added0(5);
+            $mol_assert_equal(res.x, 6);
+            $mol_assert_equal(res.y, 7);
+            $mol_assert_equal(res.z, 8);
+        },
+        'Vector adding vector'() {
+            let point = new $mol_vector_3d(1, 2, 3);
+            let res = point.added1([5, 10, 15]);
+            $mol_assert_equal(res.x, 6);
+            $mol_assert_equal(res.y, 12);
+            $mol_assert_equal(res.z, 18);
+        },
+        'Vector multiplying scalar'() {
+            let point = new $mol_vector_3d(2, 3, 4);
+            let res = point.multed0(-1);
+            $mol_assert_equal(res.x, -2);
+            $mol_assert_equal(res.y, -3);
+            $mol_assert_equal(res.z, -4);
+        },
+        'Vector multiplying vector'() {
+            let point = new $mol_vector_3d(2, 3, 4);
+            let res = point.multed1([5, 2, -2]);
+            $mol_assert_equal(res.x, 10);
+            $mol_assert_equal(res.y, 6);
+            $mol_assert_equal(res.z, -8);
+        },
+        'Matrix adding matrix'() {
+            let matrix = new $mol_vector_matrix(...[[1, 2], [3, 4], [5, 6]]);
+            let res = matrix.added2([[10, 20], [30, 40], [50, 60]]);
+            $mol_assert_equal(res[0][0], 11);
+            $mol_assert_equal(res[0][1], 22);
+            $mol_assert_equal(res[1][0], 33);
+            $mol_assert_equal(res[1][1], 44);
+            $mol_assert_equal(res[2][0], 55);
+            $mol_assert_equal(res[2][1], 66);
+        },
+        'Matrix multiplying matrix'() {
+            let matrix = new $mol_vector_matrix(...[[2, 3], [4, 5], [6, 7]]);
+            let res = matrix.multed2([[2, 3], [4, 5], [6, 7]]);
+            $mol_assert_equal(res[0][0], 4);
+            $mol_assert_equal(res[0][1], 9);
+            $mol_assert_equal(res[1][0], 16);
+            $mol_assert_equal(res[1][1], 25);
+            $mol_assert_equal(res[2][0], 36);
+            $mol_assert_equal(res[2][1], 49);
+        },
+        'Range expanding'() {
+            let range = $mol_vector_range_full.inversed;
+            const expanded = range.expanded0(10).expanded0(5);
+            $mol_assert_like([...expanded], [5, 10]);
+        },
+        'Vector of range expanding by vector'() {
+            let dimensions = new $mol_vector_2d($mol_vector_range_full.inversed, $mol_vector_range_full.inversed);
+            const expanded = dimensions.expanded1([1, 7]).expanded1([3, 5]);
+            $mol_assert_like([...expanded.x], [1, 3]);
+            $mol_assert_like([...expanded.y], [5, 7]);
+        },
+        'Vector of range expanding by vector of range'() {
+            let dimensions = new $mol_vector_2d($mol_vector_range_full.inversed, $mol_vector_range_full.inversed);
+            const expanded = dimensions
+                .expanded2([[1, 3], [7, 9]])
+                .expanded2([[2, 4], [6, 8]]);
+            $mol_assert_like([...expanded.x], [1, 4]);
+            $mol_assert_like([...expanded.y], [6, 9]);
+        },
+        'Vector of infinity range expanding by vector of range'() {
+            let dimensions = new $mol_vector_2d($mol_vector_range_full.inversed, $mol_vector_range_full.inversed);
+            const next = new $mol_vector_2d($mol_vector_range_full.inversed, $mol_vector_range_full.inversed);
+            const expanded = next
+                .expanded2(dimensions);
+            $mol_assert_like([...expanded.x], [Infinity, -Infinity]);
+            $mol_assert_like([...expanded.y], [Infinity, -Infinity]);
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    const forms = ['значение', 'значения', 'значений'];
+    $mol_test({
+        'one, few and many forms'() {
+            $mol_assert_equal($bog_bazabench_plural_count(41, forms), '41 значение');
+            $mol_assert_equal($bog_bazabench_plural_count(3, forms), '3 значения');
+            $mol_assert_equal($bog_bazabench_plural_count(5, forms), '5 значений');
+            $mol_assert_equal($bog_bazabench_plural_count(0, forms), '0 значений');
+        },
+        'teens take many form'() {
+            $mol_assert_equal($bog_bazabench_plural(11, forms), 'значений');
+            $mol_assert_equal($bog_bazabench_plural(112, forms), 'значений');
+            $mol_assert_equal($bog_bazabench_plural(121, forms), 'значение');
+        },
+        'fraction takes few form'() {
+            $mol_assert_equal($bog_bazabench_plural(1.5, forms), 'значения');
+        },
+    });
 })($ || ($ = {}));
 
 ;
@@ -17543,21 +20733,23 @@ var $;
     const scenarios = ['delivery', 'slot', 'failover', 'stall'];
     const lines = [
         { phase: 'meta', scenarios },
-        { scenario: 'delivery', phase: 'round', round: 0, write: 7, delivery: 36 },
+        { scenario: 'delivery', phase: 'round', round: 0, write: 7, delivery: 360 },
         { scenario: 'delivery', phase: 'round', round: 1, write: 5, delivery: 22 },
-        { scenario: 'delivery', phase: 'summary', count: 1, median: 19, p95: 30, max: 30 },
-        { scenario: 'slot', phase: 'summary', clients: 10, slots: 3, decision: { median: 483, p95: 631, max: 631 }, booked: 3, consistent: true, forge: { local: 'accepted', visible: 0 } },
+        { scenario: 'delivery', phase: 'round', round: 2, write: 4, delivery: 44 },
+        { scenario: 'delivery', phase: 'summary', count: 2, median: 22, p95: 44, max: 44 },
+        { scenario: 'slot', phase: 'summary', clients: 10, slots: 3, decision: { median: 483, p95: 631, max: 700 }, booked: 3, consistent: true, forge: { local: 'accepted', visible: 0 } },
         { scenario: 'slot', phase: 'stats', masters: { h0: { cpu_s: 1.5, memory_mb: 100, peak_mb: 120, disk_kb: 40 }, h1: { cpu_s: 0.5, memory_mb: 90, peak_mb: 130, disk_kb: 10 } } },
         { scenario: 'failover', phase: 'baseline', ok: true },
         { scenario: 'failover', phase: 'peer_down', master: 'm1', writes: 20, switch: { median: 1039, p95: 1040 }, complete: { median: 22, p95: 23 }, lost: 0 },
         { scenario: 'failover', phase: 'root_down', master: 'm0', writes: 20, switch: { median: 1028, p95: 1061 }, complete: { median: 18, p95: 24 }, lost: 0 },
-        { scenario: 'failover', phase: 'rejoin', master: 'm0', values: 41, ms: null, lost: true },
+        { scenario: 'failover', phase: 'rejoin', master: 'm0', values: 41, limit: 20000, ms: null, lost: true },
         { scenario: 'slot', phase: 'summary', clients: 6, slots: 6, decision: { median: 262 }, booked: 6, consistent: true, forge: { local: 'no loser', visible: 0 } },
         { scenario: 'delivery', phase: 'summary', median: 22, p95: 22 },
         { scenario: 'stall', phase: 'round', round: 0, slot: 'ok', delivery: 'ok', unanswered: [] },
         { scenario: 'slot', phase: 'summary', clients: 6, slots: 6, decision: { median: 335 }, booked: 6, consistent: true, forge: { local: 'no loser', visible: 0 } },
         { scenario: 'stall', phase: 'round', round: 1, slot: 'timeout', delivery: 'timeout', unanswered: [{ master: 'm0' }, { master: 'm0' }] },
         { scenario: 'stall', phase: 'summary', rounds: 2, clients: 6, broken: 1, stalled: 1, both: 1 },
+        { scenario: 'suite', phase: 'stats', masters: { h0: { cpu_s: 10, memory_mb: 200, peak_mb: 210, disk_kb: 400 }, h1: { cpu_s: 4, memory_mb: 150, peak_mb: 160, disk_kb: 300 } } },
     ];
     function section(scenario) {
         return $bog_bazabench_digest.split(lines, scenarios).find(one => one.scenario === scenario);
@@ -17565,32 +20757,82 @@ var $;
     $mol_test({
         'nested slot and delivery after failover belong to stall'() {
             const sizes = $bog_bazabench_digest.split(lines, scenarios).map(one => one.lines.length);
-            $mol_assert_equal(sizes.join(','), '3,2,4,6');
+            $mol_assert_equal(sizes.join(','), '4,2,4,6');
             $mol_assert_equal(section('stall').lines[0].scenario, 'slot');
         },
-        'brief of delivery is median and p95 of summary'() {
-            $mol_assert_equal($bog_bazabench_digest.brief(section('delivery')).join('\n'), 'Доставка между мастерами: медиана 19 мс, p95 30 мс.');
+        'stats of whole suite stay out of sections'() {
+            const all = $bog_bazabench_digest.split(lines, scenarios).flatMap(one => one.lines);
+            $mol_assert_equal(all.some(line => line.scenario === 'suite'), false);
         },
-        'brief of failover tells isolated root'() {
-            $mol_assert_equal($bog_bazabench_digest.brief(section('failover'))[1], 'Вернувшийся корневой мастер остаётся изолированным: новый клиент на нём не получил 41 значений.');
+        'delivery chart skips cold round and its note tells the worst one'() {
+            const [chart, write] = $bog_bazabench_digest.figures(section('delivery'));
+            $mol_assert_equal(chart.series[0].values.join(','), '22,44');
+            $mol_assert_equal(chart.labels.join(','), '2,3');
+            $mol_assert_equal(chart.note, 'Худший круг 3 занял 44 мс, в 2 раза дольше медианы. Первый, холодный круг на графике не показан.');
+            $mol_assert_equal(write.series[0].values.join(','), '5,4');
         },
-        'brief of slot ends with cost of masters'() {
-            $mol_assert_equal($bog_bazabench_digest.brief(section('slot'))[1], 'Цена мастеров (slot, 2 шт.): CPU 2 с, память до 100 МБ, пик 130 МБ, диск +50 КБ.');
+        'summary mentions slow cold delivery once'() {
+            const summary = $bog_bazabench_digest.summary($bog_bazabench_digest.split(lines, scenarios));
+            $mol_assert_equal(summary[0], 'Запись доходит до клиента на другом мастере за 22 мс в медиане, p95 44 мс. Первая запись после подключения шла 360 мс.');
         },
-        'detail of stall lists broken round and nested medians'() {
-            $mol_assert_equal($bog_bazabench_digest.detail(section('stall')).join('\n'), [
-                'Раунд 1: слот не прошёл, доставка не прошла, неотвеченных граней 2 (мастера: m0).',
-                'Вложенная запись на слот в 2 целых раундах: решение за 335 мс (медиана медиан).',
-                'Вложенная доставка в 1 целых раундах: 22 мс (медиана медиан).',
-            ].join('\n'));
+        'summary collects problems of Baza into one item'() {
+            const summary = $bog_bazabench_digest.summary($bog_bazabench_digest.split(lines, scenarios));
+            $mol_assert_equal(summary.length, 4);
+            $mol_assert_equal(summary[3], 'Найдены проблемы: вернувшийся корневой мастер не отдал новому клиенту 41 значение за 20\u00a0000 мс; пересылка между мастерами зависла в 1 из 2 раундов, неотвеченные грани совпали со сломанными в 1.');
         },
-        'detail does not repeat brief'() {
-            for (const scenario of scenarios) {
-                const brief = $bog_bazabench_digest.brief(section(scenario));
-                for (const note of $bog_bazabench_digest.detail(section(scenario))) {
-                    $mol_assert_equal(brief.includes(note), false);
-                }
-            }
+        'slot chart shows median, p95 and maximum of own summary'() {
+            const [chart] = $bog_bazabench_digest.figures(section('slot'));
+            $mol_assert_equal(chart.series[0].values.join(','), '483,631,700');
+            $mol_assert_equal(chart.note, 'На 3 слота претендовали 10 клиентов, дольше всех ждали 700 мс. Расписание у всех клиентов одинаковое.');
+        },
+        'stall chart marks broken rounds next to unanswered faces'() {
+            const [chart] = $bog_bazabench_digest.figures(section('stall'));
+            $mol_assert_equal(chart.series.map(one => one.values.join(',')).join(' | '), '0,1 | 0,2');
+            $mol_assert_equal(chart.note, 'Раунд 2: сломан, 2 неотвеченные грани на m0. Целых раундов без граней: 1 из 2.');
+        },
+        'failover rejoin goes to facts with agreed plural'() {
+            $mol_assert_equal($bog_bazabench_digest.facts(section('failover')).join('\n'), 'Вернувшийся корень m0 не отдал новому клиенту 41 значение за 20\u00a0000 мс.');
+        },
+        'duplicated errors are told once'() {
+            const section = { scenario: 'catalog', lines: [
+                    { scenario: 'catalog', phase: 'fill', items: 100, ms: 240 },
+                    { scenario: 'catalog', phase: 'error', message: 'timeout' },
+                    { scenario: 'catalog', phase: 'error', message: 'timeout' },
+                ] };
+            $mol_assert_equal($bog_bazabench_digest.facts(section).join('\n'), 'Сценарий не прошёл: timeout.\nАвтор заполнил каталог из 100 товаров за 240 мс.');
+            $mol_assert_equal($bog_bazabench_digest.figures(section).length, 0);
+            $mol_assert_equal($bog_bazabench_digest.summary([section]).join('\n'), 'Найдены проблемы: сценарий «Каталог» не прошёл: timeout.');
+        },
+        'offline convergence is compared with online one'() {
+            const note = (offline) => $bog_bazabench_digest.figures({ scenario: 'collab', lines: [
+                    { scenario: 'collab', phase: 'offline', away: 2, converge: { median: offline, p95: offline }, leaked: 0 },
+                    { scenario: 'collab', phase: 'summary', members: 5, converge: { median: 274, p95: 338 } },
+                ] })[0].note.split(', p95')[0];
+            $mol_assert_equal(note(12495), 'После возврата 2 офлайн-участников правки сходятся в 45,6 раза дольше, чем онлайн');
+            $mol_assert_equal(note(280), 'После возврата 2 офлайн-участников правки сходятся за то же время, что и онлайн');
+        },
+        'cost prefers suite totals over sum of scenarios'() {
+            const [cpu, memory, disk] = $bog_bazabench_digest.cost(lines, scenarios);
+            $mol_assert_equal(cpu.labels.join(','), 'h0,h1');
+            $mol_assert_equal(cpu.series[0].values.join(','), '10,4');
+            $mol_assert_equal(cpu.note, 'За весь прогон мастера потратили 14 с CPU. Больше всех h0: 10 с, меньше всех h1: 4 с.');
+            $mol_assert_equal(memory.series[1].values.join(','), '210,160');
+            $mol_assert_equal(disk.series[0].values.join(','), '400,300');
+        },
+        'cost is empty without stats'() {
+            $mol_assert_equal($bog_bazabench_digest.cost(lines.filter(line => line.phase !== 'stats'), scenarios).length, 0);
+        },
+        'versus chart is a ratio of times with the worst one in note'() {
+            const mine = $bog_bazabench_digest.metrics(lines, scenarios);
+            const other = mine.map(one => ({ ...one, value: one.key === 'delivery.median' ? 11 : one.value }));
+            const chart = $bog_bazabench_digest.versus(mine, other);
+            $mol_assert_equal(chart.series[0].values[0], 2);
+            $mol_assert_equal(chart.labels[0], 'доставка');
+            $mol_assert_equal(chart.note.split('. ')[0], 'Дольше в этом прогоне 1 из 5 метрик');
+            $mol_assert_equal(chart.note.split('. ')[1], 'Сильнее всего выросла метрика «доставка»: 22 мс против 11 мс, в 2 раза.');
+        },
+        'versus without common metrics gives nothing'() {
+            $mol_assert_equal($bog_bazabench_digest.versus([], []), null);
         },
         'metrics take slot from its own section only'() {
             const metrics = $bog_bazabench_digest.metrics(lines, scenarios);
@@ -17599,12 +20841,26 @@ var $;
             $mol_assert_equal(metrics.find(one => one.key === 'stall.broken').value, 1);
         },
         'diff tells direction of change'() {
-            const metric = { key: 'a', title: 'a', value: 30, unit: 'мс', lower: true };
+            const metric = { key: 'a', title: 'a', short: 'a', value: 30, unit: 'мс', lower: true };
             $mol_assert_equal($bog_bazabench_digest.diff(metric, { ...metric, value: 20 }), '+10 мс (+50%), хуже');
             $mol_assert_equal($bog_bazabench_digest.diff({ ...metric, lower: false }, { ...metric, value: 20 }), '+10 мс (+50%), лучше');
             $mol_assert_equal($bog_bazabench_digest.diff(metric, metric), 'без изменений');
         },
     });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($_1) {
+    var $$;
+    (function ($$) {
+        $mol_test({
+            async "Get and parse"($) {
+                $mol_assert_equal(await $mol_wire_async($mol_fetch).text('data:text/plain,foo'), 'foo');
+            },
+        });
+    })($$ = $_1.$$ || ($_1.$$ = {}));
 })($ || ($ = {}));
 
 
