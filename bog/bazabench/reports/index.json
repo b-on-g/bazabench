@@ -1,1 +1,139 @@
-[]
+[
+	{
+		"file": "2026-12-05T15-30-52-745Z-delivery-312b3f5.jsonl",
+		"stamp": "2026-12-05T15:30:52.745Z",
+		"version": "312b3f5 2026-12-05",
+		"scenario": "delivery",
+		"baza": "312b3f5",
+		"args": [
+			"from=http://127.0.0.1:9101/",
+			"to=http://127.0.0.1:9102/",
+			"rounds=20"
+		],
+		"machine": {
+			"platform": "darwin",
+			"cpu": "Apple M4 Pro",
+			"cores": 12,
+			"memory": 24,
+			"node": "v24.12.0"
+		}
+	},
+	{
+		"file": "2026-12-05T15-30-55-493Z-catalog-312b3f5.jsonl",
+		"stamp": "2026-12-05T15:30:55.493Z",
+		"version": "312b3f5 2026-12-05",
+		"scenario": "catalog",
+		"baza": "312b3f5",
+		"args": [
+			"masters=http://127.0.0.1:9100/,http://127.0.0.1:9101/,http://127.0.0.1:9102/",
+			"readers=10",
+			"items=100",
+			"rounds=10",
+			"changes=10"
+		],
+		"machine": {
+			"platform": "darwin",
+			"cpu": "Apple M4 Pro",
+			"cores": 12,
+			"memory": 24,
+			"node": "v24.12.0"
+		}
+	},
+	{
+		"file": "2026-12-05T15-30-59-757Z-collab-312b3f5.jsonl",
+		"stamp": "2026-12-05T15:30:59.757Z",
+		"version": "312b3f5 2026-12-05",
+		"scenario": "collab",
+		"baza": "312b3f5",
+		"args": [
+			"masters=http://127.0.0.1:9100/,http://127.0.0.1:9101/,http://127.0.0.1:9102/",
+			"members=5",
+			"offline=2",
+			"items=50",
+			"rounds=10"
+		],
+		"machine": {
+			"platform": "darwin",
+			"cpu": "Apple M4 Pro",
+			"cores": 12,
+			"memory": 24,
+			"node": "v24.12.0"
+		}
+	},
+	{
+		"file": "2026-12-05T15-31-05-361Z-monitor-312b3f5.jsonl",
+		"stamp": "2026-12-05T15:31:05.361Z",
+		"version": "312b3f5 2026-12-05",
+		"scenario": "monitor",
+		"baza": "312b3f5",
+		"args": [
+			"masters=http://127.0.0.1:9100/,http://127.0.0.1:9101/,http://127.0.0.1:9102/",
+			"hosts=5",
+			"agents=100",
+			"ticks=10",
+			"layout=host"
+		],
+		"machine": {
+			"platform": "darwin",
+			"cpu": "Apple M4 Pro",
+			"cores": 12,
+			"memory": 24,
+			"node": "v24.12.0"
+		}
+	},
+	{
+		"file": "2026-12-05T15-31-19-087Z-slot-312b3f5.jsonl",
+		"stamp": "2026-12-05T15:31:19.087Z",
+		"version": "312b3f5 2026-12-05",
+		"scenario": "slot",
+		"baza": "312b3f5",
+		"args": [
+			"masters=http://127.0.0.1:9100/,http://127.0.0.1:9101/,http://127.0.0.1:9102/",
+			"clients=10",
+			"slots=3"
+		],
+		"machine": {
+			"platform": "darwin",
+			"cpu": "Apple M4 Pro",
+			"cores": 12,
+			"memory": 24,
+			"node": "v24.12.0"
+		}
+	},
+	{
+		"file": "2026-12-05T15-31-35-991Z-failover-312b3f5.jsonl",
+		"stamp": "2026-12-05T15:31:35.991Z",
+		"version": "312b3f5 2026-12-05",
+		"scenario": "failover",
+		"baza": "312b3f5",
+		"args": [
+			"readers=3",
+			"writes=20"
+		],
+		"machine": {
+			"platform": "darwin",
+			"cpu": "Apple M4 Pro",
+			"cores": 12,
+			"memory": 24,
+			"node": "v24.12.0"
+		}
+	},
+	{
+		"file": "2026-12-05T15-32-25-301Z-stall-312b3f5.jsonl",
+		"stamp": "2026-12-05T15:32:25.301Z",
+		"version": "312b3f5 2026-12-05",
+		"scenario": "stall",
+		"baza": "312b3f5",
+		"args": [
+			"rounds=4",
+			"clients=6"
+		],
+		"machine": {
+			"platform": "darwin",
+			"cpu": "Apple M4 Pro",
+			"cores": 12,
+			"memory": 24,
+			"node": "v24.12.0"
+		}
+	}
+]
