@@ -1,9 +1,22 @@
 {
 	"$bog_bazabench_app_empty_text": "Прогонов пока нет",
 	"$bog_bazabench_app_menu_title": "Стенд Гипер Базы",
+	"$bog_bazabench_sheet_Brief_title": "Сводка",
+	"$bog_bazabench_sheet_Versus_field_title": "Сравнить с прогоном",
+	"$bog_bazabench_sheet_col_diff": "Разница",
+	"$bog_bazabench_sheet_col_metric": "Метрика",
+	"$bog_bazabench_sheet_col_other": "Сравниваемый",
+	"$bog_bazabench_sheet_col_this": "Этот прогон",
+	"$bog_bazabench_sheet_compare_prefix": "Сравнение с",
+	"$bog_bazabench_sheet_no_versus": "Не сравнивать",
 	"$mol_book2_catalog_Spread_close_hint": "Close page",
 	"$mol_search_Clear_hint": "Clear",
 	"$mol_search_hint": "Search...",
+	"$mol_select_filter_hint": "Filter..",
+	"$mol_select_hint": "Pick..",
+	"$mol_select_no_options_message": "No options",
+	"$mol_text_code_Copy_hint": "Copy whole code",
+	"$mol_text_header_Link_hint": "Permalink to this section",
 	"$yuf_lights_toggle_hint": "Dark / Light mode",
 	"$yuf_link_close_hint": "Close"
 }
