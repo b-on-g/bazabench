@@ -1,0 +1,10 @@
+{
+	"name": "bog_bazabench_app",
+	"short_name": "bog_bazabench_app",
+	"description": "",
+	"id": "bog_bazabench_app",
+	"start_url": ".",
+	"display": "standalone",
+	"background_color": "#000000",
+	"theme_color": "#000000"
+}
