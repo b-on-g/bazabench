@@ -1,0 +1,2 @@
+{"phase":"meta","stamp":"2026-12-05T15:31:19.087Z","version":"312b3f5 2026-12-05","scenario":"slot","baza":"312b3f5","args":["masters=http://127.0.0.1:9100/,http://127.0.0.1:9101/,http://127.0.0.1:9102/","clients=10","slots=3"],"machine":{"platform":"darwin","cpu":"Apple M4 Pro","cores":12,"memory":24,"node":"v24.12.0"}}
+{"scenario":"slot","client":"node","phase":"summary","clients":10,"slots":3,"masters":3,"decision":{"count":10,"median":483,"p95":631,"max":631},"booked":3,"consistent":true,"forge":{"local":"accepted","visible":0}}

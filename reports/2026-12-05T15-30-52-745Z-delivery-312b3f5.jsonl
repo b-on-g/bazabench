@@ -1,0 +1,22 @@
+{"phase":"meta","stamp":"2026-12-05T15:30:52.745Z","version":"312b3f5 2026-12-05","scenario":"delivery","baza":"312b3f5","args":["from=http://127.0.0.1:9101/","to=http://127.0.0.1:9102/","rounds=20"],"machine":{"platform":"darwin","cpu":"Apple M4 Pro","cores":12,"memory":24,"node":"v24.12.0"}}
+{"scenario":"delivery","client":"node","phase":"round","round":0,"from":"http://127.0.0.1:9101/","to":"http://127.0.0.1:9102/","write":7,"delivery":36}
+{"scenario":"delivery","client":"node","phase":"round","round":1,"from":"http://127.0.0.1:9101/","to":"http://127.0.0.1:9102/","write":7,"delivery":22}
+{"scenario":"delivery","client":"node","phase":"round","round":2,"from":"http://127.0.0.1:9101/","to":"http://127.0.0.1:9102/","write":6,"delivery":21}
+{"scenario":"delivery","client":"node","phase":"round","round":3,"from":"http://127.0.0.1:9101/","to":"http://127.0.0.1:9102/","write":5,"delivery":20}
+{"scenario":"delivery","client":"node","phase":"round","round":4,"from":"http://127.0.0.1:9101/","to":"http://127.0.0.1:9102/","write":5,"delivery":20}
+{"scenario":"delivery","client":"node","phase":"round","round":5,"from":"http://127.0.0.1:9101/","to":"http://127.0.0.1:9102/","write":4,"delivery":20}
+{"scenario":"delivery","client":"node","phase":"round","round":6,"from":"http://127.0.0.1:9101/","to":"http://127.0.0.1:9102/","write":10,"delivery":26}
+{"scenario":"delivery","client":"node","phase":"round","round":7,"from":"http://127.0.0.1:9101/","to":"http://127.0.0.1:9102/","write":11,"delivery":30}
+{"scenario":"delivery","client":"node","phase":"round","round":8,"from":"http://127.0.0.1:9101/","to":"http://127.0.0.1:9102/","write":5,"delivery":19}
+{"scenario":"delivery","client":"node","phase":"round","round":9,"from":"http://127.0.0.1:9101/","to":"http://127.0.0.1:9102/","write":5,"delivery":19}
+{"scenario":"delivery","client":"node","phase":"round","round":10,"from":"http://127.0.0.1:9101/","to":"http://127.0.0.1:9102/","write":5,"delivery":18}
+{"scenario":"delivery","client":"node","phase":"round","round":11,"from":"http://127.0.0.1:9101/","to":"http://127.0.0.1:9102/","write":4,"delivery":18}
+{"scenario":"delivery","client":"node","phase":"round","round":12,"from":"http://127.0.0.1:9101/","to":"http://127.0.0.1:9102/","write":5,"delivery":18}
+{"scenario":"delivery","client":"node","phase":"round","round":13,"from":"http://127.0.0.1:9101/","to":"http://127.0.0.1:9102/","write":4,"delivery":18}
+{"scenario":"delivery","client":"node","phase":"round","round":14,"from":"http://127.0.0.1:9101/","to":"http://127.0.0.1:9102/","write":4,"delivery":18}
+{"scenario":"delivery","client":"node","phase":"round","round":15,"from":"http://127.0.0.1:9101/","to":"http://127.0.0.1:9102/","write":5,"delivery":19}
+{"scenario":"delivery","client":"node","phase":"round","round":16,"from":"http://127.0.0.1:9101/","to":"http://127.0.0.1:9102/","write":5,"delivery":19}
+{"scenario":"delivery","client":"node","phase":"round","round":17,"from":"http://127.0.0.1:9101/","to":"http://127.0.0.1:9102/","write":4,"delivery":17}
+{"scenario":"delivery","client":"node","phase":"round","round":18,"from":"http://127.0.0.1:9101/","to":"http://127.0.0.1:9102/","write":5,"delivery":19}
+{"scenario":"delivery","client":"node","phase":"round","round":19,"from":"http://127.0.0.1:9101/","to":"http://127.0.0.1:9102/","write":5,"delivery":18}
+{"scenario":"delivery","client":"node","phase":"summary","from":"http://127.0.0.1:9101/","to":"http://127.0.0.1:9102/","count":19,"median":19,"p95":30,"max":30}
