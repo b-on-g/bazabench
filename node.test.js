@@ -15909,40 +15909,46 @@ var $;
         if (!caps.length)
             return { notes, problems };
         const slo = num(caps[0], 'slo') ?? 1000;
+        const masters = ['мастер', 'мастера', 'мастеров'];
         const upper = (text) => text[0].toUpperCase() + text.slice(1);
+        const sized = (cap) => num(cap, 'cores') ? ` на ${master_size(cap)}` : '';
+        const best = (size) => Math.max(0, ...caps.filter(cap => cap.masters === size).map(cap => num(cap, 'capacity') ?? 0));
+        const reached = (size) => Math.max(0, ...caps.filter(cap => cap.masters === size).map(cap => num(cap, 'capacity') || num(cap, 'limit_written') || 0));
         const single = caps.find(cap => cap.masters === 1);
+        const one = single ? num(single, 'capacity') ?? 0 : 0;
         if (single) {
             const price = num(single, 'cpu_per_1000');
-            notes.push(`Мастер на ${master_size(single)} держит ${capacity_text(single)} при p95 до ${ms(slo)}${price !== null ? `, каждая 1000 записей стоит ему ${show(price)} с CPU` : ''}.${lower_bound(single) ? ` Это нижняя граница: ${reasons[String(single.reason)]}.` : ''}`);
+            notes.push(`Один мастер${sized(single)} держит ${capacity_text(single)}, это ${show(one * 60)} записей в минуту с доставкой до ${ms(slo)}${price !== null ? `; 1000 записей стоят ему ${show(price)} с CPU` : ''}.`);
         }
-        for (const shape of ['tree', 'star']) {
-            const top = caps.filter(cap => cap.shape === shape && (num(cap, 'masters') ?? 0) > 2).pop();
-            if (!top)
-                continue;
-            const hop = num(top, 'hop_ms');
-            notes.push(`${upper(config_where(top))} общая ёмкость ${capacity_text(top)}${num(top, 'capacity') ? `, это ${rate(num(top, 'per_master'))} на мастер` : ''}${hop !== null ? `, каждый прыжок между мастерами добавляет ${ms(hop)} к доставке` : ''}.`);
+        const sizes = [...new Set(caps.map(cap => num(cap, 'masters') ?? 0))].filter(size => size > 1).sort((a, b) => a - b);
+        const scales = sizes.length > 0 && sizes.every(size => best(size) > one);
+        if (single && sizes.length) {
+            const list = sizes.map(size => `${count(size, masters)} ${best(size) ? rate(best(size)) : `меньше ${rate(reached(size))}`}`).join(', ');
+            notes.push(scales
+                ? `С числом мастеров общая ёмкость растёт: ${list} против ${rate(one)} у одного.`
+                : `Горизонтально масштабироваться сейчас нельзя: добавление мастеров снижает общую ёмкость. ${upper(list)} против ${rate(one)} у одного мастера.`);
         }
-        const sizes = [...new Set(caps.map(cap => num(cap, 'masters') ?? 0))];
-        if (sizes.length > 1) {
-            const best = sizes.map(size => Math.max(...caps.filter(cap => cap.masters === size).map(cap => num(cap, 'capacity') ?? 0)));
-            notes.push(`Общая ёмкость по числу мастеров, лучшая из звезды и дерева: ${sizes.map((size, index) => `${count(size, ['мастер', 'мастера', 'мастеров'])} ${show(best[index])}`).join(', ')} записей/с.`);
+        const top = sizes[sizes.length - 1];
+        const shapes = caps.filter(cap => cap.masters === top);
+        if (!scales && shapes.length > 1 && new Set(shapes.map(cap => Boolean(num(cap, 'capacity')))).size === 1) {
+            notes.push(`Звезда и дерево на ${show(top)} мастерах упираются одинаково, значит, узкое место в пересылке между мастерами, а не в корне.`);
         }
-        const stars = caps.filter(cap => cap.shape === 'star' && (num(cap, 'masters') ?? 0) > 2 && cap.reason !== 'top');
-        const star = stars[stars.length - 1];
-        if (star) {
-            const root = num(star, 'limit_root_share') ?? num(star, 'root_share');
-            const leaf = num(star, 'limit_leaf_share') ?? num(star, 'leaf_share');
-            const written = num(star, 'limit_written');
-            notes.push(root !== null && leaf !== null && root > leaf * 1.5
-                ? `Корень звезды упирается первым: ${config_where(star)} под нагрузкой ${rate(written)} корень занят на ${percent(root)} CPU, самый занятый лист на ${percent(leaf)}.`
-                : `Корень звезды не узкое место: ${config_where(star)} под нагрузкой ${rate(written)} корень занят на ${percent(root)} CPU, листья до ${percent(leaf)}.`);
+        const hops = caps.map(cap => num(cap, 'hop_ms')).filter((hop) => hop !== null && hop > 0);
+        if (!scales && hops.length) {
+            notes.push(`Прыжок между мастерами без нагрузки стоит ${ms(Math.min(...hops))}, а под нагрузкой p95 доходит до ${ms(Math.max(...caps.map(cap => num(cap, 'limit_p95') ?? 0)))}: задержку даёт пересылка Базы, а не сеть.`);
         }
-        const multi = caps.filter(cap => (num(cap, 'masters') ?? 0) > 1 && (num(cap, 'per_master') ?? 0) > 0);
-        const basis = multi.filter(cap => cap.shape === 'tree').pop() ?? multi.pop() ?? single;
-        const each = num(basis, 'per_master') ?? 0;
-        if (basis && each > 0) {
-            const need = (users, per_minute) => Math.ceil(users * per_minute / 60 / (each * .7));
-            notes.push(`Сколько мастеров нужно: записей в секунду = пользователей × записей в минуту / 60, мастеров = записей в секунду / (${show(each)} × 0,7) с округлением вверх. ${show(each)} записей/с на мастер взято из замера ${config_where(basis)}. Допущения: каждую запись читают два клиента, на своём и на соседнем мастере; нагрузка ложится на мастера ровно; запас 30%; мастера на ${master_size(basis)}. Например, 10 000 пользователей по 6 записей в минуту дают 1 000 записей/с, это ${count(need(10000, 6), ['мастер', 'мастера', 'мастеров'])}, а 100 000 пользователей по одной записи в минуту дают 1 667 записей/с, это ${count(need(100000, 1), ['мастер', 'мастера', 'мастеров'])}.`);
+        const root = shapes.find(cap => cap.shape === 'star');
+        const root_share = root ? num(root, 'limit_root_share') ?? num(root, 'root_share') : null;
+        const leaf_share = root ? num(root, 'limit_leaf_share') ?? num(root, 'leaf_share') : null;
+        if (root && root_share !== null && leaf_share !== null) {
+            notes.push(`Под нагрузкой ${rate(num(root, 'limit_written'))} корень звезды занят на ${percent(root_share)} CPU, листья до ${percent(leaf_share)}.`);
+        }
+        const each = scales ? best(top) / top : one;
+        if (each > 0) {
+            const users = (per_minute) => Math.floor(each * 7 * 60 / (10 * per_minute));
+            notes.push(scales
+                ? `Сколько мастеров нужно: записей в секунду = пользователей × записей в минуту / 60, мастеров = записей в секунду / (${show(each)} × 0,7). При ${show(each)} записях/с на мастер один мастер с запасом 30% обслуживает ${show(users(6))} пользователей по 6 записей в минуту.`
+                : `Пока пересылка не исправлена, рост возможен только за счёт более мощного одного мастера. Одного такого мастера с запасом 30% хватает на ${show(users(6))} пользователей по 6 записей в минуту или ${show(users(1))} пользователей по одной записи в минуту.`);
         }
         for (const cap of caps) {
             if (cap.stalled)
@@ -20899,19 +20905,34 @@ var $;
     const section = () => $bog_bazabench_digest.split(lines, ['limit'])[0];
     $mol_test({
         'brief answers capacity of one master'() {
-            $mol_assert_equal($bog_bazabench_digest.summary([section()])[0], 'Мастер на 2 vCPU и 4 ГБ держит 200 записей/с при p95 до 1000 мс, каждая 1000 записей стоит ему 4,5 с CPU.');
+            $mol_assert_equal($bog_bazabench_digest.summary([section()])[0], 'Один мастер на 2 vCPU и 4 ГБ держит 200 записей/с, это 12 000 записей в минуту с доставкой до 1000 мс; 1000 записей стоят ему 4,5 с CPU.');
         },
-        'brief answers capacity of tree with hop cost'() {
-            $mol_assert_equal($bog_bazabench_digest.summary([section()])[1], 'На 4 мастерах деревом общая ёмкость 600 записей/с, это 150 записей/с на мастер, каждый прыжок между мастерами добавляет 45 мс к доставке.');
+        'brief tells that capacity grows with masters'() {
+            $mol_assert_equal($bog_bazabench_digest.summary([section()])[1], 'С числом мастеров общая ёмкость растёт: 4 мастера 600 записей/с против 200 записей/с у одного.');
         },
-        'brief tells when root of star is the bottleneck'() {
-            $mol_assert_equal($bog_bazabench_digest.summary([section()])[4], 'Корень звезды упирается первым: на 4 мастерах звездой под нагрузкой 800 записей/с корень занят на 92% CPU, самый занятый лист на 30%.');
+        'brief shows root load of star when measured'() {
+            $mol_assert_equal($bog_bazabench_digest.summary([section()])[2], 'Под нагрузкой 800 записей/с корень звезды занят на 92% CPU, листья до 30%.');
         },
-        'brief sizes masters from capacity per master of tree'() {
-            const formula = $bog_bazabench_digest.summary([section()])[5];
+        'brief sizes masters from capacity per master when it scales'() {
+            const formula = $bog_bazabench_digest.summary([section()])[3];
             $mol_assert_equal(formula.includes('мастеров = записей в секунду / (150 × 0,7)'), true);
-            $mol_assert_equal(formula.includes('1 000 записей/с, это 10 мастеров'), true);
-            $mol_assert_equal(formula.includes('1 667 записей/с, это 16 мастеров'), true);
+            $mol_assert_equal(formula.includes('обслуживает 1050 пользователей по 6 записей в минуту'), true);
+        },
+        'brief tells when adding masters does not scale'() {
+            const wall = [
+                { phase: 'meta', scenarios: ['limit'] },
+                { scenario: 'limit', phase: 'capacity', masters: 1, shape: 'star', capacity: 404, per_master: 404, reason: 'slow', limit_written: 805, limit_p95: 1391, hop_ms: null, cores: null, slo: 1000 },
+                { scenario: 'limit', phase: 'capacity', masters: 2, shape: 'star', capacity: 20, per_master: 10, reason: 'slow', limit_written: 50, limit_p95: 9703, hop_ms: 8, slo: 1000 },
+                { scenario: 'limit', phase: 'capacity', masters: 4, shape: 'star', capacity: 0, per_master: 0, reason: 'slow', limit_written: 40, limit_p95: 8429, hop_ms: -240, slo: 1000 },
+                { scenario: 'limit', phase: 'capacity', masters: 4, shape: 'tree', capacity: 0, per_master: 0, reason: 'slow', limit_written: 40, limit_p95: 9109, hop_ms: 125, slo: 1000 },
+            ];
+            $mol_assert_equal($bog_bazabench_digest.summary($bog_bazabench_digest.split(wall, ['limit'])), [
+                'Один мастер держит 404 записи/с, это 24 240 записей в минуту с доставкой до 1000 мс.',
+                'Горизонтально масштабироваться сейчас нельзя: добавление мастеров снижает общую ёмкость. 2 мастера 20 записей/с, 4 мастера меньше 40 записей/с против 404 записи/с у одного мастера.',
+                'Звезда и дерево на 4 мастерах упираются одинаково, значит, узкое место в пересылке между мастерами, а не в корне.',
+                'Прыжок между мастерами без нагрузки стоит 8 мс, а под нагрузкой p95 доходит до 9703 мс: задержку даёт пересылка Базы, а не сеть.',
+                'Пока пересылка не исправлена, рост возможен только за счёт более мощного одного мастера. Одного такого мастера с запасом 30% хватает на 2828 пользователей по 6 записей в минуту или 16 968 пользователей по одной записи в минуту.',
+            ]);
         },
         'stalled forwarding is a problem'() {
             const last = $bog_bazabench_digest.summary([section()]).pop();
