@@ -1,0 +1,12 @@
+- name: Остановка генераторов
+  hosts: gens
+  become: true
+  gather_facts: false
+  tasks:
+
+    - name: Стоп перед следующей ступенью
+      ansible.builtin.shell: mkdir -p /opt/bazabench/out/{{ run }} && touch /opt/bazabench/out/{{ run }}/stop
+
+    - name: Генераторы погашены сразу
+      ansible.builtin.shell: pkill -f 'node.js (load|client)'; true
+      when: kill | bool

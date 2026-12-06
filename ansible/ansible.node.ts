@@ -1,6 +1,6 @@
 namespace $ {
 
-	export function $bog_bazabench_ansible( args: readonly string[], inherit = false ) {
+	export function $bog_bazabench_ansible( args: readonly string[], inherit = false, tolerant = false ) {
 
 		const options = {
 			encoding: 'utf8' as const,
@@ -11,7 +11,7 @@ namespace $ {
 		const native = $mol_run_spawn_sync( 'ansible-playbook', [ ... args ], options )
 		const done = native.error ? $mol_run_spawn_sync( 'uvx', [ '--from', 'ansible-core', 'ansible-playbook', ... args ], options ) : native
 
-		if( done.status !== 0 ) $mol_fail( new Error( `ansible-playbook: ${ done.error?.message ?? ( done.stderr || done.stdout || `код ${ done.status }` ) }` ) )
+		if( done.status !== 0 && !tolerant ) $mol_fail( new Error( `ansible-playbook: ${ done.error?.message ?? ( done.stderr || done.stdout || `код ${ done.status }` ) }` ) )
 		return done
 	}
 

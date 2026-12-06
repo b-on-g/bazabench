@@ -1,0 +1,28 @@
+- name: Мастера под конфигурацию прогона
+  hosts: masters
+  become: true
+  gather_facts: false
+  vars:
+    baza_dir: /opt/bazabench
+  tasks:
+
+    - name: Соседи из топологии
+      ansible.builtin.template:
+        src: override.yml.j2
+        dest: '{{ baza_dir }}/docker-compose.override.yml'
+
+    - name: Мастер с чистой базой
+      ansible.builtin.shell: docker compose rm -sf baza && docker volume rm -f bazabench_baza_public && docker compose up -d baza
+      args:
+        chdir: '{{ baza_dir }}'
+      environment:
+        GIPER_BAZA_DOMAIN: '{{ baza_domain }}'
+      when: baza_on | default(true)
+
+    - name: Лишний мастер выключен
+      ansible.builtin.command: docker compose rm -sf baza
+      args:
+        chdir: '{{ baza_dir }}'
+      environment:
+        GIPER_BAZA_DOMAIN: '{{ baza_domain }}'
+      when: not ( baza_on | default(true) )

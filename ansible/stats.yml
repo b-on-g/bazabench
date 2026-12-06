@@ -1,5 +1,5 @@
 - name: Снимок ресурсов мастеров
-  hosts: all
+  hosts: masters
   become: true
   gather_facts: false
   tasks:

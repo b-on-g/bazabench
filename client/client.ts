@@ -11,6 +11,7 @@ namespace $ {
 				slot: $bog_bazabench_slot_client,
 				monitor: $bog_bazabench_monitor_client,
 				failover: $bog_bazabench_failover_client,
+				limit: $bog_bazabench_limit_client,
 			} as Record< string, typeof $bog_bazabench_part >
 		}
 

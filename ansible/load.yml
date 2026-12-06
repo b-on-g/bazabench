@@ -1,0 +1,16 @@
+- name: Генераторы нагрузки в фоне
+  hosts: gens
+  become: true
+  gather_facts: false
+  tasks:
+
+    - name: Прошлые генераторы погашены
+      ansible.builtin.shell: pkill -f 'node.js (load|client)'; true
+
+    - name: Ступени нагрузки
+      ansible.builtin.shell: >-
+        mkdir -p out/{{ run }} &&
+        setsid nohup /opt/node/bin/node node.js load {{ args }} gen={{ gen_index }} out=out/{{ run }}
+        > out/{{ run }}.log 2>&1 < /dev/null &
+      args:
+        chdir: /opt/bazabench

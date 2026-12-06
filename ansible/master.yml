@@ -1,5 +1,5 @@
 - name: Мастер Базы по официальному гайду
-  hosts: all
+  hosts: masters
   become: true
   vars:
     baza_dir: /opt/bazabench

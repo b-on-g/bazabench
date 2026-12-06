@@ -1,0 +1,31 @@
+- name: Генератор нагрузки
+  hosts: gens
+  become: true
+  vars:
+    node_version: v22.12.0
+    node_arch: "{{ 'arm64' if ansible_architecture == 'aarch64' else 'x64' }}"
+    node_dir: /opt/node-{{ node_version }}-linux-{{ node_arch }}
+  tasks:
+
+    - name: Каталог стенда
+      ansible.builtin.file:
+        path: /opt/bazabench/out
+        state: directory
+
+    - name: Node {{ node_version }}
+      ansible.builtin.unarchive:
+        src: https://nodejs.org/dist/{{ node_version }}/node-{{ node_version }}-linux-{{ node_arch }}.tar.xz
+        dest: /opt
+        remote_src: true
+        creates: '{{ node_dir }}/bin/node'
+
+    - name: Node в /opt/node
+      ansible.builtin.file:
+        src: '{{ node_dir }}'
+        dest: /opt/node
+        state: link
+
+    - name: Бандл стенда
+      ansible.builtin.copy:
+        src: '{{ bundle }}'
+        dest: /opt/bazabench/node.js

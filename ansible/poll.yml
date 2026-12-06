@@ -1,0 +1,29 @@
+- name: Снимки мастеров и строки генераторов
+  hosts: all
+  become: true
+  gather_facts: false
+  tasks:
+
+    - name: CPU и память мастера
+      ansible.builtin.script: snapshot.sh /tmp/bazabench-stats.json
+      changed_when: false
+      when: "'masters' in group_names and ( baza_on | default(true) )"
+
+    - name: Снимок на машину раннера
+      ansible.builtin.fetch:
+        src: /tmp/bazabench-stats.json
+        dest: '{{ dir }}/{{ inventory_hostname }}.stats.json'
+        flat: true
+      when: "'masters' in group_names and ( baza_on | default(true) )"
+
+    - name: Строки генератора одним файлом
+      ansible.builtin.shell: cat /opt/bazabench/out/{{ run }}/*.jsonl > /tmp/bazabench-lines.jsonl 2>/dev/null; true
+      changed_when: false
+      when: "'gens' in group_names"
+
+    - name: Строки на машину раннера
+      ansible.builtin.fetch:
+        src: /tmp/bazabench-lines.jsonl
+        dest: '{{ dir }}/{{ inventory_hostname }}.jsonl'
+        flat: true
+      when: "'gens' in group_names"
