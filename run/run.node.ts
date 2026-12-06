@@ -31,13 +31,14 @@ namespace $ {
 			if( gen >= targets.length ) $mol_fail( new Error( `Генераторов ${ gen }, а серверов ${ targets.length }: мастерам не осталось` ) )
 
 			const jump = this.$.$mol_state_arg.value( 'jump' )
+			const gen_jump = this.$.$mol_state_arg.value( 'gen_jump' )
 			const stand: $bog_bazabench_inventory_stand = {
 				name: this.arg( 'name', 'bench' ),
 				tag: this.arg( 'tag', 'master' ),
 				... jump ? { jump } : {},
 				hosts: [
 					... targets.slice( 0, targets.length - gen ),
-					... targets.slice( targets.length - gen ).map( ( host, index )=> ({ ... host, name: 'g' + index, role: 'gen' as const }) ),
+					... targets.slice( targets.length - gen ).map( ( host, index )=> ({ ... host, name: 'g' + index, role: 'gen' as const, ... gen_jump ? { jump: gen_jump } : {} }) ),
 				],
 			}
 			const inventory = $bog_bazabench_inventory( stand )
@@ -52,7 +53,7 @@ namespace $ {
 			$bog_bazabench_ansible( [
 				'-i', $node.path.join( dir, 'inventory.json' ),
 				$bog_bazabench_ansible_playbook( 'prep.yml' ),
-				'-e', JSON.stringify({ bundle: $node.path.resolve( process.argv[1] ) }),
+				'-e', JSON.stringify({ bundle: $node.path.resolve( this.arg( 'bundle', process.argv[1] ) ) }),
 			], true )
 			for( const master of masters ) process.stdout.write( master + '\n' )
 

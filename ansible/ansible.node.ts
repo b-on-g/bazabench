@@ -5,7 +5,7 @@ namespace $ {
 		const options = {
 			encoding: 'utf8' as const,
 			stdio: inherit ? 'inherit' as const : 'pipe' as const,
-			env: { ... process.env, ANSIBLE_HOST_KEY_CHECKING: 'False' },
+			env: { ... process.env, ANSIBLE_HOST_KEY_CHECKING: 'False', ANSIBLE_SSH_RETRIES: '5', ANSIBLE_TIMEOUT: '30', ANSIBLE_SSH_ARGS: '-o ControlMaster=auto -o ControlPersist=30m -o ServerAliveInterval=15' },
 		}
 
 		const native = $mol_run_spawn_sync( 'ansible-playbook', [ ... args ], options )

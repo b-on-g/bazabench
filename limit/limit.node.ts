@@ -244,10 +244,10 @@ namespace $ {
 		poll( run: string, round: number ): Poll {
 
 			const texts = [] as string[]
-			const found = {} as Record< string, $bog_bazabench_limit_snap >
+			const found = {} as Record< string, $bog_bazabench_limit_snap[] >
 
 			if( this.place() === 'local' ) {
-				Object.assign( found, this.snap_local( run ) )
+				for( const [ host, snap ] of Object.entries( this.snap_local( run ) ) ) found[ host ] = [ snap ]
 				for( let gen = 0; gen < this.gen_count(); ++ gen ) texts.push( this.gen_text_local( run, gen ) )
 			} else {
 				const dir = $node.path.join( this.run_dir( run ), 'poll', String( round ) )
@@ -255,10 +255,15 @@ namespace $ {
 				$bog_bazabench_ansible( [ '-i', this.inventory_file( run ), $bog_bazabench_ansible_playbook( 'poll.yml' ), '-e', JSON.stringify({ run, dir }) ], false, true )
 				const gens = this.stand().hosts.filter( host => host.role === 'gen' )
 				for( const name of $node.fs.readdirSync( dir ) ) {
-					if( !name.endsWith( '.stats.json' ) ) continue
-					try {
-						found[ name.replace( '.stats.json', '' ) ] = JSON.parse( $node.fs.readFileSync( $node.path.join( dir, name ), 'utf8' ) )
-					} catch {}
+					if( !name.endsWith( '.stats.jsonl' ) ) continue
+					found[ name.replace( '.stats.jsonl', '' ) ] = $node.fs.readFileSync( $node.path.join( dir, name ), 'utf8' ).split( '\n' ).flatMap( line => {
+						try {
+							const snap = JSON.parse( line ) as $bog_bazabench_limit_snap
+							return typeof snap.cpu_usec === 'number' ? [ snap ] : []
+						} catch {
+							return []
+						}
+					} )
 				}
 				for( const host of gens ) {
 					const file = $node.path.join( dir, host.name + '.jsonl' )
@@ -267,7 +272,11 @@ namespace $ {
 			}
 
 			const snaps = this.snaps_of( run )
-			for( const [ host, snap ] of Object.entries( found ) ) ( snaps[ host ] ??= [] ).push( snap )
+			for( const [ host, list ] of Object.entries( found ) ) {
+				const known = snaps[ host ] ??= []
+				const last = known.at( -1 )?.at ?? 0
+				known.push( ... list.filter( snap => snap.at > last ) )
+			}
 
 			const lines = texts.map( parse )
 			return {

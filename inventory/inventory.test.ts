@@ -37,14 +37,14 @@ namespace $ {
 					{ name: 'a', ip: '1.1.1.1' },
 					{ name: 'b', ip: '2.2.2.2', off: true },
 					{ name: 'c', ip: '3.3.3.3' },
-					{ name: 'g', ip: '4.4.4.4', role: 'gen' },
+					{ name: 'g', ip: '4.4.4.4', role: 'gen', jump: 'me@pub' },
 				],
 			})
 			$mol_assert_equal( inventory.all.vars, { ansible_ssh_common_args: '-o ProxyJump=me@hop' } )
 			$mol_assert_equal( inventory.all.children.masters.hosts.b.baza_masters, '' )
 			$mol_assert_equal( inventory.all.children.masters.hosts.b.baza_on, false )
 			$mol_assert_equal( inventory.all.children.masters.hosts.c.baza_masters, 'https://bench-a.1.1.1.1.ip.giper.dev/' )
-			$mol_assert_equal( inventory.all.children.gens.hosts, { g: { ansible_host: '4.4.4.4', gen_index: 0 } } )
+			$mol_assert_equal( inventory.all.children.gens.hosts, { g: { ansible_host: '4.4.4.4', ansible_ssh_common_args: '-o ProxyJump=me@pub', gen_index: 0 } } )
 		},
 
 		'names must fit domain'() {

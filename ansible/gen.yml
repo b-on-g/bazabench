@@ -4,7 +4,8 @@
   vars:
     node_version: v22.12.0
     node_arch: "{{ 'arm64' if ansible_architecture == 'aarch64' else 'x64' }}"
-    node_dir: /opt/node-{{ node_version }}-linux-{{ node_arch }}
+    node_name: node-{{ node_version }}-linux-{{ node_arch }}
+    node_dir: /opt/{{ node_name }}
   tasks:
 
     - name: Каталог стенда
@@ -12,11 +13,19 @@
         path: /opt/bazabench/out
         state: directory
 
+    - name: Node {{ node_version }} на машину раннера
+      ansible.builtin.get_url:
+        url: https://nodejs.org/dist/{{ node_version }}/{{ node_name }}.tar.xz
+        dest: /tmp/{{ node_name }}.tar.xz
+        use_netrc: false
+      delegate_to: localhost
+      run_once: true
+      become: false
+
     - name: Node {{ node_version }}
       ansible.builtin.unarchive:
-        src: https://nodejs.org/dist/{{ node_version }}/node-{{ node_version }}-linux-{{ node_arch }}.tar.xz
+        src: /tmp/{{ node_name }}.tar.xz
         dest: /opt
-        remote_src: true
         creates: '{{ node_dir }}/bin/node'
 
     - name: Node в /opt/node
@@ -25,7 +34,29 @@
         dest: /opt/node
         state: link
 
+    - name: Домены мастеров на их внутренние адреса
+      ansible.builtin.lineinfile:
+        path: /etc/hosts
+        regexp: ' {{ hostvars[ item ].baza_domain }}$'
+        line: '{{ hostvars[ item ].ansible_default_ipv4.address }} {{ hostvars[ item ].baza_domain }}'
+      loop: "{{ groups[ 'masters' ] }}"
+      when: hostvars[ item ].ansible_default_ipv4 is defined
+
     - name: Бандл стенда
       ansible.builtin.copy:
         src: '{{ bundle }}'
         dest: /opt/bazabench/node.js
+
+    - name: Модули бандла на машине раннера одним архивом
+      ansible.builtin.command: tar czf /tmp/bazabench-modules.tgz -C {{ bundle | dirname }} node_modules
+      args:
+        removes: '{{ bundle | dirname }}/node_modules'
+      delegate_to: localhost
+      run_once: true
+      become: false
+
+    - name: Модули бандла, если генератор сам их не скачает
+      ansible.builtin.unarchive:
+        src: /tmp/bazabench-modules.tgz
+        dest: /opt/bazabench
+      when: "( bundle | dirname ~ '/node_modules' ) is exists"

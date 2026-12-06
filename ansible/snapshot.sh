@@ -1,4 +1,7 @@
 #!/bin/sh
+if [ "$1" = loop ]; then
+	while true; do sh "$0" >> "$2"; sleep 5; done
+fi
 [ -n "$1" ] && exec > "$1"
 at=$(date +%s%3N)
 cores=$(nproc)

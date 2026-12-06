@@ -4,15 +4,27 @@
   gather_facts: false
   tasks:
 
-    - name: CPU и память мастера
-      ansible.builtin.script: snapshot.sh /tmp/bazabench-stats.json
+    - name: Сэмплер CPU и памяти мастера раз в 5 с
+      ansible.builtin.copy:
+        src: snapshot.sh
+        dest: /opt/bazabench/snapshot.sh
+        mode: '0755'
+      when: "'masters' in group_names and ( baza_on | default(true) )"
+
+    - name: Сэмплер запущен
+      ansible.builtin.shell: pgrep -f 'snapshot[.]sh loop' || ( setsid nohup sh /opt/bazabench/snapshot.sh loop /tmp/bazabench-stats.jsonl > /dev/null 2>&1 < /dev/null & )
       changed_when: false
       when: "'masters' in group_names and ( baza_on | default(true) )"
 
-    - name: Снимок на машину раннера
+    - name: Последние снимки мастера
+      ansible.builtin.shell: tail -n 40 /tmp/bazabench-stats.jsonl > /tmp/bazabench-stats-tail.jsonl 2>/dev/null; true
+      changed_when: false
+      when: "'masters' in group_names and ( baza_on | default(true) )"
+
+    - name: Снимки на машину раннера
       ansible.builtin.fetch:
-        src: /tmp/bazabench-stats.json
-        dest: '{{ dir }}/{{ inventory_hostname }}.stats.json'
+        src: /tmp/bazabench-stats-tail.jsonl
+        dest: '{{ dir }}/{{ inventory_hostname }}.stats.jsonl'
         flat: true
       when: "'masters' in group_names and ( baza_on | default(true) )"
 

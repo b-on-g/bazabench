@@ -12,6 +12,7 @@ namespace $ {
 			netem?: string
 			role?: 'master' | 'gen'
 			off?: boolean
+			jump?: string
 		}[]
 	}
 
@@ -38,6 +39,7 @@ namespace $ {
 		const ssh = ( host: $bog_bazabench_inventory_stand['hosts'][number] )=> ({
 			ansible_host: host.ip,
 			... host.user ? { ansible_user: host.user } : {},
+			... host.jump ? { ansible_ssh_common_args: `-o ProxyJump=${ host.jump }` } : {},
 		})
 
 		const master_hosts = Object.fromEntries( masters_all.map( host => [ host.name, {

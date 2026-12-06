@@ -65,5 +65,34 @@
 			"memory": 24,
 			"node": "v24.12.0"
 		}
+	},
+	{
+		"file": "2026-12-06T08-09-57-377Z-limit-312b3f5.jsonl",
+		"stamp": "2026-12-06T08:09:57.377Z",
+		"version": "312b3f5 2026-12-06",
+		"label": "limit",
+		"baza": "312b3f5",
+		"place": "servers",
+		"masters": [
+			"https://bench-h0.176.53.174.71.ip.giper.dev/",
+			"https://bench-h1.176.53.174.72.ip.giper.dev/",
+			"https://bench-h2.176.53.174.70.ip.giper.dev/",
+			"https://bench-h3.176.53.174.60.ip.giper.dev/",
+			"https://bench-h4.176.53.174.65.ip.giper.dev/"
+		],
+		"gens": 5,
+		"scenarios": [
+			"limit"
+		],
+		"args": [
+			"sizes=1,2,4,5"
+		],
+		"machine": {
+			"platform": "darwin",
+			"cpu": "Apple M4 Pro",
+			"cores": 12,
+			"memory": 24,
+			"node": "v24.12.0"
+		}
 	}
 ]
