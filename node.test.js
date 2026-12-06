@@ -15450,6 +15450,7 @@ var $;
         failover: 'Сбой мастера',
         stall: 'Зависание пересылки',
         cost: 'Цена мастеров',
+        limit: 'Предел мастеров',
     };
     function get(line, path) {
         let value = line;
@@ -15556,6 +15557,51 @@ var $;
             sections[current]?.lines.push(...pending);
         }
         return sections;
+    }
+    const reasons = {
+        slow: 'p95 доставки выше порога',
+        cpu: 'CPU мастера дошёл до 90%',
+        gen: 'упёрлись генераторы нагрузки, а не мастер',
+        behind: 'до читателей доходит меньше 80% записей, часть пересылки между мастерами не идёт',
+        none: 'доставки нет',
+        top: 'предел не найден, последняя ступень пройдена',
+    };
+    function rate(value) {
+        return `${count(value, ['запись', 'записи', 'записей'])}/с`;
+    }
+    function percent(share) {
+        return share === null ? '?' : `${show(Math.round(share * 100))}%`;
+    }
+    function config_title(line) {
+        const size = num(line, 'masters') ?? 0;
+        if (size === 1)
+            return '1 мастер';
+        return `${count(size, ['мастер', 'мастера', 'мастеров'])}, ${line.shape === 'tree' ? 'дерево' : 'звезда'}`;
+    }
+    function config_where(line) {
+        const size = num(line, 'masters') ?? 0;
+        if (size === 1)
+            return 'на одном мастере';
+        return `на ${show(size)} ${$bog_bazabench_plural(size, ['мастере', 'мастерах', 'мастерах'])} ${line.shape === 'tree' ? 'деревом' : 'звездой'}`;
+    }
+    function capacities(lines) {
+        return phase(lines, 'capacity').sort((a, b) => (num(a, 'masters') ?? 0) - (num(b, 'masters') ?? 0) || String(a.shape).localeCompare(String(b.shape)));
+    }
+    function ladder(lines, cap) {
+        return phase(lines, 'step')
+            .filter(one => one.masters === cap.masters && one.shape === cap.shape)
+            .sort((a, b) => (num(a, 'step') ?? 0) - (num(b, 'step') ?? 0));
+    }
+    function lower_bound(cap) {
+        return cap.reason === 'top' || cap.reason === 'gen';
+    }
+    function capacity_text(cap) {
+        if (!num(cap, 'capacity'))
+            return `меньше ${rate(num(cap, 'limit_written'))}: ${cap.reason === 'slow' ? `уже при такой нагрузке p95 ${ms(num(cap, 'limit_p95'))}` : reasons[String(cap.reason)] ?? cap.reason}`;
+        return `${lower_bound(cap) ? 'не меньше ' : ''}${rate(num(cap, 'capacity'))}`;
+    }
+    function master_size(cap) {
+        return `${show(num(cap, 'cores'))} vCPU и ${show(Math.round(num(cap, 'ram_gb') ?? 0))} ГБ`;
     }
     function figure(title, unit, labels, series, note) {
         return { title, unit, labels, series, note };
@@ -15674,8 +15720,52 @@ var $;
                 figure('Раунды пересылки', 'шт.', rounds.map(one => String((num(one, 'round') ?? 0) + 1)), [bar('сломан', broken), bar('неотвеченных граней', faces)], [...told, `Целых раундов без граней: ${broken.filter((flag, index) => !flag && !faces[index]).length} из ${rounds.length}.`].join(' ')),
             ];
         },
+        limit: lines => {
+            const caps = capacities(lines);
+            if (!caps.length)
+                return [];
+            const longest = caps.map(cap => ladder(lines, cap)).reduce((a, b) => b.length > a.length ? b : a, []);
+            const labels = longest.map(one => show(num(one, 'agents')));
+            const series = (path) => caps.map(cap => line(config_title(cap), nums(ladder(lines, cap), path)));
+            const single = caps.find(cap => cap.masters === 1);
+            const slo = num(caps[0], 'slo') ?? 1000;
+            const list = [];
+            list.push(figure('Прошло записей в секунду по ступеням', 'записей/с', labels, series('passed'), `По оси число агентов на мастер, каждый агент пишет раз в секунду. ${single
+                ? `Один мастер пропускает ${lower_bound(single) ? 'не меньше ' : 'до '}${rate(num(single, 'capacity'))} при p95 до ${ms(slo)}, дальше ${reasons[String(single.reason)] ?? single.reason}.`
+                : ''}`));
+            const p95s = caps.map(cap => num(cap, 'limit_p95')).filter((value) => value !== null);
+            list.push(figure('p95 доставки по ступеням', 'мс', labels, [...series('latency.p95'), limit(`порог ${show(slo)} мс`, slo, labels.length)], p95s.length
+                ? `На ступени, где конфигурация упёрлась, p95 доходил до ${ms(Math.max(...p95s))}. Доставка считается от записи у писателя до появления у читателя на том же и на соседнем мастере.`
+                : `Ни одна конфигурация не вышла за порог ${ms(slo)}.`));
+            const sizes = [...new Set(caps.map(cap => num(cap, 'masters') ?? 0))];
+            if (sizes.length > 1) {
+                const pick = (size, shape) => caps.find(cap => cap.masters === size && (cap.shape === shape || size <= 2));
+                const total = (shape) => sizes.map(size => num(pick(size, shape), 'capacity') ?? 0);
+                const tree = total('tree');
+                list.push(figure('Общая ёмкость по числу мастеров', 'записей/с', sizes.map(size => show(size)), [bar('звезда', total('star')), bar('дерево', tree)], `Ёмкость считается как записи в секунду на лучшей ступени, где p95 до ${ms(slo)}. На одном и двух мастерах звезда и дерево совпадают. ${tree[tree.length - 1] > tree[0] * 1.2
+                    ? `С ${count(sizes[0], ['мастера', 'мастеров', 'мастеров'])} до ${show(sizes[sizes.length - 1])} ёмкость дерева выросла ${times(tree[tree.length - 1], tree[0])}.`
+                    : `С ростом числа мастеров ёмкость дерева не растёт: ${tree.map(show).join(', ')}.`}`));
+            }
+            const priced = caps.filter(cap => num(cap, 'cpu_per_1000') !== null);
+            if (priced.length) {
+                const values = priced.map(cap => num(cap, 'cpu_per_1000'));
+                list.push(figure('CPU мастеров на 1000 записей', 'с CPU', priced.map(config_title), [bar('CPU', values)], `Секунды CPU всех мастеров на каждые 1000 записей на лучшей ступени. Меньше всего ${config_title(priced[values.indexOf(Math.min(...values))])}: ${show(Math.min(...values))} с, больше всего ${config_title(priced[values.indexOf(Math.max(...values))])}: ${show(Math.max(...values))} с.`));
+            }
+            const stars = caps.filter(cap => cap.shape === 'star' && (num(cap, 'masters') ?? 0) > 2 && num(cap, 'root_share') !== null);
+            if (stars.length) {
+                const root = stars.map(cap => (num(cap, 'limit_root_share') ?? num(cap, 'root_share') ?? 0) * 100);
+                const leaf = stars.map(cap => (num(cap, 'limit_leaf_share') ?? num(cap, 'leaf_share') ?? 0) * 100);
+                list.push(figure('CPU корня и листьев звезды на пределе', '%', stars.map(config_title), [bar('корень', root), bar('самый занятый лист', leaf)], `Доля CPU сервера на ступени, где звезда упёрлась. ${root.some((value, index) => value > leaf[index] * 1.5) ? 'Корень загружен заметно сильнее листьев: весь трафик между листьями идёт через него.' : 'Корень загружен не сильнее листьев.'}`));
+            }
+            return list;
+        },
     };
     const facts = {
+        limit: lines => capacities(lines).map(cap => {
+            const limit_at = num(cap, 'limit_agents');
+            const held = !!num(cap, 'capacity');
+            return `${config_title(cap)}: ёмкость ${capacity_text(cap)}${held ? ` при p95 ${ms(num(cap, 'p95'))}` : ''}${held && (num(cap, 'masters') ?? 1) > 1 ? `, ${rate(num(cap, 'per_master'))} на мастер` : ''}${num(cap, 'hop_ms') !== null ? `, прыжок между мастерами +${ms(num(cap, 'hop_ms'))}` : ''}. ${limit_at !== null ? `На ступени ${count(limit_at, ['агент', 'агента', 'агентов'])} на мастер: ` : 'Итог: '}${reasons[String(cap.reason)] ?? cap.reason}${cap.stalled ? ', пересылка между мастерами не шла' : ''}.`;
+        }),
         catalog: lines => {
             const fill = first(lines, 'fill');
             return fill ? [`Автор заполнил каталог из ${count(num(fill, 'items'), ['товара', 'товаров', 'товаров'])} за ${ms(num(fill, 'ms'))}.`] : [];
@@ -15797,6 +15887,13 @@ var $;
             add('failover.root', 'Сбой: переключение при падении корня', 'падение корня', num(first(lines, 'root_down'), 'switch.median'));
             add('failover.lost', 'Сбой: потери', 'потери', (num(first(lines, 'peer_down'), 'lost') ?? 0) + (num(first(lines, 'root_down'), 'lost') ?? 0), 'шт.');
         }
+        if (scenario === 'limit') {
+            for (const cap of capacities(lines)) {
+                const key = `limit.${cap.masters}.${cap.shape}`;
+                add(key, `Ёмкость: ${config_title(cap)}`, config_title(cap), num(cap, 'capacity'), 'записей/с', false);
+                add(key + '.cpu', `CPU на 1000 записей: ${config_title(cap)}`, 'CPU ' + config_title(cap), num(cap, 'cpu_per_1000'), 'с');
+            }
+        }
         if (scenario === 'stall') {
             add('stall.broken', 'Зависание: сломанных раундов', 'зависания', num(sum, 'broken'), 'шт.');
         }
@@ -15804,6 +15901,56 @@ var $;
         if (total !== null)
             add(scenario + '.cpu', `Цена ${scenario}: CPU мастеров`, 'CPU ' + scenario, total, 'с');
         return list;
+    }
+    function limit_brief(lines) {
+        const caps = capacities(lines);
+        const notes = [];
+        const problems = [];
+        if (!caps.length)
+            return { notes, problems };
+        const slo = num(caps[0], 'slo') ?? 1000;
+        const upper = (text) => text[0].toUpperCase() + text.slice(1);
+        const single = caps.find(cap => cap.masters === 1);
+        if (single) {
+            const price = num(single, 'cpu_per_1000');
+            notes.push(`Мастер на ${master_size(single)} держит ${capacity_text(single)} при p95 до ${ms(slo)}${price !== null ? `, каждая 1000 записей стоит ему ${show(price)} с CPU` : ''}.${lower_bound(single) ? ` Это нижняя граница: ${reasons[String(single.reason)]}.` : ''}`);
+        }
+        for (const shape of ['tree', 'star']) {
+            const top = caps.filter(cap => cap.shape === shape && (num(cap, 'masters') ?? 0) > 2).pop();
+            if (!top)
+                continue;
+            const hop = num(top, 'hop_ms');
+            notes.push(`${upper(config_where(top))} общая ёмкость ${capacity_text(top)}${num(top, 'capacity') ? `, это ${rate(num(top, 'per_master'))} на мастер` : ''}${hop !== null ? `, каждый прыжок между мастерами добавляет ${ms(hop)} к доставке` : ''}.`);
+        }
+        const sizes = [...new Set(caps.map(cap => num(cap, 'masters') ?? 0))];
+        if (sizes.length > 1) {
+            const best = sizes.map(size => Math.max(...caps.filter(cap => cap.masters === size).map(cap => num(cap, 'capacity') ?? 0)));
+            notes.push(`Общая ёмкость по числу мастеров, лучшая из звезды и дерева: ${sizes.map((size, index) => `${count(size, ['мастер', 'мастера', 'мастеров'])} ${show(best[index])}`).join(', ')} записей/с.`);
+        }
+        const stars = caps.filter(cap => cap.shape === 'star' && (num(cap, 'masters') ?? 0) > 2 && cap.reason !== 'top');
+        const star = stars[stars.length - 1];
+        if (star) {
+            const root = num(star, 'limit_root_share') ?? num(star, 'root_share');
+            const leaf = num(star, 'limit_leaf_share') ?? num(star, 'leaf_share');
+            const written = num(star, 'limit_written');
+            notes.push(root !== null && leaf !== null && root > leaf * 1.5
+                ? `Корень звезды упирается первым: ${config_where(star)} под нагрузкой ${rate(written)} корень занят на ${percent(root)} CPU, самый занятый лист на ${percent(leaf)}.`
+                : `Корень звезды не узкое место: ${config_where(star)} под нагрузкой ${rate(written)} корень занят на ${percent(root)} CPU, листья до ${percent(leaf)}.`);
+        }
+        const multi = caps.filter(cap => (num(cap, 'masters') ?? 0) > 1 && (num(cap, 'per_master') ?? 0) > 0);
+        const basis = multi.filter(cap => cap.shape === 'tree').pop() ?? multi.pop() ?? single;
+        const each = num(basis, 'per_master') ?? 0;
+        if (basis && each > 0) {
+            const need = (users, per_minute) => Math.ceil(users * per_minute / 60 / (each * .7));
+            notes.push(`Сколько мастеров нужно: записей в секунду = пользователей × записей в минуту / 60, мастеров = записей в секунду / (${show(each)} × 0,7) с округлением вверх. ${show(each)} записей/с на мастер взято из замера ${config_where(basis)}. Допущения: каждую запись читают два клиента, на своём и на соседнем мастере; нагрузка ложится на мастера ровно; запас 30%; мастера на ${master_size(basis)}. Например, 10 000 пользователей по 6 записей в минуту дают 1 000 записей/с, это ${count(need(10000, 6), ['мастер', 'мастера', 'мастеров'])}, а 100 000 пользователей по одной записи в минуту дают 1 667 записей/с, это ${count(need(100000, 1), ['мастер', 'мастера', 'мастеров'])}.`);
+        }
+        for (const cap of caps) {
+            if (cap.stalled)
+                problems.push(`${config_where(cap)} пересылка между мастерами не шла, это известное зависание из stall/README.md`);
+            if (cap.reason === 'gen')
+                problems.push(`${config_where(cap)} генераторам не хватило CPU, нужно больше серверов под gen=`);
+        }
+        return { notes, problems };
     }
     function summary(sections) {
         const lines = sections.flatMap(one => own(one.scenario, one.lines));
@@ -15854,6 +16001,12 @@ var $;
         const stall = find('stall', 'summary');
         if (stall && num(stall, 'broken'))
             problems.push(`пересылка между мастерами зависла в ${show(num(stall, 'broken'))} из ${count(num(stall, 'rounds'), ['раунда', 'раундов', 'раундов'])}, неотвеченные грани совпали со сломанными в ${show(num(stall, 'both'))}`);
+        const limit = sections.find(one => one.scenario === 'limit');
+        if (limit) {
+            const told = limit_brief(own('limit', limit.lines));
+            notes.push(...told.notes);
+            problems.push(...told.problems);
+        }
         if (problems.length)
             notes.push(`Найдены проблемы: ${problems.join('; ')}.`);
         else if (done('failover') || done('stall'))
@@ -20722,6 +20875,65 @@ var $;
         },
         'fraction takes few form'() {
             $mol_assert_equal($bog_bazabench_plural(1.5, forms), 'значения');
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    const step = (masters, shape, index, passed, p95) => ({
+        scenario: 'limit', phase: 'step', masters, shape, step: index, agents: 25 * 2 ** index, passed, latency: { median: p95 / 2, p95 },
+    });
+    const lines = [
+        { phase: 'meta', scenarios: ['limit'] },
+        step(1, 'star', 0, 25, 40),
+        step(1, 'star', 1, 50, 1400),
+        { scenario: 'limit', phase: 'capacity', masters: 1, shape: 'star', capacity: 200, per_master: 200, p95: 300, cpu_per_1000: 4.5, reason: 'slow', limit_agents: 400, limit_written: 400, limit_p95: 1400, root_share: .5, leaf_share: null, hop_ms: null, cores: 2, ram_gb: 3.8, slo: 1000, stalled: false },
+        step(4, 'star', 0, 100, 60),
+        { scenario: 'limit', phase: 'capacity', masters: 4, shape: 'star', capacity: 500, per_master: 125, p95: 600, cpu_per_1000: 5, reason: 'cpu', limit_agents: 200, limit_written: 800, limit_p95: 900, root_share: .7, leaf_share: .2, limit_root_share: .92, limit_leaf_share: .3, hop_ms: 40, cores: 2, ram_gb: 3.8, slo: 1000, stalled: false },
+        step(4, 'tree', 0, 100, 70),
+        { scenario: 'limit', phase: 'capacity', masters: 4, shape: 'tree', capacity: 600, per_master: 150, p95: 700, cpu_per_1000: 4.8, reason: 'slow', limit_agents: 400, limit_written: 1600, limit_p95: 1500, root_share: .4, leaf_share: .4, hop_ms: 45, cores: 2, ram_gb: 3.8, slo: 1000, stalled: true },
+    ];
+    const section = () => $bog_bazabench_digest.split(lines, ['limit'])[0];
+    $mol_test({
+        'brief answers capacity of one master'() {
+            $mol_assert_equal($bog_bazabench_digest.summary([section()])[0], 'Мастер на 2 vCPU и 4 ГБ держит 200 записей/с при p95 до 1000 мс, каждая 1000 записей стоит ему 4,5 с CPU.');
+        },
+        'brief answers capacity of tree with hop cost'() {
+            $mol_assert_equal($bog_bazabench_digest.summary([section()])[1], 'На 4 мастерах деревом общая ёмкость 600 записей/с, это 150 записей/с на мастер, каждый прыжок между мастерами добавляет 45 мс к доставке.');
+        },
+        'brief tells when root of star is the bottleneck'() {
+            $mol_assert_equal($bog_bazabench_digest.summary([section()])[4], 'Корень звезды упирается первым: на 4 мастерах звездой под нагрузкой 800 записей/с корень занят на 92% CPU, самый занятый лист на 30%.');
+        },
+        'brief sizes masters from capacity per master of tree'() {
+            const formula = $bog_bazabench_digest.summary([section()])[5];
+            $mol_assert_equal(formula.includes('мастеров = записей в секунду / (150 × 0,7)'), true);
+            $mol_assert_equal(formula.includes('1 000 записей/с, это 10 мастеров'), true);
+            $mol_assert_equal(formula.includes('1 667 записей/с, это 16 мастеров'), true);
+        },
+        'stalled forwarding is a problem'() {
+            const last = $bog_bazabench_digest.summary([section()]).pop();
+            $mol_assert_equal(last, 'Найдены проблемы: на 4 мастерах деревом пересылка между мастерами не шла, это известное зависание из stall/README.md.');
+        },
+        'figures of limit'() {
+            const titles = $bog_bazabench_digest.figures(section()).map(one => one.title);
+            $mol_assert_equal(titles, [
+                'Прошло записей в секунду по ступеням',
+                'p95 доставки по ступеням',
+                'Общая ёмкость по числу мастеров',
+                'CPU мастеров на 1000 записей',
+                'CPU корня и листьев звезды на пределе',
+            ]);
+        },
+        'configuration failing the first step reports load it did not hold'() {
+            const failed = [
+                { phase: 'meta', scenarios: ['limit'] },
+                { scenario: 'limit', phase: 'capacity', masters: 2, shape: 'star', capacity: 0, per_master: 0, p95: null, cpu_per_1000: null, reason: 'slow', limit_agents: 50, limit_written: 100, limit_p95: 9400, hop_ms: null, slo: 1000 },
+            ];
+            const facts = $bog_bazabench_digest.facts($bog_bazabench_digest.split(failed, ['limit'])[0]);
+            $mol_assert_equal(facts, ['2 мастера, звезда: ёмкость меньше 100 записей/с: уже при такой нагрузке p95 9400 мс. На ступени 50 агентов на мастер: p95 доставки выше порога.']);
         },
     });
 })($ || ($ = {}));
