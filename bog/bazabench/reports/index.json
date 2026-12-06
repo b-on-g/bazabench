@@ -67,25 +67,30 @@
 		}
 	},
 	{
-		"file": "2026-12-06T08-09-57-377Z-limit-312b3f5.jsonl",
-		"stamp": "2026-12-06T08:09:57.377Z",
+		"file": "2026-12-06T18-45-16-499Z-limit-312b3f5.jsonl",
+		"stamp": "2026-12-06T18:45:16.499Z",
 		"version": "312b3f5 2026-12-06",
 		"label": "limit",
 		"baza": "312b3f5",
 		"place": "servers",
 		"masters": [
-			"https://bench-h0.176.53.174.71.ip.giper.dev/",
-			"https://bench-h1.176.53.174.72.ip.giper.dev/",
-			"https://bench-h2.176.53.174.70.ip.giper.dev/",
-			"https://bench-h3.176.53.174.60.ip.giper.dev/",
-			"https://bench-h4.176.53.174.65.ip.giper.dev/"
+			"https://bench-h0.176.53.174.78.ip.giper.dev/",
+			"https://bench-h1.176.53.174.88.ip.giper.dev/",
+			"https://bench-h2.176.53.174.91.ip.giper.dev/",
+			"https://bench-h3.176.53.174.82.ip.giper.dev/"
 		],
-		"gens": 5,
+		"gens": 1,
 		"scenarios": [
 			"limit"
 		],
 		"args": [
-			"sizes=1,2,4,5"
+			"user@176.53.174.78",
+			"user@176.53.174.88",
+			"user@176.53.174.91",
+			"user@176.53.174.82",
+			"user@176.53.174.84",
+			"gen=1",
+			"bundle=/tmp/bazabench-bundle/node.js"
 		],
 		"machine": {
 			"platform": "darwin",
