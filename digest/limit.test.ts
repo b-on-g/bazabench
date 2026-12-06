@@ -20,22 +20,38 @@ namespace $ {
 	$mol_test({
 
 		'brief answers capacity of one master'() {
-			$mol_assert_equal( $bog_bazabench_digest.summary([ section() ])[0], 'Мастер на 2 vCPU и 4 ГБ держит 200 записей/с при p95 до 1000 мс, каждая 1000 записей стоит ему 4,5 с CPU.' )
+			$mol_assert_equal( $bog_bazabench_digest.summary([ section() ])[0], 'Один мастер на 2 vCPU и 4 ГБ держит 200 записей/с, это 12 000 записей в минуту с доставкой до 1000 мс; 1000 записей стоят ему 4,5 с CPU.' )
 		},
 
-		'brief answers capacity of tree with hop cost'() {
-			$mol_assert_equal( $bog_bazabench_digest.summary([ section() ])[1], 'На 4 мастерах деревом общая ёмкость 600 записей/с, это 150 записей/с на мастер, каждый прыжок между мастерами добавляет 45 мс к доставке.' )
+		'brief tells that capacity grows with masters'() {
+			$mol_assert_equal( $bog_bazabench_digest.summary([ section() ])[1], 'С числом мастеров общая ёмкость растёт: 4 мастера 600 записей/с против 200 записей/с у одного.' )
 		},
 
-		'brief tells when root of star is the bottleneck'() {
-			$mol_assert_equal( $bog_bazabench_digest.summary([ section() ])[4], 'Корень звезды упирается первым: на 4 мастерах звездой под нагрузкой 800 записей/с корень занят на 92% CPU, самый занятый лист на 30%.' )
+		'brief shows root load of star when measured'() {
+			$mol_assert_equal( $bog_bazabench_digest.summary([ section() ])[2], 'Под нагрузкой 800 записей/с корень звезды занят на 92% CPU, листья до 30%.' )
 		},
 
-		'brief sizes masters from capacity per master of tree'() {
-			const formula = $bog_bazabench_digest.summary([ section() ])[5]
+		'brief sizes masters from capacity per master when it scales'() {
+			const formula = $bog_bazabench_digest.summary([ section() ])[3]
 			$mol_assert_equal( formula.includes( 'мастеров = записей в секунду / (150 × 0,7)' ), true )
-			$mol_assert_equal( formula.includes( '1 000 записей/с, это 10 мастеров' ), true )
-			$mol_assert_equal( formula.includes( '1 667 записей/с, это 16 мастеров' ), true )
+			$mol_assert_equal( formula.includes( 'обслуживает 1050 пользователей по 6 записей в минуту' ), true )
+		},
+
+		'brief tells when adding masters does not scale'() {
+			const wall = [
+				{ phase: 'meta', scenarios: [ 'limit' ] },
+				{ scenario: 'limit', phase: 'capacity', masters: 1, shape: 'star', capacity: 404, per_master: 404, reason: 'slow', limit_written: 805, limit_p95: 1391, hop_ms: null, cores: null, slo: 1000 },
+				{ scenario: 'limit', phase: 'capacity', masters: 2, shape: 'star', capacity: 20, per_master: 10, reason: 'slow', limit_written: 50, limit_p95: 9703, hop_ms: 8, slo: 1000 },
+				{ scenario: 'limit', phase: 'capacity', masters: 4, shape: 'star', capacity: 0, per_master: 0, reason: 'slow', limit_written: 40, limit_p95: 8429, hop_ms: -240, slo: 1000 },
+				{ scenario: 'limit', phase: 'capacity', masters: 4, shape: 'tree', capacity: 0, per_master: 0, reason: 'slow', limit_written: 40, limit_p95: 9109, hop_ms: 125, slo: 1000 },
+			]
+			$mol_assert_equal( $bog_bazabench_digest.summary( $bog_bazabench_digest.split( wall, [ 'limit' ] ) ), [
+				'Один мастер держит 404 записи/с, это 24 240 записей в минуту с доставкой до 1000 мс.',
+				'Горизонтально масштабироваться сейчас нельзя: добавление мастеров снижает общую ёмкость. 2 мастера 20 записей/с, 4 мастера меньше 40 записей/с против 404 записи/с у одного мастера.',
+				'Звезда и дерево на 4 мастерах упираются одинаково, значит, узкое место в пересылке между мастерами, а не в корне.',
+				'Прыжок между мастерами без нагрузки стоит 8 мс, а под нагрузкой p95 доходит до 9703 мс: задержку даёт пересылка Базы, а не сеть.',
+				'Пока пересылка не исправлена, рост возможен только за счёт более мощного одного мастера. Одного такого мастера с запасом 30% хватает на 2828 пользователей по 6 записей в минуту или 16 968 пользователей по одной записи в минуту.',
+			] )
 		},
 
 		'stalled forwarding is a problem'() {
