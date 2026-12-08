@@ -4,7 +4,11 @@ namespace $.$$ {
 
 	function label( meta: Line ) {
 		const stamp = String( meta.stamp ?? '' ).replace( 'T', ' ' ).slice( 0, 16 )
-		return [ meta.place, meta.version, stamp ].filter( Boolean ).join( ' · ' )
+		return [ meta.title, meta.place, meta.version, stamp ].filter( Boolean ).join( ' · ' )
+	}
+
+	function name( meta: Line ) {
+		return String( meta.title ?? String( meta.stamp ?? '' ).slice( 0, 10 ) )
 	}
 
 	export class $bog_bazabench_sheet extends $.$bog_bazabench_sheet {
@@ -38,16 +42,45 @@ namespace $.$$ {
 
 		blocks() {
 			return [
-				this.Info(),
-				... this.runs().length > 1 ? [ this.Versus_field() ] : [],
 				this.Brief(),
 				... this.versus_meta() ? [ this.Compare() ] : [],
 				... Array.from( { length: this.scene_count() }, ( _, index )=> this.Scene( index ) ),
+				this.About(),
 			]
 		}
 
+		about_blocks() {
+			return [
+				this.Info(),
+				... this.runs().length > 1 ? [ this.Versus_field() ] : [],
+			]
+		}
+
+		@ $mol_mem
+		versus_sections() {
+			const other = this.versus_meta()
+			if( !other ) return []
+			return $bog_bazabench_digest.split( this.lines_of( String( other.file ) ), ( other.scenarios ?? [] ) as string[] )
+		}
+
 		brief_text() {
-			return $bog_bazabench_digest.summary( this.sections() ).map( note => '- ' + note ).join( '\n' )
+			return $bog_bazabench_digest.summary( this.sections(), this.versus_sections() ).map( note => '- ' + note ).join( '\n' )
+		}
+
+		@ $mol_mem
+		key_figures() {
+			return $bog_bazabench_digest.key( this.sections(), this.versus_sections(), name( this.meta() as Line ), name( this.versus_meta() ?? {} ) )
+		}
+
+		brief_blocks() {
+			return [
+				this.Brief_text(),
+				... this.key_figures().map( ( _, index )=> this.Key( index ) ),
+			]
+		}
+
+		key_figure( index: number ) {
+			return this.key_figures()[ index ]
 		}
 
 		scene_scenario( index: number ) {
@@ -71,7 +104,7 @@ namespace $.$$ {
 		}
 
 		versus( next?: string ) {
-			return this.$.$mol_state_arg.value( 'versus', next ) ?? ''
+			return this.$.$mol_state_arg.value( 'versus', next ) ?? String( ( this.meta() as Line ).versus ?? '' )
 		}
 
 		versus_options() {
@@ -149,6 +182,7 @@ namespace $.$$ {
 				'Мастера': ( ( meta.masters ?? [] ) as string[] ).join( ', ' ),
 				'Аргументы': [ meta.args ?? [] ].flat().join( '; ' ).replace( /,/g, ', ' ),
 				'Машина': `${ machine.cpu ?? '' }, ${ machine.cores ?? '' } ядер, ${ machine.memory ?? '' } ГБ, ${ machine.platform ?? '' }, node ${ machine.node ?? '' }`,
+				... meta.note ? { 'Примечание': String( meta.note ) } : {},
 			} as Record< string, string >
 		}
 

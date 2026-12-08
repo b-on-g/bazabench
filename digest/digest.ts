@@ -395,11 +395,14 @@ namespace $ {
 			if( sizes.length > 1 ) {
 				const pick = ( size: number, shape: string )=> caps.find( cap => cap.masters === size && ( cap.shape === shape || size <= 2 ) )
 				const total = ( shape: string )=> sizes.map( size => num( pick( size, shape ), 'capacity' ) ?? 0 )
-				const tree = total( 'tree' )
-				list.push( figure( 'Общая ёмкость по числу мастеров', 'записей/с', sizes.map( size => show( size ) ), [ bar( 'звезда', total( 'star' ) ), bar( 'дерево', tree ) ],
-					`Ёмкость считается как записи в секунду на лучшей ступени, где p95 до ${ ms( slo ) }. На одном и двух мастерах звезда и дерево совпадают. ${ tree[ tree.length - 1 ] > tree[0] * 1.2
-						? `С ${ count( sizes[0], [ 'мастера', 'мастеров', 'мастеров' ] ) } до ${ show( sizes[ sizes.length - 1 ] ) } ёмкость дерева выросла ${ times( tree[ tree.length - 1 ], tree[0] ) }.`
-						: `С ростом числа мастеров ёмкость дерева не растёт: ${ tree.map( show ).join( ', ' ) }.` }`,
+				const trees = caps.some( cap => cap.shape === 'tree' )
+				const main = total( trees ? 'tree' : 'star' )
+				const what = trees ? 'ёмкость дерева' : 'ёмкость'
+				list.push( figure( 'Общая ёмкость по числу мастеров', 'записей/с', sizes.map( size => show( size ) ),
+					trees ? [ bar( 'звезда', total( 'star' ) ), bar( 'дерево', main ) ] : [ bar( 'ёмкость', main ) ],
+					`Ёмкость считается как записи в секунду на лучшей ступени, где p95 до ${ ms( slo ) }.${ trees ? ' На одном и двух мастерах звезда и дерево совпадают.' : '' } ${ main[ main.length - 1 ] > main[0] * 1.2
+						? `С ${ count( sizes[0], [ 'мастера', 'мастеров', 'мастеров' ] ) } до ${ show( sizes[ sizes.length - 1 ] ) } ${ what } выросла ${ times( main[ main.length - 1 ], main[0] ) }.`
+						: `С ростом числа мастеров ${ what } не растёт: ${ sizes.map( ( size, index )=> `${ count( size, [ 'мастер', 'мастера', 'мастеров' ] ) } ${ lower_bound( pick( size, trees ? 'tree' : 'star' ) ?? {} ) ? 'не меньше ' : '' }${ show( main[ index ] ) }` ).join( ', ' ) }.` }`,
 				) )
 			}
 
@@ -593,7 +596,37 @@ namespace $ {
 		return list
 	}
 
-	function limit_brief( lines: Line[] ) {
+	function best_capacity( caps: Line[], size: number ) {
+		const list = caps.filter( cap => cap.masters === size )
+		const value = Math.max( 0, ... list.map( cap => num( cap, 'capacity' ) ?? 0 ) )
+		const cap = list.find( one => num( one, 'capacity' ) === value )
+		return { value, lower: !!cap && value > 0 && lower_bound( cap ) }
+	}
+
+	function capacity_sizes( caps: Line[] ) {
+		return [ ... new Set( caps.map( cap => num( cap, 'masters' ) ?? 0 ) ) ].sort( ( a, b )=> a - b )
+	}
+
+	function capacity_versus( mine: Line[], other: Line[], mine_title: string, other_title: string ): Figure | null {
+
+		const caps = capacities( mine )
+		const was = capacities( other )
+		if( !caps.length || !was.length ) return null
+
+		const sizes = capacity_sizes([ ... caps, ... was ])
+		const told = sizes.map( size => {
+			const now = best_capacity( caps, size )
+			const then = best_capacity( was, size )
+			return `${ count( size, [ 'мастер', 'мастера', 'мастеров' ] ) }: ${ now.lower ? 'не меньше ' : '' }${ show( now.value ) } против ${ then.lower ? 'не меньше ' : '' }${ show( then.value ) }`
+		} )
+
+		return figure( 'Общая ёмкость по числу мастеров: до и после', 'записей/с', sizes.map( size => show( size ) ),
+			[ bar( mine_title, sizes.map( size => best_capacity( caps, size ).value ) ), bar( other_title, sizes.map( size => best_capacity( was, size ).value ) ) ],
+			`Записей в секунду на лучшей ступени, где p95 до ${ ms( num( caps[0], 'slo' ) ?? 1000 ) }. ${ told.join( ', ' ) }.`,
+		)
+	}
+
+	function limit_brief( lines: Line[], other: Line[] = [] ) {
 
 		const caps = capacities( lines )
 		const notes = [] as string[]
@@ -604,34 +637,54 @@ namespace $ {
 		const masters = [ 'мастер', 'мастера', 'мастеров' ] as const
 		const upper = ( text: string )=> text[0].toUpperCase() + text.slice( 1 )
 		const sized = ( cap: Line )=> num( cap, 'cores' ) ? ` на ${ master_size( cap ) }` : ''
-		const best = ( size: number )=> Math.max( 0, ... caps.filter( cap => cap.masters === size ).map( cap => num( cap, 'capacity' ) ?? 0 ) )
+		const best = ( size: number )=> best_capacity( caps, size ).value
 		const reached = ( size: number )=> Math.max( 0, ... caps.filter( cap => cap.masters === size ).map( cap => num( cap, 'capacity' ) || num( cap, 'limit_written' ) || 0 ) )
+
+		const was = capacities( other )
+		if( was.length ) {
+			const both = capacity_sizes( caps ).filter( size => was.some( cap => cap.masters === size ) )
+			const told = both.map( size => {
+				const now = best_capacity( caps, size )
+				const then = best_capacity( was, size )
+				return `${ count( size, masters ) } ${ now.lower ? 'не меньше ' : '' }${ rate( now.value ) } вместо ${ then.lower ? 'не меньше ' : '' }${ show( then.value ) }`
+			} )
+			const grew = both.every( size => best_capacity( caps, size ).value > best_capacity( was, size ).value )
+			if( told.length ) notes.push( `По сравнению с прогоном «до» ёмкость ${ grew ? 'выросла' : 'изменилась' }: ${ told.join( ', ' ) }.` )
+		}
 
 		const single = caps.find( cap => cap.masters === 1 )
 		const one = single ? num( single, 'capacity' ) ?? 0 : 0
 		if( single ) {
 			const price = num( single, 'cpu_per_1000' )
-			notes.push( `Один мастер${ sized( single ) } держит ${ capacity_text( single ) }, это ${ show( one * 60 ) } записей в минуту с доставкой до ${ ms( slo ) }${ price !== null ? `; 1000 записей стоят ему ${ show( price ) } с CPU` : '' }.` )
+			const roof = single.reason === 'top' ? ` Предел не найден: на верхней ступени p95 ${ ms( num( single, 'p95' ) ) }, больше нагрузки не подавали.` : ''
+			notes.push( `Один мастер${ sized( single ) } держит ${ capacity_text( single ) }, это ${ show( one * 60 ) } записей в минуту с доставкой до ${ ms( slo ) }${ price !== null ? `; 1000 записей стоят ему ${ show( price ) } с CPU` : '' }.${ roof }` )
 		}
 
-		const sizes = [ ... new Set( caps.map( cap => num( cap, 'masters' ) ?? 0 ) ) ].filter( size => size > 1 ).sort( ( a, b )=> a - b )
+		const sizes = capacity_sizes( caps ).filter( size => size > 1 )
 		const scales = sizes.length > 0 && sizes.every( size => best( size ) > one )
+		const wall = sizes.some( size => best( size ) * 10 < one )
+		const top = sizes[ sizes.length - 1 ]
 		if( single && sizes.length ) {
 			const list = sizes.map( size => `${ count( size, masters ) } ${ best( size ) ? rate( best( size ) ) : `меньше ${ rate( reached( size ) ) }` }` ).join( ', ' )
-			notes.push( scales
-				? `С числом мастеров общая ёмкость растёт: ${ list } против ${ rate( one ) } у одного.`
-				: `Горизонтально масштабироваться сейчас нельзя: добавление мастеров снижает общую ёмкость. ${ upper( list ) } против ${ rate( one ) } у одного мастера.` )
+			const one_text = `${ lower_bound( single ) ? 'не меньше ' : '' }${ rate( one ) }`
+			if( scales ) notes.push( `С числом мастеров общая ёмкость растёт: ${ list } против ${ one_text } у одного.` )
+			else if( wall ) notes.push( `Горизонтально масштабироваться сейчас нельзя: добавление мастеров снижает общую ёмкость. ${ upper( list ) } против ${ one_text } у одного мастера.` )
+			else notes.push( `${ top === 2 ? 'Второй мастер' : 'Новые мастера' } пока не ${ top === 2 ? 'добавляет' : 'добавляют' } ёмкости: в этом сценарии каждая запись нужна клиентам каждого мастера, поэтому каждый мастер пропускает весь поток. ${ upper( list ) } против ${ one_text } у одного.` )
 		}
 
-		const top = sizes[ sizes.length - 1 ]
 		const shapes = caps.filter( cap => cap.masters === top )
 		if( !scales && shapes.length > 1 && new Set( shapes.map( cap => Boolean( num( cap, 'capacity' ) ) ) ).size === 1 ) {
 			notes.push( `Звезда и дерево на ${ show( top ) } мастерах упираются одинаково, значит, узкое место в пересылке между мастерами, а не в корне.` )
 		}
 
 		const hops = caps.map( cap => num( cap, 'hop_ms' ) ).filter( ( hop ): hop is number => hop !== null && hop > 0 )
-		if( !scales && hops.length ) {
+		if( !scales && wall && hops.length ) {
 			notes.push( `Прыжок между мастерами без нагрузки стоит ${ ms( Math.min( ... hops ) ) }, а под нагрузкой p95 доходит до ${ ms( Math.max( ... caps.map( cap => num( cap, 'limit_p95' ) ?? 0 ) ) ) }: задержку даёт пересылка Базы, а не сеть.` )
+		}
+		const edge = shapes.find( cap => num( cap, 'capacity' ) && num( cap, 'limit_p95' ) !== null )
+		if( !scales && !wall && edge ) {
+			const load = ( num( edge, 'limit_agents' ) ?? 0 ) * top || num( edge, 'limit_written' )
+			notes.push( `На ${ show( top ) } ${ $bog_bazabench_plural( top, [ 'мастере', 'мастерах', 'мастерах' ] ) } p95 ${ ms( num( edge, 'p95' ) ) } на потоке ${ rate( num( edge, 'capacity' ) ) } и уже ${ ms( num( edge, 'limit_p95' ) ) } на потоке ${ rate( load ) }.${ hops.length ? ` Прыжок между мастерами без нагрузки стоит ${ ms( Math.min( ... hops ) ) }, так что задержку даёт пересылка Базы, а не сеть.` : '' }` )
 		}
 
 		const root = shapes.find( cap => cap.shape === 'star' )
@@ -644,9 +697,10 @@ namespace $ {
 		const each = scales ? best( top ) / top : one
 		if( each > 0 ) {
 			const users = ( per_minute: number )=> Math.floor( each * 7 * 60 / ( 10 * per_minute ) )
+			const least = single && lower_bound( single ) ? 'не меньше чем ' : ''
 			notes.push( scales
 				? `Сколько мастеров нужно: записей в секунду = пользователей × записей в минуту / 60, мастеров = записей в секунду / (${ show( each ) } × 0,7). При ${ show( each ) } записях/с на мастер один мастер с запасом 30% обслуживает ${ show( users( 6 ) ) } пользователей по 6 записей в минуту.`
-				: `Пока пересылка не исправлена, рост возможен только за счёт более мощного одного мастера. Одного такого мастера с запасом 30% хватает на ${ show( users( 6 ) ) } пользователей по 6 записей в минуту или ${ show( users( 1 ) ) } пользователей по одной записи в минуту.` )
+				: `${ wall ? 'Пока пересылка не исправлена,' : 'Пока' } рост возможен только за счёт более мощного одного мастера. Одного такого мастера с запасом 30% хватает ${ least }на ${ show( users( 6 ) ) } пользователей по 6 записей в минуту или ${ show( users( 1 ) ) } пользователей по одной записи в минуту.` )
 		}
 
 		for( const cap of caps ) {
@@ -657,7 +711,7 @@ namespace $ {
 		return { notes, problems }
 	}
 
-	function summary( sections: Section[] ) {
+	function summary( sections: Section[], other: Section[] = [] ) {
 
 		const lines = sections.flatMap( one => own( one.scenario, one.lines ) )
 		const find = ( scenario: string, name: string )=> first( own( scenario, lines ), name )
@@ -707,7 +761,7 @@ namespace $ {
 
 		const limit = sections.find( one => one.scenario === 'limit' )
 		if( limit ) {
-			const told = limit_brief( own( 'limit', limit.lines ) )
+			const told = limit_brief( own( 'limit', limit.lines ), other.flatMap( one => one.scenario === 'limit' ? own( 'limit', one.lines ) : [] ) )
 			notes.push( ... told.notes )
 			problems.push( ... told.problems )
 		}
@@ -749,12 +803,21 @@ namespace $ {
 			return title( scenario )
 		}
 
-		static summary( sections: Section[] ) {
-			return summary( sections )
+		static summary( sections: Section[], other: Section[] = [] ) {
+			return summary( sections, other )
 		}
 
 		static figures( section: Section ): Figure[] {
 			return charts[ section.scenario ]?.( section.lines ) ?? []
+		}
+
+		static key( sections: Section[], other: Section[], mine_title: string, other_title: string ): Figure[] {
+			const mine = sections.find( one => one.scenario === 'limit' )
+			if( !mine ) return []
+			const was = other.find( one => one.scenario === 'limit' )
+			const pair = was && capacity_versus( own( 'limit', mine.lines ), own( 'limit', was.lines ), mine_title, other_title )
+			if( pair ) return [ pair ]
+			return charts.limit( mine.lines ).filter( one => one.title === 'Общая ёмкость по числу мастеров' )
 		}
 
 		static facts( section: Section ) {
