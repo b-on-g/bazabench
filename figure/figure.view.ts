@@ -7,7 +7,7 @@ namespace $.$$ {
 		}
 
 		figure_title() {
-			return `${ this.shape().title }, ${ this.shape().unit }`
+			return [ this.shape().title, this.shape().unit ].filter( Boolean ).join( ', ' )
 		}
 
 		note() {

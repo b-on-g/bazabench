@@ -48,3 +48,4 @@ $bog_bazabench_sheet $mol_page
 	col_this @ \Этот прогон
 	col_other @ \Сравниваемый
 	col_diff @ \Разница
+	this_run @ \этот прогон

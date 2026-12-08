@@ -2,13 +2,13 @@ namespace $.$$ {
 
 	type Line = Record< string, unknown >
 
-	function label( meta: Line ) {
+	function full( meta: Line ) {
 		const stamp = String( meta.stamp ?? '' ).replace( 'T', ' ' ).slice( 0, 16 )
 		return [ meta.title, meta.place, meta.version, stamp ].filter( Boolean ).join( ' · ' )
 	}
 
-	function name( meta: Line ) {
-		return String( meta.title ?? String( meta.stamp ?? '' ).slice( 0, 10 ) )
+	function label( meta: Line ) {
+		return [ meta.title ?? meta.place, $bog_bazabench_digest.day( meta.stamp ) ].filter( Boolean ).join( ' · ' )
 	}
 
 	export class $bog_bazabench_sheet extends $.$bog_bazabench_sheet {
@@ -40,10 +40,14 @@ namespace $.$$ {
 			return this.sections().length + ( this.cost_figures().length ? 1 : 0 )
 		}
 
+		versus_chosen() {
+			return this.$.$mol_state_arg.value( 'versus' ) !== null
+		}
+
 		blocks() {
 			return [
 				this.Brief(),
-				... this.versus_meta() ? [ this.Compare() ] : [],
+				... this.versus_meta() && this.versus_chosen() ? [ this.Compare() ] : [],
 				... Array.from( { length: this.scene_count() }, ( _, index )=> this.Scene( index ) ),
 				this.About(),
 			]
@@ -53,6 +57,7 @@ namespace $.$$ {
 			return [
 				this.Info(),
 				... this.runs().length > 1 ? [ this.Versus_field() ] : [],
+				... this.versus_meta() && !this.versus_chosen() ? [ this.Compare() ] : [],
 			]
 		}
 
@@ -69,7 +74,11 @@ namespace $.$$ {
 
 		@ $mol_mem
 		key_figures() {
-			return $bog_bazabench_digest.key( this.sections(), this.versus_sections(), name( this.meta() as Line ), name( this.versus_meta() ?? {} ) )
+			const title = ( this.meta() as Line ).title
+			return $bog_bazabench_digest.key( this.sections(), this.versus_sections(),
+				title ? `с ${ title }` : this.this_run(),
+				title ? `до ${ title }` : $bog_bazabench_digest.day( this.versus_meta()?.stamp ),
+			)
 		}
 
 		brief_blocks() {
@@ -100,7 +109,8 @@ namespace $.$$ {
 		@ $mol_mem_key
 		scene_figures( index: number ) {
 			const section = this.sections()[ index ]
-			return section ? $bog_bazabench_digest.figures( section ) : this.cost_figures()
+			const shown = this.key_figures().length ? [ $bog_bazabench_digest.capacity_title ] : []
+			return section ? $bog_bazabench_digest.figures( section ).filter( one => !shown.includes( one.title ) ) : this.cost_figures()
 		}
 
 		versus( next?: string ) {
@@ -112,7 +122,7 @@ namespace $.$$ {
 				[ '', this.no_versus() ],
 				... ( this.runs() as Line[] )
 					.filter( run => run.file !== this.file() )
-					.map( run => [ String( run.file ), label( run ) ] ),
+					.map( run => [ String( run.file ), full( run ) ] ),
 			])
 		}
 
