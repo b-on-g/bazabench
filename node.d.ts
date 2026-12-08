@@ -6866,9 +6866,11 @@ declare namespace $ {
     type Figure = $bog_bazabench_digest_figure;
     export class $bog_bazabench_digest {
         static split(lines: Line[], scenarios: string[]): Section[];
+        static day(stamp: unknown): string;
         static title(scenario: string): string;
         static summary(sections: Section[], other?: Section[]): string[];
         static figures(section: Section): Figure[];
+        static capacity_title: string;
         static key(sections: Section[], other: Section[], mine_title: string, other_title: string): Figure[];
         static facts(section: Section): string[];
         static cost(lines: Line[], scenarios: string[]): Figure[];
@@ -7393,6 +7395,7 @@ declare namespace $ {
 		col_this( ): string
 		col_other( ): string
 		col_diff( ): string
+		this_run( ): string
 	}
 	
 }
@@ -7412,8 +7415,9 @@ declare namespace $.$$ {
         }[];
         cost_figures(): $bog_bazabench_digest_figure[];
         scene_count(): number;
+        versus_chosen(): boolean;
         blocks(): ($.$mol_expander | $.$mol_section)[];
-        about_blocks(): ($.$mol_list | $mol_labeler)[];
+        about_blocks(): ($.$mol_list | $.$mol_section | $mol_labeler)[];
         versus_sections(): {
             scenario: string;
             lines: {

@@ -15578,9 +15578,6 @@ var $;
     function rate(value) {
         return `${count(value, ['запись', 'записи', 'записей'])}/с`;
     }
-    function percent(share) {
-        return share === null ? '?' : `${show(Math.round(share * 100))}%`;
-    }
     function config_title(line) {
         const size = num(line, 'masters') ?? 0;
         if (size === 1)
@@ -15633,6 +15630,7 @@ var $;
             bar('p95', lines.map(one => num(one, prefix + 'p95') ?? 0)),
         ];
     }
+    const capacity_title = 'Общая ёмкость по числу мастеров';
     const charts = {
         delivery: lines => {
             const rounds = phase(lines, 'round');
@@ -15753,7 +15751,7 @@ var $;
                 const trees = caps.some(cap => cap.shape === 'tree');
                 const main = total(trees ? 'tree' : 'star');
                 const what = trees ? 'ёмкость дерева' : 'ёмкость';
-                list.push(figure('Общая ёмкость по числу мастеров', 'записей/с', sizes.map(size => show(size)), trees ? [bar('звезда', total('star')), bar('дерево', main)] : [bar('ёмкость', main)], `Ёмкость считается как записи в секунду на лучшей ступени, где p95 до ${ms(slo)}.${trees ? ' На одном и двух мастерах звезда и дерево совпадают.' : ''} ${main[main.length - 1] > main[0] * 1.2
+                list.push(figure(capacity_title, 'записей/с', sizes.map(size => show(size)), trees ? [bar('звезда', total('star')), bar('дерево', main)] : [bar('ёмкость', main)], `Ёмкость считается как записи в секунду на лучшей ступени, где p95 до ${ms(slo)}.${trees ? ' На одном и двух мастерах звезда и дерево совпадают.' : ''} ${main[main.length - 1] > main[0] * 1.2
                     ? `С ${count(sizes[0], ['мастера', 'мастеров', 'мастеров'])} до ${show(sizes[sizes.length - 1])} ${what} выросла ${times(main[main.length - 1], main[0])}.`
                     : `С ростом числа мастеров ${what} не растёт: ${sizes.map((size, index) => `${count(size, ['мастер', 'мастера', 'мастеров'])} ${lower_bound(pick(size, trees ? 'tree' : 'star') ?? {}) ? 'не меньше ' : ''}${show(main[index])}`).join(', ')}.`}`));
             }
@@ -15913,27 +15911,33 @@ var $;
             add(scenario + '.cpu', `Цена ${scenario}: CPU мастеров`, 'CPU ' + scenario, total, 'с');
         return list;
     }
+    const months = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+    function day(stamp) {
+        const [, month, date] = String(stamp ?? '').slice(0, 10).split('-').map(Number);
+        return month ? `${date} ${months[month - 1]}` : '';
+    }
+    const masters_forms = ['мастер', 'мастера', 'мастеров'];
+    const masters_words = { 2: 'Два', 3: 'Три', 4: 'Четыре' };
     function best_capacity(caps, size) {
         const list = caps.filter(cap => cap.masters === size);
         const value = Math.max(0, ...list.map(cap => num(cap, 'capacity') ?? 0));
         const cap = list.find(one => num(one, 'capacity') === value);
-        return { value, lower: !!cap && value > 0 && lower_bound(cap) };
+        return { value, lower: !!cap && value > 0 && lower_bound(cap), reached: Math.max(0, ...list.map(one => num(one, 'limit_written') ?? 0)) };
     }
     function capacity_sizes(caps) {
         return [...new Set(caps.map(cap => num(cap, 'masters') ?? 0))].sort((a, b) => a - b);
+    }
+    function capacity_short(caps, size) {
+        const best = best_capacity(caps, size);
+        return show(best.value) + (best.lower ? '+' : '');
     }
     function capacity_versus(mine, other, mine_title, other_title) {
         const caps = capacities(mine);
         const was = capacities(other);
         if (!caps.length || !was.length)
             return null;
-        const sizes = capacity_sizes([...caps, ...was]);
-        const told = sizes.map(size => {
-            const now = best_capacity(caps, size);
-            const then = best_capacity(was, size);
-            return `${count(size, ['мастер', 'мастера', 'мастеров'])}: ${now.lower ? 'не меньше ' : ''}${show(now.value)} против ${then.lower ? 'не меньше ' : ''}${show(then.value)}`;
-        });
-        return figure('Общая ёмкость по числу мастеров: до и после', 'записей/с', sizes.map(size => show(size)), [bar(mine_title, sizes.map(size => best_capacity(caps, size).value)), bar(other_title, sizes.map(size => best_capacity(was, size).value))], `Записей в секунду на лучшей ступени, где p95 до ${ms(num(caps[0], 'slo') ?? 1000)}. ${told.join(', ')}.`);
+        const sizes = capacity_sizes(caps);
+        return figure('Записей в секунду: до и после', '', sizes.map(size => count(size, masters_forms)), [bar(other_title, sizes.map(size => best_capacity(was, size).value)), bar(mine_title, sizes.map(size => best_capacity(caps, size).value))], sizes.map(size => `${count(size, masters_forms)}: ${capacity_short(was, size)} → ${capacity_short(caps, size)}`).join(', ') + '.');
     }
     function limit_brief(lines, other = []) {
         const caps = capacities(lines);
@@ -15941,71 +15945,51 @@ var $;
         const problems = [];
         if (!caps.length)
             return { notes, problems };
-        const slo = num(caps[0], 'slo') ?? 1000;
-        const masters = ['мастер', 'мастера', 'мастеров'];
-        const upper = (text) => text[0].toUpperCase() + text.slice(1);
+        const was = capacities(other);
         const sized = (cap) => num(cap, 'cores') ? ` на ${master_size(cap)}` : '';
         const best = (size) => best_capacity(caps, size).value;
-        const reached = (size) => Math.max(0, ...caps.filter(cap => cap.masters === size).map(cap => num(cap, 'capacity') || num(cap, 'limit_written') || 0));
-        const was = capacities(other);
-        if (was.length) {
-            const both = capacity_sizes(caps).filter(size => was.some(cap => cap.masters === size));
-            const told = both.map(size => {
-                const now = best_capacity(caps, size);
-                const then = best_capacity(was, size);
-                return `${count(size, masters)} ${now.lower ? 'не меньше ' : ''}${rate(now.value)} вместо ${then.lower ? 'не меньше ' : ''}${show(then.value)}`;
-            });
-            const grew = both.every(size => best_capacity(caps, size).value > best_capacity(was, size).value);
-            if (told.length)
-                notes.push(`По сравнению с прогоном «до» ёмкость ${grew ? 'выросла' : 'изменилась'}: ${told.join(', ')}.`);
-        }
+        const held = (list, size, unit = true) => {
+            const one = best_capacity(list, size);
+            const value = one.value || one.reached;
+            return `${one.value ? one.lower ? 'не меньше ' : '' : 'меньше '}${unit ? rate(value) : show(value)}`;
+        };
+        const instead = (size) => was.some(cap => cap.masters === size) ? ` вместо ${held(was, size, false)}` : '';
         const single = caps.find(cap => cap.masters === 1);
-        const one = single ? num(single, 'capacity') ?? 0 : 0;
+        const one = best(1);
         if (single) {
-            const price = num(single, 'cpu_per_1000');
-            const roof = single.reason === 'top' ? ` Предел не найден: на верхней ступени p95 ${ms(num(single, 'p95'))}, больше нагрузки не подавали.` : '';
-            notes.push(`Один мастер${sized(single)} держит ${capacity_text(single)}, это ${show(one * 60)} записей в минуту с доставкой до ${ms(slo)}${price !== null ? `; 1000 записей стоят ему ${show(price)} с CPU` : ''}.${roof}`);
+            const then = best_capacity(was, 1).value;
+            const ratio = one && then ? one / then : 0;
+            const change = !ratio ? '' : ratio >= 1.1 ? ` ${times(one, then)} больше` : ratio <= 0.9 ? ` ${times(then, one)} меньше` : ' столько же';
+            const p95 = one ? `, p95 доставки ${ms(num(single, 'p95'))}` : '';
+            notes.push(`Один мастер${sized(single)} держит${change}${change ? ':' : ''} ${held(caps, 1)}${instead(1)}${p95}.`);
         }
         const sizes = capacity_sizes(caps).filter(size => size > 1);
         const scales = sizes.length > 0 && sizes.every(size => best(size) > one);
         const wall = sizes.some(size => best(size) * 10 < one);
         const top = sizes[sizes.length - 1];
-        if (single && sizes.length) {
-            const list = sizes.map(size => `${count(size, masters)} ${best(size) ? rate(best(size)) : `меньше ${rate(reached(size))}`}`).join(', ');
-            const one_text = `${lower_bound(single) ? 'не меньше ' : ''}${rate(one)}`;
-            if (scales)
-                notes.push(`С числом мастеров общая ёмкость растёт: ${list} против ${one_text} у одного.`);
-            else if (wall)
-                notes.push(`Горизонтально масштабироваться сейчас нельзя: добавление мастеров снижает общую ёмкость. ${upper(list)} против ${one_text} у одного мастера.`);
-            else
-                notes.push(`${top === 2 ? 'Второй мастер' : 'Новые мастера'} пока не ${top === 2 ? 'добавляет' : 'добавляют'} ёмкости: в этом сценарии каждая запись нужна клиентам каждого мастера, поэтому каждый мастер пропускает весь поток. ${upper(list)} против ${one_text} у одного.`);
-        }
-        const shapes = caps.filter(cap => cap.masters === top);
-        if (!scales && shapes.length > 1 && new Set(shapes.map(cap => Boolean(num(cap, 'capacity')))).size === 1) {
-            notes.push(`Звезда и дерево на ${show(top)} мастерах упираются одинаково, значит, узкое место в пересылке между мастерами, а не в корне.`);
-        }
-        const hops = caps.map(cap => num(cap, 'hop_ms')).filter((hop) => hop !== null && hop > 0);
-        if (!scales && wall && hops.length) {
-            notes.push(`Прыжок между мастерами без нагрузки стоит ${ms(Math.min(...hops))}, а под нагрузкой p95 доходит до ${ms(Math.max(...caps.map(cap => num(cap, 'limit_p95') ?? 0)))}: задержку даёт пересылка Базы, а не сеть.`);
-        }
-        const edge = shapes.find(cap => num(cap, 'capacity') && num(cap, 'limit_p95') !== null);
-        if (!scales && !wall && edge) {
-            const load = (num(edge, 'limit_agents') ?? 0) * top || num(edge, 'limit_written');
-            notes.push(`На ${show(top)} ${$bog_bazabench_plural(top, ['мастере', 'мастерах', 'мастерах'])} p95 ${ms(num(edge, 'p95'))} на потоке ${rate(num(edge, 'capacity'))} и уже ${ms(num(edge, 'limit_p95'))} на потоке ${rate(load)}.${hops.length ? ` Прыжок между мастерами без нагрузки стоит ${ms(Math.min(...hops))}, так что задержку даёт пересылка Базы, а не сеть.` : ''}`);
-        }
-        const root = shapes.find(cap => cap.shape === 'star');
-        const root_share = root ? num(root, 'limit_root_share') ?? num(root, 'root_share') : null;
-        const leaf_share = root ? num(root, 'limit_leaf_share') ?? num(root, 'leaf_share') : null;
-        if (root && root_share !== null && leaf_share !== null) {
-            notes.push(`Под нагрузкой ${rate(num(root, 'limit_written'))} корень звезды занят на ${percent(root_share)} CPU, листья до ${percent(leaf_share)}.`);
+        if (sizes.length) {
+            const then_one = best_capacity(was, 1).value;
+            const fixed = !wall && sizes.some(size => was.some(cap => cap.masters === size) && best_capacity(was, size).value * 10 < then_one);
+            const subject = sizes.length === 1 ? `${masters_words[top] ?? show(top)} ${$bog_bazabench_plural(top, masters_forms)}` : 'Несколько мастеров';
+            const list = sizes.length === 1
+                ? `${held(caps, top)}${instead(top)}`
+                : sizes.map(size => `${count(size, masters_forms)} ${held(caps, size)}${instead(size)}`).join(', ');
+            const head = fixed ? `${subject} больше не ломаются: ${list}.` : sizes.length === 1 ? `${subject} держат ${list}.` : `${subject}: ${list}.`;
+            const why = scales
+                ? 'Ёмкость растёт с числом мастеров.'
+                : wall
+                    ? 'Это меньше, чем у одного: пересылка между мастерами не справляется.'
+                    : `${top === 2 ? 'Ёмкость они не удваивают' : 'Ёмкость с числом мастеров не растёт'}: каждая запись идёт клиентам ${top === 2 ? 'обоих мастеров' : 'всех мастеров'}.`;
+            notes.push(`${head} ${why}`);
         }
         const each = scales ? best(top) / top : one;
         if (each > 0) {
-            const users = (per_minute) => Math.floor(each * 7 * 60 / (10 * per_minute));
-            const least = single && lower_bound(single) ? 'не меньше чем ' : '';
+            const users = Math.floor(each * 7);
+            const least = !scales && single && lower_bound(single) ? 'не меньше чем ' : '';
+            const role = !sizes.length || scales || wall ? '' : ` ${top === 2 ? 'Второй мастер нужен' : 'Остальные мастера нужны'} для надёжности и географии, не для роста.`;
             notes.push(scales
-                ? `Сколько мастеров нужно: записей в секунду = пользователей × записей в минуту / 60, мастеров = записей в секунду / (${show(each)} × 0,7). При ${show(each)} записях/с на мастер один мастер с запасом 30% обслуживает ${show(users(6))} пользователей по 6 записей в минуту.`
-                : `${wall ? 'Пока пересылка не исправлена,' : 'Пока'} рост возможен только за счёт более мощного одного мастера. Одного такого мастера с запасом 30% хватает ${least}на ${show(users(6))} пользователей по 6 записей в минуту или ${show(users(1))} пользователей по одной записи в минуту.`);
+                ? `Каждый мастер добавляет ${show(users)} пользователей, пишущих раз в 10 секунд.`
+                : `Одного мастера хватает ${least}на ${show(users)} пользователей, пишущих раз в 10 секунд.${role}`);
         }
         for (const cap of caps) {
             if (cap.stalled)
@@ -16095,6 +16079,9 @@ var $;
         static split(lines, scenarios) {
             return split(lines, scenarios);
         }
+        static day(stamp) {
+            return day(stamp);
+        }
         static title(scenario) {
             return title(scenario);
         }
@@ -16104,6 +16091,7 @@ var $;
         static figures(section) {
             return charts[section.scenario]?.(section.lines) ?? [];
         }
+        static capacity_title = capacity_title;
         static key(sections, other, mine_title, other_title) {
             const mine = sections.find(one => one.scenario === 'limit');
             if (!mine)
@@ -16112,7 +16100,7 @@ var $;
             const pair = was && capacity_versus(own('limit', mine.lines), own('limit', was.lines), mine_title, other_title);
             if (pair)
                 return [pair];
-            return charts.limit(mine.lines).filter(one => one.title === 'Общая ёмкость по числу мастеров');
+            return charts.limit(mine.lines).filter(one => one.title === capacity_title);
         }
         static facts(section) {
             const list = errors(own(section.scenario, section.lines)).map(message => `Сценарий не прошёл: ${message}.`);
@@ -16156,7 +16144,7 @@ var $;
                 return this.figure();
             }
             figure_title() {
-                return `${this.shape().title}, ${this.shape().unit}`;
+                return [this.shape().title, this.shape().unit].filter(Boolean).join(', ');
             }
             note() {
                 return this.shape().note;
@@ -16557,6 +16545,9 @@ var $;
 		col_diff(){
 			return (this.$.$mol_locale.text("$bog_bazabench_sheet_col_diff"));
 		}
+		this_run(){
+			return (this.$.$mol_locale.text("$bog_bazabench_sheet_this_run"));
+		}
 	};
 	($mol_mem(($.$bog_bazabench_sheet.prototype), "Brief_text"));
 	($mol_mem(($.$bog_bazabench_sheet.prototype), "Brief"));
@@ -16853,12 +16844,12 @@ var $;
 (function ($) {
     var $$;
     (function ($$) {
-        function label(meta) {
+        function full(meta) {
             const stamp = String(meta.stamp ?? '').replace('T', ' ').slice(0, 16);
             return [meta.title, meta.place, meta.version, stamp].filter(Boolean).join(' · ');
         }
-        function name(meta) {
-            return String(meta.title ?? String(meta.stamp ?? '').slice(0, 10));
+        function label(meta) {
+            return [meta.title ?? meta.place, $bog_bazabench_digest.day(meta.stamp)].filter(Boolean).join(' · ');
         }
         class $bog_bazabench_sheet extends $.$bog_bazabench_sheet {
             label() {
@@ -16879,10 +16870,13 @@ var $;
             scene_count() {
                 return this.sections().length + (this.cost_figures().length ? 1 : 0);
             }
+            versus_chosen() {
+                return this.$.$mol_state_arg.value('versus') !== null;
+            }
             blocks() {
                 return [
                     this.Brief(),
-                    ...this.versus_meta() ? [this.Compare()] : [],
+                    ...this.versus_meta() && this.versus_chosen() ? [this.Compare()] : [],
                     ...Array.from({ length: this.scene_count() }, (_, index) => this.Scene(index)),
                     this.About(),
                 ];
@@ -16891,6 +16885,7 @@ var $;
                 return [
                     this.Info(),
                     ...this.runs().length > 1 ? [this.Versus_field()] : [],
+                    ...this.versus_meta() && !this.versus_chosen() ? [this.Compare()] : [],
                 ];
             }
             versus_sections() {
@@ -16903,7 +16898,8 @@ var $;
                 return $bog_bazabench_digest.summary(this.sections(), this.versus_sections()).map(note => '- ' + note).join('\n');
             }
             key_figures() {
-                return $bog_bazabench_digest.key(this.sections(), this.versus_sections(), name(this.meta()), name(this.versus_meta() ?? {}));
+                const title = this.meta().title;
+                return $bog_bazabench_digest.key(this.sections(), this.versus_sections(), title ? `с ${title}` : this.this_run(), title ? `до ${title}` : $bog_bazabench_digest.day(this.versus_meta()?.stamp));
             }
             brief_blocks() {
                 return [
@@ -16926,7 +16922,8 @@ var $;
             }
             scene_figures(index) {
                 const section = this.sections()[index];
-                return section ? $bog_bazabench_digest.figures(section) : this.cost_figures();
+                const shown = this.key_figures().length ? [$bog_bazabench_digest.capacity_title] : [];
+                return section ? $bog_bazabench_digest.figures(section).filter(one => !shown.includes(one.title)) : this.cost_figures();
             }
             versus(next) {
                 return this.$.$mol_state_arg.value('versus', next) ?? String(this.meta().versus ?? '');
@@ -16936,7 +16933,7 @@ var $;
                     ['', this.no_versus()],
                     ...this.runs()
                         .filter(run => run.file !== this.file())
-                        .map(run => [String(run.file), label(run)]),
+                        .map(run => [String(run.file), full(run)]),
                 ]);
             }
             versus_meta() {
