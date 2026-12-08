@@ -3724,259 +3724,6 @@ declare namespace $ {
 
 //# sourceMappingURL=plugin.view.tree.d.ts.map
 declare namespace $ {
-
-	type $mol_check__minimal_width_mol_pick_1 = $mol_type_enforce<
-		number
-		,
-		ReturnType< $mol_check['minimal_width'] >
-	>
-	type $mol_check__minimal_height_mol_pick_2 = $mol_type_enforce<
-		number
-		,
-		ReturnType< $mol_check['minimal_height'] >
-	>
-	type $mol_check__enabled_mol_pick_3 = $mol_type_enforce<
-		ReturnType< $mol_pick['trigger_enabled'] >
-		,
-		ReturnType< $mol_check['enabled'] >
-	>
-	type $mol_check__checked_mol_pick_4 = $mol_type_enforce<
-		ReturnType< $mol_pick['showed'] >
-		,
-		ReturnType< $mol_check['checked'] >
-	>
-	type $mol_check__clicks_mol_pick_5 = $mol_type_enforce<
-		ReturnType< $mol_pick['clicks'] >
-		,
-		ReturnType< $mol_check['clicks'] >
-	>
-	type $mol_check__sub_mol_pick_6 = $mol_type_enforce<
-		ReturnType< $mol_pick['trigger_content'] >
-		,
-		ReturnType< $mol_check['sub'] >
-	>
-	type $mol_check__hint_mol_pick_7 = $mol_type_enforce<
-		ReturnType< $mol_pick['hint'] >
-		,
-		ReturnType< $mol_check['hint'] >
-	>
-	export class $mol_pick extends $mol_pop {
-		keydown( next?: any ): any
-		trigger_enabled( ): boolean
-		clicks( next?: any ): any
-		trigger_content( ): readonly($mol_view_content)[]
-		hint( ): string
-		Trigger( ): $mol_check
-		event( ): ({ 
-			keydown( next?: ReturnType< $mol_pick['keydown'] > ): ReturnType< $mol_pick['keydown'] >,
-		})  & ReturnType< $mol_pop['event'] >
-		Anchor( ): ReturnType< $mol_pick['Trigger'] >
-	}
-	
-}
-
-//# sourceMappingURL=pick.view.tree.d.ts.map
-declare namespace $.$$ {
-    /**
-     * Pop-up display and hide by mouse click, also hide by unfocus.
-     * Based on [mol_pop](https://mol.hyoo.ru/#!section=demos/demo=mol_pop_demo) component.
-     * @see https://mol.hyoo.ru/#!section=demos/demo=mol_pick_demo
-     */
-    class $mol_pick extends $.$mol_pick {
-        keydown(event: KeyboardEvent): void;
-    }
-}
-
-declare namespace $ {
-}
-
-declare namespace $ {
-
-	export class $mol_icon_dots_vertical extends $mol_icon {
-		path( ): string
-	}
-	
-}
-
-//# sourceMappingURL=vertical.view.tree.d.ts.map
-declare namespace $ {
-
-	type $mol_dimmer__haystack_mol_select_1 = $mol_type_enforce<
-		ReturnType< $mol_select['option_label'] >
-		,
-		ReturnType< $mol_dimmer['haystack'] >
-	>
-	type $mol_dimmer__needle_mol_select_2 = $mol_type_enforce<
-		ReturnType< $mol_select['filter_pattern'] >
-		,
-		ReturnType< $mol_dimmer['needle'] >
-	>
-	type $mol_nav__keys_y_mol_select_3 = $mol_type_enforce<
-		ReturnType< $mol_select['nav_components'] >
-		,
-		ReturnType< $mol_nav['keys_y'] >
-	>
-	type $mol_nav__current_y_mol_select_4 = $mol_type_enforce<
-		ReturnType< $mol_select['option_focused'] >
-		,
-		ReturnType< $mol_nav['current_y'] >
-	>
-	type $mol_nav__cycle_mol_select_5 = $mol_type_enforce<
-		ReturnType< $mol_select['nav_cycle'] >
-		,
-		ReturnType< $mol_nav['cycle'] >
-	>
-	type $mol_list__rows_mol_select_6 = $mol_type_enforce<
-		ReturnType< $mol_select['menu_content'] >
-		,
-		ReturnType< $mol_list['rows'] >
-	>
-	type $mol_scroll__sub_mol_select_7 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $mol_scroll['sub'] >
-	>
-	type $mol_button_minor__enabled_mol_select_8 = $mol_type_enforce<
-		ReturnType< $mol_select['enabled'] >
-		,
-		ReturnType< $mol_button_minor['enabled'] >
-	>
-	type $mol_button_minor__event_click_mol_select_9 = $mol_type_enforce<
-		ReturnType< $mol_select['event_select'] >
-		,
-		ReturnType< $mol_button_minor['event_click'] >
-	>
-	type $mol_button_minor__hint_mol_select_10 = $mol_type_enforce<
-		ReturnType< $mol_select['option_hint'] >
-		,
-		ReturnType< $mol_button_minor['hint'] >
-	>
-	type $mol_button_minor__sub_mol_select_11 = $mol_type_enforce<
-		ReturnType< $mol_select['option_content'] >
-		,
-		ReturnType< $mol_button_minor['sub'] >
-	>
-	type $mol_view__sub_mol_select_12 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $mol_view['sub'] >
-	>
-	type $mol_search__query_mol_select_13 = $mol_type_enforce<
-		ReturnType< $mol_select['filter_pattern'] >
-		,
-		ReturnType< $mol_search['query'] >
-	>
-	type $mol_search__hint_mol_select_14 = $mol_type_enforce<
-		ReturnType< $mol_select['filter_hint'] >
-		,
-		ReturnType< $mol_search['hint'] >
-	>
-	type $mol_search__submit_mol_select_15 = $mol_type_enforce<
-		ReturnType< $mol_select['submit'] >
-		,
-		ReturnType< $mol_search['submit'] >
-	>
-	type $mol_search__enabled_mol_select_16 = $mol_type_enforce<
-		ReturnType< $mol_select['enabled'] >
-		,
-		ReturnType< $mol_search['enabled'] >
-	>
-	export class $mol_select extends $mol_pick {
-		enabled( ): boolean
-		event_select( id: any, next?: any ): any
-		option_hint( id: any): any
-		option_label( id: any): string
-		filter_pattern( next?: string ): string
-		Option_label( id: any): $mol_dimmer
-		option_content( id: any): readonly(any)[]
-		no_options_message( ): string
-		nav_components( ): readonly($mol_view)[]
-		option_focused( next?: any ): any
-		nav_cycle( next?: boolean ): boolean
-		Nav( ): $mol_nav
-		menu_content( ): readonly($mol_view)[]
-		Menu( ): $mol_list
-		Bubble_pane( ): $mol_scroll
-		filter_hint( ): string
-		submit( next?: any ): any
-		dictionary( next?: Record<string, any> ): Record<string, any>
-		options( ): readonly(string)[]
-		value( next?: string ): string
-		option_label_default( ): string
-		Option_row( id: any): $mol_button_minor
-		No_options( ): $mol_view
-		plugins( ): readonly(any)[]
-		hint( ): string
-		bubble_content( ): readonly(any)[]
-		Filter( ): $mol_search
-		Trigger_icon( ): $mol_icon_dots_vertical
-		trigger_enabled( ): ReturnType< $mol_select['enabled'] >
-	}
-	
-}
-
-//# sourceMappingURL=select.view.tree.d.ts.map
-declare namespace $.$$ {
-    /**
-     * Allow user to select value from various options and displays current value.
-     * @see https://mol.hyoo.ru/#!section=demos/demo=mol_select_demo_colors
-     */
-    class $mol_select extends $.$mol_select {
-        filter_pattern(next?: string): string;
-        open(): void;
-        options(): readonly string[];
-        options_filtered(): readonly string[];
-        option_label(id: string): any;
-        option_hint(id: string): string;
-        option_rows(): $mol_button_minor[];
-        option_focused(component?: $mol_view): $mol_view | $.$mol_search | null;
-        event_select(id: string, event?: MouseEvent): void;
-        nav_components(): ($.$mol_search | $mol_button_minor)[];
-        trigger_content(): readonly $mol_view_content[];
-        menu_content(): $mol_view[];
-    }
-}
-
-declare namespace $ {
-}
-
-declare namespace $ {
-}
-
-declare namespace $ {
-
-	type $mol_view__minimal_height_mol_labeler_1 = $mol_type_enforce<
-		number
-		,
-		ReturnType< $mol_view['minimal_height'] >
-	>
-	type $mol_view__sub_mol_labeler_2 = $mol_type_enforce<
-		ReturnType< $mol_labeler['label'] >
-		,
-		ReturnType< $mol_view['sub'] >
-	>
-	type $mol_view__minimal_height_mol_labeler_3 = $mol_type_enforce<
-		number
-		,
-		ReturnType< $mol_view['minimal_height'] >
-	>
-	type $mol_view__sub_mol_labeler_4 = $mol_type_enforce<
-		ReturnType< $mol_labeler['content'] >
-		,
-		ReturnType< $mol_view['sub'] >
-	>
-	export class $mol_labeler extends $mol_list {
-		label( ): readonly($mol_view_content)[]
-		Label( ): $mol_view
-		content( ): readonly(any)[]
-		Content( ): $mol_view
-		rows( ): readonly(any)[]
-	}
-	
-}
-
-//# sourceMappingURL=labeler.view.tree.d.ts.map
-declare namespace $ {
 }
 
 declare namespace $ {
@@ -5586,6 +5333,259 @@ declare namespace $ {
 
 declare namespace $ {
 
+	type $mol_check__minimal_width_mol_pick_1 = $mol_type_enforce<
+		number
+		,
+		ReturnType< $mol_check['minimal_width'] >
+	>
+	type $mol_check__minimal_height_mol_pick_2 = $mol_type_enforce<
+		number
+		,
+		ReturnType< $mol_check['minimal_height'] >
+	>
+	type $mol_check__enabled_mol_pick_3 = $mol_type_enforce<
+		ReturnType< $mol_pick['trigger_enabled'] >
+		,
+		ReturnType< $mol_check['enabled'] >
+	>
+	type $mol_check__checked_mol_pick_4 = $mol_type_enforce<
+		ReturnType< $mol_pick['showed'] >
+		,
+		ReturnType< $mol_check['checked'] >
+	>
+	type $mol_check__clicks_mol_pick_5 = $mol_type_enforce<
+		ReturnType< $mol_pick['clicks'] >
+		,
+		ReturnType< $mol_check['clicks'] >
+	>
+	type $mol_check__sub_mol_pick_6 = $mol_type_enforce<
+		ReturnType< $mol_pick['trigger_content'] >
+		,
+		ReturnType< $mol_check['sub'] >
+	>
+	type $mol_check__hint_mol_pick_7 = $mol_type_enforce<
+		ReturnType< $mol_pick['hint'] >
+		,
+		ReturnType< $mol_check['hint'] >
+	>
+	export class $mol_pick extends $mol_pop {
+		keydown( next?: any ): any
+		trigger_enabled( ): boolean
+		clicks( next?: any ): any
+		trigger_content( ): readonly($mol_view_content)[]
+		hint( ): string
+		Trigger( ): $mol_check
+		event( ): ({ 
+			keydown( next?: ReturnType< $mol_pick['keydown'] > ): ReturnType< $mol_pick['keydown'] >,
+		})  & ReturnType< $mol_pop['event'] >
+		Anchor( ): ReturnType< $mol_pick['Trigger'] >
+	}
+	
+}
+
+//# sourceMappingURL=pick.view.tree.d.ts.map
+declare namespace $.$$ {
+    /**
+     * Pop-up display and hide by mouse click, also hide by unfocus.
+     * Based on [mol_pop](https://mol.hyoo.ru/#!section=demos/demo=mol_pop_demo) component.
+     * @see https://mol.hyoo.ru/#!section=demos/demo=mol_pick_demo
+     */
+    class $mol_pick extends $.$mol_pick {
+        keydown(event: KeyboardEvent): void;
+    }
+}
+
+declare namespace $ {
+}
+
+declare namespace $ {
+
+	export class $mol_icon_dots_vertical extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=vertical.view.tree.d.ts.map
+declare namespace $ {
+
+	type $mol_dimmer__haystack_mol_select_1 = $mol_type_enforce<
+		ReturnType< $mol_select['option_label'] >
+		,
+		ReturnType< $mol_dimmer['haystack'] >
+	>
+	type $mol_dimmer__needle_mol_select_2 = $mol_type_enforce<
+		ReturnType< $mol_select['filter_pattern'] >
+		,
+		ReturnType< $mol_dimmer['needle'] >
+	>
+	type $mol_nav__keys_y_mol_select_3 = $mol_type_enforce<
+		ReturnType< $mol_select['nav_components'] >
+		,
+		ReturnType< $mol_nav['keys_y'] >
+	>
+	type $mol_nav__current_y_mol_select_4 = $mol_type_enforce<
+		ReturnType< $mol_select['option_focused'] >
+		,
+		ReturnType< $mol_nav['current_y'] >
+	>
+	type $mol_nav__cycle_mol_select_5 = $mol_type_enforce<
+		ReturnType< $mol_select['nav_cycle'] >
+		,
+		ReturnType< $mol_nav['cycle'] >
+	>
+	type $mol_list__rows_mol_select_6 = $mol_type_enforce<
+		ReturnType< $mol_select['menu_content'] >
+		,
+		ReturnType< $mol_list['rows'] >
+	>
+	type $mol_scroll__sub_mol_select_7 = $mol_type_enforce<
+		readonly(any)[]
+		,
+		ReturnType< $mol_scroll['sub'] >
+	>
+	type $mol_button_minor__enabled_mol_select_8 = $mol_type_enforce<
+		ReturnType< $mol_select['enabled'] >
+		,
+		ReturnType< $mol_button_minor['enabled'] >
+	>
+	type $mol_button_minor__event_click_mol_select_9 = $mol_type_enforce<
+		ReturnType< $mol_select['event_select'] >
+		,
+		ReturnType< $mol_button_minor['event_click'] >
+	>
+	type $mol_button_minor__hint_mol_select_10 = $mol_type_enforce<
+		ReturnType< $mol_select['option_hint'] >
+		,
+		ReturnType< $mol_button_minor['hint'] >
+	>
+	type $mol_button_minor__sub_mol_select_11 = $mol_type_enforce<
+		ReturnType< $mol_select['option_content'] >
+		,
+		ReturnType< $mol_button_minor['sub'] >
+	>
+	type $mol_view__sub_mol_select_12 = $mol_type_enforce<
+		readonly(any)[]
+		,
+		ReturnType< $mol_view['sub'] >
+	>
+	type $mol_search__query_mol_select_13 = $mol_type_enforce<
+		ReturnType< $mol_select['filter_pattern'] >
+		,
+		ReturnType< $mol_search['query'] >
+	>
+	type $mol_search__hint_mol_select_14 = $mol_type_enforce<
+		ReturnType< $mol_select['filter_hint'] >
+		,
+		ReturnType< $mol_search['hint'] >
+	>
+	type $mol_search__submit_mol_select_15 = $mol_type_enforce<
+		ReturnType< $mol_select['submit'] >
+		,
+		ReturnType< $mol_search['submit'] >
+	>
+	type $mol_search__enabled_mol_select_16 = $mol_type_enforce<
+		ReturnType< $mol_select['enabled'] >
+		,
+		ReturnType< $mol_search['enabled'] >
+	>
+	export class $mol_select extends $mol_pick {
+		enabled( ): boolean
+		event_select( id: any, next?: any ): any
+		option_hint( id: any): any
+		option_label( id: any): string
+		filter_pattern( next?: string ): string
+		Option_label( id: any): $mol_dimmer
+		option_content( id: any): readonly(any)[]
+		no_options_message( ): string
+		nav_components( ): readonly($mol_view)[]
+		option_focused( next?: any ): any
+		nav_cycle( next?: boolean ): boolean
+		Nav( ): $mol_nav
+		menu_content( ): readonly($mol_view)[]
+		Menu( ): $mol_list
+		Bubble_pane( ): $mol_scroll
+		filter_hint( ): string
+		submit( next?: any ): any
+		dictionary( next?: Record<string, any> ): Record<string, any>
+		options( ): readonly(string)[]
+		value( next?: string ): string
+		option_label_default( ): string
+		Option_row( id: any): $mol_button_minor
+		No_options( ): $mol_view
+		plugins( ): readonly(any)[]
+		hint( ): string
+		bubble_content( ): readonly(any)[]
+		Filter( ): $mol_search
+		Trigger_icon( ): $mol_icon_dots_vertical
+		trigger_enabled( ): ReturnType< $mol_select['enabled'] >
+	}
+	
+}
+
+//# sourceMappingURL=select.view.tree.d.ts.map
+declare namespace $.$$ {
+    /**
+     * Allow user to select value from various options and displays current value.
+     * @see https://mol.hyoo.ru/#!section=demos/demo=mol_select_demo_colors
+     */
+    class $mol_select extends $.$mol_select {
+        filter_pattern(next?: string): string;
+        open(): void;
+        options(): readonly string[];
+        options_filtered(): readonly string[];
+        option_label(id: string): any;
+        option_hint(id: string): string;
+        option_rows(): $mol_button_minor[];
+        option_focused(component?: $mol_view): $mol_view | $.$mol_search | null;
+        event_select(id: string, event?: MouseEvent): void;
+        nav_components(): ($.$mol_search | $mol_button_minor)[];
+        trigger_content(): readonly $mol_view_content[];
+        menu_content(): $mol_view[];
+    }
+}
+
+declare namespace $ {
+}
+
+declare namespace $ {
+}
+
+declare namespace $ {
+
+	type $mol_view__minimal_height_mol_labeler_1 = $mol_type_enforce<
+		number
+		,
+		ReturnType< $mol_view['minimal_height'] >
+	>
+	type $mol_view__sub_mol_labeler_2 = $mol_type_enforce<
+		ReturnType< $mol_labeler['label'] >
+		,
+		ReturnType< $mol_view['sub'] >
+	>
+	type $mol_view__minimal_height_mol_labeler_3 = $mol_type_enforce<
+		number
+		,
+		ReturnType< $mol_view['minimal_height'] >
+	>
+	type $mol_view__sub_mol_labeler_4 = $mol_type_enforce<
+		ReturnType< $mol_labeler['content'] >
+		,
+		ReturnType< $mol_view['sub'] >
+	>
+	export class $mol_labeler extends $mol_list {
+		label( ): readonly($mol_view_content)[]
+		Label( ): $mol_view
+		content( ): readonly(any)[]
+		Content( ): $mol_view
+		rows( ): readonly(any)[]
+	}
+	
+}
+
+//# sourceMappingURL=labeler.view.tree.d.ts.map
+declare namespace $ {
+
 	type $mol_gallery__style_mol_gallery_1 = $mol_type_enforce<
 		({ 
 			'flexGrow': ReturnType< $mol_gallery['side_size'] >,
@@ -6781,8 +6781,9 @@ declare namespace $ {
     export class $bog_bazabench_digest {
         static split(lines: Line[], scenarios: string[]): Section[];
         static title(scenario: string): string;
-        static summary(sections: Section[]): string[];
+        static summary(sections: Section[], other?: Section[]): string[];
         static figures(section: Section): Figure[];
+        static key(sections: Section[], other: Section[], mine_title: string, other_title: string): Figure[];
         static facts(section: Section): string[];
         static cost(lines: Line[], scenarios: string[]): Figure[];
         static metrics(lines: Line[], scenarios: string[]): Metric[];
@@ -7023,126 +7024,145 @@ declare namespace $ {
 //# sourceMappingURL=list.view.tree.d.ts.map
 declare namespace $ {
 
-	type $mol_list__rows_bog_bazabench_sheet_1 = $mol_type_enforce<
-		ReturnType< $bog_bazabench_sheet['info_rows'] >
-		,
-		ReturnType< $mol_list['rows'] >
-	>
-	type $mol_select__value_bog_bazabench_sheet_2 = $mol_type_enforce<
-		ReturnType< $bog_bazabench_sheet['versus'] >
-		,
-		ReturnType< $mol_select['value'] >
-	>
-	type $mol_select__dictionary_bog_bazabench_sheet_3 = $mol_type_enforce<
-		ReturnType< $bog_bazabench_sheet['versus_options'] >
-		,
-		ReturnType< $mol_select['dictionary'] >
-	>
-	type $mol_labeler__title_bog_bazabench_sheet_4 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_labeler['title'] >
-	>
-	type $mol_labeler__content_bog_bazabench_sheet_5 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $mol_labeler['content'] >
-	>
-	type $mol_text__text_bog_bazabench_sheet_6 = $mol_type_enforce<
+	type $mol_text__text_bog_bazabench_sheet_1 = $mol_type_enforce<
 		ReturnType< $bog_bazabench_sheet['brief_text'] >
 		,
 		ReturnType< $mol_text['text'] >
 	>
-	type $mol_section__level_bog_bazabench_sheet_7 = $mol_type_enforce<
+	type $mol_section__level_bog_bazabench_sheet_2 = $mol_type_enforce<
 		number
 		,
 		ReturnType< $mol_section['level'] >
 	>
-	type $mol_section__title_bog_bazabench_sheet_8 = $mol_type_enforce<
+	type $mol_section__title_bog_bazabench_sheet_3 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_section['title'] >
 	>
-	type $mol_section__content_bog_bazabench_sheet_9 = $mol_type_enforce<
-		readonly(any)[]
+	type $mol_section__content_bog_bazabench_sheet_4 = $mol_type_enforce<
+		ReturnType< $bog_bazabench_sheet['brief_blocks'] >
 		,
 		ReturnType< $mol_section['content'] >
 	>
-	type $mol_section__level_bog_bazabench_sheet_10 = $mol_type_enforce<
+	type $mol_section__level_bog_bazabench_sheet_5 = $mol_type_enforce<
 		number
 		,
 		ReturnType< $mol_section['level'] >
 	>
-	type $mol_section__title_bog_bazabench_sheet_11 = $mol_type_enforce<
+	type $mol_section__title_bog_bazabench_sheet_6 = $mol_type_enforce<
 		ReturnType< $bog_bazabench_sheet['compare_title'] >
 		,
 		ReturnType< $mol_section['title'] >
 	>
-	type $mol_section__content_bog_bazabench_sheet_12 = $mol_type_enforce<
+	type $mol_section__content_bog_bazabench_sheet_7 = $mol_type_enforce<
 		ReturnType< $bog_bazabench_sheet['compare_blocks'] >
 		,
 		ReturnType< $mol_section['content'] >
 	>
-	type $bog_bazabench_figure__figure_bog_bazabench_sheet_13 = $mol_type_enforce<
+	type $mol_list__rows_bog_bazabench_sheet_8 = $mol_type_enforce<
+		ReturnType< $bog_bazabench_sheet['info_rows'] >
+		,
+		ReturnType< $mol_list['rows'] >
+	>
+	type $mol_select__value_bog_bazabench_sheet_9 = $mol_type_enforce<
+		ReturnType< $bog_bazabench_sheet['versus'] >
+		,
+		ReturnType< $mol_select['value'] >
+	>
+	type $mol_select__dictionary_bog_bazabench_sheet_10 = $mol_type_enforce<
+		ReturnType< $bog_bazabench_sheet['versus_options'] >
+		,
+		ReturnType< $mol_select['dictionary'] >
+	>
+	type $mol_labeler__title_bog_bazabench_sheet_11 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_labeler['title'] >
+	>
+	type $mol_labeler__content_bog_bazabench_sheet_12 = $mol_type_enforce<
+		readonly(any)[]
+		,
+		ReturnType< $mol_labeler['content'] >
+	>
+	type $mol_expander__title_bog_bazabench_sheet_13 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_expander['title'] >
+	>
+	type $mol_expander__content_bog_bazabench_sheet_14 = $mol_type_enforce<
+		ReturnType< $bog_bazabench_sheet['about_blocks'] >
+		,
+		ReturnType< $mol_expander['content'] >
+	>
+	type $bog_bazabench_figure__figure_bog_bazabench_sheet_15 = $mol_type_enforce<
+		ReturnType< $bog_bazabench_sheet['key_figure'] >
+		,
+		ReturnType< $bog_bazabench_figure['figure'] >
+	>
+	type $bog_bazabench_figure__figure_bog_bazabench_sheet_16 = $mol_type_enforce<
 		ReturnType< $bog_bazabench_sheet['compare_figure'] >
 		,
 		ReturnType< $bog_bazabench_figure['figure'] >
 	>
-	type $mol_grid__records_bog_bazabench_sheet_14 = $mol_type_enforce<
+	type $mol_grid__records_bog_bazabench_sheet_17 = $mol_type_enforce<
 		ReturnType< $bog_bazabench_sheet['compare_records'] >
 		,
 		ReturnType< $mol_grid['records'] >
 	>
-	type $mol_grid__col_ids_bog_bazabench_sheet_15 = $mol_type_enforce<
+	type $mol_grid__col_ids_bog_bazabench_sheet_18 = $mol_type_enforce<
 		ReturnType< $bog_bazabench_sheet['compare_cols'] >
 		,
 		ReturnType< $mol_grid['col_ids'] >
 	>
-	type $bog_bazabench_scene__scenario_bog_bazabench_sheet_16 = $mol_type_enforce<
+	type $bog_bazabench_scene__scenario_bog_bazabench_sheet_19 = $mol_type_enforce<
 		ReturnType< $bog_bazabench_sheet['scene_scenario'] >
 		,
 		ReturnType< $bog_bazabench_scene['scenario'] >
 	>
-	type $bog_bazabench_scene__lines_bog_bazabench_sheet_17 = $mol_type_enforce<
+	type $bog_bazabench_scene__lines_bog_bazabench_sheet_20 = $mol_type_enforce<
 		ReturnType< $bog_bazabench_sheet['scene_lines'] >
 		,
 		ReturnType< $bog_bazabench_scene['lines'] >
 	>
-	type $bog_bazabench_scene__facts_bog_bazabench_sheet_18 = $mol_type_enforce<
+	type $bog_bazabench_scene__facts_bog_bazabench_sheet_21 = $mol_type_enforce<
 		ReturnType< $bog_bazabench_sheet['scene_facts'] >
 		,
 		ReturnType< $bog_bazabench_scene['facts'] >
 	>
-	type $bog_bazabench_scene__figures_bog_bazabench_sheet_19 = $mol_type_enforce<
+	type $bog_bazabench_scene__figures_bog_bazabench_sheet_22 = $mol_type_enforce<
 		ReturnType< $bog_bazabench_sheet['scene_figures'] >
 		,
 		ReturnType< $bog_bazabench_scene['figures'] >
 	>
-	type $mol_labeler__title_bog_bazabench_sheet_20 = $mol_type_enforce<
+	type $mol_labeler__title_bog_bazabench_sheet_23 = $mol_type_enforce<
 		ReturnType< $bog_bazabench_sheet['info_title'] >
 		,
 		ReturnType< $mol_labeler['title'] >
 	>
-	type $mol_labeler__content_bog_bazabench_sheet_21 = $mol_type_enforce<
+	type $mol_labeler__content_bog_bazabench_sheet_24 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_labeler['content'] >
 	>
 	export class $bog_bazabench_sheet extends $mol_page {
 		label( ): string
+		brief_text( ): string
+		Brief_text( ): $mol_text
+		brief_blocks( ): readonly(any)[]
+		Brief( ): $mol_section
+		compare_title( ): string
+		compare_blocks( ): readonly(any)[]
+		Compare( ): $mol_section
 		info_rows( ): readonly(any)[]
 		Info( ): $mol_list
 		versus( next?: string ): string
 		versus_options( ): Record<string, any>
 		Versus( ): $mol_select
 		Versus_field( ): $mol_labeler
-		brief_text( ): string
-		Brief_text( ): $mol_text
-		Brief( ): $mol_section
-		compare_title( ): string
-		compare_blocks( ): readonly(any)[]
-		Compare( ): $mol_section
+		about_blocks( ): readonly(any)[]
+		About( ): $mol_expander
 		blocks( ): readonly(any)[]
+		key_figure( id: any): Record<string, any>
 		compare_figure( ): Record<string, any>
 		compare_records( ): Record<string, any>
 		compare_cols( ): readonly(any)[]
@@ -7158,6 +7178,7 @@ declare namespace $ {
 		runs( ): readonly(any)[]
 		title( ): ReturnType< $bog_bazabench_sheet['label'] >
 		body( ): ReturnType< $bog_bazabench_sheet['blocks'] >
+		Key( id: any): $bog_bazabench_figure
 		Compare_figure( ): $bog_bazabench_figure
 		Compare_table( ): $mol_grid
 		Scene( id: any): $bog_bazabench_scene
@@ -7187,8 +7208,18 @@ declare namespace $.$$ {
         }[];
         cost_figures(): $bog_bazabench_digest_figure[];
         scene_count(): number;
-        blocks(): ($.$mol_list | $.$mol_section | $mol_labeler)[];
+        blocks(): ($.$mol_expander | $.$mol_section)[];
+        about_blocks(): ($.$mol_list | $mol_labeler)[];
+        versus_sections(): {
+            scenario: string;
+            lines: {
+                [x: string]: unknown;
+            }[];
+        }[];
         brief_text(): string;
+        key_figures(): $bog_bazabench_digest_figure[];
+        brief_blocks(): ($.$mol_text | $.$bog_bazabench_figure)[];
+        key_figure(index: number): $bog_bazabench_digest_figure;
         scene_scenario(index: number): string;
         scene_lines(index: number): {
             [x: string]: unknown;

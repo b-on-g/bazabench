@@ -3568,6 +3568,31 @@ var $;
                 'Пока пересылка не исправлена, рост возможен только за счёт более мощного одного мастера. Одного такого мастера с запасом 30% хватает на 2828 пользователей по 6 записей в минуту или 16 968 пользователей по одной записи в минуту.',
             ]);
         },
+        'brief after the fix: wall is gone, second master adds no capacity'() {
+            const before = [
+                { phase: 'meta', scenarios: ['limit'] },
+                { scenario: 'limit', phase: 'capacity', masters: 1, shape: 'star', capacity: 404, per_master: 404, p95: 907, reason: 'slow', limit_agents: 800, limit_written: 805, limit_p95: 1391, hop_ms: null, slo: 1000 },
+                { scenario: 'limit', phase: 'capacity', masters: 2, shape: 'star', capacity: 20, per_master: 10, p95: 532, reason: 'slow', limit_agents: 25, limit_written: 50, limit_p95: 9703, hop_ms: 8, slo: 1000 },
+            ];
+            const after = [
+                { phase: 'meta', scenarios: ['limit'] },
+                { scenario: 'limit', phase: 'capacity', masters: 1, shape: 'star', capacity: 1600, per_master: 1600, p95: 342, cpu_per_1000: null, reason: 'top', limit_agents: null, limit_written: null, limit_p95: null, hop_ms: null, cores: null, ram_gb: null, slo: 1000, stalled: false },
+                { scenario: 'limit', phase: 'capacity', masters: 2, shape: 'star', capacity: 800, per_master: 400, p95: 397, cpu_per_1000: null, reason: 'slow', limit_agents: 800, limit_written: 1601, limit_p95: 1589, hop_ms: 26, cores: null, ram_gb: null, slo: 1000, stalled: false },
+            ];
+            const mine = $bog_bazabench_digest.split(after, ['limit']);
+            const other = $bog_bazabench_digest.split(before, ['limit']);
+            $mol_assert_equal($bog_bazabench_digest.summary(mine, other), [
+                'По сравнению с прогоном «до» ёмкость выросла: 1 мастер не меньше 1600 записей/с вместо 404, 2 мастера 800 записей/с вместо 20.',
+                'Один мастер держит не меньше 1600 записей/с, это 96 000 записей в минуту с доставкой до 1000 мс. Предел не найден: на верхней ступени p95 342 мс, больше нагрузки не подавали.',
+                'Второй мастер пока не добавляет ёмкости: в этом сценарии каждая запись нужна клиентам каждого мастера, поэтому каждый мастер пропускает весь поток. 2 мастера 800 записей/с против не меньше 1600 записей/с у одного.',
+                'На 2 мастерах p95 397 мс на потоке 800 записей/с и уже 1589 мс на потоке 1600 записей/с. Прыжок между мастерами без нагрузки стоит 26 мс, так что задержку даёт пересылка Базы, а не сеть.',
+                'Пока рост возможен только за счёт более мощного одного мастера. Одного такого мастера с запасом 30% хватает не меньше чем на 11 200 пользователей по 6 записей в минуту или 67 200 пользователей по одной записи в минуту.',
+            ]);
+            const key = $bog_bazabench_digest.key(mine, other, 'ПР 42', '2026-12-06');
+            $mol_assert_equal(key[0].labels, ['1', '2']);
+            $mol_assert_equal(key[0].series.map(one => [one.title, one.values]), [['ПР 42', [1600, 800]], ['2026-12-06', [404, 20]]]);
+            $mol_assert_equal($bog_bazabench_digest.key(mine, [], 'ПР 42', '')[0].title, 'Общая ёмкость по числу мастеров');
+        },
         'stalled forwarding is a problem'() {
             const last = $bog_bazabench_digest.summary([section()]).pop();
             $mol_assert_equal(last, 'Найдены проблемы: на 4 мастерах деревом пересылка между мастерами не шла, это известное зависание из stall/README.md.');

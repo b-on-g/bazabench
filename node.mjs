@@ -9584,382 +9584,6 @@ var $;
 
 
 ;
-	($.$mol_pick) = class $mol_pick extends ($.$mol_pop) {
-		keydown(next){
-			if(next !== undefined) return next;
-			return null;
-		}
-		trigger_enabled(){
-			return true;
-		}
-		clicks(next){
-			if(next !== undefined) return next;
-			return null;
-		}
-		trigger_content(){
-			return [(this.title())];
-		}
-		hint(){
-			return "";
-		}
-		Trigger(){
-			const obj = new this.$.$mol_check();
-			(obj.minimal_width) = () => (40);
-			(obj.minimal_height) = () => (40);
-			(obj.enabled) = () => ((this.trigger_enabled()));
-			(obj.checked) = (next) => ((this.showed(next)));
-			(obj.clicks) = (next) => ((this.clicks(next)));
-			(obj.sub) = () => ((this.trigger_content()));
-			(obj.hint) = () => ((this.hint()));
-			return obj;
-		}
-		event(){
-			return {...(super.event()), "keydown": (next) => (this.keydown(next))};
-		}
-		Anchor(){
-			return (this.Trigger());
-		}
-	};
-	($mol_mem(($.$mol_pick.prototype), "keydown"));
-	($mol_mem(($.$mol_pick.prototype), "clicks"));
-	($mol_mem(($.$mol_pick.prototype), "Trigger"));
-
-
-;
-"use strict";
-
-
-;
-"use strict";
-var $;
-(function ($) {
-    var $$;
-    (function ($$) {
-        /**
-         * Pop-up display and hide by mouse click, also hide by unfocus.
-         * Based on [mol_pop](https://mol.hyoo.ru/#!section=demos/demo=mol_pop_demo) component.
-         * @see https://mol.hyoo.ru/#!section=demos/demo=mol_pick_demo
-         */
-        class $mol_pick extends $.$mol_pick {
-            keydown(event) {
-                if (!this.trigger_enabled())
-                    return;
-                if (event.defaultPrevented)
-                    return;
-                if (event.keyCode === $mol_keyboard_code.escape) {
-                    if (!this.showed())
-                        return;
-                    event.preventDefault();
-                    this.showed(false);
-                }
-            }
-        }
-        $$.$mol_pick = $mol_pick;
-    })($$ = $.$$ || ($.$$ = {}));
-})($ || ($ = {}));
-
-;
-"use strict";
-var $;
-(function ($) {
-    $mol_style_attach("mol/pick/pick.view.css", "[mol_pick_trigger] {\n\talign-items: center;\n\tflex-grow: 1;\n}\n");
-})($ || ($ = {}));
-
-;
-	($.$mol_icon_dots_vertical) = class $mol_icon_dots_vertical extends ($.$mol_icon) {
-		path(){
-			return "M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_select) = class $mol_select extends ($.$mol_pick) {
-		enabled(){
-			return true;
-		}
-		event_select(id, next){
-			if(next !== undefined) return next;
-			return null;
-		}
-		option_hint(id){
-			return null;
-		}
-		option_label(id){
-			return "";
-		}
-		filter_pattern(next){
-			if(next !== undefined) return next;
-			return "";
-		}
-		Option_label(id){
-			const obj = new this.$.$mol_dimmer();
-			(obj.haystack) = () => ((this.option_label(id)));
-			(obj.needle) = () => ((this.filter_pattern()));
-			return obj;
-		}
-		option_content(id){
-			return [(this.Option_label(id))];
-		}
-		no_options_message(){
-			return (this.$.$mol_locale.text("$mol_select_no_options_message"));
-		}
-		nav_components(){
-			return [];
-		}
-		option_focused(next){
-			if(next !== undefined) return next;
-			return null;
-		}
-		nav_cycle(next){
-			if(next !== undefined) return next;
-			return true;
-		}
-		Nav(){
-			const obj = new this.$.$mol_nav();
-			(obj.keys_y) = () => ((this.nav_components()));
-			(obj.current_y) = (next) => ((this.option_focused(next)));
-			(obj.cycle) = (next) => ((this.nav_cycle(next)));
-			return obj;
-		}
-		menu_content(){
-			return [];
-		}
-		Menu(){
-			const obj = new this.$.$mol_list();
-			(obj.rows) = () => ((this.menu_content()));
-			return obj;
-		}
-		Bubble_pane(){
-			const obj = new this.$.$mol_scroll();
-			(obj.sub) = () => ([(this.Menu())]);
-			return obj;
-		}
-		filter_hint(){
-			return (this.$.$mol_locale.text("$mol_select_filter_hint"));
-		}
-		submit(next){
-			if(next !== undefined) return next;
-			return null;
-		}
-		dictionary(next){
-			if(next !== undefined) return next;
-			return {};
-		}
-		options(){
-			return [];
-		}
-		value(next){
-			if(next !== undefined) return next;
-			return "";
-		}
-		option_label_default(){
-			return "";
-		}
-		Option_row(id){
-			const obj = new this.$.$mol_button_minor();
-			(obj.enabled) = () => ((this.enabled()));
-			(obj.event_click) = (next) => ((this.event_select(id, next)));
-			(obj.hint) = () => ((this.option_hint(id)));
-			(obj.sub) = () => ((this.option_content(id)));
-			return obj;
-		}
-		No_options(){
-			const obj = new this.$.$mol_view();
-			(obj.sub) = () => ([(this.no_options_message())]);
-			return obj;
-		}
-		plugins(){
-			return [...(super.plugins()), (this.Nav())];
-		}
-		hint(){
-			return (this.$.$mol_locale.text("$mol_select_hint"));
-		}
-		bubble_content(){
-			return [(this.Filter()), (this.Bubble_pane())];
-		}
-		Filter(){
-			const obj = new this.$.$mol_search();
-			(obj.query) = (next) => ((this.filter_pattern(next)));
-			(obj.hint) = () => ((this.filter_hint()));
-			(obj.submit) = (next) => ((this.submit(next)));
-			(obj.enabled) = () => ((this.enabled()));
-			return obj;
-		}
-		Trigger_icon(){
-			const obj = new this.$.$mol_icon_dots_vertical();
-			return obj;
-		}
-		trigger_enabled(){
-			return (this.enabled());
-		}
-	};
-	($mol_mem_key(($.$mol_select.prototype), "event_select"));
-	($mol_mem(($.$mol_select.prototype), "filter_pattern"));
-	($mol_mem_key(($.$mol_select.prototype), "Option_label"));
-	($mol_mem(($.$mol_select.prototype), "option_focused"));
-	($mol_mem(($.$mol_select.prototype), "nav_cycle"));
-	($mol_mem(($.$mol_select.prototype), "Nav"));
-	($mol_mem(($.$mol_select.prototype), "Menu"));
-	($mol_mem(($.$mol_select.prototype), "Bubble_pane"));
-	($mol_mem(($.$mol_select.prototype), "submit"));
-	($mol_mem(($.$mol_select.prototype), "dictionary"));
-	($mol_mem(($.$mol_select.prototype), "value"));
-	($mol_mem_key(($.$mol_select.prototype), "Option_row"));
-	($mol_mem(($.$mol_select.prototype), "No_options"));
-	($mol_mem(($.$mol_select.prototype), "Filter"));
-	($mol_mem(($.$mol_select.prototype), "Trigger_icon"));
-
-
-;
-"use strict";
-
-
-;
-"use strict";
-var $;
-(function ($) {
-    var $$;
-    (function ($$) {
-        /**
-         * Allow user to select value from various options and displays current value.
-         * @see https://mol.hyoo.ru/#!section=demos/demo=mol_select_demo_colors
-         */
-        class $mol_select extends $.$mol_select {
-            filter_pattern(next) {
-                this.focused();
-                return next || '';
-            }
-            open() {
-                this.showed(true);
-            }
-            options() {
-                return Object.keys(this.dictionary());
-            }
-            options_filtered() {
-                let options = this.options();
-                options = options.filter($mol_match_text(this.filter_pattern(), (id) => [this.option_label(id)]));
-                const index = options.indexOf(this.value());
-                if (index >= 0)
-                    options = [...options.slice(0, index), ...options.slice(index + 1)];
-                return options;
-            }
-            option_label(id) {
-                const value = this.dictionary()[id];
-                return (value == null ? id : value) || this.option_label_default();
-            }
-            option_hint(id) {
-                return id;
-            }
-            option_rows() {
-                return this.options_filtered().map((option) => this.Option_row(option));
-            }
-            option_focused(component) {
-                if (component == null) {
-                    for (let comp of this.nav_components()) {
-                        if (comp && comp.focused())
-                            return comp;
-                    }
-                    return null;
-                }
-                if (this.showed()) {
-                    component.focused(true);
-                }
-                return component;
-            }
-            event_select(id, event) {
-                this.value(id);
-                this.showed(false);
-                event?.preventDefault();
-            }
-            nav_components() {
-                if (this.options().length > 1 && this.Filter()) {
-                    return [this.Filter(), ...this.option_rows()];
-                }
-                else {
-                    return this.option_rows();
-                }
-            }
-            trigger_content() {
-                return [
-                    ...this.option_content(this.value()),
-                    ...this.trigger_enabled() ? [this.Trigger_icon()] : [],
-                ];
-            }
-            menu_content() {
-                return [
-                    ...this.option_rows(),
-                    ...(this.options_filtered().length === 0) ? [this.No_options()] : []
-                ];
-            }
-        }
-        __decorate([
-            $mol_mem
-        ], $mol_select.prototype, "filter_pattern", null);
-        __decorate([
-            $mol_mem
-        ], $mol_select.prototype, "options", null);
-        __decorate([
-            $mol_mem
-        ], $mol_select.prototype, "options_filtered", null);
-        __decorate([
-            $mol_mem
-        ], $mol_select.prototype, "option_focused", null);
-        $$.$mol_select = $mol_select;
-    })($$ = $.$$ || ($.$$ = {}));
-})($ || ($ = {}));
-
-;
-"use strict";
-var $;
-(function ($) {
-    $mol_style_attach("mol/select/select.view.css", "[mol_select] {\n\tdisplay: flex;\n\tword-break: normal;\n\talign-self: flex-start;\n}\n\n[mol_select_option_row] {\n\tmin-width: 100%;\n\tpadding: 0;\n\tjustify-content: flex-start;\n}\n\n[mol_select_filter] {\n\tflex: 1 0 auto;\n\talign-self: stretch;\n}\n\n[mol_select_option_label] {\n\tpadding: var(--mol_gap_text);\n\ttext-align: start;\n\tmin-height: 1.5em;\n\tdisplay: block;\n\twhite-space: nowrap;\n}\n\n[mol_select_clear_option_content] {\n\tpadding: .5em 1rem .5rem 0;\n\ttext-align: start;\n\tbox-shadow: var(--mol_theme_line);\n\tflex: 1 0 auto;\n}\n\n[mol_select_no_options] {\n\tpadding: var(--mol_gap_text);\n\ttext-align: start;\n\tdisplay: block;\n\tcolor: var(--mol_theme_shade);\n}\n\n[mol_select_trigger] {\n\tpadding: 0;\n\tflex: 1 1 auto;\n\tdisplay: flex;\n}\n\n[mol_select_trigger] > * {\n\tmargin-inline-end: -1rem;\n}\n\n[mol_select_trigger] > *:last-child {\n\tmargin-inline-end: 0;\n}\n\n[mol_select_menu] {\n\tdisplay: flex;\n\tflex-direction: column;\n}\n\n");
-})($ || ($ = {}));
-
-;
-	($.$mol_labeler) = class $mol_labeler extends ($.$mol_list) {
-		label(){
-			return [(this.title())];
-		}
-		Label(){
-			const obj = new this.$.$mol_view();
-			(obj.minimal_height) = () => (32);
-			(obj.sub) = () => ((this.label()));
-			return obj;
-		}
-		content(){
-			return [];
-		}
-		Content(){
-			const obj = new this.$.$mol_view();
-			(obj.minimal_height) = () => (24);
-			(obj.sub) = () => ((this.content()));
-			return obj;
-		}
-		rows(){
-			return [(this.Label()), (this.Content())];
-		}
-	};
-	($mol_mem(($.$mol_labeler.prototype), "Label"));
-	($mol_mem(($.$mol_labeler.prototype), "Content"));
-
-
-;
-"use strict";
-var $;
-(function ($) {
-    $mol_style_attach("mol/labeler/labeler.view.css", "[mol_labeler] {\n\tdisplay: flex;\n\tflex-direction: column;\n\talign-items: stretch;\n\tcursor: inherit;\n}\n\n[mol_labeler_label] {\n\tmin-height: 2rem;\n\tcolor: var(--mol_theme_shade);\n\tpadding: 0;\n\tpadding-top: .5rem;\n\tpadding-inline: .75rem;\n\tgap: 0 var(--mol_gap_block);\n\tflex-wrap: wrap;\n}\n\n[mol_labeler_content] {\n\tdisplay: flex;\n\tpadding: var(--mol_gap_text);\n\tmin-height: 2.5rem;\n}\n");
-})($ || ($ = {}));
-
-;
-"use strict";
-
-
-;
 	($.$mol_stack) = class $mol_stack extends ($.$mol_view) {};
 
 
@@ -12722,6 +12346,382 @@ var $;
 (function ($) {
     $mol_style_attach("mol/section/section.view.css", "[mol_section_head] {\n\tjustify-content: space-between;\n\talign-items: flex-end;\n\tflex-wrap: wrap;\n}\n\n[mol_section_title] {\n\tmargin: 0;\n\tpadding: var(--mol_gap_text);\n\ttext-shadow: 0 0;\n\tfont-weight: normal;\n}\n\n[mol_section_title]:where(h1) {\n\tfont-size: 1.5rem;\n}\n\n[mol_section_title]:where(h2) {\n\tfont-size: 1.5rem;\n\tfont-style: italic;\n}\n\n[mol_section_title]:where(h3) {\n\tfont-size: 1.25rem;\n}\n\n[mol_section_title]:where(h4) {\n\tfont-size: 1.25rem;\n\tfont-style: italic;\n}\n\n[mol_section_title]:where(h5) {\n\tfont-size: 1rem;\n}\n\n[mol_section_title]:where(h6) {\n\tfont-size: 1rem;\n\tfont-style: italic;\n}\n");
 })($ || ($ = {}));
+
+;
+	($.$mol_pick) = class $mol_pick extends ($.$mol_pop) {
+		keydown(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		trigger_enabled(){
+			return true;
+		}
+		clicks(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		trigger_content(){
+			return [(this.title())];
+		}
+		hint(){
+			return "";
+		}
+		Trigger(){
+			const obj = new this.$.$mol_check();
+			(obj.minimal_width) = () => (40);
+			(obj.minimal_height) = () => (40);
+			(obj.enabled) = () => ((this.trigger_enabled()));
+			(obj.checked) = (next) => ((this.showed(next)));
+			(obj.clicks) = (next) => ((this.clicks(next)));
+			(obj.sub) = () => ((this.trigger_content()));
+			(obj.hint) = () => ((this.hint()));
+			return obj;
+		}
+		event(){
+			return {...(super.event()), "keydown": (next) => (this.keydown(next))};
+		}
+		Anchor(){
+			return (this.Trigger());
+		}
+	};
+	($mol_mem(($.$mol_pick.prototype), "keydown"));
+	($mol_mem(($.$mol_pick.prototype), "clicks"));
+	($mol_mem(($.$mol_pick.prototype), "Trigger"));
+
+
+;
+"use strict";
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    var $$;
+    (function ($$) {
+        /**
+         * Pop-up display and hide by mouse click, also hide by unfocus.
+         * Based on [mol_pop](https://mol.hyoo.ru/#!section=demos/demo=mol_pop_demo) component.
+         * @see https://mol.hyoo.ru/#!section=demos/demo=mol_pick_demo
+         */
+        class $mol_pick extends $.$mol_pick {
+            keydown(event) {
+                if (!this.trigger_enabled())
+                    return;
+                if (event.defaultPrevented)
+                    return;
+                if (event.keyCode === $mol_keyboard_code.escape) {
+                    if (!this.showed())
+                        return;
+                    event.preventDefault();
+                    this.showed(false);
+                }
+            }
+        }
+        $$.$mol_pick = $mol_pick;
+    })($$ = $.$$ || ($.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_style_attach("mol/pick/pick.view.css", "[mol_pick_trigger] {\n\talign-items: center;\n\tflex-grow: 1;\n}\n");
+})($ || ($ = {}));
+
+;
+	($.$mol_icon_dots_vertical) = class $mol_icon_dots_vertical extends ($.$mol_icon) {
+		path(){
+			return "M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_select) = class $mol_select extends ($.$mol_pick) {
+		enabled(){
+			return true;
+		}
+		event_select(id, next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		option_hint(id){
+			return null;
+		}
+		option_label(id){
+			return "";
+		}
+		filter_pattern(next){
+			if(next !== undefined) return next;
+			return "";
+		}
+		Option_label(id){
+			const obj = new this.$.$mol_dimmer();
+			(obj.haystack) = () => ((this.option_label(id)));
+			(obj.needle) = () => ((this.filter_pattern()));
+			return obj;
+		}
+		option_content(id){
+			return [(this.Option_label(id))];
+		}
+		no_options_message(){
+			return (this.$.$mol_locale.text("$mol_select_no_options_message"));
+		}
+		nav_components(){
+			return [];
+		}
+		option_focused(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		nav_cycle(next){
+			if(next !== undefined) return next;
+			return true;
+		}
+		Nav(){
+			const obj = new this.$.$mol_nav();
+			(obj.keys_y) = () => ((this.nav_components()));
+			(obj.current_y) = (next) => ((this.option_focused(next)));
+			(obj.cycle) = (next) => ((this.nav_cycle(next)));
+			return obj;
+		}
+		menu_content(){
+			return [];
+		}
+		Menu(){
+			const obj = new this.$.$mol_list();
+			(obj.rows) = () => ((this.menu_content()));
+			return obj;
+		}
+		Bubble_pane(){
+			const obj = new this.$.$mol_scroll();
+			(obj.sub) = () => ([(this.Menu())]);
+			return obj;
+		}
+		filter_hint(){
+			return (this.$.$mol_locale.text("$mol_select_filter_hint"));
+		}
+		submit(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		dictionary(next){
+			if(next !== undefined) return next;
+			return {};
+		}
+		options(){
+			return [];
+		}
+		value(next){
+			if(next !== undefined) return next;
+			return "";
+		}
+		option_label_default(){
+			return "";
+		}
+		Option_row(id){
+			const obj = new this.$.$mol_button_minor();
+			(obj.enabled) = () => ((this.enabled()));
+			(obj.event_click) = (next) => ((this.event_select(id, next)));
+			(obj.hint) = () => ((this.option_hint(id)));
+			(obj.sub) = () => ((this.option_content(id)));
+			return obj;
+		}
+		No_options(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.no_options_message())]);
+			return obj;
+		}
+		plugins(){
+			return [...(super.plugins()), (this.Nav())];
+		}
+		hint(){
+			return (this.$.$mol_locale.text("$mol_select_hint"));
+		}
+		bubble_content(){
+			return [(this.Filter()), (this.Bubble_pane())];
+		}
+		Filter(){
+			const obj = new this.$.$mol_search();
+			(obj.query) = (next) => ((this.filter_pattern(next)));
+			(obj.hint) = () => ((this.filter_hint()));
+			(obj.submit) = (next) => ((this.submit(next)));
+			(obj.enabled) = () => ((this.enabled()));
+			return obj;
+		}
+		Trigger_icon(){
+			const obj = new this.$.$mol_icon_dots_vertical();
+			return obj;
+		}
+		trigger_enabled(){
+			return (this.enabled());
+		}
+	};
+	($mol_mem_key(($.$mol_select.prototype), "event_select"));
+	($mol_mem(($.$mol_select.prototype), "filter_pattern"));
+	($mol_mem_key(($.$mol_select.prototype), "Option_label"));
+	($mol_mem(($.$mol_select.prototype), "option_focused"));
+	($mol_mem(($.$mol_select.prototype), "nav_cycle"));
+	($mol_mem(($.$mol_select.prototype), "Nav"));
+	($mol_mem(($.$mol_select.prototype), "Menu"));
+	($mol_mem(($.$mol_select.prototype), "Bubble_pane"));
+	($mol_mem(($.$mol_select.prototype), "submit"));
+	($mol_mem(($.$mol_select.prototype), "dictionary"));
+	($mol_mem(($.$mol_select.prototype), "value"));
+	($mol_mem_key(($.$mol_select.prototype), "Option_row"));
+	($mol_mem(($.$mol_select.prototype), "No_options"));
+	($mol_mem(($.$mol_select.prototype), "Filter"));
+	($mol_mem(($.$mol_select.prototype), "Trigger_icon"));
+
+
+;
+"use strict";
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    var $$;
+    (function ($$) {
+        /**
+         * Allow user to select value from various options and displays current value.
+         * @see https://mol.hyoo.ru/#!section=demos/demo=mol_select_demo_colors
+         */
+        class $mol_select extends $.$mol_select {
+            filter_pattern(next) {
+                this.focused();
+                return next || '';
+            }
+            open() {
+                this.showed(true);
+            }
+            options() {
+                return Object.keys(this.dictionary());
+            }
+            options_filtered() {
+                let options = this.options();
+                options = options.filter($mol_match_text(this.filter_pattern(), (id) => [this.option_label(id)]));
+                const index = options.indexOf(this.value());
+                if (index >= 0)
+                    options = [...options.slice(0, index), ...options.slice(index + 1)];
+                return options;
+            }
+            option_label(id) {
+                const value = this.dictionary()[id];
+                return (value == null ? id : value) || this.option_label_default();
+            }
+            option_hint(id) {
+                return id;
+            }
+            option_rows() {
+                return this.options_filtered().map((option) => this.Option_row(option));
+            }
+            option_focused(component) {
+                if (component == null) {
+                    for (let comp of this.nav_components()) {
+                        if (comp && comp.focused())
+                            return comp;
+                    }
+                    return null;
+                }
+                if (this.showed()) {
+                    component.focused(true);
+                }
+                return component;
+            }
+            event_select(id, event) {
+                this.value(id);
+                this.showed(false);
+                event?.preventDefault();
+            }
+            nav_components() {
+                if (this.options().length > 1 && this.Filter()) {
+                    return [this.Filter(), ...this.option_rows()];
+                }
+                else {
+                    return this.option_rows();
+                }
+            }
+            trigger_content() {
+                return [
+                    ...this.option_content(this.value()),
+                    ...this.trigger_enabled() ? [this.Trigger_icon()] : [],
+                ];
+            }
+            menu_content() {
+                return [
+                    ...this.option_rows(),
+                    ...(this.options_filtered().length === 0) ? [this.No_options()] : []
+                ];
+            }
+        }
+        __decorate([
+            $mol_mem
+        ], $mol_select.prototype, "filter_pattern", null);
+        __decorate([
+            $mol_mem
+        ], $mol_select.prototype, "options", null);
+        __decorate([
+            $mol_mem
+        ], $mol_select.prototype, "options_filtered", null);
+        __decorate([
+            $mol_mem
+        ], $mol_select.prototype, "option_focused", null);
+        $$.$mol_select = $mol_select;
+    })($$ = $.$$ || ($.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_style_attach("mol/select/select.view.css", "[mol_select] {\n\tdisplay: flex;\n\tword-break: normal;\n\talign-self: flex-start;\n}\n\n[mol_select_option_row] {\n\tmin-width: 100%;\n\tpadding: 0;\n\tjustify-content: flex-start;\n}\n\n[mol_select_filter] {\n\tflex: 1 0 auto;\n\talign-self: stretch;\n}\n\n[mol_select_option_label] {\n\tpadding: var(--mol_gap_text);\n\ttext-align: start;\n\tmin-height: 1.5em;\n\tdisplay: block;\n\twhite-space: nowrap;\n}\n\n[mol_select_clear_option_content] {\n\tpadding: .5em 1rem .5rem 0;\n\ttext-align: start;\n\tbox-shadow: var(--mol_theme_line);\n\tflex: 1 0 auto;\n}\n\n[mol_select_no_options] {\n\tpadding: var(--mol_gap_text);\n\ttext-align: start;\n\tdisplay: block;\n\tcolor: var(--mol_theme_shade);\n}\n\n[mol_select_trigger] {\n\tpadding: 0;\n\tflex: 1 1 auto;\n\tdisplay: flex;\n}\n\n[mol_select_trigger] > * {\n\tmargin-inline-end: -1rem;\n}\n\n[mol_select_trigger] > *:last-child {\n\tmargin-inline-end: 0;\n}\n\n[mol_select_menu] {\n\tdisplay: flex;\n\tflex-direction: column;\n}\n\n");
+})($ || ($ = {}));
+
+;
+	($.$mol_labeler) = class $mol_labeler extends ($.$mol_list) {
+		label(){
+			return [(this.title())];
+		}
+		Label(){
+			const obj = new this.$.$mol_view();
+			(obj.minimal_height) = () => (32);
+			(obj.sub) = () => ((this.label()));
+			return obj;
+		}
+		content(){
+			return [];
+		}
+		Content(){
+			const obj = new this.$.$mol_view();
+			(obj.minimal_height) = () => (24);
+			(obj.sub) = () => ((this.content()));
+			return obj;
+		}
+		rows(){
+			return [(this.Label()), (this.Content())];
+		}
+	};
+	($mol_mem(($.$mol_labeler.prototype), "Label"));
+	($mol_mem(($.$mol_labeler.prototype), "Content"));
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_style_attach("mol/labeler/labeler.view.css", "[mol_labeler] {\n\tdisplay: flex;\n\tflex-direction: column;\n\talign-items: stretch;\n\tcursor: inherit;\n}\n\n[mol_labeler_label] {\n\tmin-height: 2rem;\n\tcolor: var(--mol_theme_shade);\n\tpadding: 0;\n\tpadding-top: .5rem;\n\tpadding-inline: .75rem;\n\tgap: 0 var(--mol_gap_block);\n\tflex-wrap: wrap;\n}\n\n[mol_labeler_content] {\n\tdisplay: flex;\n\tpadding: var(--mol_gap_text);\n\tmin-height: 2.5rem;\n}\n");
+})($ || ($ = {}));
+
+;
+"use strict";
+
 
 ;
 	($.$mol_gallery) = class $mol_gallery extends ($.$mol_view) {
@@ -15750,10 +15750,12 @@ var $;
             if (sizes.length > 1) {
                 const pick = (size, shape) => caps.find(cap => cap.masters === size && (cap.shape === shape || size <= 2));
                 const total = (shape) => sizes.map(size => num(pick(size, shape), 'capacity') ?? 0);
-                const tree = total('tree');
-                list.push(figure('Общая ёмкость по числу мастеров', 'записей/с', sizes.map(size => show(size)), [bar('звезда', total('star')), bar('дерево', tree)], `Ёмкость считается как записи в секунду на лучшей ступени, где p95 до ${ms(slo)}. На одном и двух мастерах звезда и дерево совпадают. ${tree[tree.length - 1] > tree[0] * 1.2
-                    ? `С ${count(sizes[0], ['мастера', 'мастеров', 'мастеров'])} до ${show(sizes[sizes.length - 1])} ёмкость дерева выросла ${times(tree[tree.length - 1], tree[0])}.`
-                    : `С ростом числа мастеров ёмкость дерева не растёт: ${tree.map(show).join(', ')}.`}`));
+                const trees = caps.some(cap => cap.shape === 'tree');
+                const main = total(trees ? 'tree' : 'star');
+                const what = trees ? 'ёмкость дерева' : 'ёмкость';
+                list.push(figure('Общая ёмкость по числу мастеров', 'записей/с', sizes.map(size => show(size)), trees ? [bar('звезда', total('star')), bar('дерево', main)] : [bar('ёмкость', main)], `Ёмкость считается как записи в секунду на лучшей ступени, где p95 до ${ms(slo)}.${trees ? ' На одном и двух мастерах звезда и дерево совпадают.' : ''} ${main[main.length - 1] > main[0] * 1.2
+                    ? `С ${count(sizes[0], ['мастера', 'мастеров', 'мастеров'])} до ${show(sizes[sizes.length - 1])} ${what} выросла ${times(main[main.length - 1], main[0])}.`
+                    : `С ростом числа мастеров ${what} не растёт: ${sizes.map((size, index) => `${count(size, ['мастер', 'мастера', 'мастеров'])} ${lower_bound(pick(size, trees ? 'tree' : 'star') ?? {}) ? 'не меньше ' : ''}${show(main[index])}`).join(', ')}.`}`));
             }
             const priced = caps.filter(cap => num(cap, 'cpu_per_1000') !== null);
             if (priced.length) {
@@ -15911,7 +15913,29 @@ var $;
             add(scenario + '.cpu', `Цена ${scenario}: CPU мастеров`, 'CPU ' + scenario, total, 'с');
         return list;
     }
-    function limit_brief(lines) {
+    function best_capacity(caps, size) {
+        const list = caps.filter(cap => cap.masters === size);
+        const value = Math.max(0, ...list.map(cap => num(cap, 'capacity') ?? 0));
+        const cap = list.find(one => num(one, 'capacity') === value);
+        return { value, lower: !!cap && value > 0 && lower_bound(cap) };
+    }
+    function capacity_sizes(caps) {
+        return [...new Set(caps.map(cap => num(cap, 'masters') ?? 0))].sort((a, b) => a - b);
+    }
+    function capacity_versus(mine, other, mine_title, other_title) {
+        const caps = capacities(mine);
+        const was = capacities(other);
+        if (!caps.length || !was.length)
+            return null;
+        const sizes = capacity_sizes([...caps, ...was]);
+        const told = sizes.map(size => {
+            const now = best_capacity(caps, size);
+            const then = best_capacity(was, size);
+            return `${count(size, ['мастер', 'мастера', 'мастеров'])}: ${now.lower ? 'не меньше ' : ''}${show(now.value)} против ${then.lower ? 'не меньше ' : ''}${show(then.value)}`;
+        });
+        return figure('Общая ёмкость по числу мастеров: до и после', 'записей/с', sizes.map(size => show(size)), [bar(mine_title, sizes.map(size => best_capacity(caps, size).value)), bar(other_title, sizes.map(size => best_capacity(was, size).value))], `Записей в секунду на лучшей ступени, где p95 до ${ms(num(caps[0], 'slo') ?? 1000)}. ${told.join(', ')}.`);
+    }
+    function limit_brief(lines, other = []) {
         const caps = capacities(lines);
         const notes = [];
         const problems = [];
@@ -15921,30 +15945,53 @@ var $;
         const masters = ['мастер', 'мастера', 'мастеров'];
         const upper = (text) => text[0].toUpperCase() + text.slice(1);
         const sized = (cap) => num(cap, 'cores') ? ` на ${master_size(cap)}` : '';
-        const best = (size) => Math.max(0, ...caps.filter(cap => cap.masters === size).map(cap => num(cap, 'capacity') ?? 0));
+        const best = (size) => best_capacity(caps, size).value;
         const reached = (size) => Math.max(0, ...caps.filter(cap => cap.masters === size).map(cap => num(cap, 'capacity') || num(cap, 'limit_written') || 0));
+        const was = capacities(other);
+        if (was.length) {
+            const both = capacity_sizes(caps).filter(size => was.some(cap => cap.masters === size));
+            const told = both.map(size => {
+                const now = best_capacity(caps, size);
+                const then = best_capacity(was, size);
+                return `${count(size, masters)} ${now.lower ? 'не меньше ' : ''}${rate(now.value)} вместо ${then.lower ? 'не меньше ' : ''}${show(then.value)}`;
+            });
+            const grew = both.every(size => best_capacity(caps, size).value > best_capacity(was, size).value);
+            if (told.length)
+                notes.push(`По сравнению с прогоном «до» ёмкость ${grew ? 'выросла' : 'изменилась'}: ${told.join(', ')}.`);
+        }
         const single = caps.find(cap => cap.masters === 1);
         const one = single ? num(single, 'capacity') ?? 0 : 0;
         if (single) {
             const price = num(single, 'cpu_per_1000');
-            notes.push(`Один мастер${sized(single)} держит ${capacity_text(single)}, это ${show(one * 60)} записей в минуту с доставкой до ${ms(slo)}${price !== null ? `; 1000 записей стоят ему ${show(price)} с CPU` : ''}.`);
+            const roof = single.reason === 'top' ? ` Предел не найден: на верхней ступени p95 ${ms(num(single, 'p95'))}, больше нагрузки не подавали.` : '';
+            notes.push(`Один мастер${sized(single)} держит ${capacity_text(single)}, это ${show(one * 60)} записей в минуту с доставкой до ${ms(slo)}${price !== null ? `; 1000 записей стоят ему ${show(price)} с CPU` : ''}.${roof}`);
         }
-        const sizes = [...new Set(caps.map(cap => num(cap, 'masters') ?? 0))].filter(size => size > 1).sort((a, b) => a - b);
+        const sizes = capacity_sizes(caps).filter(size => size > 1);
         const scales = sizes.length > 0 && sizes.every(size => best(size) > one);
+        const wall = sizes.some(size => best(size) * 10 < one);
+        const top = sizes[sizes.length - 1];
         if (single && sizes.length) {
             const list = sizes.map(size => `${count(size, masters)} ${best(size) ? rate(best(size)) : `меньше ${rate(reached(size))}`}`).join(', ');
-            notes.push(scales
-                ? `С числом мастеров общая ёмкость растёт: ${list} против ${rate(one)} у одного.`
-                : `Горизонтально масштабироваться сейчас нельзя: добавление мастеров снижает общую ёмкость. ${upper(list)} против ${rate(one)} у одного мастера.`);
+            const one_text = `${lower_bound(single) ? 'не меньше ' : ''}${rate(one)}`;
+            if (scales)
+                notes.push(`С числом мастеров общая ёмкость растёт: ${list} против ${one_text} у одного.`);
+            else if (wall)
+                notes.push(`Горизонтально масштабироваться сейчас нельзя: добавление мастеров снижает общую ёмкость. ${upper(list)} против ${one_text} у одного мастера.`);
+            else
+                notes.push(`${top === 2 ? 'Второй мастер' : 'Новые мастера'} пока не ${top === 2 ? 'добавляет' : 'добавляют'} ёмкости: в этом сценарии каждая запись нужна клиентам каждого мастера, поэтому каждый мастер пропускает весь поток. ${upper(list)} против ${one_text} у одного.`);
         }
-        const top = sizes[sizes.length - 1];
         const shapes = caps.filter(cap => cap.masters === top);
         if (!scales && shapes.length > 1 && new Set(shapes.map(cap => Boolean(num(cap, 'capacity')))).size === 1) {
             notes.push(`Звезда и дерево на ${show(top)} мастерах упираются одинаково, значит, узкое место в пересылке между мастерами, а не в корне.`);
         }
         const hops = caps.map(cap => num(cap, 'hop_ms')).filter((hop) => hop !== null && hop > 0);
-        if (!scales && hops.length) {
+        if (!scales && wall && hops.length) {
             notes.push(`Прыжок между мастерами без нагрузки стоит ${ms(Math.min(...hops))}, а под нагрузкой p95 доходит до ${ms(Math.max(...caps.map(cap => num(cap, 'limit_p95') ?? 0)))}: задержку даёт пересылка Базы, а не сеть.`);
+        }
+        const edge = shapes.find(cap => num(cap, 'capacity') && num(cap, 'limit_p95') !== null);
+        if (!scales && !wall && edge) {
+            const load = (num(edge, 'limit_agents') ?? 0) * top || num(edge, 'limit_written');
+            notes.push(`На ${show(top)} ${$bog_bazabench_plural(top, ['мастере', 'мастерах', 'мастерах'])} p95 ${ms(num(edge, 'p95'))} на потоке ${rate(num(edge, 'capacity'))} и уже ${ms(num(edge, 'limit_p95'))} на потоке ${rate(load)}.${hops.length ? ` Прыжок между мастерами без нагрузки стоит ${ms(Math.min(...hops))}, так что задержку даёт пересылка Базы, а не сеть.` : ''}`);
         }
         const root = shapes.find(cap => cap.shape === 'star');
         const root_share = root ? num(root, 'limit_root_share') ?? num(root, 'root_share') : null;
@@ -15955,9 +16002,10 @@ var $;
         const each = scales ? best(top) / top : one;
         if (each > 0) {
             const users = (per_minute) => Math.floor(each * 7 * 60 / (10 * per_minute));
+            const least = single && lower_bound(single) ? 'не меньше чем ' : '';
             notes.push(scales
                 ? `Сколько мастеров нужно: записей в секунду = пользователей × записей в минуту / 60, мастеров = записей в секунду / (${show(each)} × 0,7). При ${show(each)} записях/с на мастер один мастер с запасом 30% обслуживает ${show(users(6))} пользователей по 6 записей в минуту.`
-                : `Пока пересылка не исправлена, рост возможен только за счёт более мощного одного мастера. Одного такого мастера с запасом 30% хватает на ${show(users(6))} пользователей по 6 записей в минуту или ${show(users(1))} пользователей по одной записи в минуту.`);
+                : `${wall ? 'Пока пересылка не исправлена,' : 'Пока'} рост возможен только за счёт более мощного одного мастера. Одного такого мастера с запасом 30% хватает ${least}на ${show(users(6))} пользователей по 6 записей в минуту или ${show(users(1))} пользователей по одной записи в минуту.`);
         }
         for (const cap of caps) {
             if (cap.stalled)
@@ -15967,7 +16015,7 @@ var $;
         }
         return { notes, problems };
     }
-    function summary(sections) {
+    function summary(sections, other = []) {
         const lines = sections.flatMap(one => own(one.scenario, one.lines));
         const find = (scenario, name) => first(own(scenario, lines), name);
         const done = (scenario) => sections.some(one => one.scenario === scenario);
@@ -16018,7 +16066,7 @@ var $;
             problems.push(`пересылка между мастерами зависла в ${show(num(stall, 'broken'))} из ${count(num(stall, 'rounds'), ['раунда', 'раундов', 'раундов'])}, неотвеченные грани совпали со сломанными в ${show(num(stall, 'both'))}`);
         const limit = sections.find(one => one.scenario === 'limit');
         if (limit) {
-            const told = limit_brief(own('limit', limit.lines));
+            const told = limit_brief(own('limit', limit.lines), other.flatMap(one => one.scenario === 'limit' ? own('limit', one.lines) : []));
             notes.push(...told.notes);
             problems.push(...told.problems);
         }
@@ -16050,11 +16098,21 @@ var $;
         static title(scenario) {
             return title(scenario);
         }
-        static summary(sections) {
-            return summary(sections);
+        static summary(sections, other = []) {
+            return summary(sections, other);
         }
         static figures(section) {
             return charts[section.scenario]?.(section.lines) ?? [];
+        }
+        static key(sections, other, mine_title, other_title) {
+            const mine = sections.find(one => one.scenario === 'limit');
+            if (!mine)
+                return [];
+            const was = other.find(one => one.scenario === 'limit');
+            const pair = was && capacity_versus(own('limit', mine.lines), own('limit', was.lines), mine_title, other_title);
+            if (pair)
+                return [pair];
+            return charts.limit(mine.lines).filter(one => one.title === 'Общая ёмкость по числу мастеров');
         }
         static facts(section) {
             const list = errors(own(section.scenario, section.lines)).map(message => `Сценарий не прошёл: ${message}.`);
@@ -16329,6 +16387,37 @@ var $;
 		label(){
 			return "";
 		}
+		brief_text(){
+			return "";
+		}
+		Brief_text(){
+			const obj = new this.$.$mol_text();
+			(obj.text) = () => ((this.brief_text()));
+			return obj;
+		}
+		brief_blocks(){
+			return [(this.Brief_text())];
+		}
+		Brief(){
+			const obj = new this.$.$mol_section();
+			(obj.level) = () => (3);
+			(obj.title) = () => ((this.$.$mol_locale.text("$bog_bazabench_sheet_Brief_title")));
+			(obj.content) = () => ((this.brief_blocks()));
+			return obj;
+		}
+		compare_title(){
+			return "";
+		}
+		compare_blocks(){
+			return [];
+		}
+		Compare(){
+			const obj = new this.$.$mol_section();
+			(obj.level) = () => (3);
+			(obj.title) = () => ((this.compare_title()));
+			(obj.content) = () => ((this.compare_blocks()));
+			return obj;
+		}
 		info_rows(){
 			return [];
 		}
@@ -16356,41 +16445,24 @@ var $;
 			(obj.content) = () => ([(this.Versus())]);
 			return obj;
 		}
-		brief_text(){
-			return "";
+		about_blocks(){
+			return [(this.Info()), (this.Versus_field())];
 		}
-		Brief_text(){
-			const obj = new this.$.$mol_text();
-			(obj.text) = () => ((this.brief_text()));
-			return obj;
-		}
-		Brief(){
-			const obj = new this.$.$mol_section();
-			(obj.level) = () => (3);
-			(obj.title) = () => ((this.$.$mol_locale.text("$bog_bazabench_sheet_Brief_title")));
-			(obj.content) = () => ([(this.Brief_text())]);
-			return obj;
-		}
-		compare_title(){
-			return "";
-		}
-		compare_blocks(){
-			return [];
-		}
-		Compare(){
-			const obj = new this.$.$mol_section();
-			(obj.level) = () => (3);
-			(obj.title) = () => ((this.compare_title()));
-			(obj.content) = () => ((this.compare_blocks()));
+		About(){
+			const obj = new this.$.$mol_expander();
+			(obj.title) = () => ((this.$.$mol_locale.text("$bog_bazabench_sheet_About_title")));
+			(obj.content) = () => ((this.about_blocks()));
 			return obj;
 		}
 		blocks(){
 			return [
-				(this.Info()), 
-				(this.Versus_field()), 
 				(this.Brief()), 
-				(this.Compare())
+				(this.Compare()), 
+				(this.About())
 			];
+		}
+		key_figure(id){
+			return {};
 		}
 		compare_figure(){
 			return {};
@@ -16437,6 +16509,11 @@ var $;
 		body(){
 			return (this.blocks());
 		}
+		Key(id){
+			const obj = new this.$.$bog_bazabench_figure();
+			(obj.figure) = () => ((this.key_figure(id)));
+			return obj;
+		}
 		Compare_figure(){
 			const obj = new this.$.$bog_bazabench_figure();
 			(obj.figure) = () => ((this.compare_figure()));
@@ -16481,13 +16558,15 @@ var $;
 			return (this.$.$mol_locale.text("$bog_bazabench_sheet_col_diff"));
 		}
 	};
+	($mol_mem(($.$bog_bazabench_sheet.prototype), "Brief_text"));
+	($mol_mem(($.$bog_bazabench_sheet.prototype), "Brief"));
+	($mol_mem(($.$bog_bazabench_sheet.prototype), "Compare"));
 	($mol_mem(($.$bog_bazabench_sheet.prototype), "Info"));
 	($mol_mem(($.$bog_bazabench_sheet.prototype), "versus"));
 	($mol_mem(($.$bog_bazabench_sheet.prototype), "Versus"));
 	($mol_mem(($.$bog_bazabench_sheet.prototype), "Versus_field"));
-	($mol_mem(($.$bog_bazabench_sheet.prototype), "Brief_text"));
-	($mol_mem(($.$bog_bazabench_sheet.prototype), "Brief"));
-	($mol_mem(($.$bog_bazabench_sheet.prototype), "Compare"));
+	($mol_mem(($.$bog_bazabench_sheet.prototype), "About"));
+	($mol_mem_key(($.$bog_bazabench_sheet.prototype), "Key"));
 	($mol_mem(($.$bog_bazabench_sheet.prototype), "Compare_figure"));
 	($mol_mem(($.$bog_bazabench_sheet.prototype), "Compare_table"));
 	($mol_mem_key(($.$bog_bazabench_sheet.prototype), "Scene"));
@@ -16776,7 +16855,10 @@ var $;
     (function ($$) {
         function label(meta) {
             const stamp = String(meta.stamp ?? '').replace('T', ' ').slice(0, 16);
-            return [meta.place, meta.version, stamp].filter(Boolean).join(' · ');
+            return [meta.title, meta.place, meta.version, stamp].filter(Boolean).join(' · ');
+        }
+        function name(meta) {
+            return String(meta.title ?? String(meta.stamp ?? '').slice(0, 10));
         }
         class $bog_bazabench_sheet extends $.$bog_bazabench_sheet {
             label() {
@@ -16799,15 +16881,38 @@ var $;
             }
             blocks() {
                 return [
-                    this.Info(),
-                    ...this.runs().length > 1 ? [this.Versus_field()] : [],
                     this.Brief(),
                     ...this.versus_meta() ? [this.Compare()] : [],
                     ...Array.from({ length: this.scene_count() }, (_, index) => this.Scene(index)),
+                    this.About(),
                 ];
             }
+            about_blocks() {
+                return [
+                    this.Info(),
+                    ...this.runs().length > 1 ? [this.Versus_field()] : [],
+                ];
+            }
+            versus_sections() {
+                const other = this.versus_meta();
+                if (!other)
+                    return [];
+                return $bog_bazabench_digest.split(this.lines_of(String(other.file)), (other.scenarios ?? []));
+            }
             brief_text() {
-                return $bog_bazabench_digest.summary(this.sections()).map(note => '- ' + note).join('\n');
+                return $bog_bazabench_digest.summary(this.sections(), this.versus_sections()).map(note => '- ' + note).join('\n');
+            }
+            key_figures() {
+                return $bog_bazabench_digest.key(this.sections(), this.versus_sections(), name(this.meta()), name(this.versus_meta() ?? {}));
+            }
+            brief_blocks() {
+                return [
+                    this.Brief_text(),
+                    ...this.key_figures().map((_, index) => this.Key(index)),
+                ];
+            }
+            key_figure(index) {
+                return this.key_figures()[index];
             }
             scene_scenario(index) {
                 return this.sections()[index]?.scenario ?? 'cost';
@@ -16824,7 +16929,7 @@ var $;
                 return section ? $bog_bazabench_digest.figures(section) : this.cost_figures();
             }
             versus(next) {
-                return this.$.$mol_state_arg.value('versus', next) ?? '';
+                return this.$.$mol_state_arg.value('versus', next) ?? String(this.meta().versus ?? '');
             }
             versus_options() {
                 return Object.fromEntries([
@@ -16893,6 +16998,7 @@ var $;
                     'Мастера': (meta.masters ?? []).join(', '),
                     'Аргументы': [meta.args ?? []].flat().join('; ').replace(/,/g, ', '),
                     'Машина': `${machine.cpu ?? ''}, ${machine.cores ?? ''} ядер, ${machine.memory ?? ''} ГБ, ${machine.platform ?? ''}, node ${machine.node ?? ''}`,
+                    ...meta.note ? { 'Примечание': String(meta.note) } : {},
                 };
             }
             info_rows() {
@@ -16914,6 +17020,12 @@ var $;
         __decorate([
             $mol_mem
         ], $bog_bazabench_sheet.prototype, "cost_figures", null);
+        __decorate([
+            $mol_mem
+        ], $bog_bazabench_sheet.prototype, "versus_sections", null);
+        __decorate([
+            $mol_mem
+        ], $bog_bazabench_sheet.prototype, "key_figures", null);
         __decorate([
             $mol_mem_key
         ], $bog_bazabench_sheet.prototype, "scene_facts", null);
