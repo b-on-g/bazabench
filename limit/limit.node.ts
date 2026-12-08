@@ -73,8 +73,12 @@ namespace $ {
 			return this.stand().hosts.filter( host => host.role !== 'gen' )
 		}
 
+		gens_here() {
+			return this.place() === 'local' || this.$.$mol_state_arg.value( 'gens' ) !== null
+		}
+
 		gen_count() {
-			if( this.place() === 'local' ) return this.num( 'gens', 2 )
+			if( this.gens_here() ) return this.num( 'gens', 2 )
 			return this.stand().hosts.filter( host => host.role === 'gen' ).length
 		}
 
@@ -197,7 +201,7 @@ namespace $ {
 			const at = $mol_wire_sync( Date ).now() + this.lead()
 			const args = this.load_args( urls, shape, at )
 
-			if( this.place() === 'local' ) {
+			if( this.gens_here() ) {
 				const keys = Array.from( { length: this.gen_count() }, ( _, gen )=> JSON.stringify({ run, gen, args }) )
 				this.launched.set( run, keys )
 				for( const key of keys ) this.Gen( key )
@@ -246,9 +250,12 @@ namespace $ {
 			const texts = [] as string[]
 			const found = {} as Record< string, $bog_bazabench_limit_snap[] >
 
+			if( this.gens_here() ) {
+				for( let gen = 0; gen < this.gen_count(); ++ gen ) texts.push( this.gen_text_local( run, gen ) )
+			}
+
 			if( this.place() === 'local' ) {
 				for( const [ host, snap ] of Object.entries( this.snap_local( run ) ) ) found[ host ] = [ snap ]
-				for( let gen = 0; gen < this.gen_count(); ++ gen ) texts.push( this.gen_text_local( run, gen ) )
 			} else {
 				const dir = $node.path.join( this.run_dir( run ), 'poll', String( round ) )
 				$node.fs.mkdirSync( dir, { recursive: true } )
@@ -265,7 +272,7 @@ namespace $ {
 						}
 					} )
 				}
-				for( const host of gens ) {
+				if( !this.gens_here() ) for( const host of gens ) {
 					const file = $node.path.join( dir, host.name + '.jsonl' )
 					texts.push( $node.fs.existsSync( file ) ? $node.fs.readFileSync( file, 'utf8' ) : '' )
 				}
@@ -287,7 +294,7 @@ namespace $ {
 
 		@ $mol_action
 		halt_gens( run: string, kill: boolean ) {
-			if( this.place() === 'local' ) {
+			if( this.gens_here() ) {
 				for( let gen = 0; gen < this.gen_count(); ++ gen ) {
 					$node.fs.mkdirSync( this.gen_out( run, gen ), { recursive: true } )
 					$node.fs.writeFileSync( $node.path.join( this.gen_out( run, gen ), 'stop' ), '' )
