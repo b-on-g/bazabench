@@ -15610,7 +15610,7 @@ var $;
         if (each > 0) {
             const users = Math.floor(each * 7);
             const least = !scales && single && lower_bound(single) ? 'не меньше чем ' : '';
-            const role = !sizes.length || scales || wall ? '' : ` ${top === 2 ? 'Второй мастер нужен' : 'Остальные мастера нужны'} для надёжности и географии, не для роста.`;
+            const role = !sizes.length || scales || wall ? '' : ' В замере все клиенты пишут в общие ленды. Как растёт ёмкость, когда у мастеров свои ленды, он не проверял.';
             notes.push(scales
                 ? `Каждый мастер добавляет ${show(users)} пользователей, пишущих раз в 10 секунд.`
                 : `Одного мастера хватает ${least}на ${show(users)} пользователей, пишущих раз в 10 секунд.${role}`);
