@@ -15074,6 +15074,38 @@ var $;
 "use strict";
 var $;
 (function ($) {
+    function $bog_bazabench_limit_profile(name) {
+        if (name === 'chat')
+            return {
+                steps: '2,20,100,200,400,1000,2000,4000',
+                interval: 5000,
+                per_land: 2,
+                bytes: 500,
+                bytes_min: 20,
+                photo_every: 10,
+                photo: 2 ** 20,
+                photo_min: 200 * 1024,
+                slo: 300,
+            };
+        return {
+            steps: '10,25,50,100,200,400,800,1600',
+            interval: 1000,
+            per_land: 50,
+            bytes: 0,
+            bytes_min: 0,
+            photo_every: 0,
+            photo: 0,
+            photo_min: 0,
+            slo: 1000,
+        };
+    }
+    $.$bog_bazabench_limit_profile = $bog_bazabench_limit_profile;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
     const titles = {
         delivery: 'Доставка',
         catalog: 'Каталог',
@@ -15574,12 +15606,50 @@ var $;
         const value = bytes / 2 ** 20;
         return `${value < 10 ? Math.round(value * 10) / 10 : Math.round(value)} МБ/с`.replace('.', ',');
     }
+    const dialogs_forms = ['диалог', 'диалога', 'диалогов'];
+    const dialogs_where = ['диалоге', 'диалогах', 'диалогах'];
+    function chat_brief(lines, caps) {
+        const notes = [];
+        const per_land = $bog_bazabench_limit_profile('chat').per_land;
+        const dialogs = (agents) => agents === null ? null : Math.floor(agents / per_land);
+        for (const cap of caps) {
+            const steps = ladder(lines, cap);
+            const best = steps.find(one => num(one, 'agents') === num(cap, 'agents'));
+            const limit = steps.find(one => one.verdict !== 'ok');
+            const masters = num(cap, 'masters') ?? 1;
+            const who = masters === 1 ? 'Один мастер' : `${count(masters, masters_forms)}${cap.shape === 'tree' ? ' деревом' : ''}`;
+            const every = (num(cap, 'interval') ?? 5000) / 1000;
+            if (!best) {
+                notes.push(`${who}: уже при ${count(dialogs(num(limit, 'agents')), dialogs_where)} на мастер p95 текста ${ms(num(limit, 'latency.p95'))}, выше порога ${ms(num(cap, 'slo'))}.`);
+                continue;
+            }
+            const lower = lower_bound(cap) ? 'не меньше ' : '';
+            const base = num(steps[0], 'latency.p95');
+            notes.push(`${who} ${masters === 1 ? 'держит' : 'держат'} ${lower}${count(dialogs(num(best, 'agents')), dialogs_forms)}${masters > 1 ? ' на каждом' : ''}, каждый участник пишет раз в ${show(every)} с: p95 текста ${ms(num(best, 'latency.p95'))} при пороге ${ms(num(cap, 'slo'))}. Эталон на ${count(dialogs(num(steps[0], 'agents')), dialogs_where)}: ${ms(base)}.`);
+            const photo = num(best, 'kinds.photo.p95');
+            const cores = Object.values((best.cpu ?? {})).reduce((top, one) => Math.max(top, one.cores_used), 0);
+            const extra = [
+                photo === null ? '' : `фото p95 ${ms(photo)}`,
+                cores ? `самый занятый мастер использует ${show(cores)} ядра` : '',
+                limit ? `при ${count(dialogs(num(limit, 'agents')), dialogs_where)} p95 текста ${ms(num(limit, 'latency.p95'))}` : '',
+            ].filter(Boolean);
+            if (extra.length)
+                notes.push(extra.join(', ').replace(/^./, letter => letter.toUpperCase()) + '.');
+            const heavy = num(cap, 'heavy');
+            const took = num(best, 'kinds.heavy.max');
+            if (heavy)
+                notes.push(`На каждой ступени один клиент заливал файл ${volume(heavy)}${took === null ? ', до читателей он не дошёл за ступень' : `, он дошёл за ${show(took / 1000)} с`}. Задержки текста выше — с этой загрузкой.`);
+        }
+        return { notes, problems: [] };
+    }
     function limit_brief(lines, other = []) {
         const caps = capacities(lines);
         const notes = [];
         const problems = [];
         if (!caps.length)
             return { notes, problems };
+        if (caps.some(cap => cap.profile === 'chat'))
+            return chat_brief(lines, caps);
         const was = capacities(other);
         const sized = (cap) => num(cap, 'cores') ? ` на ${master_size(cap)}` : '';
         const best = (size) => best_capacity(caps, size).value;

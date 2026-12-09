@@ -1286,6 +1286,9 @@ $bog_bazabench_figure $mol_section
 	Hor $mol_plot_mark_hor
 		labels <= labels /string
 
+$bog_bazabench_client_web $mol_view
+	sub /
+
 $bog_bazabench_scene $mol_section
 	scenario \
 	lines /

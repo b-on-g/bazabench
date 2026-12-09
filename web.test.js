@@ -3597,6 +3597,24 @@ var $;
             ];
             $mol_assert_equal($bog_bazabench_digest.summary($bog_bazabench_digest.split(big, ['limit']))[0], 'Один мастер держит 4 записи/с по 10 МБ, это 40 МБ/с, p95 доставки 368 мс.');
         },
+        'chat brief tells dialogs per master against telegram-like threshold'() {
+            const chat_step = (index, agents, p95, photo, verdict) => ({
+                scenario: 'limit', phase: 'step', profile: 'chat', masters: 1, shape: 'star', step: index, agents, verdict,
+                latency: { p95 }, kinds: { photo: { p95: photo }, heavy: { max: 4200 } }, cpu: { h0: { cores_used: .8 } },
+            });
+            const chat = [
+                { phase: 'meta', scenarios: ['limit'] },
+                chat_step(0, 2, 40, 300, 'ok'),
+                chat_step(1, 200, 120, 700, 'ok'),
+                chat_step(2, 400, 450, 1500, 'slow'),
+                { scenario: 'limit', phase: 'capacity', profile: 'chat', masters: 1, shape: 'star', agents: 200, capacity: 40, reason: 'slow', heavy: 100 * 2 ** 20, interval: 5000, slo: 300 },
+            ];
+            $mol_assert_equal($bog_bazabench_digest.summary($bog_bazabench_digest.split(chat, ['limit'])), [
+                'Один мастер держит 100 диалогов, каждый участник пишет раз в 5 с: p95 текста 120 мс при пороге 300 мс. Эталон на 1 диалоге: 40 мс.',
+                'Фото p95 700 мс, самый занятый мастер использует 0,8 ядра, при 200 диалогах p95 текста 450 мс.',
+                'На каждой ступени один клиент заливал файл 100 МБ, он дошёл за 4,2 с. Задержки текста выше — с этой загрузкой.',
+            ]);
+        },
         'stalled forwarding is a problem'() {
             const last = $bog_bazabench_digest.summary([section()]).pop();
             $mol_assert_equal(last, 'Найдены проблемы: на 4 мастерах деревом пересылка между мастерами не шла, это известное зависание из stall/README.md.');

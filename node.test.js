@@ -15441,6 +15441,13178 @@ var $;
 "use strict";
 var $;
 (function ($) {
+    function $bog_bazabench_limit_profile(name) {
+        if (name === 'chat')
+            return {
+                steps: '2,20,100,200,400,1000,2000,4000',
+                interval: 5000,
+                per_land: 2,
+                bytes: 500,
+                bytes_min: 20,
+                photo_every: 10,
+                photo: 2 ** 20,
+                photo_min: 200 * 1024,
+                slo: 300,
+            };
+        return {
+            steps: '10,25,50,100,200,400,800,1600',
+            interval: 1000,
+            per_land: 50,
+            bytes: 0,
+            bytes_min: 0,
+            photo_every: 0,
+            photo: 0,
+            photo_min: 0,
+            slo: 1000,
+        };
+    }
+    $.$bog_bazabench_limit_profile = $bog_bazabench_limit_profile;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /** Reactive Set */
+    class $mol_wire_set extends Set {
+        pub = new $mol_wire_pub;
+        // Accessors
+        has(value) {
+            this.pub.promote();
+            return super.has(value);
+        }
+        entries() {
+            this.pub.promote();
+            return super.entries();
+        }
+        keys() {
+            this.pub.promote();
+            return super.keys();
+        }
+        values() {
+            this.pub.promote();
+            return super.values();
+        }
+        forEach(task, self) {
+            this.pub.promote();
+            super.forEach(task, self);
+        }
+        [Symbol.iterator]() {
+            this.pub.promote();
+            return super[Symbol.iterator]();
+        }
+        get size() {
+            this.pub.promote();
+            return super.size;
+        }
+        // Mutators
+        add(value) {
+            if (super.has(value))
+                return this;
+            super.add(value);
+            this.pub.emit();
+            return this;
+        }
+        delete(value) {
+            const res = super.delete(value);
+            if (res)
+                this.pub.emit();
+            return res;
+        }
+        clear() {
+            if (!super.size)
+                return;
+            super.clear();
+            this.pub.emit();
+        }
+        // Extensions
+        item(val, next) {
+            if (next === undefined)
+                return this.has(val);
+            if (next)
+                this.add(val);
+            else
+                this.delete(val);
+            return next;
+        }
+    }
+    $.$mol_wire_set = $mol_wire_set;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    let $mol_rest_code;
+    (function ($mol_rest_code) {
+        $mol_rest_code[$mol_rest_code["Continue"] = 100] = "Continue";
+        $mol_rest_code[$mol_rest_code["Switching protocols"] = 101] = "Switching protocols";
+        $mol_rest_code[$mol_rest_code["Processing"] = 102] = "Processing";
+        $mol_rest_code[$mol_rest_code["OK"] = 200] = "OK";
+        $mol_rest_code[$mol_rest_code["Created"] = 201] = "Created";
+        $mol_rest_code[$mol_rest_code["Accepted"] = 202] = "Accepted";
+        $mol_rest_code[$mol_rest_code["Non-Authoritative Information"] = 203] = "Non-Authoritative Information";
+        $mol_rest_code[$mol_rest_code["No Content"] = 204] = "No Content";
+        $mol_rest_code[$mol_rest_code["Reset Content"] = 205] = "Reset Content";
+        $mol_rest_code[$mol_rest_code["Partial Content"] = 206] = "Partial Content";
+        $mol_rest_code[$mol_rest_code["Multi Status"] = 207] = "Multi Status";
+        $mol_rest_code[$mol_rest_code["Already Reported"] = 208] = "Already Reported";
+        $mol_rest_code[$mol_rest_code["IM Used"] = 226] = "IM Used";
+        $mol_rest_code[$mol_rest_code["Multiple Choices"] = 300] = "Multiple Choices";
+        $mol_rest_code[$mol_rest_code["Moved Permanently"] = 301] = "Moved Permanently";
+        $mol_rest_code[$mol_rest_code["Found"] = 302] = "Found";
+        $mol_rest_code[$mol_rest_code["See Other"] = 303] = "See Other";
+        $mol_rest_code[$mol_rest_code["Not Modified"] = 304] = "Not Modified";
+        $mol_rest_code[$mol_rest_code["Use Proxy"] = 305] = "Use Proxy";
+        $mol_rest_code[$mol_rest_code["Temporary Redirect"] = 307] = "Temporary Redirect";
+        $mol_rest_code[$mol_rest_code["Bad Request"] = 400] = "Bad Request";
+        $mol_rest_code[$mol_rest_code["Unauthorized"] = 401] = "Unauthorized";
+        $mol_rest_code[$mol_rest_code["Payment Required"] = 402] = "Payment Required";
+        $mol_rest_code[$mol_rest_code["Forbidden"] = 403] = "Forbidden";
+        $mol_rest_code[$mol_rest_code["Not Found"] = 404] = "Not Found";
+        $mol_rest_code[$mol_rest_code["Method Not Allowed"] = 405] = "Method Not Allowed";
+        $mol_rest_code[$mol_rest_code["Not Acceptable"] = 406] = "Not Acceptable";
+        $mol_rest_code[$mol_rest_code["Proxy Authentication Required"] = 407] = "Proxy Authentication Required";
+        $mol_rest_code[$mol_rest_code["Request Timeout"] = 408] = "Request Timeout";
+        $mol_rest_code[$mol_rest_code["Conflict"] = 409] = "Conflict";
+        $mol_rest_code[$mol_rest_code["Gone"] = 410] = "Gone";
+        $mol_rest_code[$mol_rest_code["Length Required"] = 411] = "Length Required";
+        $mol_rest_code[$mol_rest_code["Precondition Failed"] = 412] = "Precondition Failed";
+        $mol_rest_code[$mol_rest_code["Request Entity Too Large"] = 413] = "Request Entity Too Large";
+        $mol_rest_code[$mol_rest_code["Request URI Too Long"] = 414] = "Request URI Too Long";
+        $mol_rest_code[$mol_rest_code["Unsupported Media Type"] = 415] = "Unsupported Media Type";
+        $mol_rest_code[$mol_rest_code["Requested Range Not Satisfiable"] = 416] = "Requested Range Not Satisfiable";
+        $mol_rest_code[$mol_rest_code["Expectation Failed"] = 417] = "Expectation Failed";
+        $mol_rest_code[$mol_rest_code["Teapot"] = 418] = "Teapot";
+        $mol_rest_code[$mol_rest_code["Unprocessable Entity"] = 422] = "Unprocessable Entity";
+        $mol_rest_code[$mol_rest_code["Locked"] = 423] = "Locked";
+        $mol_rest_code[$mol_rest_code["Failed Dependency"] = 424] = "Failed Dependency";
+        $mol_rest_code[$mol_rest_code["Upgrade Required"] = 426] = "Upgrade Required";
+        $mol_rest_code[$mol_rest_code["Precondition Required"] = 428] = "Precondition Required";
+        $mol_rest_code[$mol_rest_code["Too Many Requests"] = 429] = "Too Many Requests";
+        $mol_rest_code[$mol_rest_code["Request Header Fields Too Large"] = 431] = "Request Header Fields Too Large";
+        $mol_rest_code[$mol_rest_code["Unavailable For Legal Reasons"] = 451] = "Unavailable For Legal Reasons";
+        $mol_rest_code[$mol_rest_code["Internal Server Error"] = 500] = "Internal Server Error";
+        $mol_rest_code[$mol_rest_code["Not Implemented"] = 501] = "Not Implemented";
+        $mol_rest_code[$mol_rest_code["Bad Gateway"] = 502] = "Bad Gateway";
+        $mol_rest_code[$mol_rest_code["Service Unavailable"] = 503] = "Service Unavailable";
+        $mol_rest_code[$mol_rest_code["Gateway Timeout"] = 504] = "Gateway Timeout";
+        $mol_rest_code[$mol_rest_code["HTTP Version Not Supported"] = 505] = "HTTP Version Not Supported";
+        $mol_rest_code[$mol_rest_code["Insufficient Storage"] = 507] = "Insufficient Storage";
+        $mol_rest_code[$mol_rest_code["Loop Detected"] = 508] = "Loop Detected";
+        $mol_rest_code[$mol_rest_code["Not Extended"] = 510] = "Not Extended";
+        $mol_rest_code[$mol_rest_code["Network Authentication Required"] = 511] = "Network Authentication Required";
+        $mol_rest_code[$mol_rest_code["Network Read Timeout Error"] = 598] = "Network Read Timeout Error";
+        $mol_rest_code[$mol_rest_code["Network Connect Timeout Error"] = 599] = "Network Connect Timeout Error";
+    })($mol_rest_code = $.$mol_rest_code || ($.$mol_rest_code = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    function $mol_dom_serialize(node) {
+        const serializer = new $mol_dom_context.XMLSerializer;
+        return serializer.serializeToString(node);
+    }
+    $.$mol_dom_serialize = $mol_dom_serialize;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $mol_rest_port extends $mol_object {
+        send_code(code) { }
+        send_type(mime) { }
+        send_name(name) { }
+        send_prop(name, value) { }
+        origin() { return 'unknown'; }
+        address() { return 'unknown'; }
+        send_data(data) {
+            if (data === null)
+                return this.send_nil();
+            if (typeof data === 'string')
+                return this.send_text(data);
+            if (data instanceof Uint8Array)
+                return this.send_bin(data);
+            if (data instanceof $mol_dom_context.Element)
+                return this.send_dom(data);
+            return this.send_json(data);
+        }
+        send_nil() {
+            this.send_code(204);
+        }
+        send_bin(data) {
+            this.send_code(200);
+            this.send_type('application/octet-stream');
+        }
+        send_text(data) {
+            this.send_code(200);
+            this.send_type('text/plain;charset=utf-8');
+            this.send_bin($mol_charset_encode(data));
+        }
+        send_json(data) {
+            this.send_code(200);
+            this.send_type('application/json');
+            this.send_text(JSON.stringify(data));
+        }
+        send_dom(data) {
+            this.send_code(200);
+            this.send_type('text/html;charset=utf-8');
+            this.send_text($mol_dom_serialize(data));
+        }
+        static make(config) {
+            return super.make(config);
+        }
+    }
+    __decorate([
+        $mol_action
+    ], $mol_rest_port.prototype, "send_data", null);
+    __decorate([
+        $mol_action
+    ], $mol_rest_port.prototype, "send_nil", null);
+    __decorate([
+        $mol_action
+    ], $mol_rest_port.prototype, "send_bin", null);
+    __decorate([
+        $mol_action
+    ], $mol_rest_port.prototype, "send_text", null);
+    __decorate([
+        $mol_action
+    ], $mol_rest_port.prototype, "send_json", null);
+    __decorate([
+        $mol_action
+    ], $mol_rest_port.prototype, "send_dom", null);
+    __decorate([
+        ($mol_action)
+    ], $mol_rest_port, "make", null);
+    $.$mol_rest_port = $mol_rest_port;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    function $mol_base64_encode(src) {
+        return src.toBase64();
+    }
+    $.$mol_base64_encode = $mol_base64_encode;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    function $mol_base64_encode_node(str) {
+        if (!str)
+            return '';
+        const buf = Buffer.isBuffer(str) ? str : Buffer.from(str);
+        return buf.toString('base64');
+    }
+    $.$mol_base64_encode_node = $mol_base64_encode_node;
+    if (!('toBase64' in Uint8Array.prototype)) {
+        $.$mol_base64_encode = $mol_base64_encode_node;
+    }
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    function $mol_base64_decode(base64) {
+        return Uint8Array.fromBase64(base64);
+    }
+    $.$mol_base64_decode = $mol_base64_decode;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    function $mol_base64_decode_node(base64Str) {
+        // without Uint8Array breaks $mol_compare_deep
+        const buffer = Buffer.from(base64Str, 'base64');
+        return new Uint8Array(buffer.buffer, buffer.byteOffset, buffer.byteLength);
+    }
+    $.$mol_base64_decode_node = $mol_base64_decode_node;
+    if (!('fromBase64' in Uint8Array)) {
+        $.$mol_base64_decode = $mol_base64_decode_node;
+    }
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    function $mol_base64_ae_encode(buffer) {
+        return $mol_base64_encode(buffer).replace(/\+/g, 'æ').replace(/\//g, 'Æ').replace(/=/g, '');
+    }
+    $.$mol_base64_ae_encode = $mol_base64_ae_encode;
+    function $mol_base64_ae_decode(str) {
+        return $mol_base64_decode(str.replace(/æ/g, '+').replace(/Æ/g, '/'));
+    }
+    $.$mol_base64_ae_decode = $mol_base64_ae_decode;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $mol_buffer extends DataView {
+        [Symbol.toStringTag] = this.constructor.name + '<>';
+        static from(array) {
+            if (typeof array === 'number')
+                array = new Uint8Array(array);
+            if (typeof array === 'string')
+                array = $mol_base64_ae_decode(array);
+            if (!ArrayBuffer.isView(array))
+                array = new Uint8Array(array);
+            return new this(array.buffer, array.byteOffset, array.byteLength);
+        }
+        static toString() {
+            return $$.$mol_func_name(this);
+        }
+        getUint48(offset, LE = false) {
+            if (offset % 4) {
+                return this.getUint16(offset, LE) + this.getUint32(offset + 2, LE) * 2 ** 16;
+            }
+            else {
+                return this.getUint32(offset, LE) + this.getUint16(offset + 4, LE) * 2 ** 32;
+            }
+        }
+        setUint48(offset, value, LE = false) {
+            if (offset % 4) {
+                this.setUint16(offset, value & ((1 << 16) - 1), LE);
+                this.setUint32(offset + 2, (value / 2 ** 16) | 0, LE);
+            }
+            else {
+                this.setUint32(offset, value | 0, LE);
+                this.setUint16(offset + 4, (value / 2 ** 32) | 0, LE);
+            }
+        }
+        /** 1-byte signed integer channel for offset. */
+        int8(offset, next) {
+            if (next === undefined)
+                return this.getInt8(offset);
+            if (next >= -(2 ** 7) && next < 2 ** 7)
+                return this.setInt8(offset, next), next;
+            $mol_fail(new Error(`Wrong int8 value ${next}`));
+        }
+        /** 1-byte unsigned integer channel for offset. */
+        uint8(offset, next) {
+            if (next === undefined)
+                return this.getUint8(offset);
+            if (next >= 0 && next < 2 ** 8)
+                return this.setUint8(offset, next), next;
+            $mol_fail(new Error(`Wrong uint8 value ${next}`));
+        }
+        /** 2-byte signed integer little-endian channel for offset. */
+        int16(offset, next) {
+            if (next === undefined)
+                return this.getInt16(offset, true);
+            if (next >= -(2 ** 15) && next < 2 ** 15)
+                return this.setInt16(offset, next, true), next;
+            $mol_fail(new Error(`Wrong int16 value ${next}`));
+        }
+        /** 2-byte unsigned integer little-endian channel for offset. */
+        uint16(offset, next) {
+            if (next === undefined)
+                return this.getUint16(offset, true);
+            if (next >= 0 && next < 2 ** 16)
+                return this.setUint16(offset, next, true), next;
+            $mol_fail(new Error(`Wrong uint16 value ${next}`));
+        }
+        /** 4-byte signed integer little-endian channel for offset. */
+        int32(offset, next) {
+            if (next === undefined)
+                return this.getInt32(offset, true);
+            if (next >= -(2 ** 31) && next < 2 ** 31)
+                return this.setInt32(offset, next, true), next;
+            $mol_fail(new Error(`Wrong int32 value ${next}`));
+        }
+        /** 4-byte unsigned integer little-endian channel for offset. */
+        uint32(offset, next) {
+            if (next === undefined)
+                return this.getUint32(offset, true);
+            if (next >= 0 && next < 2 ** 32)
+                return this.setUint32(offset, next, true), next;
+            $mol_fail(new Error(`Wrong uint32 value ${next}`));
+        }
+        /** 8-byte signed integer little-endian channel for offset. */
+        int64(offset, next) {
+            if (next === undefined)
+                return this.getBigInt64(offset, true);
+            if (next >= -(2n ** 63n) && next < 2n ** 63n)
+                return this.setBigInt64(offset, next, true), next;
+            $mol_fail(new Error(`Wrong int64 value ${next}`));
+        }
+        /** 6-byte unsigned integer little-endian channel for offset. */
+        uint48(offset, next) {
+            if (next === undefined)
+                return this.getUint48(offset, true);
+            if (next >= 0 && next < 2 ** 48)
+                return this.setUint48(offset, next, true), next;
+            $mol_fail(new Error(`Wrong uint48 value ${next}`));
+        }
+        /** 8-byte unsigned integer little-endian channel for offset. */
+        uint64(offset, next) {
+            if (next === undefined)
+                return this.getBigUint64(offset, true);
+            if (next >= 0n && next < 2n ** 64n)
+                return this.setBigUint64(offset, next, true), next;
+            $mol_fail(new Error(`Wrong uint64 value ${next}`));
+        }
+        /** 2-byte float little-endian channel for offset. */
+        float16(offset, next) {
+            if (next !== undefined)
+                this.setFloat16(offset, next, true);
+            return this.getFloat16(offset, true);
+        }
+        /** 4-byte float little-endian channel for offset. */
+        float32(offset, next) {
+            if (next !== undefined)
+                this.setFloat32(offset, next, true);
+            return this.getFloat32(offset, true);
+        }
+        /** 8-byte float little-endian channel for offset. */
+        float64(offset, next) {
+            if (next !== undefined)
+                this.setFloat64(offset, next, true);
+            return this.getFloat64(offset, true);
+        }
+        mix(mixin) {
+            const arr = this.asArray();
+            for (let i = 0; i < mixin.length; ++i)
+                arr[i % arr.byteLength] ^= mixin[i];
+            return this;
+        }
+        /** A Uint8Array view for the same buffer. */
+        asArray() {
+            return new Uint8Array(this.buffer, this.byteOffset, this.byteLength);
+        }
+        /** base64ae string from buffer. */
+        toString() {
+            return $mol_base64_ae_encode(this.asArray());
+        }
+    }
+    $.$mol_buffer = $mol_buffer;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    function $mol_base64_url_encode(buffer) {
+        return buffer.toBase64({ alphabet: 'base64url', omitPadding: true });
+    }
+    $.$mol_base64_url_encode = $mol_base64_url_encode;
+    function $mol_base64_url_decode(str) {
+        return Uint8Array.fromBase64(str, { alphabet: 'base64url' });
+    }
+    $.$mol_base64_url_decode = $mol_base64_url_decode;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    function $mol_base64_url_encode_node(str) {
+        if (!str)
+            return '';
+        const buf = Buffer.isBuffer(str) ? str : Buffer.from(str);
+        return buf.toString('base64url').replace(/=/g, '');
+    }
+    $.$mol_base64_url_encode_node = $mol_base64_url_encode_node;
+    if (!('toBase64' in Uint8Array.prototype)) {
+        $.$mol_base64_url_encode = $mol_base64_url_encode_node;
+    }
+    function $mol_base64_url_decode_node(str) {
+        // without Uint8Array breaks $mol_compare_deep
+        const buffer = Buffer.from(str, 'base64url');
+        return new Uint8Array(buffer.buffer, buffer.byteOffset, buffer.byteLength);
+    }
+    $.$mol_base64_url_decode_node = $mol_base64_url_decode_node;
+    if (!('fromBase64' in Uint8Array)) {
+        $.$mol_base64_url_decode = $mol_base64_url_decode_node;
+    }
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /** Base class for crypto keys. */
+    class $mol_crypto2_key extends $mol_buffer {
+        static size_str = 43;
+        static size_bin = 32;
+        /** Kakes key from different params. */
+        static from(serial) {
+            if (typeof serial === 'string') {
+                serial = new Uint8Array(serial.match(/.{43}/g)
+                    ?.flatMap(chunk => [...$mol_base64_url_decode(chunk)])
+                    ?? $mol_fail(new Error('Str key too short', { cause: {
+                            min: 43,
+                            real: serial.length,
+                        } })));
+            }
+            return super.from(serial);
+        }
+        /** Array view of public part. */
+        asArray() {
+            const size = this.constructor.size_bin;
+            if (this.byteLength < size) {
+                return $mol_fail(new Error('Bin key too short', { cause: {
+                        min: size,
+                        real: this.byteLength,
+                    } }));
+            }
+            return new Uint8Array(this.buffer, this.byteOffset, size);
+        }
+        /** String representation of public part. */
+        toString() {
+            return $mol_base64_url_encode(this.asArray());
+        }
+    }
+    __decorate([
+        $mol_memo.method
+    ], $mol_crypto2_key.prototype, "toString", null);
+    $.$mol_crypto2_key = $mol_crypto2_key;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $.$mol_crypto_native = $node.crypto.webcrypto;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /** Derived debuggable error with stack */
+    function $mol_crypto_restack(error) {
+        error = new Error(error instanceof Error ? error.message : String(error), { cause: error });
+        $mol_fail_hidden(error);
+    }
+    $.$mol_crypto_restack = $mol_crypto_restack;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /** Ed25519 public key for sign verifying. */
+    class $mol_crypto2_auditor extends $mol_crypto2_key {
+        /** Native WebAPI public key. */
+        async native() {
+            return $mol_crypto_native.subtle.importKey('jwk', {
+                crv: "Ed25519",
+                ext: true,
+                key_ops: ['verify'],
+                kty: "OKP",
+                x: this.toString(),
+            }, "Ed25519", Boolean('extractable'), ['verify']).catch($mol_crypto_restack);
+        }
+        /** Verifies signature of data. */
+        async verify(data, sign) {
+            return await $mol_crypto_native.subtle.verify("Ed25519", await this.native(), sign, data).catch($mol_crypto_restack);
+        }
+    }
+    __decorate([
+        $mol_memo.method
+    ], $mol_crypto2_auditor.prototype, "native", null);
+    $.$mol_crypto2_auditor = $mol_crypto2_auditor;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /** x25519 public key for data encryption. */
+    class $mol_crypto2_socket extends $mol_crypto2_key {
+        /** Native WebAPI public key. */
+        async native() {
+            return await $mol_crypto_native.subtle.importKey('jwk', {
+                crv: 'X25519',
+                ext: true,
+                kty: 'OKP',
+                key_ops: [],
+                x: this.toString(),
+            }, "X25519", true, []).catch($mol_crypto_restack);
+        }
+    }
+    __decorate([
+        $mol_memo.method
+    ], $mol_crypto2_socket.prototype, "native", null);
+    $.$mol_crypto2_socket = $mol_crypto2_socket;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /** Compose public key for verifying and encryption, based on Curve25519. */
+    class $mol_crypto2_public extends $mol_crypto2_key {
+        static size_str = 86;
+        static size_bin = 64;
+        /** Return Auditor part. */
+        auditor() {
+            return $mol_crypto2_auditor.from(this.asArray().subarray(0, 32));
+        }
+        /** Return Socket part. */
+        socket() {
+            return $mol_crypto2_socket.from(this.asArray().subarray(32, 64));
+        }
+        toString() {
+            return this.auditor().toString() + this.socket().toString();
+        }
+    }
+    __decorate([
+        $mol_memo.method
+    ], $mol_crypto2_public.prototype, "auditor", null);
+    __decorate([
+        $mol_memo.method
+    ], $mol_crypto2_public.prototype, "socket", null);
+    __decorate([
+        $mol_memo.method
+    ], $mol_crypto2_public.prototype, "toString", null);
+    $.$mol_crypto2_public = $mol_crypto2_public;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    let sponge = new Uint32Array(80);
+    /** Fast small sync SHA-1 (20 bytes, 160 bits) */
+    function $mol_crypto2_hash(input) {
+        const data = input instanceof Uint8Array
+            ? input
+            : new Uint8Array(input.buffer, input.byteOffset, input.byteLength);
+        const bits = data.byteLength << 3;
+        const kbits = bits >> 5;
+        const kword = 0x80 << (24 - bits & 0b11111);
+        const bytes = 16 + ((bits + 64) >>> 9 << 4);
+        const klens = bytes - 1;
+        const wlen = data.byteLength >> 2 << 2;
+        let tail = 0;
+        for (let i = wlen; i < data.length; ++i) {
+            tail |= data[i] << ((3 - i & 0b11) << 3);
+        }
+        // Initial
+        const hash = new Int32Array([1732584193, -271733879, -1732584194, 271733878, -1009589776]);
+        // Digest
+        for (let i = 0; i < bytes; i += 16) {
+            let h0 = hash[0];
+            let h1 = hash[1];
+            let h2 = hash[2];
+            let h3 = hash[3];
+            let h4 = hash[4];
+            for (let j = 0; j < 16; ++j) {
+                const k = i + j;
+                if (k === klens) {
+                    sponge[j] = bits;
+                }
+                else {
+                    const pos = k << 2;
+                    let word = pos === wlen ? tail :
+                        pos > wlen ? 0 :
+                            (data[pos] << 24 | data[pos + 1] << 16 | data[pos + 2] << 8 | data[pos + 3]);
+                    if (k === kbits)
+                        word |= kword;
+                    sponge[j] = word;
+                }
+                const next = ((h1 & h2 | ~h1 & h3) + 1518500249 + h4 + (sponge[j] >>> 0) + ((h0 << 5) | (h0 >>> 27))) | 0;
+                h4 = h3;
+                h3 = h2;
+                h2 = (h1 << 30) | (h1 >>> 2);
+                h1 = h0;
+                h0 = next;
+            }
+            for (let j = 16; j < 20; ++j) {
+                const shuffle = sponge[j - 3] ^ sponge[j - 8] ^ sponge[j - 14] ^ sponge[j - 16];
+                sponge[j] = shuffle << 1 | shuffle >>> 31;
+                const next = ((h1 & h2 | ~h1 & h3) + 1518500249 + h4 + (sponge[j] >>> 0) + ((h0 << 5) | (h0 >>> 27))) | 0;
+                h4 = h3;
+                h3 = h2;
+                h2 = (h1 << 30) | (h1 >>> 2);
+                h1 = h0;
+                h0 = next;
+            }
+            for (let j = 20; j < 40; ++j) {
+                const shuffle = sponge[j - 3] ^ sponge[j - 8] ^ sponge[j - 14] ^ sponge[j - 16];
+                sponge[j] = shuffle << 1 | shuffle >>> 31;
+                const next = ((h1 ^ h2 ^ h3) + 1859775393 + h4 + (sponge[j] >>> 0) + ((h0 << 5) | (h0 >>> 27))) | 0;
+                h4 = h3;
+                h3 = h2;
+                h2 = (h1 << 30) | (h1 >>> 2);
+                h1 = h0;
+                h0 = next;
+            }
+            for (let j = 40; j < 60; ++j) {
+                const shuffle = sponge[j - 3] ^ sponge[j - 8] ^ sponge[j - 14] ^ sponge[j - 16];
+                sponge[j] = shuffle << 1 | shuffle >>> 31;
+                const next = ((h1 & h2 | h1 & h3 | h2 & h3) - 1894007588 + h4 + (sponge[j] >>> 0) + ((h0 << 5) | (h0 >>> 27))) | 0;
+                h4 = h3;
+                h3 = h2;
+                h2 = (h1 << 30) | (h1 >>> 2);
+                h1 = h0;
+                h0 = next;
+            }
+            for (let j = 60; j < 80; ++j) {
+                const shuffle = sponge[j - 3] ^ sponge[j - 8] ^ sponge[j - 14] ^ sponge[j - 16];
+                sponge[j] = shuffle << 1 | shuffle >>> 31;
+                const next = ((h1 ^ h2 ^ h3) - 899497514 + h4 + (sponge[j] >>> 0) + ((h0 << 5) | (h0 >>> 27))) | 0;
+                h4 = h3;
+                h3 = h2;
+                h2 = (h1 << 30) | (h1 >>> 2);
+                h1 = h0;
+                h0 = next;
+            }
+            hash[0] += h0;
+            hash[1] += h1;
+            hash[2] += h2;
+            hash[3] += h3;
+            hash[4] += h4;
+        }
+        for (let i = 0; i < 20; ++i) {
+            const word = hash[i];
+            hash[i] = word << 24 | word << 8 & 0xFF0000 | word >>> 8 & 0xFF00 | word >>> 24 & 0xFF; // BE -> LE
+        }
+        return new Uint8Array(hash.buffer);
+    }
+    $.$mol_crypto2_hash = $mol_crypto2_hash;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $mol_memo_key extends $mol_wrapper {
+        static wrap(task) {
+            const store = new WeakMap();
+            const fun = function (key, next) {
+                let store2 = store.get(this ?? fun);
+                if (!store2)
+                    store.set(this ?? fun, store2 = new Map);
+                const key_str = $mol_key(key);
+                if (next === undefined && store2.has(key_str))
+                    return store2.get(key_str);
+                const val = task.call(this, key, next) ?? next;
+                store2.set(key_str, val);
+                return val;
+            };
+            Reflect.defineProperty(fun, 'name', { value: task.name + ' ' });
+            return fun;
+        }
+    }
+    $.$mol_memo_key = $mol_memo_key;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $mol_schema_any extends Object {
+        static [Symbol.toStringTag];
+        static [$mol_key_handle]() {
+            return this.toString();
+        }
+        /** Short user-readable identity. */
+        static toString() {
+            return $$.$mol_func_name(this);
+        }
+        /** Type-predicate that checks value by schema. */
+        static check(value) {
+            try {
+                this.guard(value);
+                return true;
+            }
+            catch (error) {
+                return false;
+            }
+        }
+        /** `instanceof` support */
+        static [Symbol.hasInstance](value) {
+            return this.check(value);
+        }
+        /** Type-parser that fails of wrong values. */
+        static guard(value) {
+            return value;
+        }
+        /** Type-caster that normalizes wrong values. */
+        static cast(value) {
+            try {
+                this.guard(value);
+                return value;
+            }
+            catch (error) {
+                return this.default;
+            }
+        }
+        /** Default value which conforms schema. */
+        static default = null;
+    }
+    $.$mol_schema_any = $mol_schema_any;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $.$mol_schema_maybe = $mol_memo_key.func(function $mol_schema_maybe(Some) {
+        return class $mol_schema_maybe_ extends $mol_schema_any {
+            static Some = Some;
+            static toString() {
+                if (this !== $mol_schema_maybe_)
+                    return super.toString();
+                return '$mol_schema_maybe<' + $mol_key(Some) + '>';
+            }
+            static guard(value) {
+                if (value == null)
+                    return value;
+                return Some.guard(value);
+            }
+            static default = null;
+        };
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $.$mol_schema_instance = $mol_memo_key.func(function $mol_schema_instance(Class) {
+        class $mol_schema_instance_ extends $mol_schema_any {
+            static Class = Class;
+            static toString() {
+                if (this !== $mol_schema_instance_)
+                    return super.toString();
+                return '$mol_schema_instance<' + $$.$mol_func_name(Class) + '>';
+            }
+            static guard(value) {
+                if (value != null && Object(value) instanceof Class)
+                    return value;
+                return $mol_fail(new TypeError('Wrong class', { cause: { value, schema: this } }));
+            }
+            static cast(value) {
+                return this.guard(value);
+            }
+            static default;
+        }
+        return ((Class?.[Symbol.hasInstance] === $mol_schema_any[Symbol.hasInstance])
+            ? Class
+            : $mol_schema_instance_);
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    function $giper_baza_link_compare(left, right) {
+        return (right.str > left.str ? 1 : right.str < left.str ? -1 : 0);
+    }
+    $.$giper_baza_link_compare = $giper_baza_link_compare;
+    const regexp = /(?<![\p{L}_])(?:(?:[a-zæA-ZÆ0-9]{8})?_){0,3}(?:[a-zæA-ZÆ0-9]{8})(?![\p{L}_])/gu;
+    class $giper_baza_link extends Object {
+        str;
+        constructor(str) {
+            super();
+            this.str = str;
+            const short = str.replace(/AAAAAAAA/g, '').replace(/_+$/, '');
+            const found = short && (short.match(regexp)?.[0] ?? null);
+            if (found !== short)
+                $mol_fail(new Error('Wrong Link', { cause: str }));
+            this.str = found;
+        }
+        static [Symbol.match](str) {
+            return str.match(regexp);
+        }
+        static [Symbol.matchAll](str) {
+            return str.matchAll(regexp);
+        }
+        static hole = new this('');
+        static check(val) {
+            try {
+                return new this(val);
+            }
+            catch {
+                return null;
+            }
+        }
+        [$mol_key_handle]() {
+            return this.str;
+        }
+        toString() {
+            return this.str;
+        }
+        toJSON() {
+            return this.str;
+        }
+        [Symbol.toPrimitive]() {
+            return this.str;
+        }
+        [$mol_dev_format_head]() {
+            return $mol_dev_format_span({ 'color': 'darkorange' }, this.str || '_');
+        }
+        _bin = null;
+        /** Binary representation (6/12/18/24 bytes). */
+        toBin() {
+            if (this._bin)
+                return this._bin;
+            const str = this.relate(_base).str;
+            const norm = str && str
+                .replace(/^___/, '')
+                .split('_')
+                .map(numb => numb || 'AAAAAAAA')
+                .join('');
+            return this._bin = $mol_base64_ae_decode(norm);
+        }
+        /** Make from integer (6 bytes). */
+        static from_int(int) {
+            const bin = new Uint8Array(new BigUint64Array([BigInt(int)]).buffer, 0, 6);
+            const link = new this($mol_base64_ae_encode(bin));
+            link._bin = bin;
+            return link;
+        }
+        /** Read from binary (6/12/18/24 bytes). */
+        static from_bin(bin) {
+            const str = [...$mol_base64_ae_encode(bin).match(/(.{8})/g) ?? []].join('_');
+            const link = new this(str).resolve(_base);
+            link._bin = bin;
+            return link;
+        }
+        static _hash_cache = new WeakMap();
+        /** Make hash from binary (12 bytes). */
+        static hash_bin(bin) {
+            let link = this._hash_cache.get(bin);
+            if (link)
+                return link;
+            const hash = $mol_crypto2_hash(bin);
+            link = this.from_bin(new Uint8Array(hash.buffer, 0, 12));
+            this._hash_cache.set(bin, link);
+            return link;
+        }
+        /** Make hash from string (12 bytes). */
+        static hash_str(str) {
+            return this.hash_bin($mol_charset_encode(str));
+        }
+        /** Land-local Peer id. */
+        peer() {
+            return new $giper_baza_link(this.str.split('_')[0] ?? '');
+        }
+        /** Lord-local Area id. */
+        area() {
+            return new $giper_baza_link(this.str.split('_')[2] ?? '');
+        }
+        /** Land-local Head id. */
+        head() {
+            return new $giper_baza_link(this.str.split('_')[3] ?? '');
+        }
+        /** Link to Lord Home. */
+        lord() {
+            return new $giper_baza_link(this.str.split('_').slice(0, 2).join('_'));
+        }
+        /** Link to Land Root. */
+        land() {
+            return new $giper_baza_link(this.str.split('_').slice(0, 3).join('_'));
+        }
+        /** Pawn Link relative to base Land: `___QWERTYUI` */
+        relate(base) {
+            if (base.str === '')
+                return this;
+            base = base.land();
+            if (this.land().str !== base.str)
+                return this;
+            const head = this.head();
+            return new $giper_baza_link('___' + head);
+        }
+        /** Absolute Pawn Link from relative (`___QWERTYUI`) using base Land Link. */
+        resolve(base) {
+            if (base.str === '')
+                return this;
+            if (this.str === '')
+                return base.land();
+            if (this.str.length > 16)
+                return this;
+            const parts = base.land().toString().split('_');
+            while (parts.length < 3)
+                parts.push('');
+            parts.push(this.str.replace(/^___/, ''));
+            return new $giper_baza_link(parts.join('_'));
+        }
+        mix(mixin) {
+            if (mixin instanceof $giper_baza_link)
+                mixin = mixin.toBin();
+            const mixout = $mol_buffer.from(this.toBin().slice());
+            mixout.mix(mixin);
+            return mixout.asArray();
+        }
+    }
+    $.$giper_baza_link = $giper_baza_link;
+    let _base = $giper_baza_link.hole;
+    function $giper_baza_link_base(base, task) {
+        const prev = _base;
+        _base = base;
+        try {
+            return task();
+        }
+        finally {
+            _base = prev;
+        }
+    }
+    $.$giper_baza_link_base = $giper_baza_link_base;
+    $.$giper_baza_link_schema = $mol_schema_maybe($mol_schema_instance($giper_baza_link));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /** Ed25519 private key for data signing. */
+    class $mol_crypto2_signer extends $mol_crypto2_auditor {
+        static size_sign = 64;
+        /** Generates new Signer. */
+        static async generate() {
+            const pair = await $mol_crypto_native.subtle.generateKey("Ed25519", Boolean('extractable'), ['sign', 'verify']).catch($mol_crypto_restack);
+            const { x, d } = await $mol_crypto_native.subtle.exportKey('jwk', pair.privateKey).catch($mol_crypto_restack);
+            return this.from(x + d);
+        }
+        /** Native WebAPI private key. */
+        async nativePrivate() {
+            return await $mol_crypto_native.subtle.importKey('jwk', {
+                crv: "Ed25519",
+                ext: true,
+                key_ops: ['sign'],
+                kty: "OKP",
+                x: this.toString(),
+                d: this.toStringPrivate(),
+            }, "Ed25519", Boolean('extractable'), ['sign']).catch($mol_crypto_restack);
+        }
+        /** Array view of private part. */
+        asArrayPrivate() {
+            return new Uint8Array(this.buffer, this.byteOffset + 32, 32);
+        }
+        /** String representation of private part. */
+        toStringPrivate() {
+            return $mol_base64_url_encode(this.asArrayPrivate());
+        }
+        /** Returns Auditor from this Signer. */
+        auditor() {
+            return $mol_crypto2_auditor.from(this.asArray());
+        }
+        /** Makes Signature for data. */
+        async sign(data) {
+            return new Uint8Array(await $mol_crypto_native.subtle.sign("Ed25519", await this.nativePrivate(), data).catch($mol_crypto_restack));
+        }
+    }
+    __decorate([
+        $mol_memo.method
+    ], $mol_crypto2_signer.prototype, "nativePrivate", null);
+    __decorate([
+        $mol_memo.method
+    ], $mol_crypto2_signer.prototype, "toStringPrivate", null);
+    __decorate([
+        $mol_memo.method
+    ], $mol_crypto2_signer.prototype, "auditor", null);
+    $.$mol_crypto2_signer = $mol_crypto2_signer;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /** 16 unique bytes. */
+    function $mol_crypto2_nonce() {
+        return $mol_crypto_native.getRandomValues(new Uint8Array(16));
+    }
+    $.$mol_crypto2_nonce = $mol_crypto2_nonce;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /** Symmetric AES-CTR secret. */
+    class $mol_crypto2_secret extends $mol_buffer {
+        static size = 16;
+        /** Makes new random secret. */
+        static make() {
+            return this.from($mol_crypto2_nonce());
+        }
+        /** Makes from string or buffer view. */
+        static from(serial) {
+            if (typeof serial === 'string')
+                serial = $mol_base64_url_decode(serial);
+            if (serial.byteLength !== $mol_crypto2_secret.size) {
+                return $mol_fail(new RangeError('Wrong key size', { cause: { size: serial.byteLength } }));
+            }
+            if (!(serial instanceof Uint8Array)) {
+                serial = new Uint8Array(serial.buffer, serial.byteOffset, serial.byteLength);
+            }
+            return super.from(serial);
+        }
+        static async from_native(native) {
+            const buffer = await $mol_crypto_native.subtle.exportKey('raw', native).catch($mol_crypto_restack);
+            const secret = this.from(new Uint8Array(buffer));
+            secret._native = native;
+            return secret;
+        }
+        toString() {
+            return $mol_base64_url_encode(this.asArray());
+        }
+        _native;
+        /** Native crypto secret. */
+        async native() {
+            return this._native ?? (this._native = await $mol_crypto_native.subtle.importKey('raw', // format
+            this, // buffer source
+            'AES-CTR', // algorithm
+            true, // extractable
+            ['encrypt', 'decrypt']).catch($mol_crypto_restack));
+        }
+        /** Encrypts data without changing its length. */
+        async encrypt(open, nonce) {
+            return new Uint8Array(await $mol_crypto_native.subtle.encrypt({ name: 'AES-CTR', counter: nonce, length: 64 }, await this.native(), open).catch($mol_crypto_restack));
+        }
+        /** Decrypts data without changing its length. */
+        async decrypt(closed, nonce) {
+            return new Uint8Array(await $mol_crypto_native.subtle.decrypt({ name: 'AES-CTR', counter: nonce, length: 64 }, await this.native(), closed).catch($mol_crypto_restack));
+        }
+    }
+    __decorate([
+        $mol_memo.method
+    ], $mol_crypto2_secret.prototype, "toString", null);
+    $.$mol_crypto2_secret = $mol_crypto2_secret;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /** x25519 private key for data encryption. */
+    class $mol_crypto2_cipher extends $mol_crypto2_socket {
+        static size_secret = 16;
+        /** Generates new Cipher. */
+        static async generate() {
+            const pair = await $mol_crypto_native.subtle.generateKey("X25519", Boolean('extractable'), ['deriveKey']).catch($mol_crypto_restack);
+            const { x, d } = await $mol_crypto_native.subtle.exportKey('jwk', pair.privateKey).catch($mol_crypto_restack);
+            return this.from(x + d);
+        }
+        /** Native WebAPI private key. */
+        async nativePrivate() {
+            return $mol_crypto_native.subtle.importKey('jwk', {
+                crv: 'X25519',
+                ext: true,
+                kty: 'OKP',
+                key_ops: ['deriveKey', 'deriveBits'],
+                x: this.toString(),
+                d: this.toStringPrivate(),
+            }, "X25519", Boolean('extractable'), ['deriveKey', 'deriveBits']).catch($mol_crypto_restack);
+        }
+        /** Array view of private part. */
+        asArrayPrivate() {
+            return new Uint8Array(this.buffer, this.byteOffset + 32, 32);
+        }
+        /** String representation of private part. */
+        toStringPrivate() {
+            return $mol_base64_url_encode(this.asArrayPrivate());
+        }
+        /** Returns Socket from this Chipher. */
+        socket() {
+            return $mol_crypto2_socket.from(this.asArray());
+        }
+        /** Makes shared secret for combination of Chiper and Socket. */
+        async secret(pub) {
+            return $mol_crypto2_secret.from(new Uint8Array(await $mol_crypto_native.subtle.deriveBits({
+                name: "X25519",
+                public: await pub.native(),
+            }, await this.nativePrivate(), $mol_crypto2_secret.size * 8).catch($mol_crypto_restack)));
+        }
+    }
+    __decorate([
+        $mol_memo.method
+    ], $mol_crypto2_cipher.prototype, "nativePrivate", null);
+    __decorate([
+        $mol_memo.method
+    ], $mol_crypto2_cipher.prototype, "toStringPrivate", null);
+    __decorate([
+        $mol_memo.method
+    ], $mol_crypto2_cipher.prototype, "socket", null);
+    $.$mol_crypto2_cipher = $mol_crypto2_cipher;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /** Compose private key for signing and encryption, based on Curve25519. */
+    class $mol_crypto2_private extends $mol_crypto2_public {
+        /** Generates new private key. */
+        static async generate() {
+            const [signer, cipher] = await Promise.all([
+                $mol_crypto2_signer.generate(),
+                $mol_crypto2_cipher.generate(),
+            ]);
+            const key = $mol_crypto2_private.from($mol_crypto2_public.size_bin + $mol_crypto2_private.size_bin);
+            key.asArray().set(signer.asArray(), 0);
+            key.asArray().set(cipher.asArray(), 32);
+            key.asArrayPrivate().set(signer.asArrayPrivate(), 0);
+            key.asArrayPrivate().set(cipher.asArrayPrivate(), 32);
+            return key;
+        }
+        /** Return Signer part. */
+        signer() {
+            const signer = $mol_crypto2_signer.from($mol_crypto2_auditor.size_bin + $mol_crypto2_signer.size_bin);
+            signer.asArray().set(this.asArray().subarray(0, 32));
+            signer.asArrayPrivate().set(this.asArrayPrivate().subarray(0, 32));
+            return signer;
+        }
+        /** Return Cipher part. */
+        cipher() {
+            const cipher = $mol_crypto2_cipher.from($mol_crypto2_socket.size_bin + $mol_crypto2_cipher.size_bin);
+            cipher.asArray().set(this.asArray().subarray(32, 64));
+            cipher.asArrayPrivate().set(this.asArrayPrivate().subarray(32, 64));
+            return cipher;
+        }
+        /** Return Public part. */
+        public() {
+            return $mol_crypto2_public.from(this.asArray());
+        }
+        /** Array view of private part. */
+        asArrayPrivate() {
+            return new Uint8Array(this.buffer, this.byteOffset + 64, 64);
+        }
+        /** String representation of private part. */
+        toStringPrivate() {
+            return this.signer().toStringPrivate() + this.cipher().toStringPrivate();
+        }
+    }
+    __decorate([
+        $mol_memo.method
+    ], $mol_crypto2_private.prototype, "signer", null);
+    __decorate([
+        $mol_memo.method
+    ], $mol_crypto2_private.prototype, "cipher", null);
+    __decorate([
+        $mol_memo.method
+    ], $mol_crypto2_private.prototype, "public", null);
+    __decorate([
+        $mol_memo.method
+    ], $mol_crypto2_private.prototype, "toStringPrivate", null);
+    $.$mol_crypto2_private = $mol_crypto2_private;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /** Public key generated with Proof of Work */
+    class $giper_baza_auth_pass extends $mol_crypto2_public {
+        static like(bin) {
+            const pass = this.from(bin);
+            if (pass.byteLength !== $giper_baza_auth_pass.size_bin)
+                return null;
+            if (pass.uint8(0) !== 0xFF)
+                return null;
+            return pass;
+        }
+        hash() {
+            return $giper_baza_link.hash_bin(this.asArray());
+        }
+        path() {
+            return `pass:${this.hash().str}`;
+        }
+        /** Independent actor with global unique id generated from Auth key */
+        lord() {
+            return this.hash().lord();
+        }
+        /** Land local unique identifier of independent actor (first half of Lord) */
+        peer() {
+            return this.hash().peer();
+        }
+        toJSON() {
+            return '@' + this.lord().str;
+        }
+        [$mol_dev_format_head]() {
+            return $mol_dev_format_span({}, $mol_dev_format_native(this), ' 👾', $mol_dev_format_auto(this.lord()), ' 🎫');
+        }
+    }
+    __decorate([
+        $mol_memo.method
+    ], $giper_baza_auth_pass.prototype, "hash", null);
+    __decorate([
+        $mol_memo.method
+    ], $giper_baza_auth_pass.prototype, "path", null);
+    __decorate([
+        $mol_memo.method
+    ], $giper_baza_auth_pass.prototype, "lord", null);
+    __decorate([
+        $mol_memo.method
+    ], $giper_baza_auth_pass.prototype, "peer", null);
+    $.$giper_baza_auth_pass = $giper_baza_auth_pass;
+    /** Private key generated with Proof of Work */
+    class $giper_baza_auth extends $mol_crypto2_private {
+        /** Current Private key generated with Proof of Work  */
+        static current(next) {
+            $mol_wire_solid();
+            if (next === undefined) {
+                const key = String($mol_state_local.value('$giper_baza_auth') ?? '');
+                if (key) {
+                    const auth = $giper_baza_auth.from(key);
+                    if (auth.byteLength === 128)
+                        return auth;
+                    $$.$mol_log3_warn({
+                        message: 'Wrong Auth size',
+                        hint: 'Relax. Right Auth is created.',
+                        place: `${this}.current()`,
+                    });
+                }
+            }
+            if (!next)
+                next = this.grab();
+            $mol_state_local.value('$giper_baza_auth', next.toString() + next.toStringPrivate());
+            return next;
+        }
+        static embryos = [];
+        static grab() {
+            if (this.embryos.length)
+                return this.from(this.embryos.pop());
+            return $mol_wire_sync(this)._generate();
+        }
+        static async _generate() {
+            for (let i = 0; i < 4096; ++i) {
+                const auth = this.from(await super.generate());
+                if (auth.uint8(0) !== 0xFF)
+                    continue;
+                if (/[æÆ]/.test(auth.pass().lord().str))
+                    continue;
+                return auth;
+            }
+            $mol_fail(new Error(`Too long key generation`));
+        }
+        pass() {
+            return $giper_baza_auth_pass.from(this.public());
+        }
+        secret_mutual(pass) {
+            return $mol_wire_sync(this.cipher()).secret(pass.socket());
+        }
+        [$mol_dev_format_head]() {
+            return $mol_dev_format_span({}, $mol_dev_format_native(this), ' ', $mol_dev_format_auto(this.pass().lord()), ' 🔑');
+        }
+    }
+    __decorate([
+        $mol_memo.method
+    ], $giper_baza_auth.prototype, "pass", null);
+    __decorate([
+        $mol_mem_key
+    ], $giper_baza_auth.prototype, "secret_mutual", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_auth, "current", null);
+    __decorate([
+        $mol_action
+    ], $giper_baza_auth, "grab", null);
+    $.$giper_baza_auth = $giper_baza_auth;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $mol_rest_port_ws extends $mol_rest_port {
+    }
+    $.$mol_rest_port_ws = $mol_rest_port_ws;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $mol_rest_message extends $mol_object {
+        port;
+        method() {
+            return 'POST';
+        }
+        uri() {
+            return new URL(`rest://localhost/`);
+        }
+        type() {
+            return 'application/octet-stream';
+        }
+        origin() {
+            return 'unknown';
+        }
+        address() {
+            return 'unknown';
+        }
+        protocols() {
+            return [];
+        }
+        data() {
+            return null;
+        }
+        bin() {
+            let data = this.data();
+            if (data instanceof Uint8Array)
+                return data;
+            if (data instanceof $mol_dom_context.Element)
+                data = $mol_dom_serialize(data);
+            if (typeof data !== 'string')
+                data = JSON.stringify(data);
+            return $mol_charset_encode(data);
+        }
+        text() {
+            const data = this.data();
+            if (typeof data === 'string')
+                return data;
+            if (data instanceof Uint8Array)
+                return $mol_charset_decode(data);
+            if (data instanceof $mol_dom_context.Element)
+                return $mol_dom_serialize(data);
+            return JSON.stringify(data);
+        }
+        reply(data, meta) {
+            if (meta?.code)
+                this.port.send_code(meta.code);
+            if (meta?.type)
+                this.port.send_type(meta.type);
+            this.port.send_data(data);
+        }
+        route(uri) {
+            return $mol_rest_message.make({
+                port: this.port,
+                method: () => this.method(),
+                uri: $mol_const(uri),
+                protocols: () => this.protocols(),
+                type: () => this.type(),
+                origin: () => this.origin(),
+                data: () => this.data(),
+            });
+        }
+        derive(method, data, type = this.type()) {
+            return $mol_rest_message.make({
+                port: this.port,
+                method: $mol_const(method),
+                uri: () => this.uri(),
+                protocols: () => this.protocols(),
+                type: $mol_const(type),
+                origin: () => this.origin(),
+                data: $mol_const(data),
+            });
+        }
+        static make(config) {
+            return super.make(config);
+        }
+    }
+    __decorate([
+        $mol_mem
+    ], $mol_rest_message.prototype, "uri", null);
+    __decorate([
+        $mol_mem
+    ], $mol_rest_message.prototype, "bin", null);
+    __decorate([
+        $mol_mem
+    ], $mol_rest_message.prototype, "text", null);
+    __decorate([
+        $mol_action
+    ], $mol_rest_message.prototype, "route", null);
+    __decorate([
+        $mol_action
+    ], $mol_rest_message.prototype, "derive", null);
+    __decorate([
+        ($mol_action)
+    ], $mol_rest_message, "make", null);
+    $.$mol_rest_message = $mol_rest_message;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    function $mol_dom_parse(text, type = 'application/xhtml+xml') {
+        const parser = new $mol_dom_context.DOMParser();
+        const doc = parser.parseFromString(text, type);
+        const error = doc.getElementsByTagName('parsererror');
+        if (error.length)
+            throw new Error(error[0].textContent);
+        return doc;
+    }
+    $.$mol_dom_parse = $mol_dom_parse;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $mol_rest_message_http extends $mol_rest_message {
+        input;
+        method() {
+            return this.input.method ?? super.method();
+        }
+        uri() {
+            const addr = this.input.socket?.localAddress ?? '::1';
+            const port = this.input.socket?.localPort ?? '80';
+            return new URL(this.input.url, `http://[${addr}]:${port}/`);
+        }
+        type() {
+            return (this.input.headers['content-type'] ?? 'application/octet-stream');
+        }
+        origin() {
+            return this.input.headers['origin'] ?? super.origin();
+        }
+        address() {
+            return String(this.input.headers['x-forwarded-for'] ?? '') || this.input.socket?.remoteAddress || super.address();
+        }
+        protocols() {
+            return String(this.input.headers['sec-websocket-protocol'] ?? '').split(',').map(p => p.trim()).filter(Boolean);
+        }
+        data() {
+            const consume = $mol_wire_sync($node['stream/consumers']);
+            if (this.type().startsWith('text/')) {
+                const text = consume.text(this.input);
+                if (this.type() === 'text/html') {
+                    return $mol_dom_parse(text, 'application/xhtml+xml').documentElement;
+                }
+                return text;
+            }
+            else {
+                if (this.type() === 'application/json') {
+                    return consume.json(this.input);
+                }
+                else {
+                    return new Uint8Array(consume.arrayBuffer(this.input));
+                }
+            }
+        }
+        route(uri) {
+            return $mol_rest_message_http.make({
+                port: this.port,
+                input: this.input,
+                uri: $mol_const(uri),
+                data: () => this.data(),
+            });
+        }
+    }
+    __decorate([
+        $mol_mem
+    ], $mol_rest_message_http.prototype, "method", null);
+    __decorate([
+        $mol_mem
+    ], $mol_rest_message_http.prototype, "uri", null);
+    __decorate([
+        $mol_mem
+    ], $mol_rest_message_http.prototype, "type", null);
+    __decorate([
+        $mol_mem
+    ], $mol_rest_message_http.prototype, "origin", null);
+    __decorate([
+        $mol_mem
+    ], $mol_rest_message_http.prototype, "address", null);
+    __decorate([
+        $mol_mem
+    ], $mol_rest_message_http.prototype, "protocols", null);
+    __decorate([
+        $mol_mem
+    ], $mol_rest_message_http.prototype, "data", null);
+    __decorate([
+        $mol_action
+    ], $mol_rest_message_http.prototype, "route", null);
+    $.$mol_rest_message_http = $mol_rest_message_http;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    let $mol_websocket_frame_op;
+    (function ($mol_websocket_frame_op) {
+        $mol_websocket_frame_op[$mol_websocket_frame_op["con"] = 0] = "con";
+        $mol_websocket_frame_op[$mol_websocket_frame_op["txt"] = 1] = "txt";
+        $mol_websocket_frame_op[$mol_websocket_frame_op["bin"] = 2] = "bin";
+        $mol_websocket_frame_op[$mol_websocket_frame_op["stop"] = 8] = "stop";
+        $mol_websocket_frame_op[$mol_websocket_frame_op["ping"] = 9] = "ping";
+        $mol_websocket_frame_op[$mol_websocket_frame_op["pong"] = 10] = "pong";
+    })($mol_websocket_frame_op = $.$mol_websocket_frame_op || ($.$mol_websocket_frame_op = {}));
+    /**
+     * WebSocket frame header.
+     * https://datatracker.ietf.org/doc/html/rfc6455#section-5.2
+     * Payload >= 2^32 isn't supported
+     */
+    class $mol_websocket_frame extends $mol_buffer {
+        /** Kind of socket frame. */
+        kind(next) {
+            if (next) {
+                this.setUint8(0, Number(next.fin) << 7 | $mol_websocket_frame_op[next.op]);
+                return next;
+            }
+            else {
+                const state = this.getUint8(0);
+                const fin = state >> 7;
+                const op = $mol_websocket_frame_op[state & 0b1111];
+                if (op === undefined)
+                    $mol_fail(new Error(`Wrong op (${state.toString(2)})`));
+                return { op, fin };
+            }
+        }
+        /** Payload info. */
+        data(next) {
+            if (next === undefined) {
+                const state = this.getUint8(1);
+                const mask = state >> 7;
+                let size = state & 0b0111_1111;
+                if (size === 126)
+                    size = this.getUint16(2);
+                else if (size === 127)
+                    size = this.getUint32(6);
+                return { size, mask };
+            }
+            else {
+                if (next.size >= 2 ** 16) {
+                    this.setUint8(1, 127 | Number(next.mask) << 7);
+                    this.setUint32(6, next.size);
+                }
+                else if (next.size >= 126) {
+                    this.setUint8(1, 126 | Number(next.mask) << 7);
+                    this.setUint16(2, next.size);
+                }
+                else {
+                    this.setUint8(1, next.size | Number(next.mask) << 7);
+                }
+                return next;
+            }
+        }
+        /** Header size (2..14). */
+        size() {
+            if (this.byteLength < 2)
+                return 2;
+            const short = this.getUint8(1) & 0b0111_1111;
+            const mask = this.getUint8(1) >> 7;
+            return (short === 127 ? 10 : short === 126 ? 4 : 2) + (mask ? 4 : 0);
+        }
+        /** 4 byte mask. */
+        mask() {
+            return new Uint8Array(this.buffer, this.byteOffset + this.size() - 4, 4);
+        }
+        toString() {
+            const { op, fin } = this.kind();
+            const { size, mask } = this.data();
+            return `${op}${fin ? '!' : '+'}${size}${mask ? '@' : '#'}`;
+        }
+        static make(op, size = 0, mask = false, fin = true) {
+            const head = (size >= 2 ** 16 ? 10 : size >= 126 ? 4 : 2) + (mask ? 4 : 0);
+            const frame = $mol_websocket_frame.from(head);
+            frame.kind({ op, fin });
+            frame.data({ size, mask });
+            return frame;
+        }
+    }
+    $.$mol_websocket_frame = $mol_websocket_frame;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $mol_rest_port_ws_std extends $mol_rest_port_ws {
+        socket;
+        origin() {
+            return this.socket.url;
+        }
+        send_nil() {
+            if (this.socket.readyState !== this.socket.OPEN)
+                return;
+            this.socket.send('');
+        }
+        send_bin(data) {
+            if (this.socket.readyState !== this.socket.OPEN)
+                return;
+            this.socket.send(data);
+        }
+        send_text(data) {
+            if (this.socket.readyState !== this.socket.OPEN)
+                return;
+            const bin = $mol_charset_encode(data);
+            this.socket.send(bin);
+        }
+    }
+    __decorate([
+        $mol_action
+    ], $mol_rest_port_ws_std.prototype, "send_nil", null);
+    __decorate([
+        $mol_action
+    ], $mol_rest_port_ws_std.prototype, "send_bin", null);
+    __decorate([
+        $mol_action
+    ], $mol_rest_port_ws_std.prototype, "send_text", null);
+    $.$mol_rest_port_ws_std = $mol_rest_port_ws_std;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $mol_rest_port_ws_node extends $mol_rest_port_ws {
+        prolog;
+        socket;
+        upgrade() {
+            return $mol_rest_message_http.make({ port: this, input: this.prolog });
+        }
+        origin() {
+            return this.upgrade().origin();
+        }
+        address() {
+            return this.upgrade().address();
+        }
+        send_nil() {
+            if (this.socket.writableEnded)
+                return;
+            this.socket.write($mol_websocket_frame.make('pong', 0).asArray());
+        }
+        send_bin(data) {
+            if (this.socket.writableEnded)
+                return;
+            this.socket.write($mol_websocket_frame.make('bin', data.byteLength).asArray());
+            this.socket.write(data);
+        }
+        send_text(data) {
+            if (this.socket.writableEnded)
+                return;
+            const bin = $mol_charset_encode(data);
+            this.socket.write($mol_websocket_frame.make('txt', bin.byteLength).asArray());
+            this.socket.write(bin);
+        }
+    }
+    __decorate([
+        $mol_mem
+    ], $mol_rest_port_ws_node.prototype, "upgrade", null);
+    __decorate([
+        $mol_action
+    ], $mol_rest_port_ws_node.prototype, "send_nil", null);
+    __decorate([
+        $mol_action
+    ], $mol_rest_port_ws_node.prototype, "send_bin", null);
+    __decorate([
+        $mol_action
+    ], $mol_rest_port_ws_node.prototype, "send_text", null);
+    $.$mol_rest_port_ws_node = $mol_rest_port_ws_node;
+    $.$mol_rest_port_ws = $mol_rest_port_ws_node;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    function $giper_baza_log() {
+        return this.$mol_state_arg.value('giper_baza_log') !== null;
+    }
+    $.$giper_baza_log = $giper_baza_log;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    let $giper_baza_slot_kind;
+    (function ($giper_baza_slot_kind) {
+        /** Free Unit Slot */
+        $giper_baza_slot_kind[$giper_baza_slot_kind["free"] = 0] = "free";
+        /** Land header for the following parts. */
+        $giper_baza_slot_kind[$giper_baza_slot_kind["land"] = 76] = "land";
+        /** Unit of data. */
+        $giper_baza_slot_kind[$giper_baza_slot_kind["sand"] = 252] = "sand";
+        /** Rights/Keys sharing. */
+        $giper_baza_slot_kind[$giper_baza_slot_kind["gift"] = 253] = "gift";
+        /** Sign for hash list. */
+        $giper_baza_slot_kind[$giper_baza_slot_kind["seal"] = 254] = "seal";
+        /** Public key. */
+        $giper_baza_slot_kind[$giper_baza_slot_kind["pass"] = 255] = "pass";
+    })($giper_baza_slot_kind = $.$giper_baza_slot_kind || ($.$giper_baza_slot_kind = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /**
+     * # Generic Graph model
+     * - Supports any type of Nodes and Edges.
+     * - All links are ordered, but this may be ignored.
+     * - Multigraph supported using arrays of Edges.
+     * - Hypergraph supported by reusing same Edge on set of links.
+     * - Ubergraph supported using Edges as Nodes to.
+     **/
+    class $mol_graph {
+        /** All registered Nodes */
+        nodes = new Set();
+        /** Edges for Nodes pairs (from-to-edge) */
+        edges_out = new Map();
+        /** Edges for Nodes pairs (to-from-edge) */
+        edges_in = new Map();
+        // LINKING NODES
+        /** Full connect two Nodes */
+        link(from, to, edge) {
+            this.link_out(from, to, edge);
+            this.link_in(to, from, edge);
+        }
+        /** Full disconnect two Nodes */
+        unlink(from, to) {
+            this.edges_in.get(to)?.delete(from);
+            this.edges_out.get(from)?.delete(to);
+        }
+        /** Forward connect two Nodes */
+        link_out(from, to, edge) {
+            let pair = this.edges_out.get(from);
+            if (!pair) {
+                pair = new Map();
+                this.edges_out.set(from, pair);
+                this.nodes.add(from);
+            }
+            pair.set(to, edge);
+            this.nodes.add(to);
+        }
+        /** Backward connect two Nodes */
+        link_in(to, from, edge) {
+            let pair = this.edges_in.get(to);
+            if (!pair) {
+                pair = new Map();
+                this.edges_in.set(to, pair);
+                this.nodes.add(to);
+            }
+            pair.set(from, edge);
+            this.nodes.add(to);
+        }
+        // GETTING EDGES
+        /** Return any Edge for two Nodes or null */
+        edge(from, to) {
+            return this.edge_out(from, to) ?? this.edge_in(to, from);
+        }
+        /** Return output Edge for two Nodes or null */
+        edge_out(from, to) {
+            return this.edges_out.get(from)?.get(to) ?? null;
+        }
+        /** Return input Edge for two Nodes or null */
+        edge_in(to, from) {
+            return this.edges_in.get(to)?.get(from) ?? null;
+        }
+        // MUTATIONS
+        /** Cut cycles at lowest priority of Edges */
+        acyclic(get_weight) {
+            const checked = [];
+            for (const start of this.nodes) {
+                const path = [];
+                const visit = (from) => {
+                    if (checked.includes(from))
+                        return Number.MAX_SAFE_INTEGER;
+                    const index = path.lastIndexOf(from);
+                    if (index > -1) {
+                        const cycle = path.slice(index);
+                        return cycle.reduce((weight, node, index) => Math.min(weight, get_weight(this.edge_out(node, cycle[(index + 1) % cycle.length]))), Number.MAX_SAFE_INTEGER);
+                    }
+                    path.push(from);
+                    dive: try {
+                        const deps = this.edges_out.get(from);
+                        if (!deps)
+                            break dive;
+                        for (const [to, edge] of deps) {
+                            if (to === from) {
+                                this.unlink(from, to);
+                                continue;
+                            }
+                            const weight_out = get_weight(edge);
+                            const min = visit(to);
+                            if (weight_out > min)
+                                return min;
+                            if (weight_out === min) {
+                                this.unlink(from, to);
+                                if (path.length > 1) {
+                                    const enter = path[path.length - 2];
+                                    this.link(enter, to, edge);
+                                }
+                            }
+                        }
+                    }
+                    finally {
+                        path.pop();
+                    }
+                    checked.push(from);
+                    return Number.MAX_SAFE_INTEGER;
+                };
+                visit(start);
+            }
+        }
+        // NODES SELECTION
+        /** Topoligical ordered set of all Nodes for acyclic graph */
+        get sorted() {
+            const sorted = new Set();
+            const visit = (node) => {
+                if (sorted.has(node))
+                    return;
+                const deps = this.edges_out.get(node);
+                if (deps) {
+                    for (const [dep] of deps)
+                        visit(dep);
+                }
+                sorted.add(node);
+            };
+            for (const node of this.nodes) {
+                visit(node);
+            }
+            return sorted;
+        }
+        /** All Nodes which don't have input Edges */
+        get roots() {
+            const roots = [];
+            for (const node of this.nodes) {
+                if (this.edges_in.get(node)?.size)
+                    continue;
+                roots.push(node);
+            }
+            return roots;
+        }
+        // DEPTH STATS
+        /**
+         * Nodes depth statistics for acyclic graph
+         * @example
+         * graph.depth_stat( Math.min )
+         * graph.depth_stat( Math.max )
+         **/
+        nodes_depth(select) {
+            const stat = new Map();
+            const visit = (node, depth = 0) => {
+                if (stat.has(node))
+                    stat.set(node, select(depth, stat.get(node)));
+                else
+                    stat.set(node, depth);
+                for (const kid of this.edges_out.get(node)?.keys() ?? [])
+                    visit(kid, depth + 1);
+            };
+            for (const root of this.roots)
+                visit(root);
+            return stat;
+        }
+        /**
+         * Depth's Nodes statistics for acyclic graph
+         * @example
+         * graph.depth_nodes( Math.min )
+         * graph.depth_nodes( Math.max )
+         **/
+        depth_nodes(select) {
+            const groups = [];
+            for (const [node, depth] of this.nodes_depth(select).entries()) {
+                if (groups[depth])
+                    groups[depth].push(node);
+                else
+                    groups[depth] = [node];
+            }
+            return groups;
+        }
+    }
+    $.$mol_graph = $mol_graph;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $mol_time_base {
+        static patterns = {};
+        static formatter(pattern) {
+            if (this.patterns[pattern])
+                return this.patterns[pattern];
+            var tokens = Object.keys(this.patterns)
+                .sort()
+                .reverse()
+                .map((token) => token.replace(/([-+*.\[\]()\^])/g, '\\$1'));
+            var lexer = RegExp('(.*?)(' + tokens.join('|') + '|$)', 'g');
+            var funcs = [];
+            pattern.replace(lexer, (str, text, token) => {
+                if (text)
+                    funcs.push(() => text);
+                if (token)
+                    funcs.push(this.patterns[token]);
+                return str;
+            });
+            return this.patterns[pattern] = (arg, lang) => {
+                return funcs.reduce((res, func) => res + func(arg, lang), '');
+            };
+        }
+        toString(pattern, lang) {
+            const Base = this.constructor;
+            const formatter = Base.formatter(pattern);
+            return formatter(this, lang);
+        }
+    }
+    $.$mol_time_base = $mol_time_base;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /**
+     * Small, simple, powerful, and fast TypeScript/JavaScript library for proper date/time/duration/interval arithmetic.
+     *
+     * Immutable iso8601 time duration representation.
+     * @see http://localhost:9080/mol/app/docs/-/test.html#!demo=mol_time_demo
+     */
+    class $mol_time_duration extends $mol_time_base {
+        constructor(config = 0) {
+            super();
+            if (typeof config === 'number') {
+                if (!Number.isFinite(config))
+                    throw new RangeError(`Wrong ms count`);
+                this.second = config / 1000;
+                return;
+            }
+            if (typeof config === 'string') {
+                if (config === 'Z') {
+                    this.hour = 0;
+                    this.minute = 0;
+                    return;
+                }
+                duration: {
+                    const parser = /^(-?)P(?:([+-]?\d+(?:\.\d+)?)Y)?(?:([+-]?\d+(?:\.\d+)?)M)?(?:([+-]?\d+(?:\.\d+)?)D)?(?:T(?:([+-]?\d+(?:\.\d+)?)h)?(?:([+-]?\d+(?:\.\d+)?)m)?(?:([+-]?\d+(?:\.\d+)?)s)?)?$/i;
+                    const found = parser.exec(config);
+                    if (!found)
+                        break duration;
+                    const sign = found[1] ? -1 : 1;
+                    if (found[2])
+                        this.year = sign * Number(found[2]);
+                    if (found[3])
+                        this.month = sign * Number(found[3]);
+                    if (found[4])
+                        this.day = sign * Number(found[4]);
+                    if (found[5])
+                        this.hour = sign * Number(found[5]);
+                    if (found[6])
+                        this.minute = sign * Number(found[6]);
+                    if (found[7])
+                        this.second = sign * Number(found[7]);
+                    return;
+                }
+                offset: {
+                    var parser = /^[+-](\d\d)(?::?(\d\d))?$/i;
+                    var found = parser.exec(config);
+                    if (!found)
+                        break offset;
+                    if (found[1])
+                        this.hour = Number(found[1]);
+                    if (found[2])
+                        this.minute = Number(found[2]);
+                    return;
+                }
+                throw new Error(`Can not parse time duration (${config})`);
+            }
+            if (config instanceof Array) {
+                ;
+                [this.year, this.month, this.day, this.hour, this.minute, this.second] = config;
+                return;
+            }
+            this.year = config.year || 0;
+            this.month = config.month || 0;
+            this.day = config.day || 0;
+            this.hour = config.hour || 0;
+            this.minute = config.minute || 0;
+            this.second = config.second || 0;
+        }
+        year = 0;
+        month = 0;
+        day = 0;
+        hour = 0;
+        minute = 0;
+        second = 0;
+        get normal() {
+            let second = this.second ?? 0;
+            let minute = this.minute ?? 0;
+            let hour = this.hour ?? 0;
+            let day = this.day ?? 0;
+            minute += Math.trunc(second / 60);
+            second = second % 60;
+            hour += Math.trunc(minute / 60);
+            minute = minute % 60;
+            day += Math.trunc(hour / 24);
+            hour = hour % 24;
+            return new $mol_time_duration({
+                year: this.year,
+                month: this.month,
+                day: day,
+                hour: hour,
+                minute: minute,
+                second: second,
+            });
+        }
+        summ(config) {
+            const duration = new $mol_time_duration(config);
+            return new $mol_time_duration({
+                year: this.year + duration.year,
+                month: this.month + duration.month,
+                day: this.day + duration.day,
+                hour: this.hour + duration.hour,
+                minute: this.minute + duration.minute,
+                second: this.second + duration.second,
+            });
+        }
+        mult(numb) {
+            return new $mol_time_duration({
+                year: this.year && this.year * numb,
+                month: this.month && this.month * numb,
+                day: this.day && this.day * numb,
+                hour: this.hour && this.hour * numb,
+                minute: this.minute && this.minute * numb,
+                second: this.second && this.second * numb,
+            });
+        }
+        count(config) {
+            const duration = new $mol_time_duration(config);
+            return this.valueOf() / duration.valueOf();
+        }
+        valueOf() {
+            var day = this.year * 365 + this.month * 30.4 + this.day;
+            var second = ((day * 24 + this.hour) * 60 + this.minute) * 60 + this.second;
+            return second * 1000;
+        }
+        toJSON() { return this.toString(); }
+        toString(pattern = 'P#Y#M#DT#h#m#s') {
+            return super.toString(pattern);
+        }
+        toArray() {
+            return [this.year, this.month, this.day, this.hour, this.minute, this.second];
+        }
+        [Symbol.toPrimitive](mode) {
+            return mode === 'number' ? this.valueOf() : this.toString();
+        }
+        static patterns = {
+            '#Y': (duration) => {
+                if (!duration.year)
+                    return '';
+                return duration.year + 'Y';
+            },
+            '#M': (duration) => {
+                if (!duration.month)
+                    return '';
+                return duration.month + 'M';
+            },
+            '#D': (duration) => {
+                if (!duration.day)
+                    return '';
+                return duration.day + 'D';
+            },
+            '#h': (duration) => {
+                if (!duration.hour)
+                    return '';
+                return duration.hour + 'H';
+            },
+            '#m': (duration) => {
+                if (!duration.minute)
+                    return '';
+                return duration.minute + 'M';
+            },
+            '#s': (duration) => {
+                if (!duration.second)
+                    return '';
+                return duration.second + 'S';
+            },
+            'hh': (moment) => {
+                if (moment.hour == null)
+                    return '';
+                return String(100 + moment.hour).slice(1);
+            },
+            'h': (moment) => {
+                if (moment.hour == null)
+                    return '';
+                return String(moment.hour);
+            },
+            ':mm': (moment) => {
+                if (moment.minute == null)
+                    return '';
+                return ':' + $mol_time_moment.patterns['mm'](moment);
+            },
+            'mm': (moment) => {
+                if (moment.minute == null)
+                    return '';
+                return String(100 + moment.minute).slice(1);
+            },
+            'm': (moment) => {
+                if (moment.minute == null)
+                    return '';
+                return String(moment.minute);
+            },
+            ':ss': (moment) => {
+                if (moment.second == null)
+                    return '';
+                return ':' + $mol_time_moment.patterns['ss'](moment);
+            },
+            'ss': (moment) => {
+                if (moment.second == null)
+                    return '';
+                return String(100 + moment.second | 0).slice(1);
+            },
+            's': (moment) => {
+                if (moment.second == null)
+                    return '';
+                return String(moment.second | 0);
+            },
+            '.sss': (moment) => {
+                if (moment.second == null)
+                    return '';
+                // if( moment.second === ( moment.second | 0 ) ) return ''
+                return '.' + $mol_time_moment.patterns['sss'](moment);
+            },
+            'sss': (moment) => {
+                if (moment.second == null)
+                    return '';
+                const millisecond = (moment.second - Math.trunc(moment.second)).toFixed(3);
+                return millisecond.slice(2);
+            },
+        };
+    }
+    $.$mol_time_duration = $mol_time_duration;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    let $mol_time_moment_weekdays;
+    (function ($mol_time_moment_weekdays) {
+        $mol_time_moment_weekdays[$mol_time_moment_weekdays["monday"] = 0] = "monday";
+        $mol_time_moment_weekdays[$mol_time_moment_weekdays["tuesday"] = 1] = "tuesday";
+        $mol_time_moment_weekdays[$mol_time_moment_weekdays["wednesday"] = 2] = "wednesday";
+        $mol_time_moment_weekdays[$mol_time_moment_weekdays["thursday"] = 3] = "thursday";
+        $mol_time_moment_weekdays[$mol_time_moment_weekdays["friday"] = 4] = "friday";
+        $mol_time_moment_weekdays[$mol_time_moment_weekdays["saturday"] = 5] = "saturday";
+        $mol_time_moment_weekdays[$mol_time_moment_weekdays["sunday"] = 6] = "sunday";
+    })($mol_time_moment_weekdays = $.$mol_time_moment_weekdays || ($.$mol_time_moment_weekdays = {}));
+    function numb(str, max) {
+        const numb = Number(str);
+        if (numb < max)
+            return numb;
+        $mol_fail(new Error(`Wrong time component ${str}`));
+    }
+    /**
+     * Small, simple, powerful, and fast TypeScript/JavaScript library for proper date/time/duration/interval arithmetic.
+     *
+     * Immutable iso8601 time moment representation.
+     * @see http://localhost:9080/mol/app/docs/-/test.html#!demo=mol_time_demo
+     */
+    class $mol_time_moment extends $mol_time_base {
+        constructor(config = new Date) {
+            super();
+            if (typeof config === 'number') {
+                config = new Date(config);
+                if (Number.isNaN(config.valueOf()))
+                    throw new RangeError(`Wrong ms count`);
+            }
+            if (typeof config === 'string') {
+                const parsed = /^(?:(\d\d?\d?\d?)(?:-?(\d\d?)(?:-?(\d\d?))?)?)?(?:[T ](?:(\d\d?)(?::?(\d\d?)(?::?(\d\d?(?:\.\d+)?))?)?)?(Z|[\+\-]\d\d?(?::?(?:\d\d?)?)?)?)?$/.exec(config);
+                if (!parsed)
+                    throw new Error(`Can not parse time moment (${config})`);
+                if (parsed[1])
+                    this.year = numb(parsed[1], 9999);
+                if (parsed[2])
+                    this.month = numb(parsed[2], 13) - 1;
+                if (parsed[3])
+                    this.day = numb(parsed[3], 32) - 1;
+                if (parsed[4])
+                    this.hour = numb(parsed[4], 60);
+                if (parsed[5])
+                    this.minute = numb(parsed[5], 60);
+                if (parsed[6])
+                    this.second = numb(parsed[6], 60);
+                if (parsed[7])
+                    this.offset = new $mol_time_duration(parsed[7]);
+                return;
+            }
+            if (config instanceof Date) {
+                this.year = config.getFullYear();
+                this.month = config.getMonth();
+                this.day = config.getDate() - 1;
+                this.hour = config.getHours();
+                this.minute = config.getMinutes();
+                this.second = config.getSeconds() + config.getMilliseconds() / 1000;
+                this.offset = new $mol_time_duration({ minute: -config.getTimezoneOffset() });
+                return;
+            }
+            if (config instanceof Array) {
+                ;
+                [this.year, this.month, this.day, this.hour, this.minute, this.second] = config;
+                if (config[6] !== undefined)
+                    this.offset = new $mol_time_duration(config[6] * 60_000);
+                return;
+            }
+            this.year = config.year;
+            this.month = config.month;
+            this.day = config.day;
+            this.hour = config.hour;
+            this.minute = config.minute;
+            this.second = config.second;
+            this.offset = config.offset == null ? config.offset : new $mol_time_duration(config.offset);
+        }
+        year;
+        month;
+        day;
+        hour;
+        minute;
+        second;
+        offset;
+        get weekday() {
+            return (this.native.getDay() + 6) % 7;
+        }
+        _native;
+        get native() {
+            if (this._native)
+                return this._native;
+            const second = Math.floor(this.second ?? 0);
+            const current = new Date();
+            const native = new Date(this.year ?? current.getFullYear(), this.month ?? (this.year === undefined ? current.getMonth() : 0), (this.day ?? (this.year === undefined && this.month === undefined ? current.getDate() - 1 : 0)) + 1, this.hour ?? 0, this.minute ?? 0, second, Math.floor(((this.second ?? 0) - second) * 1000));
+            const offset = -native.getTimezoneOffset();
+            shift: if (this.offset) {
+                const target = this.offset.count('PT1m');
+                if (target === offset)
+                    break shift;
+                native.setMinutes(native.getMinutes() + offset - target);
+            }
+            return this._native = native;
+        }
+        _normal;
+        get normal() {
+            if (this._normal)
+                return this._normal;
+            const moment = new $mol_time_moment(this.native).toOffset(this.offset);
+            return this._normal = new $mol_time_moment({
+                year: this.year === undefined ? undefined : moment.year,
+                month: this.month === undefined ? undefined : moment.month,
+                day: this.day === undefined ? undefined : moment.day,
+                hour: this.hour === undefined ? undefined : moment.hour,
+                minute: this.minute === undefined ? undefined : moment.minute,
+                second: this.second === undefined ? undefined : moment.second,
+                offset: this.offset === undefined ? undefined : moment.offset,
+            });
+        }
+        merge(config) {
+            const moment = new $mol_time_moment(config);
+            return new $mol_time_moment({
+                year: moment.year === undefined ? this.year : moment.year,
+                month: moment.month === undefined ? this.month : moment.month,
+                day: moment.day === undefined ? this.day : moment.day,
+                hour: moment.hour === undefined ? this.hour : moment.hour,
+                minute: moment.minute === undefined ? this.minute : moment.minute,
+                second: moment.second === undefined ? this.second : moment.second,
+                offset: moment.offset === undefined ? this.offset : moment.offset,
+            });
+        }
+        shift(config) {
+            const duration = new $mol_time_duration(config);
+            const moment = new $mol_time_moment().merge({
+                year: this.year ?? 0,
+                month: this.month ?? 0,
+                day: this.day ?? 0,
+                hour: this.hour ?? 0,
+                minute: this.minute ?? 0,
+                second: this.second ?? 0,
+                offset: this.offset ?? 0
+            });
+            const second = moment.second + (duration.second ?? 0);
+            const native = new Date(moment.year + (duration.year ?? 0), moment.month + (duration.month ?? 0), moment.day + 1 + (duration.day ?? 0), moment.hour + (duration.hour ?? 0), moment.minute + (duration.minute ?? 0), Math.floor(second), (second - Math.floor(second)) * 1000);
+            if (isNaN(native.valueOf()))
+                throw new Error('Wrong time');
+            return new $mol_time_moment({
+                year: this.year === undefined ? undefined : native.getFullYear(),
+                month: this.month === undefined ? undefined : native.getMonth(),
+                day: this.day === undefined ? undefined : native.getDate() - 1,
+                hour: this.hour === undefined ? undefined : native.getHours(),
+                minute: this.minute === undefined ? undefined : native.getMinutes(),
+                second: this.second === undefined ? undefined : native.getSeconds() + native.getMilliseconds() / 1000,
+                offset: this.offset,
+            });
+        }
+        mask(config) {
+            const mask = new $mol_time_moment(config);
+            return new $mol_time_moment({
+                year: mask.year === undefined ? undefined : this.year,
+                month: mask.month === undefined ? undefined : this.month,
+                day: mask.day === undefined ? undefined : this.day,
+                hour: mask.hour === undefined ? undefined : this.hour,
+                minute: mask.minute === undefined ? undefined : this.minute,
+                second: mask.second === undefined ? undefined : this.second,
+                offset: mask.offset === undefined ? undefined : this.offset,
+            });
+        }
+        toOffset(config = new $mol_time_moment().offset) {
+            const duration = new $mol_time_duration(config);
+            const offset = this.offset || new $mol_time_moment().offset;
+            let with_time = new $mol_time_moment('0001-01-01T00:00:00').merge(this);
+            const moment = with_time.shift(duration.summ(offset.mult(-1)));
+            return moment.merge({ offset: duration });
+        }
+        valueOf() { return this.native.getTime(); }
+        toJSON() { return this.toString(); }
+        toString(pattern = 'YYYY-MM-DDThh:mm:ss.sssZ', lang) {
+            return super.toString(pattern, lang);
+        }
+        toArray() {
+            return [this.year, this.month, this.day, this.hour, this.minute, this.second, this.offset?.count('PT1m')];
+        }
+        [Symbol.toPrimitive](mode) {
+            return mode === 'number' ? this.valueOf() : this.toString();
+        }
+        [$mol_dev_format_head]() {
+            return $mol_dev_format_span({}, $mol_dev_format_native(this), ' ', $mol_dev_format_accent(this.toString('YYYY-MM-DD hh:mm:ss.sss Z')));
+        }
+        static formatters = {};
+        static intl(lang, pattern, options) {
+            const group = this.formatters[lang ?? ''] ?? (this.formatters[lang ?? ''] = {});
+            group[pattern] = group[pattern] ?? new Intl.DateTimeFormat(lang, options);
+            return group[pattern];
+        }
+        /// Mnemonics:
+        ///  * single letter for numbers: M - month number, D - day of month.
+        ///  * uppercase letters for dates, lowercase for times: M - month number , m - minutes number
+        ///  * repeated letters for define register count: YYYY - full year, YY - shot year, MM - padded month number
+        ///  * words for word representation: Month - month name, WeekDay - day of week name
+        ///  * shortcuts: WD - short day of week, Mon - short month name.
+        static patterns = {
+            'YYYY': (moment) => {
+                if (moment.year == null)
+                    return '';
+                return String(moment.year);
+            },
+            'AD': (moment) => {
+                if (moment.year == null)
+                    return '';
+                return String(Math.floor(moment.year / 100) + 1);
+            },
+            'YY': (moment) => {
+                if (moment.year == null)
+                    return '';
+                return String(moment.year % 100);
+            },
+            'Month': (moment, lang) => {
+                if (moment.month == null)
+                    return '';
+                return $mol_time_moment.intl(lang, 'Month', { month: 'long' }).format(moment.native);
+            },
+            'DD Month': (moment, lang) => {
+                if (moment.month == null) {
+                    if (moment.day == null) {
+                        return '';
+                    }
+                    else {
+                        return $mol_time_moment.patterns['DD'](moment);
+                    }
+                }
+                else {
+                    if (moment.day == null) {
+                        return $mol_time_moment.patterns['Month'](moment, lang);
+                    }
+                    else {
+                        return $mol_time_moment.intl(lang, 'DD Month', { day: '2-digit', month: 'long' }).format(moment.native);
+                    }
+                }
+            },
+            'D Month': (moment, lang) => {
+                if (moment.month == null) {
+                    if (moment.day == null) {
+                        return '';
+                    }
+                    else {
+                        return $mol_time_moment.patterns['D'](moment);
+                    }
+                }
+                else {
+                    if (moment.day == null) {
+                        return $mol_time_moment.patterns['Month'](moment);
+                    }
+                    else {
+                        return $mol_time_moment.intl(lang, 'D Month', { day: 'numeric', month: 'long' }).format(moment.native);
+                    }
+                }
+            },
+            'Mon': (moment, lang) => {
+                if (moment.month == null)
+                    return '';
+                return $mol_time_moment.intl(lang, 'Mon', { month: 'short' }).format(moment.native);
+            },
+            'DD Mon': (moment, lang) => {
+                if (moment.month == null) {
+                    if (moment.day == null) {
+                        return '';
+                    }
+                    else {
+                        return $mol_time_moment.patterns['DD'](moment);
+                    }
+                }
+                else {
+                    if (moment.day == null) {
+                        return $mol_time_moment.patterns['Mon'](moment, lang);
+                    }
+                    else {
+                        return $mol_time_moment.intl(lang, 'DD Mon', { day: '2-digit', month: 'short' }).format(moment.native);
+                    }
+                }
+            },
+            'D Mon': (moment, lang) => {
+                if (moment.month == null) {
+                    if (moment.day == null) {
+                        return '';
+                    }
+                    else {
+                        return $mol_time_moment.patterns['D'](moment);
+                    }
+                }
+                else {
+                    if (moment.day == null) {
+                        return $mol_time_moment.patterns['Mon'](moment, lang);
+                    }
+                    else {
+                        return $mol_time_moment.intl(lang, 'D Mon', { day: 'numeric', month: 'short' }).format(moment.native);
+                    }
+                }
+            },
+            '-MM': (moment) => {
+                if (moment.month == null)
+                    return '';
+                return '-' + $mol_time_moment.patterns['MM'](moment);
+            },
+            'MM': (moment) => {
+                if (moment.month == null)
+                    return '';
+                return String(100 + moment.month + 1).slice(1);
+            },
+            'M': (moment) => {
+                if (moment.month == null)
+                    return '';
+                return String(moment.month + 1);
+            },
+            'WeekDay': (moment, lang) => {
+                if (moment.day == null)
+                    return '';
+                if (moment.month == null)
+                    return '';
+                if (moment.year == null)
+                    return '';
+                return $mol_time_moment.intl(lang, 'WeekDay', { weekday: 'long' }).format(moment.native);
+            },
+            'WD': (moment, lang) => {
+                if (moment.day == null)
+                    return '';
+                if (moment.month == null)
+                    return '';
+                if (moment.year == null)
+                    return '';
+                return $mol_time_moment.intl(lang, 'WD', { weekday: 'short' }).format(moment.native);
+            },
+            '-DD': (moment) => {
+                if (moment.day == null)
+                    return '';
+                return '-' + $mol_time_moment.patterns['DD'](moment);
+            },
+            'DD': (moment) => {
+                if (moment.day == null)
+                    return '';
+                return String(100 + moment.day + 1).slice(1);
+            },
+            'D': (moment) => {
+                if (moment.day == null)
+                    return '';
+                return String(moment.day + 1);
+            },
+            'Thh': (moment) => {
+                if (moment.hour == null)
+                    return '';
+                return 'T' + $mol_time_moment.patterns['hh'](moment);
+            },
+            'hh': (moment) => {
+                if (moment.hour == null)
+                    return '';
+                return String(100 + moment.hour).slice(1);
+            },
+            'h': (moment) => {
+                if (moment.hour == null)
+                    return '';
+                return String(moment.hour);
+            },
+            ':mm': (moment) => {
+                if (moment.minute == null)
+                    return '';
+                return ':' + $mol_time_moment.patterns['mm'](moment);
+            },
+            'mm': (moment) => {
+                if (moment.minute == null)
+                    return '';
+                return String(100 + moment.minute).slice(1);
+            },
+            'm': (moment) => {
+                if (moment.minute == null)
+                    return '';
+                return String(moment.minute);
+            },
+            ':ss': (moment) => {
+                if (moment.second == null)
+                    return '';
+                return ':' + $mol_time_moment.patterns['ss'](moment);
+            },
+            'ss': (moment) => {
+                if (moment.second == null)
+                    return '';
+                return String(100 + moment.second | 0).slice(1);
+            },
+            's': (moment) => {
+                if (moment.second == null)
+                    return '';
+                return String(moment.second | 0);
+            },
+            '.sss': (moment) => {
+                if (moment.second == null)
+                    return '';
+                if (moment.second === (moment.second | 0))
+                    return '';
+                return '.' + $mol_time_moment.patterns['sss'](moment);
+            },
+            'sss': (moment) => {
+                if (moment.second == null)
+                    return '';
+                const millisecond = (moment.second - Math.trunc(moment.second)).toFixed(3);
+                return millisecond.slice(2);
+            },
+            'Z': (moment) => {
+                const offset = moment.offset?.normal;
+                if (!offset)
+                    return '';
+                let hour = offset.hour;
+                let sign = '+';
+                if (hour < 0) {
+                    sign = '-';
+                    hour = -hour;
+                }
+                return sign + hour.toString().padStart(2, '0') + ':' + offset.minute.toString().padStart(2, '0');
+            }
+        };
+    }
+    $.$mol_time_moment = $mol_time_moment;
+})($ || ($ = {}));
+
+;
+"use strict";
+
+;
+"use strict";
+var $;
+(function ($) {
+    /**
+     * Checks for given runtype and returns tagged version of returned type.
+     * @see https://mol.hyoo.ru/#!section=demos/demo=mol_data_tagged_demo
+     */
+    function $mol_data_tagged(config) {
+        return config;
+    }
+    $.$mol_data_tagged = $mol_data_tagged;
+})($ || ($ = {}));
+
+;
+"use strict";
+
+;
+"use strict";
+
+;
+"use strict";
+var $;
+(function ($) {
+    function $mol_data_setup(value, config) {
+        return Object.assign(value, {
+            config,
+            Value: null
+        });
+    }
+    $.$mol_data_setup = $mol_data_setup;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    function $mol_func_is_class(func) {
+        return Object.getOwnPropertyDescriptor(func, 'prototype')?.writable === false;
+    }
+    $.$mol_func_is_class = $mol_func_is_class;
+})($ || ($ = {}));
+
+;
+"use strict";
+
+;
+"use strict";
+var $;
+(function ($) {
+    /**
+     * Combines list of unary functions/classes to one function.
+     *
+     * 	const reparse = $mol_data_pipe( JSON.stringify , JSON.parse )
+     **/
+    function $mol_data_pipe(...funcs) {
+        return $mol_data_setup(function (input) {
+            let value = input;
+            for (const func of funcs)
+                value = $mol_func_is_class(func) ? new func(value) : func.call(this, value);
+            return value;
+        }, { funcs });
+    }
+    $.$mol_data_pipe = $mol_data_pipe;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $mol_data_error extends $mol_error_mix {
+    }
+    $.$mol_data_error = $mol_data_error;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /**
+     * Checks for number and returns number type.
+     * @see https://mol.hyoo.ru/#!section=demos/demo=mol_data_number_demo
+     */
+    $.$mol_data_number = (val) => {
+        if (typeof val === 'number')
+            return val;
+        return $mol_fail(new $mol_data_error(`${val} is not a number`));
+    };
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /**
+     * Checks for integer and returns number type.
+     * @see https://mol.hyoo.ru/#!section=demos/demo=mol_data_integer_demo
+     */
+    function $mol_data_integer(val) {
+        const val2 = $mol_data_number(val);
+        if (Math.floor(val2) === val2)
+            return val2;
+        return $mol_fail(new $mol_data_error(`${val} is not an integer`));
+    }
+    $.$mol_data_integer = $mol_data_integer;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $.$giper_baza_rank = $mol_data_tagged({
+        $giper_baza_rank: $mol_data_pipe($mol_data_integer, (rank) => {
+            if (rank >= $.$giper_baza_rank_deny && rank <= $.$giper_baza_rank_rule)
+                return rank;
+            $mol_fail(new $mol_data_error(`${rank} is out of Ran range`));
+        }),
+    }).$giper_baza_rank;
+    /** Makes Rank from Tier and Fame names. */
+    function $giper_baza_rank_make(tier, fame) {
+        return ($giper_baza_rank_tier[tier] | $giper_baza_rank_rate[fame]);
+    }
+    $.$giper_baza_rank_make = $giper_baza_rank_make;
+    /** Access level: deny, read, post, pull, rule */
+    let $giper_baza_rank_tier;
+    (function ($giper_baza_rank_tier) {
+        /** Forbidden. There is no access, neither read nor write. */
+        $giper_baza_rank_tier[$giper_baza_rank_tier["deny"] = 0] = "deny";
+        /** Read only */
+        $giper_baza_rank_tier[$giper_baza_rank_tier["read"] = 16] = "read";
+        /** Post changes (Sand) */
+        $giper_baza_rank_tier[$giper_baza_rank_tier["post"] = 48] = "post";
+        /** Pull forks (Sand) */
+        $giper_baza_rank_tier[$giper_baza_rank_tier["pull"] = 112] = "pull";
+        /** Full control (Sand, Gift) */
+        $giper_baza_rank_tier[$giper_baza_rank_tier["rule"] = 240] = "rule";
+    })($giper_baza_rank_tier = $.$giper_baza_rank_tier || ($.$giper_baza_rank_tier = {}));
+    function $giper_baza_rank_tier_of(rank) {
+        return rank & 0b1111_0000;
+    }
+    $.$giper_baza_rank_tier_of = $giper_baza_rank_tier_of;
+    /** Work as bits count by Rate */
+    $.$giper_baza_rank_work_rates = [
+        0xF, 0xF, 0xF, 0xF, 0xF, 0xF, 0xF, 0xF,
+        0xE, 0xE, 0xE, 0xE, 0xD, 0xD, 0xD, 0xD,
+        0xC, 0xC, 0xB, 0xB, 0xA, 0xA, 0x9, 0x9,
+        0x8, 0x7, 0x6, 0x5, 0x4, 0x3, 0x2, 0x1,
+        0x0,
+    ];
+    /** Ease of making changes, depends on fame: evil, harm, even, nice, good */
+    let $giper_baza_rank_rate;
+    (function ($giper_baza_rank_rate) {
+        /** Days delay. */
+        $giper_baza_rank_rate[$giper_baza_rank_rate["late"] = 0] = "late";
+        /** Seconds delay. */
+        $giper_baza_rank_rate[$giper_baza_rank_rate["long"] = 12] = "long";
+        /** Half-second delay. */
+        $giper_baza_rank_rate[$giper_baza_rank_rate["slow"] = 13] = "slow";
+        /** Milli-seconds delay. */
+        $giper_baza_rank_rate[$giper_baza_rank_rate["fast"] = 14] = "fast";
+        /** Micro-seconds delay. */
+        $giper_baza_rank_rate[$giper_baza_rank_rate["just"] = 15] = "just";
+    })($giper_baza_rank_rate = $.$giper_baza_rank_rate || ($.$giper_baza_rank_rate = {}));
+    function $giper_baza_rank_rate_of(rank) {
+        return rank & 0b0000_1111;
+    }
+    $.$giper_baza_rank_rate_of = $giper_baza_rank_rate_of;
+    $.$giper_baza_rank_deny = $giper_baza_rank_make('deny', 'late');
+    $.$giper_baza_rank_read = $giper_baza_rank_make('read', 'late');
+    $.$giper_baza_rank_rule = $giper_baza_rank_make('rule', 'just');
+    function $giper_baza_rank_pull(rate) {
+        return $giper_baza_rank_make('pull', rate);
+    }
+    $.$giper_baza_rank_pull = $giper_baza_rank_pull;
+    function $giper_baza_rank_post(rate) {
+        return $giper_baza_rank_make('post', rate);
+    }
+    $.$giper_baza_rank_post = $giper_baza_rank_post;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /** Moment from time. */
+    function $giper_baza_time_moment(time) {
+        const stamp = time * 1000;
+        return new $mol_time_moment(stamp);
+    }
+    $.$giper_baza_time_moment = $giper_baza_time_moment;
+    /** User readable time+tick view. */
+    function $giper_baza_time_dump(time, tick) {
+        let res = $giper_baza_time_moment(time).toString('YYYY-MM-DD hh:mm:ss Z');
+        if (tick !== undefined)
+            res += ' !' + tick.toString(16).toUpperCase().padStart(2, '0');
+        return res;
+    }
+    $.$giper_baza_time_dump = $giper_baza_time_dump;
+    /** Current time with 0 tick. */
+    function $giper_baza_time_now() {
+        return now || Math.floor(Date.now() / 1000);
+    }
+    $.$giper_baza_time_now = $giper_baza_time_now;
+    let now = 0;
+    /** Run atomic transaction by temp freezing time. */
+    function $giper_baza_time_freeze(task) {
+        if (now)
+            return task();
+        now = $giper_baza_time_now();
+        try {
+            return task();
+        }
+        finally {
+            now = 0;
+        }
+    }
+    $.$giper_baza_time_freeze = $giper_baza_time_freeze;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $giper_baza_face extends Object {
+        time;
+        tick;
+        summ;
+        static length() {
+            return 16;
+        }
+        constructor(time = 0, tick = 0, summ = 0) {
+            super();
+            this.time = time;
+            this.tick = tick;
+            this.summ = summ;
+        }
+        clone() {
+            return new $giper_baza_face(this.time, this.tick, this.summ);
+        }
+        get moment() {
+            return $giper_baza_time_moment(this.time);
+        }
+        get time_tick() {
+            return this.time * 2 ** 16 + this.tick;
+        }
+        sync_time(time, tick) {
+            if (this.time < time) {
+                this.time = time;
+                this.tick = tick;
+                return true;
+            }
+            else if (this.time === time && this.tick < tick) {
+                this.tick = tick;
+                return true;
+            }
+            else {
+                return false;
+            }
+        }
+        sync_summ(summ) {
+            if (this.summ < summ)
+                this.summ = summ;
+        }
+        toJSON() {
+            const time = $giper_baza_time_dump(this.time, this.tick);
+            const summ = '%' + this.summ;
+            return `${time} ${summ}`;
+        }
+        ;
+        [Symbol.for('nodejs.util.inspect.custom')]() {
+            return $mol_term_color.blue('$giper_baza_face ')
+                + $mol_term_color.gray($giper_baza_time_dump(this.time, this.tick)
+                    + ' %' + this.summ);
+        }
+        [$mol_dev_format_head]() {
+            return $mol_dev_format_span({}, $mol_dev_format_native(this), $mol_dev_format_shade(' ', $giper_baza_time_dump(this.time, this.tick), ' %', this.summ));
+        }
+    }
+    $.$giper_baza_face = $giper_baza_face;
+    /** Statistics about Units in Land. it's total Units count & dictionary which maps Peer to Time */
+    class $giper_baza_face_map extends Map {
+        /** Cumulative face for all peers. */
+        stat = new $giper_baza_face;
+        _peer_last = '';
+        constructor(entries) {
+            super();
+            if (entries)
+                this.sync(entries);
+        }
+        clone() {
+            return new $giper_baza_face_map(this);
+        }
+        /** Synchronize this clock with another. */
+        sync(right) {
+            // if( right instanceof $giper_baza_face_map ) this.stat = right.stat.clone()
+            for (const [peer, face] of right) {
+                this.peer_time(peer, face.time, face.tick);
+                this.peer_summ(peer, face.summ);
+            }
+        }
+        /** Update last time for peer. */
+        peer_time(peer, time, tick) {
+            if (this.stat.sync_time(time, tick)) {
+                this._peer_last = peer;
+            }
+            let prev = this.get(peer);
+            if (prev)
+                prev.sync_time(time, tick);
+            else
+                this.set(peer, new $giper_baza_face(time, tick));
+        }
+        /** Update Summ for Peer. */
+        peer_summ(peer, summ) {
+            const prev = this.get(peer);
+            this.stat.summ = (this.stat.summ ?? 0) + summ - (prev?.summ ?? 0);
+            if (this.stat.summ < 0)
+                $mol_fail(new Error('Negative summ'));
+            if (prev)
+                prev.summ = summ;
+            else
+                this.set(peer, new $giper_baza_face(0, 0, summ));
+        }
+        peer_summ_shift(peer, diff) {
+            this.peer_summ(peer, (this.get(peer)?.summ ?? 0) + diff);
+        }
+        /** Generates new time for peer that greater then other seen. */
+        tick(peer) {
+            const now = $giper_baza_time_now();
+            if (this.stat.time < now) {
+                this.stat.time = now;
+                this.stat.tick = 0;
+            }
+            else if (this._peer_last !== peer.str) {
+                this.stat.time += 1;
+                this.stat.tick = 0;
+                this._peer_last = peer.str;
+            }
+            else {
+                this.stat.tick = (this.stat.tick + 1) % 2 ** 16;
+                if (!this.stat.tick)
+                    ++this.stat.time;
+            }
+            return this.stat;
+        }
+        toJSON() {
+            return Object.fromEntries(this.entries());
+        }
+        ;
+        [Symbol.for('nodejs.util.inspect.custom')]() {
+            return $mol_term_color.blue('$giper_baza_face_map ')
+                + $mol_term_color.gray(this.stat.toJSON());
+        }
+        [$mol_dev_format_head]() {
+            return $mol_dev_format_span({}, $mol_dev_format_native(this), ' ', $mol_dev_format_auto(this.stat));
+        }
+    }
+    __decorate([
+        $mol_action
+    ], $giper_baza_face_map.prototype, "tick", null);
+    $.$giper_baza_face_map = $giper_baza_face_map;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /** reactive Dictionary */
+    class $mol_wire_dict extends Map {
+        pub = new $mol_wire_pub;
+        // Accessors
+        has(key) {
+            this.pub.promote();
+            return super.has(key);
+        }
+        get(key) {
+            this.pub.promote();
+            return super.get(key);
+        }
+        entries() {
+            this.pub.promote();
+            return super.entries();
+        }
+        keys() {
+            this.pub.promote();
+            return super.keys();
+        }
+        values() {
+            this.pub.promote();
+            return super.values();
+        }
+        forEach(task, self) {
+            this.pub.promote();
+            super.forEach(task, self);
+        }
+        [Symbol.iterator]() {
+            this.pub.promote();
+            return super[Symbol.iterator]();
+        }
+        get size() {
+            this.pub.promote();
+            return super.size;
+        }
+        // Mutators
+        set(key, value) {
+            if (super.get(key) === value)
+                return this;
+            super.set(key, value);
+            this.pub?.emit(); // undefined in constructor
+            return this;
+        }
+        delete(key) {
+            const res = super.delete(key);
+            if (res)
+                this.pub.emit();
+            return res;
+        }
+        clear() {
+            if (!super.size)
+                return;
+            super.clear();
+            this.pub.emit();
+        }
+        // Extensions
+        item(key, next) {
+            if (next === undefined)
+                return this.get(key) ?? null;
+            if (next === null)
+                this.delete(key);
+            else
+                this.set(key, next);
+            return next;
+        }
+    }
+    $.$mol_wire_dict = $mol_wire_dict;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /**
+     * 48-bit streamable array hash function
+     * Based on cyrb53: https://stackoverflow.com/a/52171480
+     */
+    function $mol_hash_numbers(buff, seed = 0) {
+        let h1 = 0xdeadbeef ^ seed;
+        let h2 = 0x41c6ce57 ^ seed;
+        for (let i = 0; i < buff.length; ++i) {
+            const item = buff[i];
+            h1 = Math.imul(h1 ^ item, 2654435761);
+            h2 = Math.imul(h2 ^ item, 1597334677);
+        }
+        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+        return 4294967296 * (((1 << 16) - 1) & h2) + (h1 >>> 0);
+    }
+    $.$mol_hash_numbers = $mol_hash_numbers;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /** Virtual Pawn that represents contained units as high-level data types. */
+    class $giper_baza_pawn extends $mol_object {
+        static tag = 'vals';
+        static meta = null;
+        /** Standalone part of Glob which syncs separately, have own rights, and contains Units */
+        land() {
+            return null;
+        }
+        /** Land local Pawn id */
+        head() {
+            return $giper_baza_link.hole;
+        }
+        /** Link to Land/Lord. */
+        land_link() {
+            return this.land()?.link() ?? this.$.$giper_baza_auth.current().pass().lord();
+        }
+        /** Link to Pawn/Land/Lord. */
+        link() {
+            return new $giper_baza_link('___' + this.head()).resolve(this.land_link());
+        }
+        toJSON() {
+            return this.link().str;
+        }
+        /** Returns another representation of this Pawn. */
+        cast(Pawn) {
+            return this.land().Pawn(Pawn).Head(this.head());
+        }
+        /** Ordered inner alive Pawn. */
+        pawns(Pawn) {
+            const land = this.land();
+            const map = {
+                term: () => land.Pawn(Pawn || $giper_baza_atom),
+                solo: () => land.Pawn(Pawn || $giper_baza_atom),
+                vals: () => land.Pawn(Pawn || $giper_baza_list),
+                keys: () => land.Pawn(Pawn || $giper_baza_dict),
+            };
+            return this.units().map(unit => map[unit.tag()]().Head(unit.self()));
+        }
+        /** All ordered alive Units */
+        units() {
+            return this.units_of($giper_baza_link.hole);
+        }
+        units_of(peer) {
+            const head = this.head();
+            const units = this.land().sand_ordered({ head, peer }).filter(unit => !unit.dead() && unit.self().str !== '');
+            this.land().sands_open(units);
+            return units;
+        }
+        meta(next) {
+            const prev = this.meta_of($giper_baza_link.hole);
+            if (!next)
+                return prev;
+            if (prev?.str === next?.str)
+                return prev;
+            const head = this.head();
+            this.land().post($giper_baza_link.hole, head, $giper_baza_link.hole, next);
+            return next;
+        }
+        meta_of(peer) {
+            const head = this.head();
+            const unit = this.land().sand_ordered({ head, peer }).find(unit => !unit.dead() && unit.self().str === '') ?? null;
+            if (unit)
+                this.land().sands_open([unit]);
+            return unit ? $giper_baza_link_schema.cast(this.land().sand_decode(unit)) : null;
+        }
+        filled() {
+            return this.units().length > 0;
+        }
+        /** Ability to make changes by current peer. */
+        can_change() {
+            return this.land().pass_rank(this.land().auth().pass()) >= $giper_baza_rank_post('late');
+        }
+        /** Time of last changed unit inside Pawn subtree */
+        last_change() {
+            const land = this.land();
+            let last = 0;
+            const visit = (sand) => {
+                if (sand.time() > last)
+                    last = sand.time();
+                if (sand.tag() === 'term')
+                    return;
+                land.Pawn($giper_baza_pawn).Head(sand.self()).units().forEach(visit);
+            };
+            this.units().forEach(visit);
+            return last ? $giper_baza_time_moment(last) : null;
+        }
+        /** All author Passes of Pawn subtree */
+        authors() {
+            const land = this.land();
+            const peers = new Set();
+            const visit = (sand) => {
+                peers.add(land.lord_pass(sand.lord()));
+                if (sand.tag() === 'term')
+                    return;
+                land.Pawn($giper_baza_pawn).Head(sand.self()).units_of(null).forEach(visit);
+            };
+            this.units_of(null).forEach(visit);
+            return [...peers];
+        }
+        ;
+        [$mol_dev_format_head]() {
+            return $mol_dev_format_span({}, $mol_dev_format_native(this), ' ', this.head());
+        }
+    }
+    __decorate([
+        $mol_memo.method
+    ], $giper_baza_pawn.prototype, "link", null);
+    __decorate([
+        $mol_mem_key
+    ], $giper_baza_pawn.prototype, "cast", null);
+    __decorate([
+        $mol_mem_key
+    ], $giper_baza_pawn.prototype, "pawns", null);
+    __decorate([
+        $mol_mem_key
+    ], $giper_baza_pawn.prototype, "units_of", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_pawn.prototype, "meta", null);
+    __decorate([
+        $mol_mem_key
+    ], $giper_baza_pawn.prototype, "meta_of", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_pawn.prototype, "last_change", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_pawn.prototype, "authors", null);
+    $.$giper_baza_pawn = $giper_baza_pawn;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /** Registry of Pawns as Deck entities. */
+    class $giper_baza_fund extends $mol_object {
+        item_make;
+        constructor(item_make) {
+            super();
+            this.item_make = item_make;
+        }
+        Head(head) {
+            return this.item_make(head);
+        }
+        Data() {
+            return this.Head($giper_baza_land_root.data);
+        }
+        Tine() {
+            return this.Head($giper_baza_land_root.tine);
+        }
+    }
+    __decorate([
+        $mol_mem_key
+    ], $giper_baza_fund.prototype, "Head", null);
+    $.$giper_baza_fund = $giper_baza_fund;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /**
+     * Small, simple, powerful, and fast TypeScript/JavaScript library for proper date/time/duration/interval arithmetic.
+     *
+     * Immutable iso8601 time interval representation.
+     * @see http://localhost:9080/mol/app/docs/-/test.html#!demo=mol_time_demo
+     */
+    class $mol_time_interval extends $mol_time_base {
+        constructor(config) {
+            super();
+            if (typeof config === 'string') {
+                var chunks = config.split('/');
+                if (chunks[0]) {
+                    if (chunks[0][0].toUpperCase() === 'P') {
+                        this._duration = new $mol_time_duration(chunks[0]);
+                    }
+                    else {
+                        this._start = new $mol_time_moment(chunks[0]);
+                    }
+                }
+                else {
+                    this._start = new $mol_time_moment();
+                }
+                if (chunks[1]) {
+                    if (chunks[1][0].toUpperCase() === 'P') {
+                        this._duration = new $mol_time_duration(chunks[1]);
+                    }
+                    else {
+                        this._end = new $mol_time_moment(chunks[1]);
+                    }
+                }
+                else {
+                    this._end = new $mol_time_moment();
+                }
+                return;
+            }
+            if (config.start !== undefined)
+                this._start = new $mol_time_moment(config.start);
+            if (config.end !== undefined)
+                this._end = new $mol_time_moment(config.end);
+            if (config.duration !== undefined)
+                this._duration = new $mol_time_duration(config.duration);
+        }
+        _start;
+        get start() {
+            if (this._start)
+                return this._start;
+            return this._start = this._end.shift(this._duration.mult(-1));
+        }
+        _end;
+        get end() {
+            if (this._end)
+                return this._end;
+            return this._end = this._start.shift(this._duration);
+        }
+        _duration;
+        get duration() {
+            if (this._duration)
+                return this._duration;
+            return this._duration = new $mol_time_duration(this._end.valueOf() - this._start.valueOf());
+        }
+        toJSON() { return this.toString(); }
+        toString() {
+            return (this._start || this._duration || '').toString() + '/' + (this._end || this._duration || '').toString();
+        }
+        [Symbol.toPrimitive](mode) {
+            return this.toString();
+        }
+    }
+    $.$mol_time_interval = $mol_time_interval;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    function $mol_bigint_encode(num) {
+        const minus = num < 0n ? 255 : 0;
+        num = minus ? -num - 1n : num;
+        const bytes = [];
+        do {
+            let byte = minus ^ Number(num & 255n);
+            bytes.push(byte);
+            if (num >>= 8n)
+                continue;
+            if ((minus & 128) !== (byte & 128))
+                bytes.push(minus);
+            break;
+        } while (num);
+        return new Uint8Array(bytes);
+    }
+    $.$mol_bigint_encode = $mol_bigint_encode;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    const ascii_set = [...`0123456789.,:;()'"- \n`].map(c => c.charCodeAt(0));
+    const ascii_map = new Array(0x80).fill(0);
+    for (let i = 0; i < ascii_set.length; ++i)
+        ascii_map[ascii_set[i]] = i | 0x80;
+    const diacr_set = [
+        0x00, 0x01, 0x0F, 0x0B, 0x07, 0x08, 0x12, 0x13, // up
+        0x02, 0x0C, 0x06, 0x11, 0x03, 0x09, 0x0A, 0x04, // up
+        0x28, 0x31, 0x27, 0x26, 0x23, // down
+    ];
+    const diacr_map = new Array(0x80).fill(0);
+    for (let i = 0; i < diacr_set.length; ++i)
+        diacr_map[diacr_set[i]] = i | 0x80;
+    const wide_offset = 0x0E_00;
+    const wide_limit = 128 * 128 * 8 + wide_offset;
+    const tiny_limit = 128 * 98;
+    const full_mode = 0x95;
+    const wide_mode = 0x96;
+    const tiny_mode = 0x9E;
+    /** Encode text to Unicode Compact Format. */
+    function $mol_charset_ucf_encode(str) {
+        const buf = $mol_charset_buffer(str.length * 3);
+        return buf.slice(0, $mol_charset_ucf_encode_to(str, buf));
+    }
+    $.$mol_charset_ucf_encode = $mol_charset_ucf_encode;
+    function $mol_charset_ucf_encode_to(str, buf, from = 0) {
+        let pos = from;
+        let mode = tiny_mode;
+        const write_high = (code) => {
+            buf[pos++] = ((code + 128 - mode) & 0x7F) | 0x80;
+        };
+        const write_remap = (code) => {
+            const fast = ascii_map[code];
+            if (fast)
+                write_high(fast);
+            else
+                buf[pos++] = code;
+        };
+        const write_mode = (m) => {
+            write_high(m);
+            mode = m;
+        };
+        for (let i = 0; i < str.length; i++) {
+            let code = str.charCodeAt(i);
+            if (code >= 0xD8_00 && code < 0xDC_00)
+                code = ((code - 0xd800) << 10) + str.charCodeAt(++i) + 0x2400;
+            if (code < 0x80) { // ASCII
+                if (mode !== tiny_mode) {
+                    const fast = ascii_map[code];
+                    if (!fast)
+                        write_mode(tiny_mode);
+                }
+                buf[pos++] = code;
+            }
+            else if (code < tiny_limit) { // Tiny
+                const page = (code >> 7) + tiny_mode;
+                code &= 0x7F;
+                if (page === 164) { // diacritics
+                    const fast = diacr_map[code];
+                    if (fast) {
+                        if (mode !== tiny_mode)
+                            write_mode(tiny_mode);
+                        write_high(fast);
+                        continue;
+                    }
+                }
+                if (mode !== page)
+                    write_mode(page);
+                write_remap(code);
+            }
+            else if (code < wide_limit) { // Wide
+                code -= wide_offset;
+                const page = (code >> 14) + wide_mode;
+                if (mode !== page)
+                    write_mode(page);
+                write_remap(code & 0x7F);
+                write_remap((code >> 7) & 0x7F);
+            }
+            else { // Full
+                if (mode !== full_mode)
+                    write_mode(full_mode);
+                write_remap(code & 0x7F);
+                write_remap((code >> 7) & 0x7F);
+                write_remap(code >> 14);
+            }
+        }
+        if (mode !== tiny_mode)
+            write_mode(tiny_mode);
+        return pos - from;
+    }
+    $.$mol_charset_ucf_encode_to = $mol_charset_ucf_encode_to;
+    /** Decode text from Unicode Compact Format. */
+    function $mol_charset_ucf_decode(buffer, mode = tiny_mode) {
+        let text = '';
+        let pos = 0;
+        let page_offset = 0;
+        /** Char by char concatenation builds a rope with ~32 bytes per char, kept until flattened. */
+        const codes = [];
+        const flush = () => {
+            text += String.fromCodePoint(...codes);
+            codes.length = 0;
+            return text;
+        };
+        const read_code = () => {
+            let code = buffer[pos++];
+            if (code >= 0x80)
+                code = ((mode + code) & 0x7F) | 0x80;
+            return code;
+        };
+        const read_remap = () => {
+            let code = read_code();
+            if (code >= 0x80)
+                code = ascii_set[code - 0x80];
+            if (code === undefined)
+                $mol_fail(new Error('Wrong byte', { cause: { text: flush(), pos: pos - 1 } }));
+            return code;
+        };
+        while (pos < buffer.length) {
+            let code = read_code();
+            if (code < full_mode) { // Char Code
+                if (mode === tiny_mode) {
+                    if (code >= 0x80) {
+                        code = diacr_set[code - 0x080] | (6 << 7);
+                    }
+                }
+                else if (!ascii_map[code]) {
+                    if (code >= 0x80)
+                        code = ascii_set[code - 0x80];
+                    if (mode < tiny_mode) {
+                        if (pos === buffer.length)
+                            $mol_fail(new Error('Expected 2 bytes', { cause: { text: flush(), pos: pos - 1 } }));
+                        code |= read_remap() << 7;
+                    }
+                    if (mode === full_mode) {
+                        if (pos === buffer.length)
+                            $mol_fail(new Error('Expected 3 bytes', { cause: { text: flush(), pos: pos - 2 } }));
+                        code |= read_remap() << 14;
+                    }
+                    code += page_offset;
+                }
+                codes.push(code);
+                if (codes.length === 1024)
+                    flush();
+            }
+            else if (code >= tiny_mode) { // Tiny Set
+                mode = code;
+                page_offset = (mode - tiny_mode) << 7;
+            }
+            else if (code === full_mode) { // Full Set
+                mode = code;
+                page_offset = 0;
+            }
+            else { // Wide Set
+                mode = code;
+                page_offset = ((mode - wide_mode) << 14) + wide_offset;
+            }
+        }
+        if (mode !== tiny_mode) {
+            return $mol_fail(new Error('Wrong ending', { cause: { text: flush(), mode } }));
+        }
+        return flush();
+    }
+    $.$mol_charset_ucf_decode = $mol_charset_ucf_decode;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    function $mol_bigint_decode(buf) {
+        if (buf.length === 8)
+            return new BigInt64Array(buf.buffer, buf.byteOffset, 1)[0];
+        if (buf.length === 4)
+            return BigInt(new Int32Array(buf.buffer, buf.byteOffset, 1)[0]);
+        if (buf.length === 2)
+            return BigInt(new Int16Array(buf.buffer, buf.byteOffset, 1)[0]);
+        if (buf.length === 1)
+            return BigInt(new Int8Array(buf.buffer, buf.byteOffset, 1)[0]);
+        const minus = (buf.at(-1) & 128) ? 255 : 0;
+        let result = 0n;
+        let offset = 0n;
+        for (let i = 0; i < buf.length; i++, offset += 8n) {
+            result |= BigInt(buf[i] ^ minus) << offset;
+        }
+        if (minus)
+            result = (result + 1n) * -1n;
+        return result;
+    }
+    $.$mol_bigint_decode = $mol_bigint_decode;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    let $mol_vary_tip;
+    (function ($mol_vary_tip) {
+        $mol_vary_tip[$mol_vary_tip["uint"] = 0] = "uint";
+        $mol_vary_tip[$mol_vary_tip["link"] = 32] = "link";
+        $mol_vary_tip[$mol_vary_tip["spec"] = 64] = "spec";
+        $mol_vary_tip[$mol_vary_tip["list"] = 96] = "list";
+        $mol_vary_tip[$mol_vary_tip["blob"] = 128] = "blob";
+        $mol_vary_tip[$mol_vary_tip["text"] = 160] = "text";
+        $mol_vary_tip[$mol_vary_tip["tupl"] = 192] = "tupl";
+        $mol_vary_tip[$mol_vary_tip["sint"] = 224] = "sint";
+    })($mol_vary_tip = $.$mol_vary_tip || ($.$mol_vary_tip = {}));
+    let $mol_vary_len;
+    (function ($mol_vary_len) {
+        $mol_vary_len[$mol_vary_len["L1"] = 28] = "L1";
+        $mol_vary_len[$mol_vary_len["L2"] = 29] = "L2";
+        $mol_vary_len[$mol_vary_len["L4"] = 30] = "L4";
+        $mol_vary_len[$mol_vary_len["L8"] = 31] = "L8";
+        $mol_vary_len[$mol_vary_len["LA"] = 32] = "LA";
+    })($mol_vary_len = $.$mol_vary_len || ($.$mol_vary_len = {}));
+    let $mol_vary_spec;
+    (function ($mol_vary_spec) {
+        $mol_vary_spec[$mol_vary_spec["none"] = 'N'.charCodeAt(0)] = "none";
+        $mol_vary_spec[$mol_vary_spec["true"] = 'T'.charCodeAt(0)] = "true";
+        $mol_vary_spec[$mol_vary_spec["fake"] = 'F'.charCodeAt(0)] = "fake";
+        $mol_vary_spec[$mol_vary_spec["both"] = 'B'.charCodeAt(0)] = "both";
+        $mol_vary_spec[$mol_vary_spec["fp16"] = 'H'.charCodeAt(0)] = "fp16";
+        $mol_vary_spec[$mol_vary_spec["fp32"] = 'S'.charCodeAt(0)] = "fp32";
+        $mol_vary_spec[$mol_vary_spec["fp64"] = 'D'.charCodeAt(0)] = "fp64";
+        $mol_vary_spec[$mol_vary_spec["f128"] = 'Q'.charCodeAt(0)] = "f128";
+        $mol_vary_spec[$mol_vary_spec["f256"] = 'O'.charCodeAt(0)] = "f256";
+    })($mol_vary_spec = $.$mol_vary_spec || ($.$mol_vary_spec = {}));
+    const pojo_maker = (keys) => (vals) => {
+        const obj = {};
+        for (let i = 0; i < keys.length; ++i)
+            obj[keys[i]] = vals[i];
+        return obj;
+    };
+    /** VaryPack - simple fast compact data binarization format. */
+    class $mol_vary_class extends Object {
+        lean_symbol = Symbol('$mol_vary_lean');
+        array = new Uint8Array(256);
+        buffer = new DataView(this.array.buffer);
+        /** Packs any data to Uint8Array with deduplication. */
+        pack(data) {
+            let pos = 0;
+            let capacity = 0;
+            const offsets = new Map();
+            const stack = [];
+            const acquire = (size) => {
+                if (size < 0)
+                    return;
+                capacity += size;
+                if (this.array.byteLength >= capacity)
+                    return;
+                const buffer2 = new Uint8Array(Math.ceil(capacity / 4096) * 4096);
+                buffer2.set(this.array);
+                this.array = buffer2;
+                this.buffer = new DataView(this.array.buffer);
+            };
+            const release = (size) => {
+                capacity -= size;
+            };
+            const calc_size = (val) => {
+                if (val < $mol_vary_len.L1)
+                    return 1;
+                if (val < 2 ** 8)
+                    return 2;
+                if (val < 2 ** 16)
+                    return 3;
+                if (val < 2 ** 32)
+                    return 5;
+                if (val < 2n ** 64n)
+                    return 9;
+                return $mol_fail(new Error('Too large number'));
+            };
+            const dump_unum = (tip, val, max = val) => {
+                if (max < $mol_vary_len.L1) {
+                    this.array[pos++] = tip | Number(val);
+                    release(8);
+                    return;
+                }
+                if (tip == $mol_vary_tip.uint) {
+                    const offset = offsets.get(val);
+                    if (offset !== undefined)
+                        return dump_unum($mol_vary_tip.link, offset);
+                }
+                if (max < 2 ** 8) {
+                    this.array[pos++] = tip | $mol_vary_len.L1;
+                    this.array[pos++] = Number(val);
+                    release(7);
+                }
+                else if (max < 2 ** 16) {
+                    this.array[pos++] = tip | $mol_vary_len.L2;
+                    this.buffer.setUint16(pos, Number(val), true);
+                    pos += 2;
+                    release(6);
+                }
+                else if (max < 2 ** 32) {
+                    this.array[pos++] = tip | $mol_vary_len.L4;
+                    this.buffer.setUint32(pos, Number(val), true);
+                    pos += 4;
+                    release(4);
+                }
+                else if (max < 2n ** 64n) {
+                    this.array[pos++] = tip | $mol_vary_len.L8;
+                    this.buffer.setBigUint64(pos, BigInt(val), true);
+                    pos += 8;
+                }
+                else {
+                    dump_bint(val);
+                }
+                if (tip == $mol_vary_tip.uint)
+                    offsets.set(val, offsets.size);
+            };
+            const dump_snum = (val) => {
+                if (val > -$mol_vary_len.L1) {
+                    this.array[pos++] = Number(val);
+                    release(8);
+                    return;
+                }
+                const offset = offsets.get(val);
+                if (offset !== undefined)
+                    return dump_unum($mol_vary_tip.link, offset);
+                if (val >= -(2 ** 7)) {
+                    this.array[pos++] = -$mol_vary_len.L1;
+                    this.array[pos++] = Number(val);
+                    release(7);
+                }
+                else if (val >= -(2 ** 15)) {
+                    this.array[pos++] = -$mol_vary_len.L2;
+                    this.buffer.setInt16(pos, Number(val), true);
+                    pos += 2;
+                    release(6);
+                }
+                else if (val >= -(2 ** 31)) {
+                    this.array[pos++] = -$mol_vary_len.L4;
+                    this.buffer.setInt32(pos, Number(val), true);
+                    pos += 4;
+                    release(4);
+                }
+                else if (val >= -(2n ** 63n)) {
+                    this.array[pos++] = -$mol_vary_len.L8;
+                    this.buffer.setBigInt64(pos, BigInt(val), true);
+                    pos += 8;
+                }
+                else {
+                    dump_bint(val);
+                }
+                offsets.set(val, offsets.size);
+            };
+            const dump_bint = (val) => {
+                const buf = $mol_bigint_encode(val);
+                if (buf.byteLength > (2 ** 16 + 8))
+                    $mol_fail(new Error('Number too high', { cause: { val } }));
+                acquire(buf.byteLength - 6);
+                this.array[pos++] = -$mol_vary_len.LA;
+                this.buffer.setUint16(pos, buf.byteLength - 9, true);
+                pos += 2;
+                this.array.set(buf, pos);
+                pos += buf.byteLength;
+            };
+            const dump_float = (val) => {
+                const offset = offsets.get(val);
+                if (offset !== undefined)
+                    return dump_unum($mol_vary_tip.link, offset);
+                this.array[pos++] = $mol_vary_spec.fp64;
+                this.buffer.setFloat64(pos, val, true);
+                pos += 8;
+                offsets.set(val, offsets.size);
+            };
+            const dump_string = (val) => {
+                const offset = offsets.get(val);
+                if (offset !== undefined)
+                    return dump_unum($mol_vary_tip.link, offset);
+                const len_max = val.length * 3 + 2;
+                const len_size = calc_size(len_max);
+                acquire(len_max);
+                const len = $mol_charset_ucf_encode_to(val, this.array, pos + len_size);
+                dump_unum($mol_vary_tip.text, len, len_max);
+                pos += len;
+                release(len_max - len);
+                offsets.set(val, offsets.size);
+                return;
+            };
+            const dump_buffer = (val) => {
+                const offset = offsets.get(val);
+                if (offset !== undefined)
+                    return dump_unum($mol_vary_tip.link, offset);
+                dump_unum($mol_vary_tip.blob, val.byteLength);
+                acquire(1 + val.byteLength);
+                if (val instanceof Uint8Array)
+                    this.array[pos++] = $mol_vary_tip.uint | $mol_vary_len.L1;
+                else if (val instanceof Uint16Array)
+                    this.array[pos++] = $mol_vary_tip.uint | $mol_vary_len.L2;
+                else if (val instanceof Uint32Array)
+                    this.array[pos++] = $mol_vary_tip.uint | $mol_vary_len.L4;
+                else if (val instanceof BigUint64Array)
+                    this.array[pos++] = $mol_vary_tip.uint | $mol_vary_len.L8;
+                else if (val instanceof Int8Array)
+                    this.array[pos++] = $mol_vary_tip.sint | ~$mol_vary_len.L1;
+                else if (val instanceof Int16Array)
+                    this.array[pos++] = $mol_vary_tip.sint | ~$mol_vary_len.L2;
+                else if (val instanceof Int32Array)
+                    this.array[pos++] = $mol_vary_tip.sint | ~$mol_vary_len.L4;
+                else if (val instanceof BigInt64Array)
+                    this.array[pos++] = $mol_vary_tip.sint | ~$mol_vary_len.L8;
+                else if (typeof Float16Array === 'function' && val instanceof Float16Array)
+                    this.array[pos++] = $mol_vary_spec.fp16;
+                else if (val instanceof Float32Array)
+                    this.array[pos++] = $mol_vary_spec.fp32;
+                else if (val instanceof Float64Array)
+                    this.array[pos++] = $mol_vary_spec.fp64;
+                else
+                    $mol_fail(new Error(`Unsupported type`));
+                const src = (val instanceof Uint8Array) ? val : new Uint8Array(val.buffer, val.byteOffset, val.byteLength);
+                this.array.set(src, pos);
+                pos += val.byteLength;
+                offsets.set(val, offsets.size);
+            };
+            const dump_list = (val) => {
+                const offset = offsets.get(val);
+                if (offset !== undefined)
+                    return dump_unum($mol_vary_tip.link, offset);
+                dump_unum($mol_vary_tip.list, val.length);
+                acquire(val.length * 9);
+                if (stack.includes(val))
+                    $mol_fail(new Error('Cyclic refs', { cause: { stack, val } }));
+                stack.push(val);
+                for (let i = 0; i < val.length; ++i)
+                    dump(val[i]);
+                if (stack.at(-1) !== val)
+                    $mol_fail(new Error('Broken stack', { cause: { stack, val } }));
+                stack.pop();
+                offsets.set(val, offsets.size);
+            };
+            const shapes = new Map();
+            const shape = (val) => {
+                const keys1 = Object.keys(val);
+                const key = keys1.join('\0');
+                const keys2 = shapes.get(key);
+                if (keys2)
+                    return keys2;
+                shapes.set(key, keys1);
+                return keys1;
+            };
+            const dump_object = (val) => {
+                const offset = offsets.get(val);
+                if (offset !== undefined)
+                    return dump_unum($mol_vary_tip.link, offset);
+                const { 0: keys, 1: vals } = this.lean_find(val)?.(val) ?? [shape(val), Object.values(val)];
+                dump_unum($mol_vary_tip.tupl, vals.length);
+                acquire((vals.length + 1) * 9);
+                dump_list(keys);
+                if (stack.includes(val))
+                    $mol_fail(new Error('Cyclic refs', { cause: { stack, val } }));
+                stack.push(val);
+                for (let i = 0; i < vals.length; ++i)
+                    dump(vals[i]);
+                if (stack.at(-1) !== val)
+                    $mol_fail(new Error('Broken stack', { cause: { stack, val } }));
+                stack.pop();
+                offsets.set(val, offsets.size);
+            };
+            const dumpers = {
+                undefined: () => {
+                    this.array[pos++] = $mol_vary_spec.both;
+                    capacity -= 8;
+                },
+                boolean: val => {
+                    this.array[pos++] = val ? $mol_vary_spec.true : $mol_vary_spec.fake;
+                    capacity -= 8;
+                },
+                number: val => {
+                    if (!Number.isInteger(val))
+                        dump_float(val);
+                    else
+                        dumpers.bigint(val);
+                },
+                bigint: val => {
+                    if (val < 0) {
+                        dump_snum(val);
+                    }
+                    else {
+                        dump_unum($mol_vary_tip.uint, val);
+                    }
+                },
+                string: val => dump_string(val),
+                object: val => {
+                    if (!val) {
+                        capacity -= 8;
+                        return this.array[pos++] = $mol_vary_spec.none;
+                    }
+                    if (Array.isArray(val))
+                        return dump_list(val);
+                    if (ArrayBuffer.isView(val))
+                        return dump_buffer(val);
+                    return dump_object(val);
+                }
+            };
+            /** Recursive fills buffer with data. */
+            const dump = (val) => {
+                const dumper = dumpers[typeof val];
+                if (!dumper)
+                    $mol_fail(new Error(`Unsupported type`));
+                dumper(val);
+            };
+            for (let i = 0; i < data.length; ++i) {
+                capacity += 9;
+                dump(data[i]);
+                if (stack.length)
+                    $mol_fail(new Error('Stack underflow', { cause: { stack, item: data[i] } }));
+                offsets.clear();
+            }
+            if (pos !== capacity)
+                $mol_fail(new Error('Wrong reserved capacity', { cause: { capacity, size: pos, data } }));
+            return this.array.slice(0, pos);
+        }
+        /** Parses buffer to rich runtime structures. */
+        take(array) {
+            const buffer = new DataView(array.buffer, array.byteOffset, array.byteLength);
+            const stream = [];
+            let pos = 0;
+            const read_unum = (kind) => {
+                ++pos;
+                const num = kind & 0b11111;
+                if (num < $mol_vary_len.L1)
+                    return num;
+                let res = 0;
+                if (num === $mol_vary_len.L1) {
+                    res = buffer.getUint8(pos++);
+                }
+                else if (num === $mol_vary_len.L2) {
+                    res = buffer.getUint16(pos, true);
+                    pos += 2;
+                }
+                else if (num === $mol_vary_len.L4) {
+                    res = buffer.getUint32(pos, true);
+                    pos += 4;
+                }
+                else if (num === $mol_vary_len.L8) {
+                    res = buffer.getBigUint64(pos, true);
+                    if (res <= Number.MAX_SAFE_INTEGER)
+                        res = Number(res);
+                    pos += 8;
+                }
+                else {
+                    $mol_fail(new Error('Unsupported unum', { cause: { num } }));
+                }
+                if ((kind & 0b111_00000) === $mol_vary_tip.uint)
+                    stream.push(res);
+                return res;
+            };
+            const read_snum = (kind) => {
+                const num = buffer.getInt8(pos++);
+                if (num > -$mol_vary_len.L1)
+                    return num;
+                let res = 0;
+                if (num === -$mol_vary_len.L1) {
+                    res = buffer.getInt8(pos++);
+                }
+                else if (num === -$mol_vary_len.L2) {
+                    res = buffer.getInt16(pos, true);
+                    pos += 2;
+                }
+                else if (num === -$mol_vary_len.L4) {
+                    res = buffer.getInt32(pos, true);
+                    pos += 4;
+                }
+                else if (num === -$mol_vary_len.L8) {
+                    res = buffer.getBigInt64(pos, true);
+                    if (res >= Number.MIN_SAFE_INTEGER && res <= Number.MAX_SAFE_INTEGER)
+                        res = Number(res);
+                    pos += 8;
+                }
+                else if (num === -$mol_vary_len.LA) {
+                    const len = buffer.getUint16(pos, true) + 9;
+                    pos += 2;
+                    res = $mol_bigint_decode(new Uint8Array(buffer.buffer, buffer.byteOffset + pos, len));
+                    pos += len;
+                }
+                else {
+                    $mol_fail(new Error('Unsupported snum', { cause: { num } }));
+                }
+                stream.push(res);
+                return res;
+            };
+            const read_text = (kind) => {
+                const len = read_unum(kind);
+                const text = $mol_charset_ucf_decode(new Uint8Array(array.buffer, array.byteOffset + pos, len));
+                pos += len;
+                stream.push(text);
+                return text;
+            };
+            const read_buffer = (len, TypedArray) => {
+                const bin = new TypedArray(array.slice(pos, pos + len).buffer);
+                pos += len;
+                stream.push(bin);
+                return bin;
+            };
+            const read_blob = (kind) => {
+                const len = read_unum(kind);
+                const kind_item = buffer.getUint8(pos++);
+                switch (kind_item) {
+                    case $mol_vary_len.L1: return read_buffer(len, Uint8Array);
+                    case $mol_vary_len.L2: return read_buffer(len, Uint16Array);
+                    case $mol_vary_len.L4: return read_buffer(len, Uint32Array);
+                    case $mol_vary_len.L8: return read_buffer(len, BigUint64Array);
+                    case ~$mol_vary_len.L1 + 256: return read_buffer(len, Int8Array);
+                    case ~$mol_vary_len.L2 + 256: return read_buffer(len, Int16Array);
+                    case ~$mol_vary_len.L4 + 256: return read_buffer(len, Int32Array);
+                    case ~$mol_vary_len.L8 + 256: return read_buffer(len, BigInt64Array);
+                    case $mol_vary_tip.spec | $mol_vary_spec.fp16: return read_buffer(len, Float16Array);
+                    case $mol_vary_tip.spec | $mol_vary_spec.fp32: return read_buffer(len, Float32Array);
+                    case $mol_vary_tip.spec | $mol_vary_spec.fp64: return read_buffer(len, Float64Array);
+                    default:
+                        $mol_fail(new Error('Unsupported blob item kind', { cause: { kind_item } }));
+                }
+            };
+            const read_list = (kind) => {
+                const len = read_unum(kind);
+                const list = new Array(len);
+                for (let i = 0; i < len; ++i)
+                    list[i] = read_vary();
+                stream.push(list);
+                return list;
+            };
+            const read_link = (kind) => {
+                const index = read_unum(kind);
+                if (index >= stream.length)
+                    $mol_fail(new Error('Too large index', { cause: { index, exists: stream.length } }));
+                return stream[index];
+            };
+            const read_tupl = (kind) => {
+                const len = read_unum(kind);
+                const keys = read_vary();
+                const vals = new Array(len);
+                for (let i = 0; i < len; ++i)
+                    vals[i] = read_vary();
+                const obj = this.rich(keys, vals);
+                stream.push(obj);
+                return obj;
+            };
+            const read_spec = (kind) => {
+                switch (kind) {
+                    case $mol_vary_spec.none:
+                        ++pos;
+                        return null;
+                    case $mol_vary_spec.fake:
+                        ++pos;
+                        return false;
+                    case $mol_vary_spec.true:
+                        ++pos;
+                        return true;
+                    case $mol_vary_spec.both:
+                        ++pos;
+                        return undefined;
+                    case $mol_vary_spec.fp64: {
+                        const val = buffer.getFloat64(++pos, true);
+                        stream.push(val);
+                        pos += 8;
+                        return val;
+                    }
+                    case $mol_vary_spec.fp32: {
+                        const val = buffer.getFloat32(++pos, true);
+                        stream.push(val);
+                        pos += 4;
+                        return val;
+                    }
+                    case $mol_vary_spec.fp16: {
+                        const val = buffer.getFloat16(++pos, true);
+                        stream.push(val);
+                        pos += 2;
+                        return val;
+                    }
+                    default:
+                        $mol_fail(new Error('Unsupported spec', { cause: { kind } }));
+                }
+            };
+            const read_vary = () => {
+                const kind = buffer.getUint8(pos);
+                const tip = kind & 0b111_00000;
+                switch (tip) {
+                    case $mol_vary_tip.uint: return read_unum(kind);
+                    case $mol_vary_tip.sint: return read_snum(kind);
+                    case $mol_vary_tip.link: return read_link(kind);
+                    case $mol_vary_tip.text: return read_text(kind);
+                    case $mol_vary_tip.list: return read_list(kind);
+                    case $mol_vary_tip.blob: return read_blob(kind);
+                    case $mol_vary_tip.tupl: return read_tupl(kind);
+                    case $mol_vary_tip.spec: return read_spec(kind);
+                    default: $mol_fail(new Error('Unsupported tip', { cause: { tip } }));
+                }
+            };
+            const result = [];
+            while (pos < array.byteLength) {
+                result.push(read_vary());
+                stream.length = 0;
+            }
+            return result;
+        }
+        rich_index = new Map([
+            [null, () => ({})]
+        ]);
+        /** Isolated Vary for custom types */
+        zone() {
+            const room = new $mol_vary_class;
+            Object.setPrototypeOf(room, this);
+            const index_clone = (map) => new Map([...map].map(([k, v]) => [k, k === null ? v : index_clone(v)]));
+            room.rich_index = index_clone(this.rich_index);
+            return room;
+        }
+        rich(keys, vals) {
+            const node = this.rich_node(keys);
+            let rich = node.get(null);
+            if (!rich)
+                node.set(null, rich = pojo_maker(keys));
+            return rich(vals);
+        }
+        rich_node(keys) {
+            let node = this.rich_index;
+            for (let i = 0; i < keys.length; ++i) {
+                let sub = node.get(keys[i]);
+                if (sub)
+                    node = sub;
+                else
+                    node.set(keys[i], node = new Map);
+            }
+            return node;
+        }
+        lean(obj) {
+            return this.lean_find(obj)?.(obj) ?? [Object.keys(obj), Object.values(obj)];
+        }
+        lean_find(val) {
+            const lean = val[this.lean_symbol];
+            if (lean)
+                return lean;
+            const sup = Object.getPrototypeOf(this);
+            if (sup === Object.prototype)
+                return;
+            return sup.lean_find(val);
+        }
+        /** Adds custom types support. */
+        type({ type, keys, rich, lean }) {
+            this.rich_node(keys).set(null, rich);
+            type.prototype[this.lean_symbol] = (val) => [keys, lean(val)];
+        }
+    }
+    $.$mol_vary_class = $mol_vary_class;
+    $.$mol_vary = new $mol_vary_class;
+    /** Native Map support */
+    $.$mol_vary.type({
+        type: Map,
+        keys: ['keys', 'vals'],
+        lean: obj => [[...obj.keys()], [...obj.values()]],
+        rich: ([keys, vals]) => new Map((keys ?? []).map((k, i) => [k, vals?.[i]])),
+    });
+    /** Native Set support */
+    $.$mol_vary.type({
+        type: Set,
+        keys: ['set'],
+        lean: obj => [[...obj.values()]],
+        rich: ([vals]) => new Set(vals),
+    });
+    /** Native Date support */
+    $.$mol_vary.type({
+        type: Date,
+        keys: ['unix_time'],
+        lean: obj => [obj.valueOf() / 1000],
+        rich: ([ts]) => new Date(ts * 1000),
+    });
+    if ('Element' in $mol_dom) { // Absent in workers
+        /** Native Element support */
+        $.$mol_vary.type({
+            type: $mol_dom.Element,
+            keys: ['XML'],
+            lean: node => [$mol_dom_serialize(node)],
+            rich: ([text]) => $mol_dom_parse(text, 'application/xml').documentElement,
+        });
+    }
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    // export let $giper_baza_vary_schema = $mol_schema_some([
+    // 	$mol_schema_boolean, $mol_schema_float, $mol_schema_bigint, $mol_schema_string,
+    // 	Uint8Array, Uint16Array, Uint32Array, BigUint64Array,
+    // 	Int8Array, Int16Array, Int32Array, BigInt64Array,
+    // 	Float64Array, Float32Array, Float64Array,
+    // 	$mol_time_moment, $mol_time_duration, $mol_time_interval,
+    // 	$mol_tree2, $giper_baza_link, Element,
+    // 	$mol_schema_list( ()=> $giper_baza_vary_schema ),
+    // 	$mol_schema_dict([ ()=> $giper_baza_vary_schema, ()=> $giper_baza_vary_schema ]),
+    // ].map( klass => $mol_schema_instance( klass ) )
+    $.$giper_baza_vary = $mol_vary.zone();
+    $.$giper_baza_vary.type({
+        type: $giper_baza_link,
+        keys: ['link'],
+        lean: obj => [obj.toBin()],
+        rich: ([bin]) => $giper_baza_link.from_bin(bin),
+    });
+    $.$giper_baza_vary.type({
+        type: $mol_time_duration,
+        keys: ['dura'],
+        lean: obj => obj.toArray(),
+        rich: data => new $mol_time_duration(data),
+    });
+    $.$giper_baza_vary.type({
+        type: $mol_time_moment,
+        keys: ['time'],
+        lean: obj => obj.toArray(),
+        rich: data => new $mol_time_moment(data),
+    });
+    $.$giper_baza_vary.type({
+        type: $mol_time_interval,
+        keys: ['span'],
+        lean: obj => [obj.toString()],
+        rich: ([str]) => new $mol_time_interval(str),
+    });
+    $.$giper_baza_vary.type({
+        type: $mol_tree2,
+        keys: ['tree'],
+        lean: obj => [$$.$mol_tree2_to_string(obj)],
+        rich: ([str]) => $$.$mol_tree2_from_string(str),
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $mol_bus extends $mol_object {
+        name;
+        handle;
+        channel = null;
+        constructor(name, handle) {
+            super();
+            this.name = name;
+            this.handle = handle;
+            try {
+                this.channel = new BroadcastChannel(name);
+                this.channel.onmessage = (event) => this.handle(event.data);
+            }
+            catch (error) {
+                console.warn(error);
+            }
+        }
+        destructor() {
+            this.channel?.close();
+        }
+        send(data) {
+            this.channel?.postMessage(data);
+        }
+    }
+    $.$mol_bus = $mol_bus;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    function batch(host, items, task) {
+        items.call(host); // track deps
+        const skip = new Set();
+        while (true) {
+            const snap = $mol_wire_sync(items).call(host);
+            const news = snap.filter(item => !skip.has(item));
+            if (!news.length)
+                break;
+            $mol_wire_sync(task).call(host, news);
+            for (const item of news)
+                skip.add(item);
+        }
+    }
+    $.$giper_baza_land_root = {
+        data: new $giper_baza_link(''), // 0
+        tine: new $giper_baza_link('AQAAAAAA'), // 1
+    };
+    /** Standalone part of Glob which syncs separately, have own rights, and contains Units */
+    class $giper_baza_land extends $mol_object {
+        /** Auth Independent actor with global unique id generated from Auth key */
+        link() {
+            return this.auth().pass().lord();
+        }
+        /** Auth Private key generated with Proof of Work  */
+        auth() {
+            return this.$.$giper_baza_auth.current();
+        }
+        faces = new $giper_baza_face_map;
+        tick() {
+            return this.faces.tick(this.auth().pass().peer());
+        }
+        _pass = new $mol_wire_dict();
+        _seal_item = new Map();
+        _seal_shot = new Map();
+        _gift = new $mol_wire_dict();
+        _sand = new $mol_wire_dict();
+        _unit_hash = new Map();
+        pass_add(pass) {
+            if (this._pass.has(pass.lord().str))
+                return;
+            this._pass.set(pass.lord().str, pass);
+        }
+        seal_add(seal) {
+            const prev = this._seal_shot.get(seal.shot().str);
+            if (prev)
+                return;
+            for (const hash of seal.hash_list()) {
+                const prev = this.seal_item_get(seal.lord(), hash);
+                if ($giper_baza_unit_seal.compare(prev, seal) <= 0)
+                    continue;
+                if (prev?.alive_items.has(hash.str)) {
+                    prev.alive_items.delete(hash.str);
+                    if (!prev.alive_items.size)
+                        this.seal_del(prev);
+                    seal.alive_items.add(hash.str);
+                }
+                this.seal_item_set(seal, hash);
+            }
+            this._seal_shot.set(seal.shot().str, seal);
+        }
+        gift_add(gift) {
+            const mate = gift.mate();
+            const prev = this._gift.get(mate.str);
+            if ($giper_baza_unit_gift.compare(prev, gift) <= 0)
+                return;
+            const peer = gift.lord().peer();
+            if (prev)
+                this.gift_del(prev);
+            this.faces.peer_summ_shift(peer.str, +1);
+            this._gift.set(mate.str, gift);
+            this.faces.peer_time(peer.str, gift.time(), gift.tick());
+            this.unit_seal_inc(gift);
+            if ((prev?.rank() ?? $giper_baza_rank_deny) > gift.rank())
+                this.rank_audit();
+        }
+        sand_add(sand) {
+            let peers = this._sand.get(sand.head().str);
+            if (!peers)
+                this._sand.set(sand.head().str, peers = new $mol_wire_dict);
+            let sands = peers.get(sand.lord().str);
+            if (!sands)
+                peers.set(sand.lord().str, sands = new $mol_wire_dict);
+            const prev = sands.get(sand.self().str);
+            if ($giper_baza_unit_sand.compare(prev, sand) <= 0)
+                return;
+            const peer = sand.lord().peer();
+            if (prev)
+                this.sand_del(prev);
+            this.faces.peer_summ_shift(peer.str, +1);
+            sands.set(sand.self().str, sand);
+            this._self_all.set(sand.self().str, !sand.dead());
+            this.faces.peer_time(peer.str, sand.time(), sand.tick());
+            this.unit_seal_inc(sand);
+        }
+        units_reaping = new Set();
+        unit_reap(unit) {
+            if (!this.mine().units_persisted.has(unit))
+                return;
+            this.units_reaping.add(unit);
+        }
+        unit_seal_inc(unit) {
+            unit._alive = true;
+            if (!unit.encoded())
+                return;
+            this._unit_hash.set(unit.hash().str, unit);
+            const seal = this.unit_seal(unit);
+            if (!seal)
+                return;
+            seal.alive_items.add(unit.hash().str);
+        }
+        unit_seal_dec(unit) {
+            unit._alive = false;
+            if (!unit.encoded())
+                return;
+            this._unit_hash.delete(unit.hash().str);
+            const seal = this.unit_seal(unit);
+            if (!seal)
+                return;
+            seal.alive_items.delete(unit.hash().str);
+            if (!seal.alive_items.size)
+                this.seal_del(seal);
+        }
+        seal_del(seal) {
+            const shot = seal.shot();
+            if (!this._seal_shot.has(shot.str))
+                return;
+            this._seal_shot.delete(shot.str);
+            for (const hash of seal.hash_list()) {
+                if (this.seal_item_get(seal.lord(), hash) === seal) {
+                    this.seal_item_del(seal.lord(), hash);
+                }
+            }
+            this.unit_reap(seal);
+        }
+        gift_del(gift) {
+            const prev = this._gift.get(gift.mate().str);
+            if (prev !== gift)
+                return;
+            this._gift.delete(gift.mate().str);
+            this.faces.peer_summ_shift(gift.lord().peer().str, -1);
+            this.unit_reap(gift);
+            this.unit_seal_dec(gift);
+        }
+        sand_del(sand) {
+            const peers = this._sand.get(sand.head().str);
+            if (!peers)
+                return;
+            const sands = peers.get(sand.lord().str);
+            if (!sands)
+                return;
+            const prev = sands.get(sand.self().str);
+            if (prev !== sand)
+                return;
+            sands.delete(sand.self().str);
+            this.faces.peer_summ_shift(sand.lord().peer().str, -1);
+            this.unit_reap(sand);
+            this.unit_seal_dec(sand);
+        }
+        lord_pass(lord) {
+            return this._pass.get(lord.str) ?? null;
+        }
+        unit_seal(unit) {
+            if (!unit.encoded())
+                return null;
+            return this.seal_item_get(unit.lord(), unit.hash()) ?? null;
+        }
+        seal_item_get(lord, hash) {
+            return this._seal_item.get(lord.str)?.get(hash.str);
+        }
+        seal_item_del(lord, hash) {
+            this._seal_item.get(lord.str)?.delete(hash.str);
+        }
+        seal_item_set(seal, hash) {
+            let seals = this._seal_item.get(seal.lord().str);
+            if (!seals)
+                this._seal_item.set(seal.lord().str, seals = new Map);
+            seals.set(hash.str, seal);
+        }
+        sand_get(head, lord, self) {
+            return this._sand.get(head.str)?.get(lord.str)?.get(self.str) ?? null;
+        }
+        _self_all = new Map();
+        /** Generates unique local id base on optional idea number or random. */
+        self_make(idea = Math.floor(Math.random() * 2 ** 48)) {
+            const auth = this.auth();
+            const rank = this.pass_rank(auth.pass());
+            if (rank < $giper_baza_rank_tier.post)
+                $mol_fail(new Error(`Rank too low (${rank})`));
+            for (let i = 0; i < 4096; ++i) {
+                idea = $mol_hash_numbers([idea]);
+                if (!idea)
+                    continue;
+                const idea_link = $giper_baza_link.from_int(idea);
+                if (/[æÆ]/.test(idea_link.str))
+                    continue;
+                if (this._self_all.has(idea_link.str))
+                    continue;
+                this._self_all.set(idea_link.str, false);
+                return idea_link;
+            }
+            $mol_fail(new Error(`Too long self generation`));
+        }
+        /** Makes new Area based on Idea or random. Once transfers rights from this Land. */
+        area_make(idea = Math.floor($mol_wire_sync(Math).random() * 2 ** 48)) {
+            // this.saving()
+            let id = '';
+            while (true) {
+                idea = $mol_hash_numbers([idea]);
+                if (!idea)
+                    continue;
+                id = $giper_baza_link.from_int(idea).str;
+                if (/[æÆ]/.test(id))
+                    continue;
+                break;
+            }
+            const link = new $giper_baza_link(this.link().lord().str + '_' + id);
+            const area = this.$.$giper_baza_glob.Land(link);
+            area.inherit();
+            area.bus();
+            area.sync_mine();
+            area.sync_yard();
+            return area;
+        }
+        sync_rights() {
+            return new $mol_wire_atom('', () => this.inherit()).fresh();
+        }
+        inherit() {
+            const area = this.link();
+            const lord = this.link().lord();
+            if (area.str === lord.str)
+                return;
+            const Lord = this.$.$giper_baza_glob.Land(lord);
+            Lord.units_saving();
+            const units = new Set();
+            for (const gift of Lord._gift.values()) {
+                const prev = $mol_wire_sync(this._gift).get(gift.mate().str);
+                if ($giper_baza_unit_gift.compare(prev, gift) <= 0)
+                    continue;
+                const seal = Lord.unit_seal(gift);
+                if (!seal)
+                    continue;
+                units.add(gift);
+                units.add(seal);
+                units.add(Lord.lord_pass(gift.lord()));
+                const mate = gift.mate();
+                if (mate.str)
+                    units.add(Lord.lord_pass(mate));
+            }
+            let part = $giper_baza_pack_part.from([...units]);
+            const pack = $giper_baza_pack.make([[this.link().str, part]]);
+            part = pack.parts()[0][1];
+            this.diff_apply(part.units);
+        }
+        /** Data root */
+        Data(Pawn) {
+            return this.Pawn(Pawn).Head($.$giper_baza_land_root.data);
+        }
+        /** Lands for inheritance */
+        Tine() {
+            return this.Pawn($giper_baza_list_link).Head($.$giper_baza_land_root.tine);
+        }
+        /** High level representation of stored data */
+        Pawn(Pawn) {
+            return new $giper_baza_fund((head) => {
+                return Pawn.make({
+                    land: $mol_const(this), //.sync(),
+                    head: $mol_const(head),
+                });
+            });
+        }
+        /** Total count of Units inside Land. */
+        total() {
+            let total = this._gift.size + this._seal_shot.size;
+            for (const peers of this._sand.values()) {
+                for (const units of peers.values()) {
+                    total += units.size;
+                }
+            }
+            return total;
+        }
+        king_pass() {
+            return this.lord_pass(this.link().lord());
+        }
+        /** Rights level of Pass for Land. */
+        pass_rank(pass, next) {
+            const prev = this.lord_rank(pass?.lord() ?? null);
+            if (next === undefined)
+                return prev;
+            if (next === prev)
+                return prev;
+            this.give(pass, next);
+            return next;
+        }
+        lord_tier(lord) {
+            return $giper_baza_rank_tier_of(this.lord_rank(lord));
+        }
+        lord_rate(lord) {
+            return $giper_baza_rank_rate_of(this.lord_rank(lord));
+        }
+        /** Rights level of Lord for Land. Works only when Pass for Lord exists in Land. */
+        lord_rank(lord, next) {
+            if (lord?.str === this.link().lord().str)
+                return $giper_baza_rank_rule;
+            if (next === undefined) {
+                return this._gift.get(lord?.str ?? '')?.rank()
+                    ?? this._gift.get($giper_baza_link.hole.str)?.rank()
+                    ?? (this.encrypted() ? $giper_baza_rank_deny : $giper_baza_rank_read);
+            }
+            const pass = lord ? this.lord_pass(lord) : null;
+            // if( !pass ) $mol_fail( new Error( `No Pass for ${ lord }` ) )
+            return this.pass_rank(pass, next);
+        }
+        /** Picks units between Face and current state. */
+        diff_units(skip_faces = new $giper_baza_face_map) {
+            this.units_signing();
+            const skipped = new Map();
+            const delta = new Set();
+            const passes = new Set();
+            const seals = new Set();
+            function collect(unit) {
+                const peer = unit.lord().peer().str;
+                const face_limit = skip_faces.get(peer)?.time_tick ?? 0;
+                if (unit.time_tick() > face_limit)
+                    return delta.add(unit);
+                const skipped_units = skipped.get(peer);
+                if (skipped_units)
+                    skipped_units.add(unit);
+                else
+                    skipped.set(peer, new Set([unit]));
+            }
+            for (const gift of this._gift.values()) {
+                collect(gift);
+                if (gift.mate().str) {
+                    if (skip_faces.has(gift.mate().peer().str))
+                        continue;
+                    const mate_pass = this.lord_pass(gift.mate());
+                    if (!mate_pass)
+                        return $mol_fail(new Error('No pass for mate'));
+                    passes.add(mate_pass);
+                }
+            }
+            for (const kids of this._sand.values()) {
+                for (const peers of kids.values()) {
+                    for (const sand of peers.values()) {
+                        this.sand_load(sand);
+                        collect(sand);
+                    }
+                }
+            }
+            // detect Unit absence and then restore all for Peer
+            for (const [peer, face] of skip_faces) {
+                const skipped_units = skipped.get(peer);
+                const skip_mass = skipped_units?.size ?? 0;
+                if (skip_mass <= face.summ)
+                    continue;
+                $mol_wire_sync(this.$).$mol_log3_warn({
+                    place: this,
+                    message: 'Fail Summ',
+                    hint: 'Relax and wait for full peer resync',
+                    peer,
+                    skip_mass,
+                    peer_face: face,
+                    self_face: this.faces.get(peer),
+                });
+                for (const unit of skipped_units)
+                    delta.add(unit);
+            }
+            for (const unit of delta) {
+                const seal = this.seal_item_get(unit.lord(), unit.hash());
+                if (seal)
+                    seals.add(seal);
+                else
+                    delta.delete(unit);
+            }
+            for (const unit of delta) {
+                if (skip_faces.has(unit.lord().peer().str))
+                    continue;
+                const pass = this.lord_pass(unit.lord());
+                if (!pass)
+                    return $mol_fail(new Error('No pass for lord'));
+                passes.add(pass);
+            }
+            return [...passes, ...seals, ...delta];
+        }
+        /** Picks units between Face and current state and make Part. */
+        // @ $mol_action
+        diff_part(skip_faces = new $giper_baza_face_map) {
+            const units = this.diff_units(skip_faces);
+            const faces = new $giper_baza_face_map;
+            for (const unit of units) {
+                const peer = unit.lord().peer();
+                if (faces.has(peer.str))
+                    continue;
+                const face = this.faces.get(peer.str);
+                if (!face)
+                    continue;
+                faces.set(peer.str, face.clone());
+            }
+            return new $giper_baza_pack_part(units, faces);
+        }
+        /** Picks units between Face and current state and make Parts. */
+        // @ $mol_action
+        diff_parts(skip_faces = new $giper_baza_face_map) {
+            return [[this.link().str, this.diff_part(skip_faces)]];
+        }
+        face_pack() {
+            return $giper_baza_pack.make([[
+                    this.link().str,
+                    new $giper_baza_pack_part([], this.faces.clone()),
+                ]]);
+        }
+        /** Applies Diff to current state with verification. */
+        diff_apply(units, skip_load) {
+            if (units.length === 0)
+                return;
+            if (!skip_load)
+                this.loading();
+            units = $mol_wire_sync(this.$).$giper_baza_unit_sort(units);
+            const passes = new Map();
+            const mixin_area = this.link().toBin();
+            const mixin_lord = this.link().lord().toBin();
+            for (const unit of units) {
+                if (unit instanceof $giper_baza_auth_pass) {
+                    passes.set(unit.hash().str, unit);
+                }
+            }
+            for (const unit of units)
+                if (unit instanceof $giper_baza_unit_seal) {
+                    const lord_pass = this.lord_pass(unit.lord()) ?? passes.get(unit.lord().str);
+                    if (!lord_pass)
+                        return this.$.$mol_fail(new Error(`No Pass for Lord`, { cause: unit.lord() }));
+                    if (this.$.$giper_baza_unit_trusted_check(unit))
+                        continue;
+                    const mixin = unit.wide() ? mixin_lord : mixin_area;
+                    const sens = unit.shot().mix(mixin);
+                    const checked = $mol_wire_sync(lord_pass.auditor()).verify(sens, unit.sign());
+                    if (!checked)
+                        return $mol_fail(new Error(`Wrong Sign`));
+                }
+            for (const unit of units) {
+                if (unit instanceof $giper_baza_unit_seal) {
+                    $giper_baza_unit_trusted_grant(unit);
+                }
+            }
+            for (const unit of units) {
+                if (unit instanceof $giper_baza_auth_pass)
+                    continue;
+                if (this.lord_tier(unit.lord()) < unit.tier_min()) {
+                    this.$.$mol_log3_warn({
+                        message: 'Too low Tier',
+                        tier_min: unit.tier_min().toString(2),
+                        tier_actual: this.lord_tier(unit.lord()).toString(2),
+                        hint: 'Relax. Unit is skipped.',
+                        place: `${this}.diff_apply()`,
+                    });
+                    continue;
+                }
+                const lord_pass = this.lord_pass(unit.lord()) ?? passes.get(unit.lord().str);
+                if (!lord_pass)
+                    return this.$.$mol_fail(new Error(`No Pass for Lord`, { cause: unit.lord() }));
+                switch (unit.kind()) {
+                    case 'seal': {
+                        const seal = unit;
+                        if (this.lord_rate(unit.lord()) < seal.rate_min()) {
+                            return this.$.$mol_fail(new Error('Too low Rate'));
+                        }
+                        this.seal_add(seal);
+                        break;
+                    }
+                    case 'gift': {
+                        const gift = unit;
+                        if (!this.$.$giper_baza_unit_trusted_check(gift)) {
+                            const seal = this.unit_seal(gift);
+                            if (!seal)
+                                return this.$.$mol_fail(new Error(`No Seal for Gift`, { cause: gift }));
+                        }
+                        if (gift.mate().str) {
+                            const mate_pass = this.lord_pass(gift.mate()) ?? passes.get(gift.mate().str);
+                            if (!mate_pass)
+                                return this.$.$mol_fail(new Error(`No Pass for Mate`, { cause: gift }));
+                            this.pass_add(mate_pass);
+                        }
+                        this.gift_add(gift);
+                        break;
+                    }
+                    case 'sand': {
+                        const sand = unit;
+                        if (!this.$.$giper_baza_unit_trusted_check(sand)) {
+                            const seal = this.unit_seal(sand);
+                            if (!seal)
+                                return this.$.$mol_fail(new Error(`No Seal for Sand`, { cause: sand }));
+                        }
+                        this.sand_add(sand);
+                        break;
+                    }
+                    default: {
+                        return this.$.$mol_fail(new Error(`Unsupported Kind`));
+                    }
+                }
+                this.pass_add(lord_pass);
+            }
+            return units;
+        }
+        units_steal(donor) {
+            this.diff_apply(donor.diff_units(), 'skip_load');
+        }
+        rank_audit() {
+            start: while (true) {
+                for (const [shot, seal] of this._seal_shot) {
+                    const rank = this.lord_rank(seal.lord());
+                    if (rank >= seal.rank_min())
+                        continue;
+                    this.seal_del(seal);
+                }
+                for (const [lord, gift] of this._gift) {
+                    // if( this.unit_seal( gift ) ) {
+                    const tier = this.lord_tier(gift.lord());
+                    if (tier >= gift.tier_min())
+                        continue;
+                    // }
+                    this.gift_del(gift);
+                    continue start;
+                }
+                for (const [head, peers] of this._sand) {
+                    for (const [peer, sands] of peers) {
+                        for (const [self, sand] of sands) {
+                            const tier = this.lord_tier(sand.lord());
+                            if (tier >= sand.tier_min())
+                                continue;
+                            this.sand_del(sand);
+                        }
+                    }
+                }
+                break;
+            }
+        }
+        fork(preset = [[null, $giper_baza_rank_read]]) {
+            const land = this.$.$giper_baza_glob.land_grab(preset);
+            land.Tine().items_vary([this.link()]);
+            return land;
+        }
+        sand_ordered({ head, peer }) {
+            this.sync();
+            // this.secret() // early async to prevent async on put
+            const queue = (peer?.str)
+                ? [...this._sand.get(head.str)?.get(peer.str)?.values() ?? []]
+                : [...this._sand.get(head.str)?.values() ?? []].flatMap(units => [...units.values()]);
+            const slices = new Map;
+            for (const sand of queue)
+                slices.set(sand, 0);
+            merge: if (head.str !== $.$giper_baza_land_root.tine.str) {
+                const tines = (this.Tine()?.items_vary().slice().reverse() ?? [])
+                    .map(val => $giper_baza_link_schema.cast(val))
+                    .filter($mol_guard_defined);
+                if (!tines.length)
+                    break merge;
+                const exists = new Set(queue.map(sand => sand.self().str));
+                const glob = this.$.$giper_baza_glob;
+                let slice = 0;
+                for (const link of tines) {
+                    ++slice;
+                    const land = glob.Land(link);
+                    for (const sand of land.sand_ordered({ head, peer })) {
+                        if (exists.has(sand.self().str))
+                            continue;
+                        queue.push(sand);
+                        exists.add(sand.self().str);
+                        slices.set(sand, slice);
+                    }
+                }
+            }
+            if (queue.length < 2)
+                return queue;
+            const compare = (left, right) => {
+                return (slices.get(left) - slices.get(right)) || $giper_baza_unit_sand.compare(left, right);
+            };
+            queue.sort(compare);
+            let entry = {
+                sand: null,
+                next: null,
+                prev: null,
+            };
+            const key = peer === null ? (sand) => sand.path() : (sand) => sand.self().str;
+            const by_key = new Map([[entry.prev, entry]]);
+            const by_self = new Map([[entry.prev, entry]]);
+            while (queue.length) {
+                const last = queue.pop();
+                by_key.get(entry.prev).next = key(last);
+                const item = { sand: last, next: null, prev: entry.prev };
+                by_key.set(key(last), item);
+                const exists = by_self.get(last.self().str);
+                if (!exists || compare(exists.sand, last) < 0) {
+                    by_self.set(last.self().str, item);
+                }
+                entry.prev = key(last);
+                for (let cursor = queue.length - 1; cursor >= 0; --cursor) {
+                    const kid = queue[cursor];
+                    let lead = by_self.get(kid.lead().str || null);
+                    if (!lead)
+                        continue;
+                    while (lead.next && (compare(by_key.get(lead.next).sand, kid) < 0))
+                        lead = by_key.get(lead.next);
+                    const exists1 = by_key.get(key(kid));
+                    if (exists1) {
+                        if ((lead.sand ? key(lead.sand) : null) === exists1.prev) {
+                            exists1.sand = kid;
+                            if (cursor === queue.length - 1)
+                                queue.pop();
+                            continue;
+                        }
+                        by_key.get(exists1.prev).next = exists1.next;
+                        by_key.get(exists1.next).prev = exists1.prev;
+                    }
+                    const follower = by_key.get(lead.next);
+                    follower.prev = key(kid);
+                    const item = { sand: kid, next: lead.next, prev: lead.sand ? key(lead.sand) : null };
+                    by_key.set(key(kid), item);
+                    const exists2 = by_self.get(kid.self().str);
+                    if (!exists2 || compare(exists2.sand, kid) < 0) {
+                        by_self.set(kid.self().str, item);
+                    }
+                    lead.next = key(kid);
+                    if (cursor === queue.length - 1)
+                        queue.pop();
+                    cursor = queue.length;
+                }
+            }
+            const res = [];
+            while (entry.next !== null) {
+                entry = by_key.get(entry.next);
+                res.push(entry.sand);
+            }
+            return res;
+        }
+        join() {
+            this.encrypted(this.encrypted());
+        }
+        /**
+         * Gives access rights to Lord by Auth key.
+         * `null` - gives rights for all Peers.
+         */
+        give(mate_pass, rank) {
+            this.join();
+            const gift = $giper_baza_unit_gift.make();
+            const lord_pass = this.auth().pass();
+            gift._land = this;
+            gift.lord(lord_pass.lord());
+            gift.rank(rank);
+            gift.time_tick(this.tick().time_tick);
+            if (mate_pass)
+                gift.mate(mate_pass.lord());
+            if (rank >= $giper_baza_rank_read) {
+                const secret_land = this.secret();
+                if (secret_land) {
+                    if (!mate_pass)
+                        return $mol_fail(new Error(`Encrypted land can't be shared to everyone`));
+                    const secret_mutual = this.auth().secret_mutual(mate_pass);
+                    if (secret_mutual) {
+                        const salt = $mol_buffer.from(gift.salt().slice()).mix(this.link().lord().toBin());
+                        const code = $mol_wire_sync(secret_mutual).encrypt(secret_land, salt);
+                        gift.code().set(code);
+                    }
+                }
+            }
+            else {
+                if (!this.encrypted())
+                    $mol_fail(new Error('Unencrypted Land is always public'));
+            }
+            $giper_baza_unit_trusted_grant(gift);
+            this.diff_apply([lord_pass, ...$mol_maybe(mate_pass), gift]);
+            this.broadcast();
+            return gift;
+        }
+        /** Places data to tree. */
+        post(lead, head, self, vary, tag = 'term') {
+            this.join();
+            const lord_pass = this.auth().pass();
+            const encrypted = vary === null ? false : this.encrypted();
+            let open = $giper_baza_link_base(this.link(), () => $giper_baza_vary.pack([vary]));
+            if (encrypted && (open.byteLength < 16)) {
+                const padded = new Uint8Array(16);
+                padded.set(open);
+                for (let i = open.byteLength; i < 16; ++i) {
+                    padded[i] = Math.floor(Math.random() * 55 - 27); // [ -27; 27 ]
+                }
+                open = padded;
+            }
+            const sand = $giper_baza_unit_sand.make(open.byteLength, tag);
+            sand._open = open;
+            sand._land = this;
+            $giper_baza_unit_trusted_grant(sand);
+            sand.time_tick(this.tick().time_tick);
+            sand.lord(lord_pass.lord());
+            sand.lead(lead);
+            sand.head(head);
+            sand._vary = vary;
+            sand.self(self ?? this.self_make(encrypted ? undefined : $mol_hash_numbers(open, sand.idea_seed())));
+            this.diff_apply([lord_pass, sand]);
+            this.broadcast();
+            return sand;
+        }
+        sand_move(sand, head, seat, peer = $giper_baza_link.hole) {
+            if (sand.dead())
+                $mol_fail(new RangeError(`Can't move wiped sand`));
+            const units = this.sand_ordered({ head, peer }).filter(unit => !unit.dead());
+            if (seat > units.length)
+                $mol_fail(new RangeError(`Seat (${seat}) out of units length (${units.length})`));
+            const lead = seat ? units[seat - 1].self() : $giper_baza_link.hole;
+            const vary = this.sand_decode(sand);
+            if (sand.head() === head) {
+                const seat_prev = units.indexOf(sand);
+                if (seat === seat_prev)
+                    return;
+                if (seat === seat_prev + 1)
+                    return;
+                const prev = seat_prev ? units[seat_prev - 1].self() : $giper_baza_link.hole;
+                const next = units[seat_prev + 1];
+                if (next)
+                    this.post(prev, head, next.self(), this.sand_decode(next), next.tag());
+            }
+            else {
+                this.sand_wipe(sand);
+            }
+            return this.post(lead, head, sand.self(), vary, sand.tag());
+        }
+        sand_wipe(sand, peer = $giper_baza_link.hole) {
+            const head = sand.head();
+            const units = this.sand_ordered({ head, peer }).filter(unit => !unit.dead());
+            const seat = units.indexOf(sand);
+            if (seat < 0)
+                return sand;
+            return this.post(seat ? units[seat - 1].self() : $giper_baza_link.hole, head, sand.self(), null, 'term');
+        }
+        broadcast() {
+            this.persisted(true);
+            this.$.$giper_baza_glob.yard().lands_news.add(this.link().str);
+        }
+        sync() {
+            this.loading();
+            this.sync_rights();
+            this.bus();
+            this.sync_mine();
+            this.sync_yard();
+            return this;
+        }
+        destructor() {
+            Promise.resolve().then(() => {
+                this.$.$giper_baza_glob.yard().forget_land(this);
+            });
+        }
+        mine() {
+            $mol_wire_solid();
+            return this.$.$giper_baza_mine.land(this.link());
+        }
+        sync_mine() {
+            return new $mol_wire_atom('', () => this.units_saving()).fresh();
+        }
+        sync_yard() {
+            const root = new $mol_wire_atom('sync_yard', () => this.$.$giper_baza_glob.yard().sync_land(this.link()));
+            setTimeout(() => root.fresh());
+            return root;
+        }
+        bus() {
+            return new this.$.$mol_bus(`$giper_baza_land:${this.link()}`, $mol_wire_async(buf => {
+                const pack = new $giper_baza_pack(buf);
+                const part = new Map(pack.parts()).get(this.link().str);
+                for (const unit of part.units) {
+                    $giper_baza_unit_trusted_grant(unit);
+                    this.mine().units_persisted.add(unit);
+                }
+                this.diff_apply(part.units);
+            }));
+        }
+        loading() {
+            $mol_wire_solid();
+            let units = $mol_wire_sync(this.mine()).units_load();
+            if (units.length)
+                this.persisted(true);
+            if (this.$.$giper_baza_log())
+                $mol_wire_sync(this.$).$mol_log3_rise({
+                    place: this,
+                    message: 'Load Unit',
+                    units: units,
+                });
+            $mol_wire_sync(this).diff_apply(units, 'skip_load');
+        }
+        sands_unencoded() {
+            const sands = [];
+            for (const kids of this._sand.values()) {
+                for (const units of kids.values()) {
+                    for (const sand of units.values()) {
+                        if (sand._vary === undefined)
+                            continue;
+                        if (sand._ball)
+                            continue;
+                        sands.push(sand);
+                    }
+                }
+            }
+            return sands;
+        }
+        sand_encoding() {
+            this.loading();
+            batch(this, this.sands_unencoded, this.sands_encode);
+        }
+        units_unsigned() {
+            const signing = [];
+            for (const gift of this._gift.values()) {
+                if (this.unit_seal(gift))
+                    continue;
+                signing.push(gift);
+            }
+            for (const kids of this._sand.values()) {
+                for (const units of kids.values()) {
+                    for (const sand of units.values()) {
+                        if (this.unit_seal(sand))
+                            continue;
+                        signing.push(sand);
+                    }
+                }
+            }
+            return signing;
+        }
+        units_signing() {
+            this.sand_encoding();
+            batch(this, this.units_unsigned, this.units_sign);
+        }
+        units_unsaved() {
+            const mine = this.mine();
+            const persisting = new Set();
+            const check_lord = (lord) => {
+                const pass = this.lord_pass(lord);
+                if (!pass)
+                    return;
+                if (mine.units_persisted.has(pass))
+                    return;
+                persisting.add(pass);
+            };
+            for (const gift of this._gift.values()) {
+                if (mine.units_persisted.has(gift))
+                    continue;
+                if (!this.unit_seal(gift))
+                    continue;
+                persisting.add(gift);
+                check_lord(gift.lord());
+                check_lord(gift.mate());
+            }
+            for (const kids of this._sand.values()) {
+                for (const units of kids.values()) {
+                    for (const sand of units.values()) {
+                        if ($mol_wire_sync(mine.units_persisted).has(sand))
+                            continue;
+                        if (!this.unit_seal(sand))
+                            continue;
+                        persisting.add(sand);
+                        check_lord(sand.lord());
+                    }
+                }
+            }
+            for (const seal of this._seal_shot.values()) {
+                if (!seal.alive_items.size)
+                    continue;
+                if (mine.units_persisted.has(seal))
+                    continue;
+                persisting.add(seal);
+            }
+            return [...persisting];
+        }
+        units_saving() {
+            this.units_signing();
+            if (!this.persisted())
+                return;
+            batch(this, this.units_unsaved, this.units_save);
+        }
+        async units_save(units) {
+            const mine = this.mine();
+            const reaping = [...this.units_reaping];
+            this.units_reaping.clear();
+            await $mol_wire_async(mine).units_save({ ins: units, del: reaping });
+            const part = new $giper_baza_pack_part(units);
+            const pack = $giper_baza_pack.make([[this.link().str, part]]);
+            this.bus().send(pack.buffer);
+            if (this.$.$giper_baza_log())
+                this.$.$mol_log3_done({
+                    place: this,
+                    message: 'Save Unit',
+                    ins: units,
+                    del: reaping,
+                });
+        }
+        persisted(next) {
+            $mol_wire_solid();
+            if (next !== undefined)
+                return next;
+            const level = $mol_wire_sync(this.$.$mol_storage).level();
+            if (level <= 0)
+                return true;
+            if (level > 6)
+                return false;
+            const crop = 8 - level;
+            const self = this.auth().pass().lord().toBin().at(-1);
+            const land = this.link().toBin().at(-1);
+            return (self >>> crop) === (land >>> crop);
+        }
+        async units_sign(units) {
+            await Promise.resolve(); // prevent deps
+            const lands = new Map();
+            for (const unit of units) {
+                if (!unit._land)
+                    continue;
+                let us = lands.get(unit._land);
+                if (us)
+                    us.push(unit.hash());
+                else
+                    lands.set(unit._land, [unit.hash()]);
+            }
+            const me = this.auth().pass().lord().str;
+            for (const seal of this._seal_shot.values()) {
+                if (seal.alive_full())
+                    continue;
+                if (seal.lord().str !== me)
+                    continue;
+                seal._land ??= this;
+                let us = lands.get(this);
+                if (!us)
+                    lands.set(seal._land, us = []);
+                const hashes = seal.alive_list();
+                us.push(...hashes);
+                // this.seal_del( seal )
+            }
+            const threads = [...lands.entries()].flatMap(([land, hashes]) => {
+                const auth = land.auth();
+                const rate = $giper_baza_rank_rate_of(land.pass_rank(auth.pass()));
+                const wide = !land.link().area().str;
+                return $mol_array_chunks(hashes, $giper_baza_unit_seal_limit).map(async (hashes) => {
+                    const seal = $giper_baza_unit_seal.make(hashes.length, wide);
+                    seal.lord(auth.pass().lord());
+                    seal.hash_list(hashes);
+                    seal._land = this;
+                    do {
+                        seal.time_tick(this.tick().time_tick);
+                        const sens = seal.shot().mix(this.link());
+                        const sign = await auth.signer().sign(sens);
+                        seal.sign(sign);
+                        seal.hash(null);
+                    } while (seal.rate_min() > rate);
+                    return seal;
+                });
+            });
+            const seals = await Promise.all(threads);
+            for (const seal of seals) {
+                for (const hash of seal.hash_list()) {
+                    if (this._unit_hash.has(hash.str)) {
+                        seal.alive_items.add(hash.str);
+                    }
+                }
+                if (seal.alive_items.size)
+                    this.seal_add(seal);
+            }
+            return seals;
+        }
+        sands_encode(sands) {
+            return Promise.all(sands.map(sand => this.sand_encode(sand)));
+        }
+        async sand_encode(sand) {
+            let bin = sand._open;
+            if (sand._vary !== null) {
+                const secret = sand._land.secret();
+                if (secret) {
+                    const salt = $mol_buffer.from(sand.salt().slice()).mix(this.link().toBin());
+                    bin = await secret.encrypt(bin, salt);
+                }
+            }
+            sand.ball(bin);
+            if (sand._alive)
+                this._unit_hash.set(sand.hash().str, sand);
+            return sand;
+        }
+        sand_load(sand) {
+            if (sand._ball)
+                return;
+            sand._ball = sand.big() ? $mol_wire_sync(this.mine()).ball_load(sand) : sand.data();
+        }
+        sand_decode(sand) {
+            try {
+                // const open = this.sand_decrypt( sand )
+                const open = sand._open;
+                return $giper_baza_link_base(this.link(), () => $giper_baza_vary.take(open)[0]);
+            }
+            catch (error) {
+                if (error instanceof Promise)
+                    return $mol_fail_hidden(error);
+                this.$.$mol_fail_log(error);
+                return null;
+            }
+        }
+        // @ $mol_mem_key
+        // sand_decrypt( sand: $giper_baza_unit_sand ): Uint8Array< ArrayBuffer > {
+        // 	if( this.sand_get( sand.head(), sand.lord(), sand.self() ) !== sand ) {
+        // 		for( const id of this.Tine().items_vary() ?? [] ) {
+        // 			const open = this.$.$giper_baza_glob.Land( $giper_baza_vary_cast_link( id! )! ).sand_decrypt( sand )
+        // 			if( open ) return open
+        // 		}
+        // 		return undefined!
+        // 	}
+        // 	const secret = this.secret()
+        // 	if( sand._open ) return sand._open
+        // 	if( !sand._ball ) sand._ball = sand.big() ? $mol_wire_sync( this.mine() ).ball_load( sand ) : sand.data()
+        // 	if( secret && sand._ball && !sand.dead() ) {
+        // 		try {
+        // 			sand._open = $mol_wire_sync( secret ).decrypt( sand._ball, sand.salt() )
+        // 		} catch( error: any ) {
+        // 			if( $mol_fail_catch( error ) ) {
+        // 				if( error.message ) $mol_fail_hidden( error )
+        // 				else $mol_fail_hidden( new Error( `Can't decrypt`, { cause: error } ) )
+        // 			}
+        // 		}
+        // 	} else {
+        // 		sand._open = sand._ball
+        // 	}
+        // 	return sand._open!
+        // }
+        sands_open(sands) {
+            const encrypted = this.encrypted();
+            const closed = sands.filter(sand => {
+                if (sand._open)
+                    return false;
+                if (!sand._ball) {
+                    if (sand.big())
+                        return true;
+                    sand._ball = sand.data();
+                }
+                if (encrypted && !sand.dead())
+                    return true;
+                sand._open = sand._ball;
+            });
+            if (!closed.length)
+                return;
+            return Promise.all(closed.map(sand => this.sand_open(sand)));
+        }
+        async sand_open(sand) {
+            if (this.sand_get(sand.head(), sand.lord(), sand.self()) !== sand) {
+                for (const id of this.Tine().items_vary() ?? []) {
+                    const open = await this.$.$giper_baza_glob.Land($giper_baza_link_schema.cast(id)).sand_open(sand);
+                    if (open)
+                        return open;
+                }
+                return undefined;
+            }
+            const secret = this.secret();
+            if (sand._open)
+                return sand._open;
+            if (!sand._ball)
+                sand._ball = sand.big() ? await $mol_wire_async(this.mine()).ball_load(sand) : sand.data();
+            if (secret && sand._ball && !sand.dead()) {
+                const salt = $mol_buffer.from(sand.salt().slice()).mix(this.link().toBin());
+                try {
+                    sand._open = await secret.decrypt(sand._ball, salt);
+                }
+                catch (error) {
+                    if ($mol_fail_catch(error)) {
+                        if (error.message)
+                            $mol_fail_hidden(error);
+                        else
+                            $mol_fail_hidden(new Error(`Can't decrypt`, { cause: error }));
+                    }
+                }
+            }
+            else {
+                sand._open = sand._ball;
+            }
+            return sand._open;
+        }
+        encryptable() {
+            return !this._sand.size;
+        }
+        encrypted(next) {
+            $mol_wire_solid();
+            // if( !this._gift.size ) this.loading()
+            const gift = this._gift.get(this.link().str);
+            const prev = gift?.code_exists() ?? false;
+            if (next === undefined)
+                return prev;
+            if (this.faces.size) {
+                if (prev === next)
+                    return prev;
+                $mol_fail(new Error(`Change encryption is forbidden`));
+            }
+            const auth = this.auth();
+            const unit = $mol_wire_sync($giper_baza_unit_gift).make();
+            $giper_baza_unit_trusted_grant(unit);
+            unit.rank($giper_baza_rank_rule);
+            unit.time_tick(this.tick().time_tick);
+            unit.lord(auth.pass().lord());
+            unit.mate(auth.pass().lord());
+            unit._land = this;
+            if (next) {
+                const secret = $mol_wire_sync($mol_crypto2_secret).make();
+                const secret_mutual = auth.secret_mutual(auth.pass());
+                const secret_closed = $mol_wire_sync(secret_mutual).encrypt(secret, unit.salt());
+                unit.code().set(secret_closed);
+            }
+            this.diff_apply([auth.pass(), unit]);
+            return next;
+        }
+        secret() {
+            if (!this.encrypted())
+                return null;
+            const auth = this.auth();
+            const gift = this._gift.get(auth.pass().lord().str);
+            if (!gift)
+                return $mol_fail(new Error(`Access denied`));
+            if (!gift.code_exists())
+                return $mol_fail(new Error(`No key to decrypt`));
+            const secret_mutual = auth.secret_mutual(this.lord_pass(gift.lord()));
+            if (!secret_mutual)
+                return $mol_fail(new Error(`Can't decrypt secret`));
+            const salt = $mol_buffer.from(gift.salt().slice()).mix(this.link().lord().toBin());
+            return new $mol_crypto2_secret($mol_wire_sync(secret_mutual).decrypt(gift.code(), salt).buffer);
+        }
+        dump() {
+            this.units_saving();
+            const units = [];
+            for (const gift of this._gift.values())
+                units.push(gift);
+            for (const heads of this._sand.values()) {
+                for (const sands of heads.values()) {
+                    for (const sand of sands.values()) {
+                        units.push(sand);
+                    }
+                }
+            }
+            return {
+                land: this.link(),
+                units
+            };
+        }
+        ;
+        [Symbol.for('nodejs.util.inspect.custom')]() {
+            return $mol_term_color.blue('$giper_baza_land')
+                + $mol_term_color.magenta(` @` + this.link());
+        }
+        ;
+        [$mol_dev_format_head]() {
+            return $mol_dev_format_span({}, $mol_dev_format_native(this), ' ', $mol_dev_format_auto(this.faces.stat));
+        }
+    }
+    __decorate([
+        $mol_mem_key
+    ], $giper_baza_land.prototype, "lord_pass", null);
+    __decorate([
+        $mol_action
+    ], $giper_baza_land.prototype, "self_make", null);
+    __decorate([
+        $mol_action
+    ], $giper_baza_land.prototype, "area_make", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_land.prototype, "sync_rights", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_land.prototype, "inherit", null);
+    __decorate([
+        $mol_mem_key
+    ], $giper_baza_land.prototype, "Data", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_land.prototype, "Tine", null);
+    __decorate([
+        $mol_mem_key
+    ], $giper_baza_land.prototype, "Pawn", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_land.prototype, "total", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_land.prototype, "king_pass", null);
+    __decorate([
+        $mol_mem_key
+    ], $giper_baza_land.prototype, "pass_rank", null);
+    __decorate([
+        $mol_action
+    ], $giper_baza_land.prototype, "face_pack", null);
+    __decorate([
+        $mol_action
+    ], $giper_baza_land.prototype, "diff_apply", null);
+    __decorate([
+        $mol_action
+    ], $giper_baza_land.prototype, "units_steal", null);
+    __decorate([
+        $mol_action
+    ], $giper_baza_land.prototype, "fork", null);
+    __decorate([
+        $mol_mem_key
+    ], $giper_baza_land.prototype, "sand_ordered", null);
+    __decorate([
+        $mol_mem,
+        $mol_action
+    ], $giper_baza_land.prototype, "join", null);
+    __decorate([
+        $mol_action
+    ], $giper_baza_land.prototype, "give", null);
+    __decorate([
+        $mol_action
+    ], $giper_baza_land.prototype, "post", null);
+    __decorate([
+        $mol_action
+    ], $giper_baza_land.prototype, "sand_move", null);
+    __decorate([
+        $mol_action
+    ], $giper_baza_land.prototype, "sand_wipe", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_land.prototype, "sync", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_land.prototype, "mine", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_land.prototype, "sync_mine", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_land.prototype, "sync_yard", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_land.prototype, "bus", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_land.prototype, "loading", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_land.prototype, "sands_unencoded", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_land.prototype, "sand_encoding", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_land.prototype, "units_unsigned", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_land.prototype, "units_signing", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_land.prototype, "units_unsaved", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_land.prototype, "units_saving", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_land.prototype, "persisted", null);
+    __decorate([
+        $mol_mem_key
+    ], $giper_baza_land.prototype, "sand_load", null);
+    __decorate([
+        $mol_mem_key
+    ], $giper_baza_land.prototype, "sand_decode", null);
+    __decorate([
+        $mol_action
+    ], $giper_baza_land.prototype, "sands_open", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_land.prototype, "encryptable", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_land.prototype, "encrypted", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_land.prototype, "secret", null);
+    $.$giper_baza_land = $giper_baza_land;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /** Kind of Unit */
+    let $giper_baza_unit_kind;
+    (function ($giper_baza_unit_kind) {
+        /** Unit of data. */
+        $giper_baza_unit_kind[$giper_baza_unit_kind["sand"] = $giper_baza_slot_kind.sand] = "sand";
+        /** Rights/Keys sharing. */
+        $giper_baza_unit_kind[$giper_baza_unit_kind["gift"] = $giper_baza_slot_kind.gift] = "gift";
+        /** Sign for hash list. */
+        $giper_baza_unit_kind[$giper_baza_unit_kind["seal"] = $giper_baza_slot_kind.seal] = "seal";
+        /** Public key. */
+        $giper_baza_unit_kind[$giper_baza_unit_kind["pass"] = $giper_baza_slot_kind.pass] = "pass";
+    })($giper_baza_unit_kind = $.$giper_baza_unit_kind || ($.$giper_baza_unit_kind = {}));
+    $.$giper_baza_unit_trusted = new WeakSet();
+    function $giper_baza_unit_trusted_grant(unit) {
+        if (unit instanceof $giper_baza_auth_pass)
+            return;
+        $.$giper_baza_unit_trusted.add(unit);
+    }
+    $.$giper_baza_unit_trusted_grant = $giper_baza_unit_trusted_grant;
+    function $giper_baza_unit_trusted_check(unit) {
+        if (unit instanceof $giper_baza_auth_pass)
+            return true;
+        return $.$giper_baza_unit_trusted.has(unit);
+    }
+    $.$giper_baza_unit_trusted_check = $giper_baza_unit_trusted_check;
+    /** Order units: lord / seal / gift / sand */
+    function $giper_baza_unit_sort(units) {
+        const nodes = new Map();
+        const graph = new $mol_graph();
+        for (const unit of units) {
+            if (unit instanceof $giper_baza_auth_pass) {
+                nodes.set(unit.lord().str, unit);
+            }
+            else {
+                if (unit instanceof $giper_baza_unit_sand && !unit.encoded())
+                    continue;
+                const self = unit.hash().str;
+                nodes.set(self, unit);
+            }
+        }
+        for (const unit of units) {
+            if (unit instanceof $giper_baza_auth_pass)
+                continue;
+            unit.choose({
+                gift: gift => {
+                    graph.link(gift, nodes.get(gift.lord().str) ?? null, 1); // gift => lord
+                    graph.link(gift, null, 0); // gift -> every
+                    if (gift.lord().str === gift.mate().str)
+                        return;
+                    graph.link(nodes.get(gift.mate().str) ?? null, gift, 1); // mate => gift
+                },
+                sand: sand => {
+                    graph.link(sand, nodes.get(sand.lord().str) ?? null, 1); // sand => lord
+                    graph.link(sand, null, 1); // sand => every
+                },
+                seal: seal => {
+                    graph.link(seal, nodes.get(seal.lord().str) ?? null, 0); // seal -> lord
+                    graph.link(seal, null, 0); // seal -> every
+                    for (const hash of seal.hash_list()) {
+                        const node = nodes.get(hash.str);
+                        if (!node)
+                            continue;
+                        graph.link(node, seal, 1); // unit => seal
+                    }
+                }
+            });
+        }
+        graph.acyclic(e => e);
+        return [...graph.sorted].filter(Boolean);
+    }
+    $.$giper_baza_unit_sort = $giper_baza_unit_sort;
+    /** Minimal independent stable part of information. */
+    class $giper_baza_unit_base extends $mol_buffer {
+        /**
+         * Compare Seals on timeline ( right - left )
+         * Priority: time > lord > tick
+         */
+        static compare(left, right) {
+            if (!left && !right)
+                return 0;
+            if (!left)
+                return +1;
+            if (!right)
+                return -1;
+            return (right.time() - left.time())
+                || $giper_baza_link_compare(left.lord(), right.lord())
+                || (right.tick() - left.tick());
+        }
+        static narrow(buf) {
+            const kind = $giper_baza_unit_kind[new $mol_buffer(buf).uint8(0)];
+            const Type = {
+                sand: $giper_baza_unit_sand,
+                gift: $giper_baza_unit_gift,
+                seal: $giper_baza_unit_seal,
+                pass: $giper_baza_auth_pass,
+            }[kind];
+            return new Type(buf);
+        }
+        constructor(buffer, byteOffset = 0, byteLength = buffer.byteLength) {
+            super(buffer, byteOffset, byteLength);
+        }
+        kind(next) {
+            const val = this.uint8(0, next && $giper_baza_unit_kind[next]);
+            const kind = $giper_baza_unit_kind[val];
+            if (kind)
+                return kind;
+            $mol_fail(new Error(`Unknown unit kind (${val})`));
+        }
+        choose(ways) {
+            return ways[this.kind()](this);
+        }
+        path() {
+            throw new Error('Unimplemented');
+        }
+        id6(offset, next) {
+            if (next === undefined) {
+                return $giper_baza_link.from_bin(new Uint8Array(this.buffer, this.byteOffset + offset, 6));
+            }
+            else {
+                const bin = next.toBin();
+                if (bin.byteLength === 0)
+                    return next;
+                if (bin.byteLength !== 6)
+                    $mol_fail(new Error(`Wrong Link size (${next})`));
+                this.asArray().set(bin, this.byteOffset + offset);
+                return next;
+            }
+        }
+        id12(offset, next) {
+            if (next === undefined) {
+                return $giper_baza_link.from_bin(new Uint8Array(this.buffer, this.byteOffset + offset, 12));
+            }
+            else {
+                const bin = next.toBin();
+                if (bin.byteLength === 0)
+                    return next;
+                if (bin.byteLength !== 12)
+                    $mol_fail(new Error(`Wrong Link size (${next})`));
+                this.asArray().set(bin, this.byteOffset + offset);
+                return next;
+            }
+        }
+        /** Seconds from UNIX epoch */
+        time(next) {
+            return this.uint32(4, next);
+        }
+        moment() {
+            return new $mol_time_moment(Number(this.time() * 1000));
+        }
+        /** Step in transaction */
+        tick(next) {
+            return this.uint16(2, next);
+        }
+        /** Monotonic Real+Logic Time */
+        time_tick(next) {
+            if (!next)
+                return this.tick() + this.time() * 2 ** 16;
+            this.tick(next % 2 ** 16);
+            this.time(Math.floor(next / 2 ** 16));
+            return next;
+        }
+        _lord = null;
+        lord(next) {
+            if (next)
+                return this._lord = this.id12(8, next);
+            return this._lord ?? (this._lord = this.id12(8));
+        }
+        /** Unique number for encryption */
+        salt() {
+            return new Uint8Array(this.buffer, this.byteOffset + 2, 16); /* tick(2), time(4), lord(10) */
+        }
+        _hash = null;
+        hash(refresh) {
+            if (this._hash && !refresh)
+                return this._hash;
+            return this._hash = $giper_baza_link.hash_bin(this.asArray());
+        }
+        tier_min() {
+            return $giper_baza_rank_tier.rule;
+        }
+        encoded() {
+            return true;
+        }
+        _land = null;
+        _alive = false;
+        dump() {
+            return {};
+        }
+        [Symbol.for('nodejs.util.inspect.custom')]() {
+            return this.inspect();
+        }
+        inspect() {
+            const hash = $mol_term_color.cyan('#' + this.hash().str);
+            const lord = $mol_term_color.magenta('@' + this.lord().str);
+            const time = $mol_term_color.gray($giper_baza_time_dump(this.time(), this.tick()));
+            return `${lord} ${hash} ${time}`;
+        }
+        toJSON() {
+            return this.toString();
+        }
+        toString() {
+            const hash = '#' + this.hash().str;
+            const lord = '@' + this.lord().str;
+            const time = $giper_baza_time_dump(this.time(), this.tick());
+            return `${lord} ${hash} ${time}`;
+        }
+    }
+    $.$giper_baza_unit_base = $giper_baza_unit_base;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /**
+     * Simple memory allocator.
+     * Holds linked list of free blocks.
+     * Prefers blocks from the beginning.
+     * Near blocks are joined automatically.
+     */
+    class $mol_memory_pool extends Object {
+        _free;
+        constructor(size = Number.POSITIVE_INFINITY) {
+            super();
+            this._free = {
+                from: -1,
+                size: 0,
+                next: {
+                    from: 0,
+                    size,
+                    next: null,
+                }
+            };
+        }
+        /** Returns offset of first free block with required size. */
+        acquire(size) {
+            let prev = this._free;
+            let next = prev.next;
+            let max = 0;
+            while (next.size < size) {
+                if (next.size > max)
+                    max = next.size;
+                prev = next;
+                next = next.next;
+                if (!next)
+                    $mol_fail(new Error(`No free space\nneed: ${size}\nhave: ${max}`));
+            }
+            const from = next.from;
+            if (next.size === size) {
+                prev.next = next.next;
+            }
+            else {
+                next.from += size;
+                next.size -= size;
+            }
+            return from;
+        }
+        /** Allows memory range to be acquired. */
+        release(from, size) {
+            let prev = this._free;
+            let next = prev.next;
+            while (next.from < from) {
+                prev = next;
+                next = next.next;
+                if (!next)
+                    $mol_fail(new Error('Release out of allocated', { cause: { last: prev, from, size } }));
+            }
+            if ((from + size > next.from) || (prev.from + prev.size > from)) {
+                $mol_fail(new Error('Double release', { cause: { prev, next, from, size } }));
+            }
+            const begin = prev.from + prev.size === from;
+            const end = from + size === next.from;
+            if (begin) {
+                if (end) {
+                    prev.size += size + next.size;
+                    prev.next = next.next;
+                }
+                else {
+                    prev.size += size;
+                }
+            }
+            else {
+                if (end) {
+                    next.from -= size;
+                    next.size += size;
+                }
+                else {
+                    prev.next = { from, size, next };
+                }
+            }
+        }
+        empty() {
+            const first = this._free.next;
+            return first.next === null && first.from === 0;
+        }
+        acquired() {
+        }
+    }
+    $.$mol_memory_pool = $mol_memory_pool;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $.$giper_baza_unit_seal_limit = 10;
+    /**  Sign for hash list */
+    class $giper_baza_unit_seal extends $giper_baza_unit_base {
+        static length(size) {
+            return Math.ceil((84 + size * 12) / 8) * 8;
+        }
+        static make(size, wide) {
+            const seal = this.from(this.length(size));
+            seal.kind('seal');
+            seal.meta({ size, wide });
+            return seal;
+        }
+        meta(next) {
+            return this.uint8(1, next && (next.size | (next.wide ? 0b1000_0000 : 0)));
+        }
+        size() {
+            return this.meta() & 0b1111;
+        }
+        wide() {
+            return Boolean(this.meta() & 0b1000_0000);
+        }
+        alive_items = new Set;
+        alive_full() {
+            return this.alive_items.size === $.$giper_baza_unit_seal_limit;
+        }
+        alive_list() {
+            const alive = this.alive_items;
+            return this.hash_list().filter(hash => alive.has(hash.str));
+        }
+        hash_item(index, next) {
+            return this.id12(20 + index * 12, next);
+        }
+        _hash_list;
+        hash_list(next) {
+            if (next) {
+                for (let i = 0; i < next.length; ++i) {
+                    this.hash_item(i, next[i]);
+                }
+                // this.size( next.length )
+                return this._hash_list = next;
+            }
+            else {
+                const list = [];
+                const count = this.size();
+                for (let i = 0; i < count; ++i) {
+                    list.push(this.hash_item(i));
+                }
+                return this._hash_list = list;
+            }
+        }
+        /** Hash for signing. */
+        shot() {
+            return $giper_baza_link.hash_bin(new Uint8Array(this.buffer, this.byteOffset, this.byteLength - 64));
+        }
+        sign(next) {
+            const buf = new Uint8Array(this.buffer, this.byteOffset + this.byteLength - 64, 64);
+            if (next)
+                buf.set(next);
+            return buf;
+        }
+        // @ $mol_memo.method
+        work() {
+            let int = new Uint32Array(this.hash().toBin().buffer)[0];
+            let count = 0;
+            while (int & 1) {
+                int >>>= 1;
+                ++count;
+            }
+            return count;
+        }
+        rate_min() {
+            return $giper_baza_rank_work_rates[this.work()];
+        }
+        tier_min() {
+            return $giper_baza_rank_tier.post;
+        }
+        rank_min() {
+            return this.tier_min() | this.rate_min();
+        }
+        path() {
+            return `seal:${this.lord()}/${this.hash().str}`;
+        }
+        inspect() {
+            const items = this.hash_list().map(hash => $mol_term_color.cyan('#' + hash.str)).join(', ');
+            const kind = $mol_term_color.green('%');
+            return `${super.inspect()} ${kind} ${items}`;
+        }
+        toString() {
+            const items = this.hash_list().map(hash => '#' + hash.str).join(', ');
+            return `${super.toString()} % ${items}`;
+        }
+        [$mol_dev_format_head]() {
+            return $mol_dev_format_span({}, $mol_dev_format_native(this), ' 👾', $mol_dev_format_auto(this.lord()), ' ✍ ', $mol_dev_format_shade($giper_baza_time_dump(this.time(), this.tick())), ' #', $mol_dev_format_auto(this.hash()), ' ', $mol_dev_format_auto(this.hash_list()));
+        }
+    }
+    __decorate([
+        $mol_mem
+    ], $giper_baza_unit_seal.prototype, "sign", null);
+    __decorate([
+        $mol_action
+    ], $giper_baza_unit_seal, "make", null);
+    $.$giper_baza_unit_seal = $giper_baza_unit_seal;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /** Hint how interpret inner Units: term, solo, vals, keys */
+    let $giper_baza_unit_sand_tag;
+    (function ($giper_baza_unit_sand_tag) {
+        /** Itself value. Ignore */
+        $giper_baza_unit_sand_tag[$giper_baza_unit_sand_tag["term"] = 0] = "term";
+        /** Value in first sub node. Ignore all after first */
+        $giper_baza_unit_sand_tag[$giper_baza_unit_sand_tag["solo"] = 64] = "solo";
+        /** List of values */
+        $giper_baza_unit_sand_tag[$giper_baza_unit_sand_tag["vals"] = 128] = "vals";
+        /** List of keys */
+        $giper_baza_unit_sand_tag[$giper_baza_unit_sand_tag["keys"] = 192] = "keys";
+    })($giper_baza_unit_sand_tag = $.$giper_baza_unit_sand_tag || ($.$giper_baza_unit_sand_tag = {}));
+    /** Data. Actually it's edge between nodes in graph model. */
+    class $giper_baza_unit_sand extends $giper_baza_unit_base {
+        static size_equator = 63;
+        static size_max = 2 ** 16;
+        _vary = undefined;
+        _open = null;
+        static length(size) {
+            if (size > 2 ** 16)
+                throw new Error(`Size too large (${size})`);
+            return size > $giper_baza_unit_sand.size_equator ? 52 : Math.ceil((38 + size) / 8) * 8;
+        }
+        static length_ball(size) {
+            if (size > 2 ** 16)
+                throw new Error(`Size too large (${size})`);
+            return size > $giper_baza_unit_sand.size_equator ? Math.ceil((size - 4) / 8) * 8 + 4 : 0;
+        }
+        static make(size, tag = 'term') {
+            if (size >= 2 ** 16)
+                throw new Error(`Size too large (${size})`);
+            const sand = this.from(this.length(size));
+            sand.kind('sand');
+            if (size > $giper_baza_unit_sand.size_equator) {
+                sand.uint16(38, size % 2 ** 16);
+                size = 0;
+            }
+            sand.uint8(1, size | $giper_baza_unit_sand_tag[tag]);
+            return sand;
+        }
+        tag() {
+            return $giper_baza_unit_sand_tag[this.uint8(1) & 0b11_00_0000];
+        }
+        big() {
+            return this.size() > $giper_baza_unit_sand.size_equator;
+        }
+        size() {
+            let hint = this.uint8(1) & 0b111_111;
+            return hint || this.uint16(38) || 2 ** 16;
+        }
+        dead() {
+            if (this._vary === null)
+                return true;
+            if (this.size() > 1)
+                return false;
+            if (this.uint8(38) !== 78 /*N*/)
+                return false;
+            return true;
+        }
+        _self;
+        self(next) {
+            if (next === undefined && this._self !== undefined)
+                return this._self;
+            else
+                return this._self = this.id6(20, next);
+        }
+        _head;
+        head(next) {
+            if (next === undefined && this._head !== undefined)
+                return this._head;
+            else
+                return this._head = this.id6(26, next);
+        }
+        _lead;
+        lead(next) {
+            if (next === undefined && this._lead !== undefined)
+                return this._lead;
+            else
+                return this._lead = this.id6(32, next);
+        }
+        path() {
+            return `sand:${this.head().str || '__root__'}/${this.lord()}/${this.self().str || '__meta__'}`;
+        }
+        _shot;
+        shot(next) {
+            if (!this.big())
+                throw new Error('Access to Shot of small Sand is unavailable');
+            if (next)
+                return this._shot = this.id12(40, next);
+            else
+                return this._shot = this._shot ?? this.id12(40);
+        }
+        _data;
+        data(next) {
+            if (this.big())
+                throw new Error('Access to Data of large Sand is unavailable');
+            const data = this._data ?? new Uint8Array(this.buffer, this.byteOffset + 38, this.size());
+            if (next)
+                data.set(next);
+            return data;
+        }
+        _ball;
+        ball(next) {
+            if (next === undefined) {
+                if (this._ball)
+                    return this._ball;
+                if (this.big())
+                    return this._ball;
+                return this._ball = this.data();
+            }
+            else {
+                if (this.big()) {
+                    this.shot($giper_baza_link.hash_bin(next));
+                    return this._ball = next;
+                }
+                else {
+                    return this._ball = this.data(next);
+                }
+            }
+        }
+        encoded() {
+            return !this._open || !!this._ball;
+        }
+        hash() {
+            if (!this.encoded())
+                return $mol_fail(new Error('No Hash for incompleted Sand', { cause: { sand: this } }));
+            return super.hash();
+        }
+        idea_seed() {
+            return $mol_hash_numbers(new Uint8Array(this.buffer, this.byteOffset + 26, 12)); // head + lead
+        }
+        dump() {
+            return {
+                kind: this.kind(),
+                lord: this.lord(),
+                lead: this.lead(),
+                head: this.head(),
+                self: this.self(),
+                tag: this.tag(),
+                size: this.size(),
+                time: this.moment().toString('YYYY-MM-DD hh:mm:ss'),
+            };
+        }
+        tier_min() {
+            return (this.head().str === $giper_baza_land_root.tine.str)
+                ? $giper_baza_rank_tier.pull
+                : $giper_baza_rank_tier.post;
+        }
+        inspect() {
+            const lead = $mol_term_color.blue(this.lead().str || '__knot__');
+            const head = $mol_term_color.blue(this.head().str || '__root__');
+            const self = $mol_term_color.blue(this.self().str || '__meta__');
+            const tag = $mol_term_color.green({
+                term: 'T',
+                solo: 'S',
+                vals: 'V',
+                keys: 'K',
+            }[this.tag()]);
+            const vary = this._vary === undefined ? '' : $mol_term_color.yellow(String(this._vary));
+            return `${super.inspect()} ${tag} ${lead}\\${head}/${self} ${vary}`;
+        }
+        toString() {
+            const lead = this.lead().str || '__knot__';
+            const head = this.head().str || '__root__';
+            const self = this.self().str || '__meta__';
+            const tag = {
+                term: 'T',
+                solo: 'S',
+                vals: 'V',
+                keys: 'K',
+            }[this.tag()];
+            const vary = this._vary === undefined ? '' : String(this._vary);
+            return `${super.toString()} ${tag} ${lead}\\${head}/${self} ${vary}`;
+        }
+        [$mol_dev_format_head]() {
+            return $mol_dev_format_span({}, $mol_dev_format_native(this), ' 👾', $mol_dev_format_auto(this.lord()), ' 📦 ', $mol_dev_format_shade($giper_baza_time_dump(this.time(), this.tick())), ' #', this.encoded() ? $mol_dev_format_auto(this.hash()) : $mol_dev_format_shade('___incompleted___'), ' ', this.lead().str || '__knot__', $mol_dev_format_shade('\\'), $mol_dev_format_accent(this.head().str || '__root__'), $mol_dev_format_shade('/'), this.self().str || '__meta__', ' ', {
+                term: '💼',
+                solo: '1️⃣',
+                vals: '🎹',
+                keys: '🔑',
+            }[this.tag()], ' ', $mol_dev_format_auto(this._vary));
+        }
+    }
+    __decorate([
+        $mol_action
+    ], $giper_baza_unit_sand, "make", null);
+    $.$giper_baza_unit_sand = $giper_baza_unit_sand;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    function $giper_baza_unit_gift_sort(gifts) {
+        const dict = new Map();
+        const graph = new $mol_graph();
+        for (const gift of gifts) {
+            const key = gift.mate().str;
+            dict.set(key, gift);
+            graph.link(key, gift.lord().str);
+            graph.link(key, '');
+        }
+        graph.acyclic(() => 1);
+        const keys = [...graph.sorted];
+        return keys.map(key => dict.get(key)).filter(Boolean);
+    }
+    $.$giper_baza_unit_gift_sort = $giper_baza_unit_gift_sort;
+    /** Given Rank and Secret */
+    class $giper_baza_unit_gift extends $giper_baza_unit_base {
+        static length() {
+            return 48;
+        }
+        static make() {
+            const sand = this.from(this.length());
+            sand.kind('gift');
+            return sand;
+        }
+        rank(next) {
+            if (next !== undefined)
+                this.uint8(0, $giper_baza_unit_kind.gift);
+            const res = this.uint8(1, next);
+            if (res < $giper_baza_rank_deny || res > $giper_baza_rank_rule) {
+                $mol_fail(new RangeError(`Wrong rank ${res}`));
+            }
+            return res;
+        }
+        tier() {
+            return (this.rank() & $giper_baza_rank_tier.rule);
+        }
+        rate() {
+            return (this.rank() & $giper_baza_rank_rate.just);
+        }
+        mate(next) {
+            return this.id12(20, next);
+        }
+        path() {
+            return `gift:${this.mate().str || '______every______'}`;
+        }
+        _code;
+        code() {
+            return this._code ?? (this._code = new Uint8Array(this.buffer, this.byteOffset + 32, 16));
+        }
+        code_exists() {
+            return this.code().some(b => b);
+        }
+        dump() {
+            return {
+                kind: this.kind(),
+                lord: this.lord(),
+                mate: this.mate(),
+                tier: $giper_baza_rank_tier[this.tier()],
+                rate: this.rate(),
+                time: this.moment().toString('YYYY-MM-DD hh:mm:ss'),
+            };
+        }
+        tier_min() {
+            return $giper_baza_rank_tier.rule;
+        }
+        inspect() {
+            const mate = $mol_term_color.magenta('@' + (this.mate().str || '______every______'));
+            const read = $mol_term_color.green(this.code().some(v => v) ? 'X' : 'O');
+            const rank = $mol_term_color.cyan($giper_baza_rank_tier[this.tier()] + ':' + this.rate().toString(16).toUpperCase());
+            return `${super.inspect()} ${read} ${mate} ${rank}`;
+        }
+        toString() {
+            const mate = '@' + (this.mate().str || '______every______');
+            const read = this.code().some(v => v) ? 'X' : 'O';
+            const rank = $giper_baza_rank_tier[this.tier()] + ':' + this.rate().toString(16).toUpperCase();
+            return `${super.toString()} ${read} ${mate} ${rank}`;
+        }
+        [$mol_dev_format_head]() {
+            return $mol_dev_format_span({}, $mol_dev_format_native(this), ' 👾', $mol_dev_format_auto(this.lord()), ' 🏅', ' ', $mol_dev_format_shade($giper_baza_time_dump(this.time(), this.tick())), ' #', $mol_dev_format_auto(this.hash()), ' 👾', $mol_dev_format_accent(this.mate().str || '______every______'), this.code().some(v => v) ? ' 🔐' : ' 👀', $giper_baza_rank_tier[this.tier()], ':', this.rate().toString(16).toUpperCase());
+        }
+    }
+    __decorate([
+        $mol_action
+    ], $giper_baza_unit_gift, "make", null);
+    $.$giper_baza_unit_gift = $giper_baza_unit_gift;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    function $mol_reconcile({ prev, from, to, next, equal, drop, insert, update, replace, }) {
+        if (!update)
+            update = (next, prev, lead) => prev;
+        if (!replace)
+            replace = (next, prev, lead) => insert(next, drop(prev, lead));
+        if (to > prev.length)
+            to = prev.length; // $mol_fail( new RangeError( `To(${ to }) greater then length(${ prev.length })` ) )
+        if (from > to)
+            from = to; // $mol_fail( new RangeError( `From(${ to }) greater then to(${ to })` ) )
+        let p = from;
+        let n = 0;
+        let lead = p ? prev[p - 1] : null;
+        while (p < to || n < next.length) {
+            if (p < to && n < next.length && equal(next[n], prev[p])) {
+                lead = update(next[n], prev[p], lead);
+                ++p;
+                ++n;
+            }
+            else if (next.length - n > to - p) {
+                lead = insert(next[n], lead);
+                ++n;
+            }
+            else if (next.length - n < to - p) {
+                lead = drop(prev[p], lead);
+                ++p;
+            }
+            else {
+                lead = replace(next[n], prev[p], lead);
+                ++p;
+                ++n;
+            }
+        }
+    }
+    $.$mol_reconcile = $mol_reconcile;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $mol_schema_boolean extends $mol_schema_any {
+        static guard(value) {
+            if (typeof value === 'boolean')
+                return value;
+            return $mol_fail(new TypeError('Wrong type', { cause: { value, schema: this } }));
+        }
+        static default = false;
+    }
+    $.$mol_schema_boolean = $mol_schema_boolean;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $mol_schema_float extends $mol_schema_any {
+        static guard(value) {
+            if (typeof value === 'number')
+                return value;
+            return $mol_fail(new TypeError('Wrong type', { cause: { value, schema: this } }));
+        }
+        static default = Number.NaN;
+    }
+    $.$mol_schema_float = $mol_schema_float;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $mol_schema_integer extends $mol_schema_float {
+        $mol_schema_integer = true;
+        static guard(value) {
+            const val = super.guard(value);
+            if (!Number.isFinite(val))
+                return $mol_fail(new TypeError('Non finite', { cause: { value, schema: this } }));
+            if (Math.trunc(val) !== val)
+                return $mol_fail(new TypeError('Non integer', { cause: { value, schema: this } }));
+            return val;
+        }
+        static default = 0;
+    }
+    $.$mol_schema_integer = $mol_schema_integer;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $mol_schema_bigint extends $mol_schema_any {
+        static guard(value) {
+            if (typeof value === 'bigint')
+                return value;
+            return $mol_fail(new TypeError('Wrong type', { cause: { value, schema: this } }));
+        }
+        static cast(value) {
+            if (typeof value === 'number')
+                return BigInt($mol_schema_integer.cast(value));
+            return super.cast(value);
+        }
+        static default = 0n;
+    }
+    $.$mol_schema_bigint = $mol_schema_bigint;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $mol_schema_string extends $mol_schema_any {
+        static guard(value) {
+            if (typeof value === 'string')
+                return value;
+            return $mol_fail(new TypeError('Wrong type', { cause: { value, schema: this } }));
+        }
+        static cast(value) {
+            return super.cast(value);
+        }
+        static default = '';
+    }
+    $.$mol_schema_string = $mol_schema_string;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $.$mol_schema_dict = $mol_memo_key.func(function $mol_schema_dict(Pair) {
+        return class $mol_schema_dict_ extends $mol_schema_any {
+            static Pair = Pair;
+            static toString() {
+                if (this !== $mol_schema_dict_)
+                    return super.toString();
+                return '$mol_schema_dict<' + $mol_key(Pair) + '>';
+            }
+            static guard(value) {
+                if (Object.getPrototypeOf(Object.getPrototypeOf(value))) {
+                    return $mol_fail(new TypeError('Non dictionary', { cause: { value, schema: this } }));
+                }
+                for (const key in value) {
+                    try {
+                        Pair[0].guard(key);
+                    }
+                    catch (error) {
+                        return $mol_fail(new TypeError('Wrong key', { cause: { key, error, value, schema: this } }));
+                    }
+                    try {
+                        Pair[1].guard(value[key]);
+                    }
+                    catch (error) {
+                        return $mol_fail(new TypeError('Wrong val', { cause: { key, error, value, schema: this } }));
+                    }
+                }
+                return value;
+            }
+            static cast(value) {
+                if (Object.getPrototypeOf(Object.getPrototypeOf(value)))
+                    return this.default;
+                const res = {};
+                for (const key in value) {
+                    if (!Pair[0].check(key))
+                        continue;
+                    res[key] = Pair[1].cast(value[key]);
+                }
+                return res;
+            }
+            static default = {};
+        };
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $.$mol_schema_list = $mol_memo_key.func(function $mol_schema_list(Item) {
+        return class $mol_schema_list_ extends $mol_schema_any {
+            static Item = Item;
+            static toString() {
+                if (this !== $mol_schema_list_)
+                    return super.toString();
+                return '$mol_schema_list<' + $mol_key(Item) + '>';
+            }
+            static guard(value) {
+                if (!Array.isArray(value))
+                    return $mol_fail(new TypeError('Non array', { cause: { value, schema: this } }));
+                for (const [index, item] of super.guard(value).entries()) {
+                    try {
+                        Item.guard(item);
+                    }
+                    catch (error) {
+                        return $mol_fail(new TypeError('Wrong item', { cause: { index, error, value, schema: this } }));
+                    }
+                }
+                return value;
+            }
+            static cast(value) {
+                if (!Array.isArray(value))
+                    return this.default;
+                return value.map(item => Item.cast(item));
+            }
+            static default = [];
+        };
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /** Reactive convergent list. */
+    class $giper_baza_list extends $giper_baza_pawn {
+        static tag = $giper_baza_unit_sand_tag[$giper_baza_unit_sand_tag.vals];
+        /** All Vary in the list. */
+        items_vary(next, tag = 'term') {
+            const units = this.units();
+            if (next === undefined)
+                return units.map(unit => this.land().sand_decode(unit));
+            this.splice(next, 0, units.length, tag);
+            return this.items_vary();
+        }
+        /** Replace sublist by new one with reconciliation. */
+        splice(next, from = this.units().length, to = from, tag = 'term') {
+            const land = this.land();
+            $mol_reconcile({
+                prev: this.units(),
+                from,
+                to,
+                next,
+                equal: (next, prev) => $mol_compare_deep(this.land().sand_decode(prev), next),
+                drop: (prev, lead) => this.land().post(lead?.self() ?? $giper_baza_link.hole, prev.head(), prev.self(), null),
+                insert: (next, lead) => this.land().post(lead?.self() ?? $giper_baza_link.hole, this.head(), land.self_make(), next, tag),
+                replace: (next, prev, lead) => this.land().post(lead?.self() ?? $giper_baza_link.hole, prev.head(), prev.self(), next, prev.tag()),
+            });
+        }
+        /** Unit by Vary. */
+        find(vary) {
+            for (const unit of this.units()) {
+                if ($mol_compare_deep(this.land().sand_decode(unit), vary))
+                    return unit;
+            }
+            return null;
+        }
+        /** Existence of Vary in the list. */
+        has(vary, next, tag = 'term') {
+            if (next === undefined)
+                return Boolean(this.find(vary));
+            if (next)
+                this.add(vary, tag);
+            else
+                this.cut(vary);
+            return next;
+        }
+        /** Add Vary a the beginning if it doesn't exists. */
+        add(vary, tag = 'term') {
+            if (this.has(vary))
+                return;
+            this.land().post($giper_baza_link.hole, this.head(), null, vary, tag);
+        }
+        /** Removes all Vary presence. */
+        cut(vary) {
+            const units = [...this.units()];
+            for (let i = 0; i < units.length; ++i) {
+                if (!$mol_compare_deep(this.land().sand_decode(units[i]), vary))
+                    continue;
+                this.land().post(units[i - 1]?.self() ?? $giper_baza_link.hole, units[i].head(), units[i].self(), null);
+                units.splice(i, 1);
+                --i;
+            }
+        }
+        /** Moves item from one Seat to another. */
+        move(from, to) {
+            this.land().sand_move(this.units()[from], this.head(), to);
+        }
+        /** Remove item by Seat. */
+        wipe(seat) {
+            this.land().sand_wipe(this.units()[seat]);
+        }
+        /** Add vary at the end and use maked Self as Pawn Head. */
+        pawn_make(Pawn, vary, tag = 'term') {
+            this.splice([vary], undefined, undefined, tag);
+            return this.land().Pawn(Pawn).Head(this.units().at(-1).self());
+        }
+        ;
+        [$mol_dev_format_head]() {
+            return $mol_dev_format_span({}, $mol_dev_format_native(this), ' ', this.head(), ' ', $mol_dev_format_auto(this.items_vary()));
+        }
+        /** Mergeable list of atomic vary type factory */
+        static of(init) {
+            const Item = $mol_schema_instance(init);
+            class $giper_baza_list_of extends $giper_baza_list {
+                static Item = Item;
+                items(next) {
+                    if (next === undefined)
+                        return this.items_vary().map(item => Item.cast(item));
+                    for (const item of next)
+                        Item.guard(item);
+                    this.items_vary(next);
+                    return this.items();
+                }
+                static toString() {
+                    return this === $giper_baza_list_of ? '$giper_baza_list.of<' + Item + '>' : super.toString();
+                }
+            }
+            __decorate([
+                $mol_mem
+            ], $giper_baza_list_of.prototype, "items", null);
+            return $giper_baza_list_of;
+        }
+    }
+    __decorate([
+        $mol_mem
+    ], $giper_baza_list.prototype, "items_vary", null);
+    __decorate([
+        $mol_action
+    ], $giper_baza_list.prototype, "splice", null);
+    __decorate([
+        $mol_memo_key.method
+    ], $giper_baza_list, "of", null);
+    $.$giper_baza_list = $giper_baza_list;
+    /** Mergeable list of atomic buffers */
+    class $giper_baza_list_bin extends $giper_baza_list.of(Uint8Array) {
+    }
+    $.$giper_baza_list_bin = $giper_baza_list_bin;
+    /** Mergeable list of atomic booleans */
+    class $giper_baza_list_bool extends $giper_baza_list.of($mol_schema_boolean) {
+    }
+    $.$giper_baza_list_bool = $giper_baza_list_bool;
+    /** Mergeable list of atomic big integers */
+    class $giper_baza_list_int extends $giper_baza_list.of($mol_schema_bigint) {
+    }
+    $.$giper_baza_list_int = $giper_baza_list_int;
+    /** Mergeable list of atomic floats */
+    class $giper_baza_list_real extends $giper_baza_list.of($mol_schema_float) {
+    }
+    $.$giper_baza_list_real = $giper_baza_list_real;
+    /** Mergeable list of atomic strings */
+    class $giper_baza_list_str extends $giper_baza_list.of($mol_schema_string) {
+    }
+    $.$giper_baza_list_str = $giper_baza_list_str;
+    /** Mergeable list of atomic time moments */
+    class $giper_baza_list_time extends $giper_baza_list.of($mol_time_moment) {
+    }
+    $.$giper_baza_list_time = $giper_baza_list_time;
+    /** Mergeable list of atomic time durations */
+    class $giper_baza_list_dur extends $giper_baza_list.of($mol_time_duration) {
+    }
+    $.$giper_baza_list_dur = $giper_baza_list_dur;
+    /** Mergeable list of atomic time intervals */
+    class $giper_baza_list_range extends $giper_baza_list.of($mol_time_interval) {
+    }
+    $.$giper_baza_list_range = $giper_baza_list_range;
+    /** Mergeable list of atomic dictionaries */
+    class $giper_baza_list_dict extends $giper_baza_list.of($mol_schema_dict([$mol_schema_string, $mol_schema_any])) {
+    }
+    $.$giper_baza_list_dict = $giper_baza_list_dict;
+    /** Mergeable list of atomic arrays */
+    class $giper_baza_list_list extends $giper_baza_list.of($mol_schema_list($mol_schema_any)) {
+    }
+    $.$giper_baza_list_list = $giper_baza_list_list;
+    /** Mergeable list of atomic DOM elements */
+    class $giper_baza_list_dom extends $giper_baza_list.of($mol_dom.Element ?? Object) {
+    }
+    $.$giper_baza_list_dom = $giper_baza_list_dom;
+    /** Mergeable list of atomic Trees */
+    class $giper_baza_list_tree extends $giper_baza_list.of($mol_tree2) {
+    }
+    $.$giper_baza_list_tree = $giper_baza_list_tree;
+    /** Mergeable list of atomic Links */
+    class $giper_baza_list_link extends $giper_baza_list.of($giper_baza_link) {
+        /** Mergeable List of atomic Links to some Pawn type */
+        static to(Value) {
+            class $giper_baza_list_link_to extends $giper_baza_list_link {
+                Value = $mol_memo.func(Value);
+                static toString() {
+                    return this === $giper_baza_list_link_to ? '$giper_baza_list_link_to[ []=> ' + Value() + ' ]' : super.toString();
+                }
+                /** List of linked Pawns */
+                remote_list(next) {
+                    const glob = this.$.$giper_baza_glob;
+                    const Pawn = Value();
+                    return this.items(next?.map(item => item.link()))
+                        .map(link => glob.Pawn(link, Pawn));
+                }
+                remote_add(item) {
+                    this.add(item.link());
+                }
+                /** Make new Pawn and place it at end. */
+                make(config) {
+                    const Pawn = Value();
+                    let pawn;
+                    if (config === null || typeof config === 'number') {
+                        const self = this.land().self_make(config || undefined);
+                        pawn = this.land().Pawn(Pawn).Head(self);
+                        this.splice([pawn.link()]);
+                    }
+                    else if (config instanceof $giper_baza_land) {
+                        const land = config.area_make();
+                        this.splice([land.link()]);
+                        pawn = land.Pawn(Pawn).Data();
+                    }
+                    else if (config) {
+                        const land = this.$.$giper_baza_glob.land_grab(config);
+                        this.splice([land.link()]);
+                        pawn = land.Pawn(Pawn).Data();
+                    }
+                    else {
+                        return $mol_fail(new Error('Wrong config'));
+                    }
+                    if (Pawn.meta)
+                        pawn.meta(Pawn.meta);
+                    return pawn;
+                }
+            }
+            __decorate([
+                $mol_mem
+            ], $giper_baza_list_link_to.prototype, "remote_list", null);
+            __decorate([
+                $mol_action
+            ], $giper_baza_list_link_to.prototype, "remote_add", null);
+            __decorate([
+                $mol_action
+            ], $giper_baza_list_link_to.prototype, "make", null);
+            return $giper_baza_list_link_to;
+        }
+    }
+    $.$giper_baza_list_link = $giper_baza_list_link;
+    /** @deprecated Use $giper_baza_list_link.to( Target ) */
+    function $giper_baza_list_link_to(Value) {
+        return $giper_baza_list_link.to(Value);
+    }
+    $.$giper_baza_list_link_to = $giper_baza_list_link_to;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $giper_baza_mine_temp extends $mol_object {
+        static land(land) {
+            return this.make({
+                land: $mol_const(land)
+            });
+        }
+        land() {
+            return $giper_baza_link.hole;
+        }
+        unit_deletes = 0;
+        unit_inserts = 0;
+        ball_inserts = 0;
+        ball_deletes = 0;
+        units_persisted = new WeakSet();
+        /** Updates Units in storage */
+        units_save(diff) { }
+        /** Loads Units from storage */
+        units_load() {
+            return [];
+        }
+        /** Loads Ball from storage */
+        ball_load(sand) {
+            return null;
+        }
+    }
+    __decorate([
+        $mol_mem_key
+    ], $giper_baza_mine_temp, "land", null);
+    $.$giper_baza_mine_temp = $giper_baza_mine_temp;
+    $.$giper_baza_mine = $giper_baza_mine_temp;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /** Atomic transaction. */
+    class $giper_baza_mine_fs_yym_act extends $mol_object2 {
+        yym;
+        constructor(yym) {
+            super();
+            this.yym = yym;
+        }
+        transaction;
+        offsets_del = new WeakMap;
+        offsets_ins = new WeakMap;
+        /** Stores data and returns offset in file. */
+        save(...data) {
+            let offset = this.offsets_ins.get(data[0].buffer);
+            if (offset === undefined) {
+                offset = this.yym.offsets().get(data[0].buffer);
+                if (offset)
+                    return offset;
+                let size = data.reduce((sum, buf) => sum + buf.byteLength, 0);
+                size = Math.ceil(size / 8) * 8;
+                offset = this.yym.pool().acquire(size);
+                this.offsets_ins.set(data[0].buffer, offset);
+                this.yym.offsets().set(data[0].buffer, offset);
+            }
+            this.transaction.write({
+                buffer: data,
+                position: offset,
+            });
+            return offset;
+        }
+        /** Marks slice of file as free. */
+        free(data, size = data.byteLength) {
+            size = Math.ceil(size / 8) * 8;
+            let offset = this.offsets_del.get(data.buffer);
+            if (offset === undefined) {
+                offset = this.yym.offsets().get(data.buffer);
+                if (!offset) {
+                    return $mol_fail(new Error('Try to free non saved', { cause: { data, size } }));
+                }
+                this.offsets_del.set(data.buffer, offset);
+                this.yym.pool().release(offset, size);
+                this.yym.offsets().delete(data.buffer);
+            }
+            this.transaction.write({
+                buffer: new Uint8Array(size),
+                position: offset,
+            });
+        }
+    }
+    __decorate([
+        $mol_action
+    ], $giper_baza_mine_fs_yym_act.prototype, "save", null);
+    __decorate([
+        $mol_action
+    ], $giper_baza_mine_fs_yym_act.prototype, "free", null);
+    $.$giper_baza_mine_fs_yym_act = $giper_baza_mine_fs_yym_act;
+    /** Yin-Yan Mirrors Storage. */
+    class $giper_baza_mine_fs_yym extends $mol_object2 {
+        sides;
+        /** Memory allocator. */
+        pool(reset) {
+            $mol_wire_solid();
+            return new $mol_memory_pool;
+        }
+        /** Offsets of stored buffers. */
+        offsets(reset) {
+            $mol_wire_solid();
+            return new Map;
+        }
+        constructor(
+        /** Yin & Yan mirrors files. */
+        sides) {
+            super();
+            this.sides = sides;
+        }
+        destructor() {
+            if (!this.sides[1].exists())
+                return;
+            this.sides[1].open('write_only').flush();
+            this.sides[0].exists(false);
+            this.pool(null);
+            this.offsets(null);
+        }
+        /** Prepare mirrors to read. */
+        load_init() {
+            const version = (file) => file.modified()?.valueOf() ?? 0;
+            if (version(this.sides[0]) < version(this.sides[1]))
+                this.sides.reverse();
+        }
+        /** Load whole data. */
+        load() {
+            this.load_init();
+            try {
+                const tx = this.sides[0].open('read_only');
+                const data = tx.read();
+                tx.destructor();
+                this.pool().acquire(Math.ceil(data.byteLength / 8) * 8);
+                return data;
+            }
+            catch (error) {
+                if (error.code === 'ENOENT')
+                    return new Uint8Array();
+                return $mol_fail_hidden(error);
+            }
+        }
+        /** Safe writes to both mirrors. */
+        atomic(task) {
+            this.save_init();
+            const act = new $giper_baza_mine_fs_yym_act(this);
+            const tx1 = act.transaction = this.sides[1].open('create', 'write_only');
+            task(act);
+            tx1.flush();
+            tx1.destructor();
+            this.sides.reverse();
+            const tx2 = act.transaction = this.sides[1].open('create', 'write_only');
+            task(act);
+            tx2.destructor();
+        }
+        /** Prepares mirrors to write. */
+        save_init() {
+            $mol_wire_solid();
+            this.load_init();
+            if (this.sides[1].exists()) {
+                $mol_wire_sync(this.$).$mol_log3_rise({
+                    place: this,
+                    message: 'Reset mirror',
+                    file: this.sides[1].path(),
+                });
+            }
+            this.sides[0].clone(this.sides[1].path());
+        }
+        empty() {
+            this.load_init();
+            return this.pool().empty();
+        }
+    }
+    __decorate([
+        $mol_mem
+    ], $giper_baza_mine_fs_yym.prototype, "pool", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_mine_fs_yym.prototype, "offsets", null);
+    __decorate([
+        $mol_mem,
+        $mol_action
+    ], $giper_baza_mine_fs_yym.prototype, "load_init", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_mine_fs_yym.prototype, "save_init", null);
+    $.$giper_baza_mine_fs_yym = $giper_baza_mine_fs_yym;
+    class $giper_baza_mine_fs extends $giper_baza_mine_temp {
+        store() {
+            $mol_wire_solid();
+            const land = this.land();
+            const area = land.area();
+            const root = this.$.$mol_file.relative('.baza');
+            let dir = root.resolve(land.str.slice(0, 2));
+            if (area.str)
+                dir = dir.resolve(area.str.slice(-2));
+            dir.exists(true);
+            return new $giper_baza_mine_fs_yym([
+                dir.resolve(land.str + '.yin.baza'),
+                dir.resolve(land.str + '.yan.baza'),
+            ]);
+        }
+        store_init() {
+            if (!this.store().empty())
+                return;
+            const head = $giper_baza_pack.make([[this.land().str, new $giper_baza_pack_part]]);
+            this.store().atomic(side => side.save(head));
+        }
+        units_save(diff) {
+            this.store_init();
+            this.store().atomic(side => {
+                for (const unit of diff.del) {
+                    if (unit instanceof $giper_baza_unit_sand && unit.big()) {
+                        side.free(unit, unit.byteLength + unit.size());
+                    }
+                    else {
+                        side.free(unit);
+                    }
+                }
+                for (const unit of diff.ins) {
+                    if (unit instanceof $giper_baza_unit_sand && unit.big())
+                        side.save(unit, unit.ball());
+                    else
+                        side.save(unit);
+                }
+            });
+            for (const unit of diff.ins) {
+                this.units_persisted.add(unit);
+            }
+        }
+        units_load() {
+            this.store().pool(null);
+            const buf = this.store().load();
+            if (!buf.length)
+                return [];
+            const pack = $giper_baza_pack.from(buf);
+            const parts = new Map(pack.parts(this.store().offsets(), this.store().pool()));
+            if (parts.size > 1)
+                return $mol_fail(new Error('Wrong lands count', { cause: { count: parts.size } }));
+            for (const [land, part] of parts) {
+                if (land !== this.land().str)
+                    return $mol_fail(new Error('Unexpected land', { cause: { expected: this.land().str, existen: land } }));
+                for (const unit of part.units) {
+                    this.units_persisted.add(unit);
+                    // $giper_baza_unit_trusted_grant( unit )
+                }
+                return part.units;
+            }
+            return [];
+        }
+        destructor() {
+            this.store().destructor();
+        }
+    }
+    __decorate([
+        $mol_mem
+    ], $giper_baza_mine_fs.prototype, "store", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_mine_fs.prototype, "store_init", null);
+    __decorate([
+        $mol_action
+    ], $giper_baza_mine_fs.prototype, "units_save", null);
+    __decorate([
+        $mol_action
+    ], $giper_baza_mine_fs.prototype, "units_load", null);
+    $.$giper_baza_mine_fs = $giper_baza_mine_fs;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $.$giper_baza_mine = $giper_baza_mine_fs;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /** Mergeable dictionary Pawn with any keys mapped to any embedded Pawn types */
+    class $giper_baza_dict extends $giper_baza_list {
+        static tag = $giper_baza_unit_sand_tag[$giper_baza_unit_sand_tag.keys];
+        /** List of Vary keys. */
+        keys() {
+            return this.items_vary();
+        }
+        /** Inner Pawn by key. */
+        dive(key, Pawn, auto) {
+            if (this.can_change() && auto !== undefined)
+                this.has(key, true, Pawn.tag);
+            const unit = this.find(key);
+            return unit ? this.land().Pawn(Pawn).Head(unit.self()) : null;
+        }
+        static schema = {};
+        /** Mergeable dictionary Pawn with defined keys mapped to different embedded Pawn types */
+        static with(schema, path = '') {
+            const prefix = path ? path + ':' : '';
+            const $giper_baza_dict_with = class $giper_baza_dict_with extends this {
+                // static get schema() { return { ... this.schema, ... schema } }
+                static path = path;
+                static toString() {
+                    if (this !== $giper_baza_dict_with)
+                        return super.toString();
+                    const params = Object.entries(schema).map(([name, type]) => `${name}: ${type}`);
+                    return '$giper_baza_dict.with<{' + params.join(', ') + '}>';
+                }
+            };
+            for (const Field in schema) {
+                Object.defineProperty($giper_baza_dict_with.prototype, Field, {
+                    value: function (auto) {
+                        return this.dive(prefix + Field, schema[Field], auto);
+                    }
+                });
+                // $mol_wire_field( Entity.prototype, Field as any )
+            }
+            return Object.assign($giper_baza_dict_with, { schema: { ...this.schema, ...schema } });
+        }
+        ;
+        [$mol_dev_format_head]() {
+            const keys = $mol_wire_probe(() => this.keys());
+            const pawns = $mol_wire_probe(() => this.pawns(null)) ?? [];
+            return $mol_dev_format_span({}, $mol_dev_format_native(this), ' ', this.head(), ' ', $mol_dev_format_auto(keys?.map((key, index) => new Pair(key, pawns[index]))));
+        }
+    }
+    __decorate([
+        $mol_mem
+    ], $giper_baza_dict.prototype, "keys", null);
+    $.$giper_baza_dict = $giper_baza_dict;
+    class Pair {
+        key;
+        val;
+        constructor(key, val) {
+            this.key = key;
+            this.val = val;
+        }
+        ;
+        [$mol_dev_format_head]() {
+            return $mol_dev_format_tr({}, $mol_dev_format_td({}, $mol_dev_format_auto(this.key)), $mol_dev_format_td({}, ': '), $mol_dev_format_td({}, $mol_dev_format_auto(this.val)));
+        }
+    }
+    /** Mergeable dictionary with any keys mapped to any embedded Pawn types */
+    function $giper_baza_dict_to(Value) {
+        return class $giper_baza_dict_to extends $giper_baza_dict {
+            Value = Value;
+            key(key, auto) {
+                return this.dive(key, this.Value, auto);
+            }
+            static toString() {
+                return this === $giper_baza_dict_to ? '$giper_baza_dict_to<' + Value + '>' : super.toString();
+            }
+        };
+    }
+    $.$giper_baza_dict_to = $giper_baza_dict_to;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $.$giper_baza_pack_four_code = $mol_charset_encode('LAND'); // 76 65 78 68
+    $.$giper_baza_pack_head_size = 4 /*BAZA*/ + 12 /*Lord*/ + 6 /*Area*/ + 2; /*Size*/
+    /**
+     * One Land info (Faces+Units) to Pack.
+     * Sync: +Faces -Units
+     * Diff: -Faces +Units
+     * Stop: -Faces -Units
+     */
+    class $giper_baza_pack_part extends $mol_object {
+        units;
+        faces;
+        constructor(units = [], faces = new $giper_baza_face_map) {
+            super();
+            this.units = units;
+            this.faces = faces;
+        }
+        static from(units, faces = new $giper_baza_face_map) {
+            return new this(units, faces);
+        }
+        *[Symbol.iterator]() {
+            return {
+                units: this.units,
+                faces: this.faces,
+            };
+        }
+    }
+    __decorate([
+        $mol_action
+    ], $giper_baza_pack_part, "from", null);
+    $.$giper_baza_pack_part = $giper_baza_pack_part;
+    /** Universal binary package which contains some Faces/Units/Rocks */
+    class $giper_baza_pack extends $mol_buffer {
+        toBlob() {
+            return new Blob([this], { type: 'application/vnd.giper_baza_pack.v1' });
+        }
+        parts(offsets, pool) {
+            const parts = new Map;
+            let part = null;
+            const buf = this.asArray();
+            for (let offset = 0; offset < this.byteLength;) {
+                const kind = this.uint8(offset);
+                switch ($giper_baza_slot_kind[kind]) {
+                    case 'free': {
+                        pool?.release(offset, 8);
+                        offset += 8;
+                        continue;
+                    }
+                    case 'land': {
+                        const link = $giper_baza_link.from_bin(new Uint8Array(buf.buffer, buf.byteOffset + offset + 4, 18));
+                        part = parts.get(link.str);
+                        if (!part)
+                            parts.set(link.str, part = new $giper_baza_pack_part);
+                        const size = this.uint16(offset + 22);
+                        offset += 24;
+                        // Faces
+                        for (let i = 0; i < size; ++i) {
+                            const peer = $giper_baza_link.from_bin(new Uint8Array(buf.buffer, buf.byteOffset + offset, 6));
+                            const tick = this.uint16(offset + 6);
+                            const time = this.uint32(offset + 8);
+                            const summ = this.uint32(offset + 12);
+                            part.faces.peer_time(peer.str, time, tick);
+                            part.faces.peer_summ(peer.str, summ);
+                            offset += $giper_baza_face.length();
+                        }
+                        continue;
+                    }
+                    case 'pass': {
+                        if (!part)
+                            $mol_fail(new Error('Land is undefined'));
+                        const pass = $giper_baza_auth_pass.from(buf.slice(offset, offset + 64));
+                        offsets?.set(pass.buffer, offset);
+                        part.units.push(pass);
+                        offset += pass.byteLength;
+                        continue;
+                    }
+                    case 'seal': {
+                        if (!part)
+                            $mol_fail(new Error('Land is undefined'));
+                        const size = new $giper_baza_unit_seal(this.buffer, this.byteOffset + offset, this.byteLength - offset).size();
+                        const length = $giper_baza_unit_seal.length(size);
+                        const seal = $giper_baza_unit_seal.from(buf.slice(offset, offset + length));
+                        offsets?.set(seal.buffer, offset);
+                        part.units.push(seal);
+                        offset += seal.byteLength;
+                        continue;
+                    }
+                    case 'sand': {
+                        if (!part)
+                            $mol_fail(new Error('Land is undefined'));
+                        const size = new $giper_baza_unit_sand(this.buffer, this.byteOffset + offset, 40).size();
+                        const length_sand = $giper_baza_unit_sand.length(size);
+                        const length_ball = $giper_baza_unit_sand.length_ball(size);
+                        const sand = $giper_baza_unit_sand.from(buf.slice(offset, offset + length_sand));
+                        offsets?.set(sand.buffer, offset);
+                        offset += sand.byteLength;
+                        if (length_ball) {
+                            sand._ball = buf.slice(offset, offset + size);
+                            offset += length_ball;
+                        }
+                        ;
+                        part.units.push(sand);
+                        continue;
+                    }
+                    case 'gift': {
+                        if (!part)
+                            $mol_fail(new Error('Land is undefined'));
+                        const length = $giper_baza_unit_gift.length();
+                        const gift = $giper_baza_unit_gift.from(buf.slice(offset, offset + length));
+                        offsets?.set(gift.buffer, offset);
+                        part.units.push(gift);
+                        offset += gift.byteLength;
+                        continue;
+                    }
+                    default: return $mol_fail(new Error('Unknown Kind', { cause: { kind, offset } }));
+                }
+            }
+            return [...parts];
+        }
+        static length(parts) {
+            let size = 0;
+            for (const [land, { units, faces }] of parts) {
+                size += $.$giper_baza_pack_head_size;
+                size += faces.size * $giper_baza_face.length();
+                for (const unit of units) {
+                    size += unit.byteLength;
+                    if (unit instanceof $giper_baza_auth_pass)
+                        continue;
+                    unit.choose({
+                        gift: gift => { },
+                        seal: seal => { },
+                        sand: sand => size += $giper_baza_unit_sand.length_ball(sand.ball().byteLength),
+                    });
+                }
+            }
+            return size;
+        }
+        static make(parts) {
+            let length = this.length(parts);
+            if (length === 0)
+                $mol_fail(new Error('Empty Pack'));
+            const buff = new Uint8Array(length);
+            const pack = new $giper_baza_pack(buff.buffer);
+            let offset = 0;
+            // fill Lands
+            for (const [id, { units, faces }] of parts) {
+                // Head
+                buff.set($.$giper_baza_pack_four_code, offset); // 4B
+                buff.set(new $giper_baza_link(id).toBin(), offset + 4); // Land = Lord + Area
+                pack.uint16(offset + 22, faces.size); // Vers
+                offset += 24;
+                // Peer + Tick + Time + Summ for every Face
+                for (const [peer, face] of faces) {
+                    buff.set(new $giper_baza_link(peer).toBin(), offset);
+                    pack.uint16(offset + 6, face.tick);
+                    pack.uint32(offset + 8, face.time);
+                    pack.uint32(offset + 12, face.summ);
+                    offset += $giper_baza_face.length();
+                }
+                // Units + Balls
+                for (const unit of units) {
+                    buff.set(unit.asArray(), offset);
+                    offset += unit.byteLength;
+                    if (unit instanceof $giper_baza_auth_pass)
+                        continue;
+                    unit.choose({
+                        gift: gift => { },
+                        seal: seal => { },
+                        sand: sand => {
+                            if (!sand.big())
+                                return;
+                            buff.set(sand.ball(), offset);
+                            offset += $giper_baza_unit_sand.length_ball(sand.size());
+                        },
+                    });
+                }
+            }
+            return pack;
+        }
+    }
+    __decorate([
+        $mol_action
+    ], $giper_baza_pack.prototype, "parts", null);
+    __decorate([
+        $mol_action
+    ], $giper_baza_pack, "make", null);
+    $.$giper_baza_pack = $giper_baza_pack;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    const Actives = new WeakMap();
+    const Passives = new WeakMap();
+    /** Glob synchronizer */
+    class $giper_baza_yard extends $mol_object {
+        /** Whole global graph database which contains Lands */
+        glob() {
+            return null;
+        }
+        lands_news = new $mol_wire_set();
+        static masters_default = [];
+        static masters_seeded() {
+            const all = this.$.$giper_baza_glob.Seed().peers();
+            const self = this.$.$giper_baza_auth.current().pass().lord();
+            const pos = all.findLastIndex(peer => peer.link().str === self.str);
+            const links = all.slice(pos + 1).flatMap(peer => peer.urls());
+            return links.length ? links : null;
+        }
+        static masters_override() {
+            const arg = this.$.$mol_state_arg.value('giper_baza_yard_masters');
+            if (arg == null)
+                return null;
+            const links = arg.split(',').filter(Boolean);
+            return links;
+        }
+        static masters() {
+            return this.masters_override() ?? this.masters_seeded() ?? this.masters_default;
+        }
+        master_cursor(next = 0) {
+            return next;
+        }
+        master_current() {
+            return this.$.$giper_baza_yard.masters()[this.master_cursor()];
+        }
+        master_next() {
+            this.master_cursor((this.master_cursor() + 1) % this.$.$giper_baza_yard.masters().length);
+        }
+        reconnects(reset) {
+            return ($mol_wire_probe(() => this.reconnects()) ?? 0) + 1;
+        }
+        master() {
+            this.reconnects();
+            const link = this.master_current();
+            if (!link)
+                return null;
+            const socket = new $mol_dom_context.WebSocket(link.replace(/^http/, 'ws'), ['$giper_baza_yard_2']);
+            socket.binaryType = 'arraybuffer';
+            const port = new $mol_rest_port_ws_std;
+            port.socket = socket;
+            socket.onmessage = async (event) => {
+                if (event.data instanceof ArrayBuffer) {
+                    if (!event.data.byteLength)
+                        return;
+                    await $mol_wire_async(this).port_income(port, new Uint8Array(event.data));
+                }
+                else {
+                    this.$.$mol_log3_fail({
+                        place: this,
+                        message: 'Wrong data',
+                        data: event.data
+                    });
+                }
+            };
+            let interval;
+            socket.onclose = () => {
+                clearInterval(interval);
+                setTimeout(() => this.reconnects(null), 1000);
+            };
+            port.destructor = () => {
+                socket.onclose = () => { };
+                clearInterval(interval);
+                socket.close();
+            };
+            return new Promise((done, fail) => {
+                socket.onopen = () => {
+                    this.$.$mol_log3_come({
+                        place: this,
+                        message: 'Connected',
+                        port: $mol_key(port),
+                        server: link,
+                    });
+                    interval = setInterval(() => socket.send(new Uint8Array), 30000);
+                    done(port);
+                };
+                socket.onerror = () => {
+                    socket.onclose = event => {
+                        if (this.$.$giper_baza_log())
+                            this.$.$mol_log3_warn({
+                                place: this,
+                                message: 'Master unavailable',
+                                hint: 'Relax and wait for reconnect',
+                                link,
+                                code: event.code,
+                            });
+                        clearInterval(interval);
+                        interval = setTimeout(() => {
+                            // fail( new Error( `Master unavailable`, { cause: { link, code: event.code } } ) )
+                            this.master_next();
+                            this.reconnects(null);
+                        }, 1000);
+                    };
+                };
+            });
+        }
+        slaves = new $mol_wire_set();
+        sync() {
+            this.sync_news();
+            this.sync_port();
+        }
+        sync_news() {
+            const glob = this.$.$giper_baza_glob;
+            const lands = [...this.lands_news].map(link => glob.Land(new $giper_baza_link(link)));
+            try {
+                for (const port of this.masters()) {
+                    for (const land of lands) {
+                        this.sync_port_land([port, land.link()]);
+                    }
+                }
+                for (const land of lands)
+                    land.units_saving();
+                this.lands_news.clear();
+            }
+            catch (error) {
+                $mol_fail_log(error);
+            }
+        }
+        sync_port() {
+            for (const port of this.ports())
+                this.sync_port_lands(port);
+        }
+        sync_port_lands(port) {
+            const masters = this.masters();
+            for (const land of this.port_lands_active(port)) {
+                const land_link = new $giper_baza_link(land);
+                this.sync_port_land([port, land_link]);
+                for (const master of masters)
+                    this.sync_port_land([master, land_link]);
+            }
+        }
+        ports() {
+            return [...this.masters(), ...this.slaves];
+        }
+        masters() {
+            try {
+                return [this.master()].filter($mol_guard_defined);
+            }
+            catch (error) {
+                $mol_fail_log(error);
+                return [];
+            }
+        }
+        port_lands_active(port) {
+            let actives = Actives.get(port);
+            if (!actives)
+                Actives.set(port, actives = new $mol_wire_set);
+            return actives;
+        }
+        port_lands_passive(port) {
+            let passives = Passives.get(port);
+            if (!passives)
+                Passives.set(port, passives = new Set);
+            return passives;
+        }
+        lands_alive() {
+            const ports = this.ports();
+            const actives = ports.flatMap(port => [...this.port_lands_active(port)]);
+            const passives = ports.flatMap(port => [...this.port_lands_passive(port)]);
+            const lands = new Set([...actives, ...passives]);
+            const glob = this.$.$giper_baza_glob;
+            return [...lands].map(id => glob.Land(new $giper_baza_link(id)));
+        }
+        port_income(port, msg) {
+            const pack = $mol_wire_sync($giper_baza_pack).from(msg);
+            const parts = $mol_wire_sync(pack).parts();
+            for (const [land, part] of parts) {
+                const Land = this.$.$giper_baza_glob.Land(new $giper_baza_link(land));
+                forget: {
+                    if (part.units.length)
+                        break forget;
+                    if (part.faces.size)
+                        break forget;
+                    if (!this.port_lands_active(port).has(land))
+                        break forget;
+                    this.port_lands_active(port).delete(land);
+                    if (this.$.$giper_baza_log())
+                        $mol_wire_sync(this.$).$mol_log3_done({
+                            place: this,
+                            message: 'Take Free',
+                            port: $mol_key(port),
+                            land: Land,
+                        });
+                    continue;
+                }
+                this.face_port_sync(port, [[land, part]]);
+                if (part.units.length) {
+                    if (this.$.$giper_baza_log())
+                        $mol_wire_sync(this.$).$mol_log3_rise({
+                            place: this,
+                            message: 'Take Unit',
+                            port: $mol_key(port),
+                            land: Land,
+                            units: part.units,
+                        });
+                    Land.diff_apply(part.units);
+                }
+                else {
+                    if (this.$.$giper_baza_log())
+                        $mol_wire_sync(this.$).$mol_log3_rise({
+                            place: this,
+                            message: 'Take Face',
+                            port: $mol_key(port),
+                            land: Land,
+                            faces: part.faces,
+                        });
+                }
+            }
+        }
+        face_port_sync(port, income) {
+            const actives = this.port_lands_active(port);
+            const passives = this.port_lands_passive(port);
+            for (const [land, part] of income) {
+                const land_link = new $giper_baza_link(land);
+                if (!passives.has(land))
+                    actives.add(land);
+                const faces = part.faces;
+                let port_faces = this.face_port_land([port, land_link]);
+                if (!port_faces)
+                    this.face_port_land([port, land_link], port_faces = new $giper_baza_face_map);
+                port_faces.sync(faces);
+                // for( let unit of part.units ) {
+                // 	if( unit instanceof $giper_baza_auth_pass ) continue
+                // 	port_faces.peer_time( unit.lord().peer().str, unit.time(), unit.tick() )
+                // }
+            }
+        }
+        sync_land(land) {
+            for (const port of this.masters()) {
+                this.port_lands_passive(port).add(land.str);
+                this.sync_port_land([port, land]);
+            }
+            this.sync();
+        }
+        forget_land(land) {
+            const faces = new $giper_baza_face_map;
+            faces.stat = land.faces.stat.clone();
+            const pack = $giper_baza_pack.make([[
+                    land.link().str,
+                    new $giper_baza_pack_part([], faces)
+                ]]).asArray();
+            for (const port of this.ports()) {
+                if (!this.port_lands_passive(port).has(land.link().str))
+                    continue;
+                this.port_lands_passive(port).delete(land.link().str);
+                if (this.$.$giper_baza_log())
+                    this.$.$mol_log3_done({
+                        place: this,
+                        message: 'Send Free',
+                        port: $mol_key(port),
+                        land,
+                    });
+                port.send_bin(pack);
+            }
+        }
+        sync_port_land([port, land]) {
+            try {
+                this.init_port_land([port, land]);
+                const faces = this.face_port_land([port, land]);
+                if (!faces)
+                    return;
+                const Land = this.$.$giper_baza_glob.Land(land);
+                Land.units_saving();
+                const part = Land.diff_part(faces);
+                if (!part.units.length)
+                    return;
+                if (this.$.$giper_baza_log())
+                    this.$.$mol_log3_rise({
+                        place: this,
+                        message: 'Send Unit',
+                        port: $mol_key(port),
+                        land: Land,
+                        part,
+                    });
+                const pack = $giper_baza_pack.make([[Land.link().str, part]]);
+                port.send_bin(pack.asArray());
+                faces.sync(part.faces);
+            }
+            catch (error) {
+                $mol_fail_log(error);
+            }
+        }
+        init_port_land([port, land]) {
+            // $mol_wire_solid() 
+            const Land = this.$.$giper_baza_glob.Land(land);
+            Land.loading();
+            if (this.$.$giper_baza_log())
+                this.$.$mol_log3_come({
+                    place: this,
+                    message: 'Send Face',
+                    port: $mol_key(port),
+                    land: Land,
+                    faces: Land.faces,
+                });
+            port.send_bin(Land.face_pack().asArray());
+        }
+        face_port_land([port, land], next = null) {
+            $mol_wire_solid();
+            return next;
+        }
+        ;
+        [Symbol.for('nodejs.util.inspect.custom')]() {
+            return $mol_term_color.blue(`$giper_baza_yard`);
+        }
+    }
+    __decorate([
+        $mol_mem
+    ], $giper_baza_yard.prototype, "glob", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_yard.prototype, "master_cursor", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_yard.prototype, "master_current", null);
+    __decorate([
+        $mol_action
+    ], $giper_baza_yard.prototype, "master_next", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_yard.prototype, "reconnects", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_yard.prototype, "master", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_yard.prototype, "sync", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_yard.prototype, "sync_news", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_yard.prototype, "sync_port", null);
+    __decorate([
+        $mol_mem_key
+    ], $giper_baza_yard.prototype, "sync_port_lands", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_yard.prototype, "ports", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_yard.prototype, "masters", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_yard.prototype, "lands_alive", null);
+    __decorate([
+        $mol_action
+    ], $giper_baza_yard.prototype, "port_income", null);
+    __decorate([
+        $mol_action
+    ], $giper_baza_yard.prototype, "face_port_sync", null);
+    __decorate([
+        $mol_mem_key
+    ], $giper_baza_yard.prototype, "sync_land", null);
+    __decorate([
+        $mol_action
+    ], $giper_baza_yard.prototype, "forget_land", null);
+    __decorate([
+        $mol_mem_key
+    ], $giper_baza_yard.prototype, "sync_port_land", null);
+    __decorate([
+        $mol_mem_key
+    ], $giper_baza_yard.prototype, "init_port_land", null);
+    __decorate([
+        $mol_mem_key
+    ], $giper_baza_yard.prototype, "face_port_land", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_yard, "masters_seeded", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_yard, "masters_override", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_yard, "masters", null);
+    $.$giper_baza_yard = $giper_baza_yard;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /**
+     * 48-bit streamable string hash function
+     * Based on cyrb53: https://stackoverflow.com/a/52171480
+     */
+    function $mol_hash_string(str, seed = 0) {
+        let nums = new Array(str.length);
+        for (let i = 0; i < str.length; ++i)
+            nums[i] = str.charCodeAt(i);
+        return $mol_hash_numbers(nums);
+    }
+    $.$mol_hash_string = $mol_hash_string;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /** Atomic dynamic register */
+    class $giper_baza_atom extends $giper_baza_pawn {
+        static tag = $giper_baza_unit_sand_tag[$giper_baza_unit_sand_tag.solo];
+        pick_unit(peer) {
+            return this.units_of(peer).at(0);
+        }
+        vary(next) {
+            return this.vary_of($giper_baza_link.hole, next);
+        }
+        vary_of(peer, next) {
+            let unit_prev = this.pick_unit(peer);
+            let prev = unit_prev ? this.land().sand_decode(unit_prev) : null;
+            if (next === undefined)
+                return prev;
+            if ($mol_compare_deep(prev, next))
+                return next;
+            this.land().post($giper_baza_link.hole, unit_prev?.head() ?? this.head(), unit_prev?.self() ?? null, next);
+            return this.vary_of(peer);
+        }
+        selection(lord, next) {
+            const link = this.link().head().str;
+            const user = this.$.$giper_baza_glob.Land(lord).Data($giper_baza_flex_user);
+            if (next) {
+                user.caret([[link, next[0], 0], [link, next[1], 0]]);
+                return next;
+            }
+            else {
+                this.vary(); // track text to recalc selection on its change
+                const selection = user.caret();
+                if (!selection)
+                    return [0, 0];
+                if (selection[0][0] !== link)
+                    return [0, 0];
+                if (selection[1][0] !== link)
+                    return [0, 0];
+                return [selection[0][1], selection[0][1]];
+            }
+        }
+        ;
+        [$mol_dev_format_head]() {
+            return $mol_dev_format_span({}, $mol_dev_format_native(this), ' ', this.head(), ' ', $mol_dev_format_auto(this.vary()));
+        }
+        /** Atom which typed by Schema/Class. */
+        static of(init) {
+            const Schema = $mol_schema_maybe($mol_schema_instance(init));
+            class $giper_baza_atom_of extends $giper_baza_atom {
+                static Schema = Schema;
+                /** Get/Set value of Pawn field */
+                val(next) {
+                    return this.val_of($giper_baza_link.hole, next);
+                }
+                val_of(peer, next) {
+                    if (next !== undefined)
+                        Schema.guard(next);
+                    const res = this.vary_of(peer, next);
+                    return next === undefined ? Schema.cast(res) : this.val_of(peer);
+                }
+                static toString() {
+                    return this === $giper_baza_atom_of ? '$giper_baza_atom.of<' + Schema + '>' : super.toString();
+                }
+            }
+            __decorate([
+                $mol_mem_key
+            ], $giper_baza_atom_of.prototype, "val_of", null);
+            return $giper_baza_atom_of;
+        }
+    }
+    __decorate([
+        $mol_mem_key
+    ], $giper_baza_atom.prototype, "vary_of", null);
+    __decorate([
+        $mol_mem_key
+    ], $giper_baza_atom.prototype, "selection", null);
+    __decorate([
+        $mol_memo_key.method
+    ], $giper_baza_atom, "of", null);
+    $.$giper_baza_atom = $giper_baza_atom;
+    /** @deprecated Use $giper_baza_atom */
+    $.$giper_baza_atom_vary = $giper_baza_atom;
+    /** Atomic buffer */
+    class $giper_baza_atom_blob extends $giper_baza_atom.of(Uint8Array) {
+    }
+    $.$giper_baza_atom_blob = $giper_baza_atom_blob;
+    /** Atomic boolean */
+    class $giper_baza_atom_bool extends $giper_baza_atom.of($mol_schema_boolean) {
+    }
+    $.$giper_baza_atom_bool = $giper_baza_atom_bool;
+    /** Atomic big integer */
+    class $giper_baza_atom_bint extends $giper_baza_atom.of($mol_schema_bigint) {
+    }
+    $.$giper_baza_atom_bint = $giper_baza_atom_bint;
+    /** Atomic float number */
+    class $giper_baza_atom_real extends $giper_baza_atom.of($mol_schema_float) {
+    }
+    $.$giper_baza_atom_real = $giper_baza_atom_real;
+    /** Atomic string */
+    class $giper_baza_atom_text extends $giper_baza_atom.of($mol_schema_string) {
+    }
+    $.$giper_baza_atom_text = $giper_baza_atom_text;
+    /** Atomic time moment */
+    class $giper_baza_atom_time extends $giper_baza_atom.of($mol_time_moment) {
+    }
+    $.$giper_baza_atom_time = $giper_baza_atom_time;
+    /** Atomic time duration */
+    class $giper_baza_atom_dura extends $giper_baza_atom.of($mol_time_duration) {
+    }
+    $.$giper_baza_atom_dura = $giper_baza_atom_dura;
+    /** Atomic time interval */
+    class $giper_baza_atom_span extends $giper_baza_atom.of($mol_time_interval) {
+    }
+    $.$giper_baza_atom_span = $giper_baza_atom_span;
+    /** Atomic dictionary */
+    class $giper_baza_atom_dict extends $giper_baza_atom.of($mol_schema_dict([$mol_schema_string, $mol_schema_any])) {
+    }
+    $.$giper_baza_atom_dict = $giper_baza_atom_dict;
+    /** Atomic array */
+    class $giper_baza_atom_list extends $giper_baza_atom.of($mol_schema_list($mol_schema_any)) {
+    }
+    $.$giper_baza_atom_list = $giper_baza_atom_list;
+    /** Atomic DOM element */
+    class $giper_baza_atom_elem extends $giper_baza_atom.of($mol_dom.Element ?? Object) {
+    }
+    $.$giper_baza_atom_elem = $giper_baza_atom_elem;
+    /** Atomic Tree */
+    class $giper_baza_atom_tree extends $giper_baza_atom.of($mol_tree2) {
+    }
+    $.$giper_baza_atom_tree = $giper_baza_atom_tree;
+    /** Atomic Link */
+    class $giper_baza_atom_link extends $giper_baza_atom.of($giper_baza_link) {
+        /** Atomic link to some Pawn type register */
+        static to(Value) {
+            class $giper_baza_atom_link_to extends $giper_baza_atom_link {
+                Value = $mol_memo.func(Value);
+                static toString() {
+                    return this === $giper_baza_atom_link_to ? '$giper_baza_atom_link.to[ []=> ' + Value() + ' ]' : super.toString();
+                }
+                /** Target Pawn */
+                remote(next) {
+                    return this.remote_of($giper_baza_link.hole, next);
+                }
+                remote_of(peer, next) {
+                    const link = this.val_of(peer, next?.link() ?? next);
+                    if (!link)
+                        return null;
+                    return this.$.$giper_baza_glob.Pawn(link, Value());
+                }
+                /** Target Pawn. Creates if not exists. */
+                ensure(config) {
+                    return this.ensure_of($giper_baza_link.hole, config);
+                }
+                ensure_of(peer, config) {
+                    if (!this.val_of(peer)) {
+                        if (config === null)
+                            this.ensure_here(peer);
+                        else if (config instanceof $giper_baza_land)
+                            this.ensure_area(peer, config);
+                        else if (config)
+                            this.ensure_lord(peer, config);
+                        else
+                            return null;
+                    }
+                    return this.remote_of(peer);
+                }
+                ensure_here(peer) {
+                    const Pawn = Value();
+                    const idea = $mol_hash_string(this.link().str);
+                    const head = this.land().self_make(idea);
+                    const pawn = this.land().Pawn(Pawn).Head(head);
+                    if (Pawn.meta)
+                        pawn.meta(Pawn.meta);
+                    this.remote_of(peer, pawn);
+                }
+                ensure_area(peer, land) {
+                    const Pawn = Value();
+                    const idea = $mol_hash_string(this.link().str);
+                    const area = land.area_make(idea);
+                    const pawn = area.Data(Pawn);
+                    if (Pawn.meta)
+                        pawn.meta(Pawn.meta);
+                    this.val_of(peer, pawn.link());
+                }
+                ensure_lord(peer, preset) {
+                    const Pawn = Value();
+                    const land = this.$.$giper_baza_glob.land_grab(preset);
+                    const pawn = land.Data(Pawn);
+                    if (Pawn.meta)
+                        pawn.meta(Pawn.meta);
+                    this.val_of(peer, pawn.link());
+                }
+                /** @deprecated Use ensure( preset ) */
+                remote_ensure(preset) {
+                    return this.ensure(preset);
+                }
+                /** @deprecated Use ensure( null ) */
+                local_ensure() {
+                    return this.ensure(null);
+                }
+            }
+            __decorate([
+                $mol_mem_key
+            ], $giper_baza_atom_link_to.prototype, "remote_of", null);
+            __decorate([
+                $mol_action
+            ], $giper_baza_atom_link_to.prototype, "ensure_here", null);
+            __decorate([
+                $mol_action
+            ], $giper_baza_atom_link_to.prototype, "ensure_area", null);
+            __decorate([
+                $mol_action
+            ], $giper_baza_atom_link_to.prototype, "ensure_lord", null);
+            return $giper_baza_atom_link_to;
+        }
+    }
+    __decorate([
+        $mol_memo_key.method
+    ], $giper_baza_atom_link, "to", null);
+    $.$giper_baza_atom_link = $giper_baza_atom_link;
+    /** @deprecated Use $giper_baza_atom_link.to( Target ) */
+    function $giper_baza_atom_link_to(Value) {
+        return $giper_baza_atom_link.to(Value);
+    }
+    $.$giper_baza_atom_link_to = $giper_baza_atom_link_to;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $giper_baza_stat_series extends $giper_baza_atom.of($mol_schema_list($mol_schema_float)) {
+        tick(key, val, count) {
+            let vals = this.values().slice();
+            while (vals.length < count)
+                vals.push(0);
+            vals[key] = val + this.initial();
+            vals = [...vals.slice(key + 1), ...vals.slice(0, key + 1)];
+            for (let i = 1; i < count; ++i)
+                if (vals[i] < vals[i - 1])
+                    vals[i] = vals[i - 1];
+            vals = [...vals.slice(-1 - key), ...vals.slice(0, -1 - key)];
+            this.values(vals);
+        }
+        _initial;
+        initial() {
+            return this._initial
+                ?? (this._initial = this.max());
+        }
+        max() {
+            let max = 0;
+            for (const val of this.values())
+                if (val > max)
+                    max = val;
+            return max;
+        }
+        values(next) {
+            if (next) {
+                let last = 0;
+                next = next.map(v => ([v, last] = [v - last, v])[0]);
+            }
+            let last = 0;
+            return (this.val(next) ?? []).map(v => last += v);
+        }
+    }
+    __decorate([
+        $mol_action
+    ], $giper_baza_stat_series.prototype, "tick", null);
+    __decorate([
+        $mol_action
+    ], $giper_baza_stat_series.prototype, "initial", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_stat_series.prototype, "max", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_stat_series.prototype, "values", null);
+    $.$giper_baza_stat_series = $giper_baza_stat_series;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $giper_baza_stat_ranges extends $giper_baza_dict.with({
+        Seconds: $giper_baza_stat_series,
+        Minutes: $giper_baza_stat_series,
+        Hours: $giper_baza_stat_series,
+        Days: $giper_baza_stat_series,
+        Months: $giper_baza_stat_series,
+        // Years: $giper_baza_stat_series,
+    }) {
+        _last_instant = 0;
+        tick_instant(val) {
+            this.tick_integral(this._last_instant += val);
+        }
+        tick_integral(val) {
+            let now = new $mol_time_moment;
+            this.Seconds(null).tick(Math.floor(now.second), val, 60);
+            this.Minutes(null).tick(now.minute, val, 60);
+            this.Hours(null).tick(now.hour, val, 24);
+            this.Days(null).tick(now.day, val, 31);
+            this.Months(null).tick(now.month, val, 12);
+            // this.Years( null )!.tick( now.year!, val )
+        }
+        series() {
+            function pick(Series, length, range) {
+                const values = Series?.values() ?? [0];
+                let series = Array.from({ length }, (_, i) => values[i]);
+                let start = 0;
+                let max = 0;
+                for (let i = 0; i < series.length; ++i) {
+                    if (series[i] < max)
+                        continue;
+                    max = series[i];
+                    start = i + 1;
+                }
+                if (start)
+                    series = [...series.slice(start), ...series.slice(0, start - 1)];
+                let last = series[0];
+                series = series.slice(1).map(val => {
+                    try {
+                        if (last === 0 || val < last)
+                            return 0;
+                        return (val - last) / range;
+                    }
+                    finally {
+                        last = Math.max(val, last);
+                    }
+                });
+                return series;
+            }
+            const months = pick(this.Days(), 12, 60 * 60 * 24 * 31);
+            const days = pick(this.Days(), 31, 60 * 60 * 24);
+            const hours = pick(this.Hours(), 24, 60 * 60);
+            const minutes = pick(this.Minutes(), 60, 60);
+            const seconds = pick(this.Seconds(), 60, 1);
+            return [...months, ...days, ...hours, ...minutes, ...seconds].reverse();
+        }
+    }
+    __decorate([
+        $mol_mem
+    ], $giper_baza_stat_ranges.prototype, "series", null);
+    $.$giper_baza_stat_ranges = $giper_baza_stat_ranges;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $.$mol_report_handler_all = new Set();
+    function handler(event, url, line, col, error) {
+        for (const handler of $.$mol_report_handler_all) {
+            try {
+                handler(event, url, line, col, error);
+            }
+            catch (e) { }
+        }
+    }
+    const handler_promise = (event) => handler('Unhandled Rejection', '', 0, 0, event.reason);
+    const handler_promise_node = (reason) => handler('Unhandled Rejection', '', 0, 0, reason);
+    if ('addEventListener' in globalThis) {
+        globalThis.addEventListener('error', handler);
+        globalThis.addEventListener('unhandledrejection', handler_promise);
+    }
+    if ('process' in globalThis) {
+        process.on('uncaughtExceptionMonitor', handler);
+        // process.on('unhandledRejection', handler_promise_node) // revents process halt
+    }
+    const console_error = console.error;
+    console.error = function console_error_custom(...args) {
+        const format = (val) => typeof val === 'string'
+            ? val.replace(/[\u001b\u009b][[()#;?]*(?:[0-9]{1,4}(?:;[0-9]{0,4})*)?[0-9A-ORZcf-nqry=><]/g, '')
+            : JSON.stringify(val);
+        const secondary = args.slice(1);
+        const first = typeof args[0] === 'string'
+            ? args[0].replaceAll(/%(?:\.\d+)?[disfcoO]/g, spec => spec === '%c' ? (secondary.shift(), '') : secondary.shift())
+            : args[0];
+        secondary.unshift(first);
+        const result = secondary.map(format).join(' ');
+        handler(result);
+        console_error.apply(console, args);
+    };
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $giper_baza_app_stat extends $giper_baza_dict.with({
+        Uptime: $giper_baza_atom_dura,
+        Masters: $giper_baza_atom.of($mol_schema_list($mol_schema_string)),
+        Slaves: $giper_baza_atom.of($mol_schema_list($mol_schema_string)),
+        /** User time in secs */
+        Cpu_user: $giper_baza_stat_ranges,
+        /** System time in secs */
+        Cpu_system: $giper_baza_stat_ranges,
+        /** Memory in MB */
+        Mem_used: $giper_baza_stat_ranges,
+        /** Memory in MB */
+        Mem_free: $giper_baza_stat_ranges,
+        /** FS used */
+        Fs_used: $giper_baza_stat_ranges,
+        /** FS free */
+        Fs_free: $giper_baza_stat_ranges,
+        /** FS read count */
+        Fs_reads: $giper_baza_stat_ranges,
+        /** FS write count */
+        Fs_writes: $giper_baza_stat_ranges,
+        /** Slave sockets count */
+        Port_slaves: $giper_baza_stat_ranges,
+        /** Masters sockets count */
+        Port_masters: $giper_baza_stat_ranges,
+        /** Alive (in-memory) lands count */
+        Land_alive: $giper_baza_stat_ranges,
+        /** Ghost (non-persist) lands count */
+        Land_ghost: $giper_baza_stat_ranges,
+        /** Unhandled errors */
+        Errors: $giper_baza_stat_ranges,
+    }) {
+        freshness() {
+            const last = this.last_change();
+            if (!last)
+                return null;
+            const range = new $mol_time_interval({
+                start: last,
+                end: new $mol_time_moment(this.$.$mol_state_time.now(1000)),
+            });
+            return range.duration.count('PT1s');
+        }
+        uptime(next) {
+            return this.Uptime(next)?.val(next) ?? new $mol_time_duration(0);
+        }
+        masters(next) {
+            return this.Masters(next)?.val(next) ?? [];
+        }
+        slaves(next) {
+            return this.Slaves(next)?.val(next) ?? [];
+        }
+        init() {
+            this.Errors(null).tick_instant(1); // restarts as errors
+            let handler = () => this.Errors(null).tick_instant(1);
+            $mol_report_handler_all.add(handler);
+            return { destructor: () => $mol_report_handler_all.delete(handler) };
+        }
+        tick() {
+            this.init();
+            if (this.$.$giper_baza_log()) {
+                this.$.$mol_log3_warn({
+                    place: this,
+                    message: 'Stat disabled due logging',
+                    hint: 'Disable $giper_baza_log to start monitoring'
+                });
+                return;
+            }
+            this.$.$mol_state_time.now(1000);
+            const yard = this.$.$giper_baza_glob.yard();
+            this.uptime(new $mol_time_duration({ second: Math.floor(process.uptime()) }).normal);
+            this.masters([...yard.masters()].map(port => port.address() + ' ' + port.origin()));
+            this.slaves([...yard.slaves].map(port => port.address() + ' ' + port.origin()));
+            const res = process.resourceUsage();
+            this.Cpu_user(null).tick_integral(Math.ceil(res.userCPUTime / 1e4)); // %
+            this.Cpu_system(null).tick_integral(Math.ceil(res.systemCPUTime / 1e4)); // %
+            this.Fs_reads(null).tick_integral(res.fsRead); // pct
+            this.Fs_writes(null).tick_integral(res.fsWrite); // pct
+            this.Mem_used(null).tick_instant(Math.ceil((res.maxRSS - res.sharedMemorySize) / 1024)); // MB
+            this.Mem_free(null).tick_instant(Math.floor($node.os.freemem() / 1024 / 1024)); // MB
+            this.Fs_used(null).tick_instant(Math.floor($mol_storage.used() / 1024 / 1024)); // MB
+            this.Fs_free(null).tick_instant(Math.floor($mol_storage.free() / 1024 / 1024)); // MB
+            const masters = yard.masters()?.length ?? 0;
+            this.Port_masters(null).tick_instant(masters); // pct
+            this.Port_slaves(null).tick_instant(yard.slaves.size); // pct
+            const lands_alive = yard.lands_alive();
+            const lands_persist = yard.lands_alive().filter(land => land.persisted());
+            this.Land_alive(null).tick_instant(lands_alive.length); // pct
+            this.Land_ghost(null).tick_instant(lands_alive.length - lands_persist.length); // pct
+            this.Errors(null).tick_instant(0); // pct
+        }
+    }
+    __decorate([
+        $mol_mem
+    ], $giper_baza_app_stat.prototype, "freshness", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_app_stat.prototype, "uptime", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_app_stat.prototype, "masters", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_app_stat.prototype, "slaves", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_app_stat.prototype, "init", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_app_stat.prototype, "tick", null);
+    $.$giper_baza_app_stat = $giper_baza_app_stat;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $.$giper_baza_flex_deck_link = new $giper_baza_link('6NUPZgrR_Itnhu9N1_WPsQDQWa');
+    /** Subj - named entity */
+    class $giper_baza_flex_subj extends $giper_baza_dict.with({
+        Name: $giper_baza_atom_text,
+        Icon: $giper_baza_atom_text,
+        Hint: $giper_baza_atom_text,
+    }, 'Subj') {
+        static meta = new $giper_baza_link(`${$.$giper_baza_flex_deck_link.str}_U2e5XejQ`);
+        name(next) {
+            return this.Name(next)?.val(next) ?? '';
+        }
+        icon(next) {
+            return this.Icon(next)?.val(next) ?? '💫';
+        }
+        hint(next) {
+            return this.Hint(next)?.val(next) ?? '';
+        }
+    }
+    $.$giper_baza_flex_subj = $giper_baza_flex_subj;
+    /** Atomic Link to any Subj */
+    class $giper_baza_flex_subj_link extends $giper_baza_atom_link.to(() => $giper_baza_flex_subj) {
+    }
+    $.$giper_baza_flex_subj_link = $giper_baza_flex_subj_link;
+    /** Meta - schema of entitiy */
+    class $giper_baza_flex_meta extends $giper_baza_flex_subj.with({
+        Pulls: $giper_baza_list_link.to(() => $giper_baza_flex_subj),
+        Props: $giper_baza_list_link.to(() => $giper_baza_flex_prop),
+    }, 'Meta') {
+        static meta = new $giper_baza_link(`${$.$giper_baza_flex_deck_link.str}_Atd6Ty7F`);
+        prop_new(key, type, kind, vars, base) {
+            const prop = this.Props(null).make($mol_hash_string(key));
+            prop.path(this.name() + ':' + key);
+            prop.name(key);
+            prop.type(type);
+            if (kind)
+                prop.kind(kind);
+            if (vars)
+                prop.enum(vars);
+            if (base !== undefined)
+                prop.base(base);
+            return prop;
+        }
+        prop_add(prop) {
+            this.Props(prop).add(prop.link());
+        }
+        prop_all() {
+            return [
+                ...this.pull_all().flatMap(meta => meta.prop_all()),
+                ...this.Props()?.remote_list() ?? [],
+            ];
+        }
+        pull_add(meta) {
+            this.Pulls(meta).add(meta.link());
+        }
+        pull_all() {
+            return (this.Pulls()?.remote_list() ?? []).map(subj => subj.cast($giper_baza_flex_meta));
+        }
+    }
+    __decorate([
+        $mol_action
+    ], $giper_baza_flex_meta.prototype, "prop_new", null);
+    __decorate([
+        $mol_action
+    ], $giper_baza_flex_meta.prototype, "prop_add", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_flex_meta.prototype, "prop_all", null);
+    __decorate([
+        $mol_action
+    ], $giper_baza_flex_meta.prototype, "pull_add", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_flex_meta.prototype, "pull_all", null);
+    $.$giper_baza_flex_meta = $giper_baza_flex_meta;
+    /** Property - attribute of entity */
+    class $giper_baza_flex_prop extends $giper_baza_flex_subj.with({
+        /** Key to store value */
+        Path: $giper_baza_atom_text,
+        /** Type of value */
+        Type: $giper_baza_atom_text,
+        /** Target Meta */
+        Kind: $giper_baza_atom_link.to(() => $giper_baza_flex_meta),
+        /** Variants of values */
+        Enum: $giper_baza_atom_link.to(() => $giper_baza_list),
+        /** Base value */
+        Base: $giper_baza_atom,
+    }, 'Prop') {
+        static meta = new $giper_baza_link(`${$.$giper_baza_flex_deck_link.str}_DOnW7Ah9`);
+        path(next) {
+            return this.Path(next)?.val(next) ?? '';
+        }
+        type(next) {
+            return this.Type(next)?.val(next) ?? '';
+        }
+        base(next) {
+            return this.Base(next)?.vary(next) ?? null;
+        }
+        kind(next) {
+            return this.Kind(next)?.remote(next) ?? null;
+        }
+        enum(next) {
+            return this.Enum(next)?.remote(next) ?? null;
+        }
+    }
+    $.$giper_baza_flex_prop = $giper_baza_flex_prop;
+    /** Deck - set of schemes and types */
+    class $giper_baza_flex_deck extends $giper_baza_flex_subj.with({
+        Metas: $giper_baza_list_link.to(() => $giper_baza_flex_meta),
+        Types: $giper_baza_list_str,
+    }, 'Deck') {
+        static meta = new $giper_baza_link(`${$.$giper_baza_flex_deck_link.str}_3AvnmQ4q`);
+        meta_new(key, icon, hint) {
+            const meta = this.Metas(null).make($mol_hash_string(key));
+            meta.name(key);
+            meta.icon(icon);
+            meta.hint(hint);
+            return meta;
+        }
+        meta_for(Meta, icon, hint) {
+            const meta = this.meta_new(Meta.path, icon, hint);
+            Meta.meta = meta.link();
+            return meta;
+        }
+    }
+    __decorate([
+        $mol_action
+    ], $giper_baza_flex_deck.prototype, "meta_new", null);
+    __decorate([
+        $mol_action
+    ], $giper_baza_flex_deck.prototype, "meta_for", null);
+    $.$giper_baza_flex_deck = $giper_baza_flex_deck;
+    /** Seed - global network config */
+    class $giper_baza_flex_seed extends $giper_baza_flex_subj.with({
+        Deck: $giper_baza_atom_link.to(() => $giper_baza_flex_deck),
+        Peers: $giper_baza_list_link.to(() => $giper_baza_flex_peer),
+    }, 'Seed') {
+        static meta = new $giper_baza_link(`${$.$giper_baza_flex_deck_link.str}_nrUK4ZIW`);
+        deck() {
+            return this.Deck(null).ensure(this.land());
+        }
+        peers(next) {
+            return this.Peers(next)?.remote_list(next) ?? [];
+        }
+    }
+    __decorate([
+        $mol_mem
+    ], $giper_baza_flex_seed.prototype, "deck", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_flex_seed.prototype, "peers", null);
+    $.$giper_baza_flex_seed = $giper_baza_flex_seed;
+    /** Peer - network peering info */
+    class $giper_baza_flex_peer extends $giper_baza_flex_subj.with({
+        Urls: $giper_baza_list_str,
+        Stat: $giper_baza_atom_link.to(() => $giper_baza_app_stat),
+    }, 'Peer') {
+        static meta = new $giper_baza_link(`${$.$giper_baza_flex_deck_link.str}_xEibvNCP`);
+        stat(auto) {
+            return this.Stat(auto)?.ensure(this.land()) ?? null;
+        }
+        urls(next) {
+            return (this.Urls(next)?.items(next) ?? []).filter($mol_guard_defined);
+        }
+    }
+    __decorate([
+        $mol_mem
+    ], $giper_baza_flex_peer.prototype, "stat", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_flex_peer.prototype, "urls", null);
+    $.$giper_baza_flex_peer = $giper_baza_flex_peer;
+    /** User - human profile */
+    class $giper_baza_flex_user extends $giper_baza_flex_subj.with({
+        Caret: $giper_baza_atom.of($mol_schema_list($mol_schema_any)),
+    }, 'User') {
+        static meta = new $giper_baza_link(`${$.$giper_baza_flex_deck_link.str}_csm0VtAK`);
+        caret(next) {
+            return this.Caret(next)?.val(next) ?? null;
+        }
+    }
+    __decorate([
+        $mol_mem
+    ], $giper_baza_flex_user.prototype, "caret", null);
+    $.$giper_baza_flex_user = $giper_baza_flex_user;
+    /** Makes new Seed with Deck */
+    function $giper_baza_flex_init() {
+        const seed_land = this.$.$giper_baza_glob.land_grab();
+        const seed = seed_land.Data($giper_baza_flex_seed);
+        seed.name('Base Seed');
+        const deck = seed.deck();
+        deck.name('Base Deck');
+        deck.Types(null).items_vary(['vary', 'enum', 'bool', 'int', 'real', 'str', 'link', 'time', 'dict', 'text', 'list']);
+        const Meta = deck.meta_for($giper_baza_flex_meta, '✨', 'Meta schema of entities');
+        Meta.meta(Meta.link());
+        const Subj = deck.meta_for($giper_baza_flex_subj, '💎', 'Named entity');
+        const Seed = deck.meta_for($giper_baza_flex_seed, '🌱', 'Seed of network');
+        const Prop = deck.meta_for($giper_baza_flex_prop, '🔖', 'Property schema');
+        const Deck = deck.meta_for($giper_baza_flex_deck, '📚', 'Collection of Metas');
+        const Peer = deck.meta_for($giper_baza_flex_peer, '🔆', 'Peer of network');
+        const User = deck.meta_for($giper_baza_flex_user, '👤', 'Profile of user');
+        seed.meta(Seed.link());
+        deck.meta(Deck.link());
+        Meta.pull_add(Subj);
+        Seed.pull_add(Subj);
+        Prop.pull_add(Subj);
+        Deck.pull_add(Subj);
+        Peer.pull_add(Subj);
+        User.pull_add(Subj);
+        Subj.prop_new('Name', 'str', undefined, undefined, '');
+        Subj.prop_new('Icon', 'str', undefined, undefined, '💫');
+        Subj.prop_new('Hint', 'str', undefined, undefined, '');
+        Meta.prop_new('Pulls', 'list', Meta, deck.Metas());
+        Meta.prop_new('Props', 'list', Prop);
+        Seed.prop_new('Deck', 'link', Deck);
+        Seed.prop_new('Peers', 'list', Peer);
+        Prop.prop_new('Path', 'str');
+        Prop.prop_new('Type', 'enum', undefined, deck.Types(), 'vary');
+        Prop.prop_new('Kind', 'link', Meta, deck.Metas(), Subj.link());
+        Prop.prop_new('Enum', 'link', Subj);
+        Prop.prop_new('Base', 'vary', Subj);
+        Deck.prop_new('Metas', 'list', Meta);
+        Deck.prop_new('Types', 'list');
+        Peer.prop_new('Urls', 'list');
+        Peer.prop_new('Stat', 'link');
+        User.prop_new('Caret', 'list');
+        return seed;
+    }
+    $.$giper_baza_flex_init = $giper_baza_flex_init;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /** Whole global graph database which contains Lands. */
+    class $giper_baza_glob extends $mol_object {
+        static lands_touched = new $mol_wire_set();
+        /** Glob synchronizer. */
+        static yard() {
+            return new this.$.$giper_baza_yard;
+        }
+        /** Land where Lord is King. Contains only main info */
+        static home(Home) {
+            const home = this.Land(this.$.$giper_baza_auth.current().pass().lord()).Data(Home ?? this.$.$giper_baza_flex_subj);
+            if (Home?.meta && !home.meta())
+                home.meta(Home.meta);
+            return home;
+        }
+        static king_grab(preset = [[null, this.$.$giper_baza_rank_read]]) {
+            const mapping = new Map(preset);
+            const king = this.$.$giper_baza_auth.grab();
+            const colony = $mol_wire_sync(this.$.$giper_baza_land).make({ $: this.$ });
+            colony.auth = $mol_const(king);
+            colony.encrypted((mapping.get(null) ?? this.$.$giper_baza_rank_deny) === this.$.$giper_baza_rank_deny);
+            const self = this.$.$giper_baza_auth.current().pass();
+            colony.give(self, this.$.$giper_baza_rank_rule);
+            for (const [key, rank] of mapping)
+                colony.give(key, rank);
+            this.Land(colony.link()).units_steal(colony);
+            return king;
+        }
+        static land_grab(preset = [[null, this.$.$giper_baza_rank_read]]) {
+            return this.Land(this.king_grab(preset).pass().lord());
+        }
+        /** Standalone part of Glob which syncs separately, have own rights, and contains Units */
+        static Land(link) {
+            if (!link.str)
+                $mol_fail(new Error('Empty Land Link'));
+            this.lands_touched.add(link.str);
+            return this.$.$giper_baza_land.make({
+                link: $mol_const(link),
+            });
+        }
+        /** High level representation of stored data. */
+        static Pawn(link, Pawn) {
+            const land = this.Land(link.land());
+            return land.Pawn(Pawn).Head(link.head());
+        }
+        static Seed() {
+            $mol_wire_solid();
+            const link = $giper_baza_flex_deck_link.lord();
+            const seed = this.Pawn(link, $giper_baza_flex_seed);
+            // if( !$mol_wire_sync( seed ).meta() )
+            this.boot();
+            return seed;
+        }
+        static boot() {
+            const file = $mol_file.relative('web.baza');
+            const pack = $mol_wire_sync($giper_baza_pack).from(file.buffer());
+            this.apply_pack(pack);
+        }
+        static apply_pack(pack) {
+            return this.apply_parts(pack.parts());
+        }
+        static apply_parts(parts) {
+            for (const [land_id, part] of parts) {
+                const land = this.Land(new this.$.$giper_baza_link(land_id));
+                land.diff_apply(part.units);
+            }
+        }
+    }
+    __decorate([
+        $mol_mem
+    ], $giper_baza_glob, "yard", null);
+    __decorate([
+        $mol_action
+    ], $giper_baza_glob, "king_grab", null);
+    __decorate([
+        $mol_action
+    ], $giper_baza_glob, "land_grab", null);
+    __decorate([
+        $mol_mem_key
+    ], $giper_baza_glob, "Land", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_glob, "Seed", null);
+    __decorate([
+        $mol_action
+    ], $giper_baza_glob, "boot", null);
+    __decorate([
+        $mol_action
+    ], $giper_baza_glob, "apply_pack", null);
+    __decorate([
+        $mol_action
+    ], $giper_baza_glob, "apply_parts", null);
+    $.$giper_baza_glob = $giper_baza_glob;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    const makeURL = $mol_wire_sync((url, base) => new URL(url, base));
+    class $mol_rest_resource extends $mol_object {
+        REQUEST(msg) {
+            const [path, nest, tail] = /^\/([a-zA-Z][^/]*)(.*)$/.exec(msg.uri().pathname) ?? [];
+            const field = nest?.toLowerCase();
+            if (field && field in this && !(field in $mol_rest_resource.prototype)) {
+                const uri2 = makeURL(msg.uri().toString());
+                uri2.pathname = tail ?? msg.uri().pathname;
+                const msg2 = msg.route(uri2);
+                return this[field]().REQUEST(msg2);
+            }
+            return $mol_wire_sync(this)[msg.method()](msg);
+        }
+        // async OPTIONS( msg: $mol_rest_message ) {
+        // 	if( msg.type() !== 'application/sdp' ) return msg.reply( null )
+        // 	const { RTCPeerConnection } = await import( 'node-datachannel/polyfill' )
+        // 	const connection = new RTCPeerConnection
+        // 	const channel = connection.createDataChannel( msg.uri().toString(), { negotiated: true, id: 0 } )
+        // 	const port = $mol_rest_port_webrtc.make({ channel })
+        // 	$mol_wire_sync( this.$ ).$mol_log3_come({
+        // 		place: this,
+        // 		message: 'OPEN',
+        // 		url: msg.uri(),
+        // 		port: $mol_key( port ),
+        // 	})
+        // 	$mol_wire_sync( this ).REQUEST(
+        // 		msg.derive( 'OPEN', null )
+        // 	)
+        // 	channel.onmessage = event => {
+        // 		const message = msg.derive( 'POST', event.data )
+        // 		message.port = port
+        // 		this.$.$mol_log3_rise({
+        // 			place: this,
+        // 			message: message.method(),
+        // 			url: message.uri(),
+        // 			port: $mol_key( port ),
+        // 		})
+        // 		$mol_wire_async( this ).POST( message )
+        // 	}
+        // 	channel.onclose = ()=> {
+        // 		this.$.$mol_log3_done({
+        // 			place: this,
+        // 			message: 'CLOSE',
+        // 			url: msg.uri(),
+        // 			port: $mol_key( port ),
+        // 		})
+        // 		$mol_wire_sync( this ).REQUEST(
+        // 			msg.derive( 'CLOSE', null )
+        // 		)
+        // 	}
+        // 	const sdp = await $mol_wire_async( msg ).text()
+        // 	await connection.setRemoteDescription({ sdp, type: 'offer' })
+        // 	connection.setLocalDescription({ type: 'answer' })
+        // 	await new Promise( done => connection.onicecandidate = ({ candidate })=> done( candidate ) )
+        // 	msg.port.send_type( 'application/sdp' )
+        // 	msg.port.send_text( connection.localDescription!.sdp )
+        // }
+        _protocols = [];
+        OPEN(msg) {
+            const protocols = msg.protocols();
+            for (const protocol of protocols) {
+                if (this._protocols.includes(protocol))
+                    return protocol;
+            }
+            return '';
+        }
+        CLOSE(msg) { }
+        HEAD(msg) { }
+        GET(msg) { }
+        PUT(msg) { }
+        PATCH(msg) { }
+        POST(msg) { }
+        DELETE(msg) { }
+        _auto() { }
+        static port(port) {
+            const server = $mol_rest_server.make({
+                port: () => port,
+            });
+            server.root(this.make({}));
+            server.start();
+            new $mol_wire_atom(`${server.root()}._auto<>`, () => {
+                try {
+                    server.root()._auto();
+                }
+                catch (error) {
+                    if ($mol_promise_like(error))
+                        $mol_fail_hidden(error);
+                    $mol_fail_log(error);
+                }
+            }).fresh();
+            return server;
+        }
+        static serve() {
+            const port = Number(this.$.$mol_state_arg.value('port'));
+            return port ? this.port(port) : null;
+        }
+    }
+    __decorate([
+        $mol_action
+    ], $mol_rest_resource.prototype, "REQUEST", null);
+    __decorate([
+        $mol_mem_key
+    ], $mol_rest_resource, "port", null);
+    $.$mol_rest_resource = $mol_rest_resource;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $.$mol_file_extensions = {
+        'css': 'text/css;charset=utf-8',
+        'csv': 'text/csv;charset=utf-8',
+        'htm': 'text/html;charset=utf-8',
+        'html': 'text/html;charset=utf-8',
+        'ics': 'text/calendar;charset=utf-8',
+        'js': 'text/javascript;charset=utf-8',
+        'jsx': 'text/javascript;charset=utf-8',
+        'md': 'text/plain;charset=utf-8',
+        'mjs': 'text/javascript;charset=utf-8',
+        'ts': 'text/typescript;charset=utf-8',
+        'tsx': 'text/typescript;charset=utf-8',
+        'txt': 'text/plain;charset=utf-8',
+        'aac': 'audio/aac',
+        'mid': 'audio/midi',
+        'midi': 'audio/midi',
+        'mp3': 'audio/mpeg',
+        'oga': 'audio/ogg',
+        'opus': 'audio/opus',
+        'wav': 'audio/wav',
+        'weba': 'audio/webm',
+        'apng': 'image/apng',
+        'avif': 'image/avif',
+        'bmp': 'image/bmp',
+        'gif': 'image/gif',
+        'ico': 'image/vnd.microsoft.icon',
+        'jpeg': 'image/jpeg',
+        'jpg': 'image/jpeg',
+        'png': 'image/png',
+        'svg': 'image/svg+xml',
+        'tiff': 'image/tiff',
+        'tif': 'image/tiff',
+        'webp': 'image/webp',
+        'avi': 'video/x-msvideo',
+        'mpeg': 'video/mpeg',
+        'mp4': 'video/mp4',
+        'ogv': 'video/ogg',
+        'webm': 'video/webm',
+        '3gp': 'video/3gpp',
+        '3g2': 'video/3gpp2',
+        'otf': 'font/otf',
+        'ttf': 'font/ttf',
+        'woff': 'font/woff',
+        'woff2': 'font/woff2',
+        'abw': 'application/x-abiword',
+        'arc': 'application/x-freearc',
+        'azw': 'application/vnd.amazon.ebook',
+        'bin': 'application/octet-stream',
+        'bz': 'application/x-bzip',
+        'bz2': 'application/x-bzip2',
+        'cda': 'application/x-cdf',
+        'crus': 'application/x-crus',
+        'csh': 'application/x-csh',
+        'doc': 'application/msword',
+        'docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+        'eot': 'application/vnd.ms-fontobject',
+        'epub': 'application/epub+zip',
+        'gz': 'application/gzip',
+        'jar': 'application/java-archive',
+        'json': 'application/json',
+        'jsonld': 'application/ld+json',
+        'map': 'application/json',
+        'mpkg': 'application/vnd.apple.installer+xml',
+        'odp': 'application/vnd.oasis.opendocument.presentation',
+        'ods': 'application/vnd.oasis.opendocument.spreadsheet',
+        'odt': 'application/vnd.oasis.opendocument.text',
+        'ogx': 'application/ogg',
+        'pdf': 'application/pdf',
+        'php': 'application/x-httpd-php',
+        'ppt': 'application/vnd.ms-powerpoint',
+        'pptx': 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+        'rar': 'application/vnd.rar',
+        'rtf': 'application/rtf',
+        'sh': 'application/x-sh',
+        'tar': 'application/x-tar',
+        'tree': 'application/x-tree',
+        'vsd': 'application/vnd.visio',
+        'xhtml': 'application/xhtml+xml',
+        'xls': 'application/vnd.ms-excel',
+        'xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        'xml': 'application/xml',
+        'xul': 'application/vnd.mozilla.xul+xml',
+        'zip': 'application/zip',
+        '7z': 'application/x-7z-compressed',
+    };
+    $.$mol_file_extensions_mime = Object.fromEntries(Object.entries($.$mol_file_extensions).map(([ext, mime]) => [mime, ext]));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $mol_rest_port_http extends $mol_rest_port {
+        output;
+        send_code(code) {
+            if (this.output.writableEnded)
+                return;
+            if (this.output.statusCode !== 400)
+                return;
+            this.output.statusCode = code;
+            this.output.setHeader('x-content-type-options', 'nosniff');
+        }
+        send_type(mime) {
+            if (this.output.writableEnded)
+                return;
+            if (this.output.getHeader('content-type'))
+                return;
+            this.output.setHeader('content-type', mime);
+        }
+        send_name(name) {
+            if (this.output.writableEnded)
+                return;
+            if (this.output.getHeader('content-disposition'))
+                return;
+            const utf8 = encodeURIComponent(name)
+                .replace(/['()*]/g, char => '%' + char.charCodeAt(0).toString(16).toUpperCase());
+            this.output.setHeader('content-disposition', `inline; filename*=UTF-8''${utf8}`);
+        }
+        send_prop(name, value) {
+            if (this.output.writableEnded)
+                return;
+            this.output.setHeader(name, value);
+        }
+        send_bin(data) {
+            if (this.output.writableEnded)
+                return;
+            super.send_bin(data);
+            this.output.write(data);
+        }
+    }
+    __decorate([
+        $mol_action
+    ], $mol_rest_port_http.prototype, "send_code", null);
+    __decorate([
+        $mol_action
+    ], $mol_rest_port_http.prototype, "send_type", null);
+    __decorate([
+        $mol_action
+    ], $mol_rest_port_http.prototype, "send_name", null);
+    __decorate([
+        $mol_action
+    ], $mol_rest_port_http.prototype, "send_prop", null);
+    __decorate([
+        $mol_action
+    ], $mol_rest_port_http.prototype, "send_bin", null);
+    $.$mol_rest_port_http = $mol_rest_port_http;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $mol_rest_server extends $mol_object {
+        log() {
+            return this.$.$mol_state_arg.value('mol_rest_server_log') !== null;
+        }
+        port() {
+            return 0;
+        }
+        start() {
+            this.http_server();
+        }
+        http_server() {
+            const server = $node.http.createServer((req, res) => {
+                res.statusCode = 400;
+                $mol_wire_async(this).http_income(req, res);
+            });
+            server.on('upgrade', (req, sock, head) => $mol_wire_async(this).ws_upgrade(req, sock, head));
+            server.listen(this.port(), () => {
+                const ifaces = Object.entries($node.os.networkInterfaces())
+                    .flatMap(([type, ifaces]) => ifaces?.map(iface => iface.family === 'IPv6' ? `[${iface.address}]` : iface.address) ?? []);
+                this.$.$mol_log3_done({
+                    place: this,
+                    message: 'HTTP Server Started',
+                    links: ifaces.map(iface => `http://${iface}:${this.port()}/`),
+                });
+            });
+            return server;
+        }
+        http_income(req, res) {
+            const port = $mol_rest_port_http.make({ output: res });
+            const msg = $mol_rest_message_http.make({ port, input: req });
+            if (this.log())
+                $mol_wire_sync(this.$).$mol_log3_rise({
+                    place: this,
+                    message: msg.method(),
+                    url: msg.uri(),
+                    origin: msg.origin(),
+                    remote: req.socket.remoteAddress + ':' + req.socket.remotePort
+                });
+            if (Number(req.headers['content-length']) > this.message_limit) {
+                return port.send_code($mol_rest_code["Request Entity Too Large"]);
+            }
+            $mol_wire_sync(res).setHeader('Access-Control-Allow-Origin', '*');
+            $mol_wire_sync(res).setHeader('Access-Control-Allow-Methods', '*');
+            $mol_wire_sync(res).setHeader('Access-Control-Allow-Headers', '*');
+            try {
+                $mol_wire_sync(this.root()).REQUEST(msg);
+            }
+            catch (error) {
+                if ($mol_promise_like(error))
+                    $mol_fail_hidden(error);
+                $mol_wire_sync($$).$mol_log3_fail({
+                    place: this,
+                    message: error.message ?? '',
+                    origin: msg.origin(),
+                    address: msg.address(),
+                    cause: error.cause,
+                    stack: error.stack,
+                });
+                $mol_wire_sync(res).writeHead(500, error.name || 'Server Error');
+            }
+            res.end();
+        }
+        ws_upgrade(req, socket, head) {
+            const port = $mol_rest_port_ws_node.make({ socket, prolog: req });
+            const upgrade = port.upgrade();
+            let protocol = '';
+            try {
+                protocol = $mol_wire_sync(this.root()).REQUEST(upgrade.derive('OPEN', null));
+                if (!protocol) {
+                    socket.write('HTTP/1.1 400 Bad Request\r\n' +
+                        '\r\n' +
+                        `Unsupported Protocols: ${upgrade.protocols()}`);
+                    socket.end();
+                    return;
+                }
+            }
+            catch (error) {
+                if ($mol_promise_like(error))
+                    $mol_fail_hidden(error);
+                $mol_wire_sync($$).$mol_log3_fail({
+                    place: this,
+                    message: error.message ?? '',
+                    origin: upgrade.origin(),
+                    address: upgrade.address(),
+                    cause: error.cause,
+                    stack: error.stack,
+                });
+                socket.end();
+                return;
+            }
+            const onclose = $mol_wire_async(() => {
+                if (this.log())
+                    $mol_wire_sync(this.$).$mol_log3_done({
+                        place: this,
+                        message: 'CLOSE',
+                        url: upgrade.uri(),
+                        origin: upgrade.origin(),
+                        port: $mol_key(port),
+                    });
+                try {
+                    $mol_wire_sync(this.root()).REQUEST(upgrade.derive('CLOSE', null));
+                }
+                catch (error) {
+                    if ($mol_promise_like(error))
+                        $mol_fail_hidden(error);
+                    $mol_wire_sync($$).$mol_log3_fail({
+                        place: this,
+                        message: error.message ?? '',
+                        origin: upgrade.origin(),
+                        address: upgrade.address(),
+                        cause: error.cause,
+                        stack: error.stack,
+                    });
+                    return;
+                }
+                socket.end();
+            });
+            socket.on('end', onclose);
+            socket.on('error', onclose);
+            socket.on('data', (chunk) => this.ws_income(chunk, upgrade, socket));
+            const key_in = req.headers["sec-websocket-key"];
+            const magic = '258EAFA5-E914-47DA-95CA-C5AB0DC85B11';
+            const key_out = $mol_base64_encode($mol_crypto2_hash($mol_charset_encode(key_in + magic)));
+            socket.write('HTTP/1.1 101 WS Handshaked\r\n' +
+                'Upgrade: WebSocket\r\n' +
+                'Connection: Upgrade\r\n' +
+                `Sec-WebSocket-Accept: ${key_out}\r\n` +
+                `Sec-WebSocket-Protocol: ${protocol}\r\n` +
+                '\r\n');
+            if (this.log())
+                $mol_wire_sync(this.$).$mol_log3_come({
+                    place: this,
+                    message: 'OPEN',
+                    url: upgrade.uri(),
+                    origin: upgrade.origin(),
+                    port: $mol_key(port),
+                });
+        }
+        _ws_income_chunks = new WeakMap;
+        _ws_income_frames = new WeakMap;
+        message_limit = 16 * 1024 * 1024; // 16MiB
+        async ws_income(chunk, upgrade, sock) {
+            sock.pause();
+            try {
+                let chunks = this._ws_income_chunks.get(sock);
+                if (!chunks)
+                    this._ws_income_chunks.set(sock, chunks = []);
+                chunks.push(chunk);
+                let frame = $mol_websocket_frame.from(chunks[0]);
+                let header_size = frame.size();
+                if (chunks[0].byteLength < header_size) {
+                    if (chunks.length < 2)
+                        return setTimeout(() => sock.resume()), undefined;
+                    chunk = Buffer.from([...chunks[0], ...chunks[1]]);
+                    chunks.splice(0, 2, chunk);
+                    frame = $mol_websocket_frame.from(chunk);
+                    header_size = frame.size();
+                    if (chunk.byteLength < header_size)
+                        return setTimeout(() => sock.resume()), undefined;
+                }
+                const frame_size = frame.data().size;
+                const frames = this._ws_income_frames.get(sock) ?? [];
+                let total_size = frame_size;
+                for (const frame of frames) {
+                    total_size += typeof frame === 'string' ? frame.length : frame.byteLength;
+                }
+                if (total_size > this.message_limit)
+                    throw new Error('WebSocket message too large', { cause: {
+                            size: total_size,
+                            limit: this.message_limit,
+                        } });
+                const msg_size = header_size + frame_size;
+                const partial_size = chunks.reduce((sum, buf) => sum + buf.byteLength, 0);
+                if (msg_size > partial_size)
+                    return setTimeout(() => sock.resume()), undefined;
+                chunk = Buffer.alloc(partial_size);
+                let offset = 0;
+                for (const buf of chunks.splice(0)) {
+                    chunk.set(buf, offset);
+                    offset += buf.byteLength;
+                }
+                frame = $mol_websocket_frame.from(chunk);
+                if (msg_size < chunk.byteLength) {
+                    const tail = new Uint8Array(chunk.buffer, chunk.byteOffset + msg_size);
+                    sock.unshift(tail);
+                }
+                let data = new Uint8Array(chunk.buffer, chunk.byteOffset + frame.size(), frame.data().size);
+                if (frame.data().mask) {
+                    const mask = frame.mask();
+                    for (let i = 0; i < data.length; ++i) {
+                        data[i] ^= mask[i % 4];
+                    }
+                }
+                const op = frame.kind().op;
+                if (op === 'txt')
+                    data = $mol_charset_decode(data);
+                if (!frame.kind().fin) {
+                    if (!this._ws_income_frames.has(sock))
+                        this._ws_income_frames.set(sock, frames);
+                    frames.push(data);
+                    setTimeout(() => sock.resume());
+                    return;
+                }
+                if (frames.length) {
+                    frames.push(data);
+                    if (typeof frames[0] === 'string') {
+                        data = frames.join('');
+                    }
+                    else {
+                        const size = frames.reduce((s, f) => s + f.byteLength, 0);
+                        data = new Uint8Array(size);
+                        let offset = 0;
+                        for (const frame of frames) {
+                            data.set(frame, offset);
+                            offset += frame.byteLength;
+                        }
+                    }
+                    frames.length = 0;
+                }
+                if (op !== 'txt' && op !== 'bin' && op !== 'con') {
+                    setTimeout(() => sock.resume());
+                    return;
+                }
+                const type = typeof data === 'string' ? 'text/plain' : 'application/octet-stream';
+                const message = upgrade.derive('POST', data, type);
+                if (data.length !== 0) {
+                    if (this.log())
+                        this.$.$mol_log3_rise({
+                            place: this,
+                            message: message.method(),
+                            port: $mol_key(message.port),
+                            url: message.uri(),
+                            origin: message.origin(),
+                            frame: frame.toString(),
+                        });
+                    await $mol_wire_async(this.root()).REQUEST(message);
+                }
+                setTimeout(() => sock.resume());
+            }
+            catch (error) {
+                if ($mol_promise_like(error))
+                    $mol_fail_hidden(error);
+                $$.$mol_log3_fail({
+                    place: this,
+                    message: error.message ?? '',
+                    origin: upgrade.origin(),
+                    address: upgrade.address(),
+                    cause: error.cause,
+                    stack: error.stack,
+                });
+                sock.end();
+            }
+        }
+        root(resource) {
+            $mol_wire_solid();
+            return resource ?? $mol_rest_resource.make({});
+        }
+        ;
+        [Symbol.for('nodejs.util.inspect.custom')]() {
+            return $mol_term_color.blue('$mol_rest_server');
+        }
+    }
+    __decorate([
+        $mol_mem
+    ], $mol_rest_server.prototype, "port", null);
+    __decorate([
+        $mol_mem
+    ], $mol_rest_server.prototype, "start", null);
+    __decorate([
+        $mol_mem
+    ], $mol_rest_server.prototype, "http_server", null);
+    __decorate([
+        $mol_action
+    ], $mol_rest_server.prototype, "http_income", null);
+    __decorate([
+        $mol_action
+    ], $mol_rest_server.prototype, "ws_upgrade", null);
+    __decorate([
+        $mol_mem
+    ], $mol_rest_server.prototype, "root", null);
+    $.$mol_rest_server = $mol_rest_server;
+})($ || ($ = {}));
+
+;
+"use strict";
+/** @jsx $mol_jsx */
+var $;
+(function ($) {
+    class $mol_rest_resource_fs extends $mol_rest_resource {
+        _root() { return $mol_file.relative(__dirname); }
+        GET(msg) {
+            const root = this._root();
+            const file = root.resolve(msg.uri().pathname);
+            if (!file.exists())
+                return msg.reply(null, { code: 404 });
+            switch (file.type()) {
+                case 'file': {
+                    return msg.reply(file.buffer(), {
+                        type: $mol_file_extensions[file.ext().replace(/^.*\./, '')],
+                    });
+                }
+                case 'dir': {
+                    const index = file.resolve('./index.html');
+                    if (index.exists())
+                        return msg.reply(index.buffer(), { type: 'text/html' });
+                    const resources = Object.getOwnPropertyNames(Object.getPrototypeOf(this));
+                    return msg.reply($mol_jsx("body", null,
+                        $mol_jsx("style", null, `
+							body { background: black; font: 1rem/1.5rem monospace }
+							a { color: royalblue; text-decoration: none }
+							a:hover { color: skyblue }
+						`),
+                        resources.map(res => {
+                            if (res === 'constructor')
+                                return null;
+                            if (!/^[a-z][a-z_-]*$/.test(res))
+                                return null;
+                            const uri = root.resolve(res);
+                            return $mol_jsx("a", { href: uri.relate(file) + '/' },
+                                "/",
+                                res,
+                                "/",
+                                $mol_jsx("br", null));
+                        }),
+                        $mol_jsx("a", { href: "../" },
+                            "../",
+                            $mol_jsx("br", null)),
+                        file.sub().map(kid => {
+                            const uri = kid.name() + (kid.type() === 'dir' ? '/' : '');
+                            return $mol_jsx("a", { href: uri },
+                                uri,
+                                $mol_jsx("br", null));
+                        })));
+                }
+            }
+        }
+    }
+    __decorate([
+        $mol_memo.method
+    ], $mol_rest_resource_fs.prototype, "_root", null);
+    $.$mol_rest_resource_fs = $mol_rest_resource_fs;
+})($ || ($ = {}));
+
+;
+"use strict";
+// namespace $ {
+// 	$mol_report_bugsnag = '18acf016ed2a2a4cc4445daa9dd2dd3c'
+// }
+
+;
+"use strict";
+var $;
+(function ($) {
+    /**
+     * Checks for some of given runtype or throws error.
+     * @see https://mol.hyoo.ru/#!section=demos/demo=mol_data_variant_demo
+     */
+    function $mol_data_variant(...sub) {
+        return $mol_data_setup((val) => {
+            const errors = [];
+            for (const type of sub) {
+                let hidden = $.$mol_fail_hidden;
+                try {
+                    $.$mol_fail = $.$mol_fail_hidden;
+                    return type(val);
+                }
+                catch (error) {
+                    $.$mol_fail = hidden;
+                    if (error instanceof $mol_data_error) {
+                        errors.push(error);
+                    }
+                    else {
+                        return $mol_fail_hidden(error);
+                    }
+                }
+            }
+            return $mol_fail(new $mol_data_error(`${val} is not any of variants`, {}, ...errors));
+        }, sub);
+    }
+    $.$mol_data_variant = $mol_data_variant;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /**
+     * Checks for string and returns string type.
+     * @see https://mol.hyoo.ru/#!section=demos/demo=mol_data_string_demo
+     */
+    $.$mol_data_string = (val) => {
+        if (typeof val === 'string')
+            return val;
+        return $mol_fail(new $mol_data_error(`${val} is not a string`));
+    };
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /**
+     * Checks for undefined or passing given runtype.
+     * @see https://mol.hyoo.ru/#!section=demos/demo=mol_data_optional_demo
+     */
+    function $mol_data_optional(sub, fallback) {
+        return $mol_data_setup((val) => {
+            if (val === undefined) {
+                return fallback?.();
+            }
+            return sub(val);
+        }, { sub, fallback });
+    }
+    $.$mol_data_optional = $mol_data_optional;
+})($ || ($ = {}));
+
+;
+"use strict";
+
+;
+"use strict";
+var $;
+(function ($) {
+    /**
+     * Checks for record of given fields with by its runtypes and returns expected type.
+     * @see https://mol.hyoo.ru/#!section=demos/demo=mol_data_record_demo
+     */
+    function $mol_data_record(sub) {
+        return $mol_data_setup((val) => {
+            let res = {};
+            for (const field in sub) {
+                try {
+                    res[field] =
+                        sub[field](val[field]);
+                }
+                catch (error) {
+                    if (error instanceof Promise)
+                        return $mol_fail_hidden(error);
+                    error.message = `[${JSON.stringify(field)}] ${error.message}`;
+                    return $mol_fail(error);
+                }
+            }
+            return res;
+        }, sub);
+    }
+    $.$mol_data_record = $mol_data_record;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /**
+     * Checks for array of given runtype and returns expected type.
+     * @see https://mol.hyoo.ru/#!section=demos/demo=mol_data_array_demo
+     */
+    function $mol_data_array(sub) {
+        return $mol_data_setup((val) => {
+            if (!Array.isArray(val))
+                return $mol_fail(new $mol_data_error(`${val} is not an array`));
+            return val.map((item, index) => {
+                try {
+                    return sub(item);
+                }
+                catch (error) {
+                    if (error instanceof Promise)
+                        return $mol_fail_hidden(error);
+                    error.message = `[${index}] ${error.message}`;
+                    return $mol_fail(error);
+                }
+            });
+        }, sub);
+    }
+    $.$mol_data_array = $mol_data_array;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /**
+     * Checks for boolean and returns boolean type.
+     * @see https://mol.hyoo.ru/#!section=demos/demo=mol_data_boolean_demo
+     */
+    $.$mol_data_boolean = (val) => {
+        if (typeof val === 'boolean')
+            return val;
+        return $mol_fail(new $mol_data_error(`${val} is not a boolean`));
+    };
+})($ || ($ = {}));
+
+;
+"use strict";
+
+;
+"use strict";
+var $;
+(function ($) {
+    const syntax = new $mol_syntax2({
+        'filter': /!?=/,
+        'range_separator': /@/,
+        'fetch_open': /\(/,
+        'fetch_separator': /[:;&\/?#]/,
+        'fetch_close': /\)/,
+    });
+    function $hyoo_harp_from_string(uri) {
+        let parent = {};
+        let prev = null;
+        let stack = [parent];
+        let range = null;
+        let values = null;
+        function fail_at(offset) {
+            const uri_marked = uri.substring(0, offset) + '\u035C' + uri.substring(offset);
+            $mol_fail(new Error(`Unexpected token at ${offset} of "${uri_marked}"`));
+        }
+        syntax.parse(uri, {
+            '': (text, chunks, offset) => {
+                if (values) {
+                    text = decodeURIComponent(text);
+                    range = (range && range.length > 1)
+                        ? [range[0], range[1] + text]
+                        : [(range?.[0] ?? '') + text];
+                }
+                else {
+                    let [, order, name] = /^([+-]?)(.*)$/.exec(text);
+                    prev = parent[decodeURIComponent(name)] = {};
+                    if (order)
+                        prev['+'] = order === '+';
+                    stack.push(parent);
+                }
+            },
+            'filter': (filter, chinks, offset) => {
+                if (values) {
+                    if (range) {
+                        if (filter === '!=')
+                            range.push(range.pop() + '!');
+                        values.push(range);
+                        range = null;
+                    }
+                    else {
+                        range = [filter];
+                    }
+                }
+                else if (prev) {
+                    values = prev[filter] = [];
+                }
+                else {
+                    values = [];
+                    parent[''] = values;
+                }
+            },
+            'range_separator': (found, chunks, offset) => {
+                if (!values)
+                    fail_at(offset);
+                range = [range?.[0] ?? '', ''];
+            },
+            'fetch_open': (found, chunks, offset) => {
+                if (range) {
+                    range[range.length - 1] += found;
+                }
+                else {
+                    if (!prev)
+                        fail_at(offset);
+                    parent = prev;
+                    values = null;
+                    prev = null;
+                }
+            },
+            'fetch_separator': (found, chunks, offset) => {
+                if (range) {
+                    values.push(range);
+                    range = null;
+                }
+                parent = stack.pop();
+                values = null;
+                prev = null;
+            },
+            'fetch_close': (found) => {
+                if (range) {
+                    range[range.length - 1] += found;
+                }
+                else {
+                    parent = stack.pop();
+                    values = null;
+                    prev = null;
+                }
+            },
+        });
+        if (range)
+            values.push(range);
+        return stack[0];
+    }
+    $.$hyoo_harp_from_string = $hyoo_harp_from_string;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    function $hyoo_harp_to_string(query) {
+        return Object.entries(query).map(([field, harp]) => {
+            if (field === '+')
+                return '';
+            if (field === '=')
+                return '';
+            if (field === '!=')
+                return '';
+            if (!harp)
+                return '';
+            const harp2 = harp;
+            const order = harp2['+'] === true ? '+' : harp2['+'] === false ? '-' : '';
+            const filter = harp2['='] ? '=' : harp2['!='] ? '!=' : '';
+            const name = encodeURIComponent(field);
+            let values = (harp2['='] || harp2['!='] || []).map(([min, max]) => {
+                if (max === undefined || min === max)
+                    return encodeURIComponent(String(min)) + '=';
+                min = (min === undefined) ? '' : encodeURIComponent(String(min));
+                max = (max === undefined) ? '' : encodeURIComponent(String(max));
+                return `${min}@${max}=`;
+            }).join('');
+            let fetch = $hyoo_harp_to_string(harp);
+            if (fetch)
+                fetch = `(${fetch})`;
+            return `${order}${name}${filter}${values}${fetch}`;
+        }).filter(Boolean).join(';');
+    }
+    $.$hyoo_harp_to_string = $hyoo_harp_to_string;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    const Int = $mol_data_pipe($mol_data_variant($mol_data_string, $mol_data_integer), Number);
+    function $hyoo_harp_scheme(sub, value = $mol_data_integer) {
+        const inner = $mol_data_optional($mol_data_record(sub));
+        const values = $mol_data_optional($mol_data_array($mol_data_array(value)));
+        const val = $mol_data_record({
+            ...sub,
+            '+': $mol_data_optional($mol_data_boolean),
+            '=': values,
+            '!=': values,
+            '_num': $mol_data_optional($mol_data_record({
+                '=': $mol_data_array($mol_data_array(Int))
+            })),
+            '_len': inner,
+            '_max': inner,
+            '_min': inner,
+            '_sum': inner,
+        });
+        return Object.assign(val, {
+            parse(str) {
+                return val($hyoo_harp_from_string(str));
+            },
+            build(query) {
+                return $hyoo_harp_to_string(query);
+            },
+        });
+    }
+    $.$hyoo_harp_scheme = $hyoo_harp_scheme;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    function $mol_offline() { }
+    $.$mol_offline = $mol_offline;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    try {
+        $mol_offline();
+    }
+    catch (error) {
+        console.error(error);
+    }
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $.$giper_baza_file_csp = [
+        'Content-Security-Policy',
+        "sandbox; default-src 'none'; script-src 'none'; style-src 'unsafe-inline'; img-src data:; media-src data:; form-action 'none'",
+    ];
+    $.$giper_baza_file_query = $hyoo_harp_scheme({
+        BAZA: $hyoo_harp_scheme({}),
+        file: $hyoo_harp_scheme({}, $mol_data_string),
+    });
+    class $giper_baza_file extends $giper_baza_dict.with({
+        /** File name */
+        Name: $giper_baza_atom_text,
+        /** File Content-Type */
+        Type: $giper_baza_atom_text,
+        /** File content in chunks - list of binaries */
+        Chunks: $giper_baza_list_bin,
+    }) {
+        /** Persistent URI to file content */
+        uri() {
+            const time = this.last_change()?.valueOf() ?? 0;
+            return `${this.name()}?BAZA:file=${this.link()};time=${time}`;
+        }
+        /** File name */
+        name(next) {
+            const name = this.Name(next)?.val(next);
+            if (name)
+                return name.replaceAll(/(\/|\.\.|:)/g, '_');
+            const ext = $mol_file_extensions_mime[this.type()] ?? 'bin';
+            return `${this.link()}.${ext}`;
+        }
+        /** Mime type */
+        type(next) {
+            return this.Type(next)?.val(next) ?? 'application/octet-stream';
+        }
+        /** Blob, File etc. */
+        blob(next) {
+            if (!next)
+                return new $mol_blob(this.chunks(), { type: this.type() });
+            const buffer = new Uint8Array($mol_wire_sync(next).arrayBuffer());
+            this.buffer(buffer);
+            this.type(next.type);
+            if (next instanceof $mol_dom_context.File)
+                this.name(next.name);
+            return next;
+        }
+        /** Solid byte buffer. */
+        buffer(next) {
+            if (next) {
+                const chunks = [];
+                for (let offset = 0; offset < next.byteLength;) {
+                    chunks.push(next.slice(offset, offset += 2 ** 15)); // split by 32 KB
+                }
+                this.chunks(chunks);
+                return next;
+            }
+            else {
+                const chunks = this.chunks();
+                const size = chunks.reduce((sum, chunk) => sum + chunk.byteLength, 0);
+                const res = new Uint8Array(size);
+                let offset = 0;
+                for (const chunk of chunks) {
+                    res.set(chunk, offset);
+                    offset += chunk.byteLength;
+                }
+                return res;
+            }
+        }
+        chunks(next) {
+            return (this.Chunks(next)?.items(next)?.filter($mol_guard_defined) ?? []);
+        }
+        str(next, type = 'text/plain') {
+            if (next === undefined)
+                return $mol_charset_decode(this.buffer());
+            this.buffer($mol_charset_encode(next));
+            this.type(type);
+            return next;
+        }
+        json(next, type = 'application/json') {
+            if (next === undefined)
+                return JSON.parse(this.str());
+            this.str(JSON.stringify(next), type);
+            return next;
+        }
+    }
+    __decorate([
+        $mol_mem
+    ], $giper_baza_file.prototype, "uri", null);
+    $.$giper_baza_file = $giper_baza_file;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $giper_baza_app_home extends $giper_baza_flex_peer {
+        init() {
+            this.meta($giper_baza_flex_peer.meta);
+        }
+        tick() {
+            this.init();
+            this.stat(null).tick();
+        }
+    }
+    __decorate([
+        $mol_mem
+    ], $giper_baza_app_home.prototype, "init", null);
+    $.$giper_baza_app_home = $giper_baza_app_home;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $giper_baza_app_home_node extends $giper_baza_app_home {
+        init() {
+            super.init();
+            if (process.env.GIPER_BAZA_ADMIN) {
+                const pass = $giper_baza_auth_pass.from(process.env.GIPER_BAZA_ADMIN);
+                this.land().give(pass, $giper_baza_rank_rule);
+            }
+            const host = process.env.GIPER_BAZA_DOMAIN || $node.os.hostname();
+            this.name(host.replace(/\.ip\..*$/, ''));
+            this.urls([`https://${host}/`]);
+        }
+    }
+    __decorate([
+        $mol_mem
+    ], $giper_baza_app_home_node.prototype, "init", null);
+    $.$giper_baza_app_home_node = $giper_baza_app_home_node;
+    $.$giper_baza_app_home = $giper_baza_app_home_node;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $giper_baza_app_node extends $mol_rest_resource_fs {
+        link() {
+            return new $giper_baza_app_node_link;
+        }
+        _protocols = ['$giper_baza_yard_2'];
+        GET(msg) {
+            let id;
+            try {
+                id = $giper_baza_file_query.parse(msg.uri().search).file['=']?.[0][0];
+            }
+            catch { }
+            if (!id)
+                return super.GET(msg);
+            const link = $giper_baza_link.check(id);
+            if (!link)
+                return msg.port.send_code(400);
+            const land = this.$.$giper_baza_glob.Land(link.land());
+            land.loading();
+            if (land.encrypted())
+                return msg.port.send_code(403);
+            const file = land.Pawn($giper_baza_file).Head(link.head());
+            msg.port.send_code(file.filled() ? 200 : 404);
+            msg.port.send_prop(...$giper_baza_file_csp);
+            msg.port.send_type(file.type());
+            msg.port.send_bin(file.buffer());
+        }
+        _yard() {
+            return this.$.$giper_baza_glob.yard();
+        }
+        OPEN(msg) {
+            const protocol = super.OPEN(msg);
+            if (!protocol)
+                return '';
+            this._yard().slaves.add(msg.port);
+            return protocol;
+        }
+        POST(msg) {
+            if (msg.type() !== 'application/octet-stream')
+                return super.POST(msg);
+            this._yard().port_income(msg.port, msg.bin());
+        }
+        CLOSE(msg) {
+            this._yard().slaves.delete(msg.port);
+            super.CLOSE(msg);
+        }
+        _auto() {
+            this._stat_update();
+            this.$.$giper_baza_glob.yard().sync();
+        }
+        _home() {
+            return this.$.$giper_baza_glob.home($giper_baza_app_home);
+        }
+        _stat_update() {
+            this._home().tick();
+        }
+    }
+    __decorate([
+        $mol_memo.method
+    ], $giper_baza_app_node.prototype, "link", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_app_node.prototype, "_home", null);
+    __decorate([
+        $mol_mem
+    ], $giper_baza_app_node.prototype, "_stat_update", null);
+    $.$giper_baza_app_node = $giper_baza_app_node;
+    class $giper_baza_app_node_link extends $mol_rest_resource {
+        GET(msg) {
+            msg.reply(this.$.$giper_baza_auth.current().pass().lord().str);
+        }
+    }
+    $.$giper_baza_app_node_link = $giper_baza_app_node_link;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $bog_bazabench_client extends $mol_object2 {
+        parts() {
+            return {
+                catalog: $bog_bazabench_catalog_client,
+                collab: $bog_bazabench_collab_client,
+                slot: $bog_bazabench_slot_client,
+                monitor: $bog_bazabench_monitor_client,
+                failover: $bog_bazabench_failover_client,
+                limit: $bog_bazabench_limit_client,
+            };
+        }
+        Part(name) {
+            $mol_wire_solid();
+            return this.parts()[name].make({ base: $mol_const(this) });
+        }
+        part(cmd) {
+            const name = cmd.split('_')[0];
+            return name in this.parts() ? this.Part(name) : null;
+        }
+        lands(next = []) {
+            return next;
+        }
+        waits(next = []) {
+            return next;
+        }
+        Land(link) {
+            return this.$.$giper_baza_glob.Land(new $giper_baza_link(link));
+        }
+        auto() {
+            $mol_wire_watch();
+            this.$.$giper_baza_glob.yard().sync();
+            for (const link of this.lands())
+                this.Land(link).sync();
+            for (const name of Object.keys(this.parts()))
+                $mol_wire_probe(() => this.Part(name))?.auto();
+            for (const wait of this.waits())
+                this.seen(wait);
+            return null;
+        }
+        seen(wait) {
+            const prev = $mol_wire_probe(() => this.seen(wait));
+            if (prev)
+                return prev;
+            return this.check(JSON.parse(wait)) ? Date.now() : null;
+        }
+        check(wait) {
+            if (wait.cmd !== 'watch')
+                return (this.part(wait.cmd) ?? $mol_fail(new Error(`Нечего ждать в ${wait.cmd}`))).check(wait);
+            return this.Land(String(wait.land)).Data($giper_baza_dict).dive(String(wait.key), $giper_baza_atom_text)?.val() === wait.value;
+        }
+        keep(links) {
+            const lands = new Set([...this.lands(), ...links]);
+            if (lands.size === this.lands().length)
+                return;
+            for (const link of links)
+                this.Land(link).persisted(true);
+            this.lands([...lands]);
+        }
+        wait(command) {
+            const wait = JSON.stringify(command);
+            if (!this.waits().includes(wait))
+                this.waits([...this.waits(), wait]);
+            return this.seen(wait);
+        }
+        save(lands) {
+            this.keep(lands.map(land => land.link().str));
+            for (const land of lands)
+                land.units_saving();
+            return { saved: Date.now() };
+        }
+        write(land, key, value) {
+            this.Land(land).Data($giper_baza_dict).dive(key, $giper_baza_atom_text, null).val(value);
+            return [this.Land(land)];
+        }
+        command(command) {
+            const started = $mol_wire_sync(Date).now();
+            switch (command.cmd) {
+                case 'ping': return true;
+                case 'make': {
+                    this.$.$giper_baza_auth.current().pass();
+                    const link = this.$.$giper_baza_glob.land_grab([[null, $giper_baza_rank_post('just')]]).link().str;
+                    this.keep([link]);
+                    return link;
+                }
+                case 'write': return { ...this.save(this.write(String(command.land), String(command.key), String(command.value))), started };
+                case 'watch': return this.wait(command);
+            }
+            const part = this.part(command.cmd) ?? $mol_fail(new Error(`Нет команды ${command.cmd}`));
+            return part.command(command, started);
+        }
+    }
+    __decorate([
+        $mol_mem_key
+    ], $bog_bazabench_client.prototype, "Part", null);
+    __decorate([
+        $mol_mem
+    ], $bog_bazabench_client.prototype, "lands", null);
+    __decorate([
+        $mol_mem
+    ], $bog_bazabench_client.prototype, "waits", null);
+    __decorate([
+        $mol_mem
+    ], $bog_bazabench_client.prototype, "auto", null);
+    __decorate([
+        $mol_mem_key
+    ], $bog_bazabench_client.prototype, "seen", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_client.prototype, "write", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_client.prototype, "command", null);
+    $.$bog_bazabench_client = $bog_bazabench_client;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $bog_bazabench_client_remote extends $mol_object {
+        master() {
+            return '';
+        }
+        index() {
+            return 0;
+        }
+        fallback() {
+            return [];
+        }
+        dir(kind) {
+            const dir = $node.path.resolve('.bazabench', kind, String(this.index()));
+            $node.fs.rmSync(dir, { recursive: true, force: true });
+            $node.fs.mkdirSync($node.path.join(dir, 'key'), { recursive: true });
+            return dir;
+        }
+        online(next = true) {
+            return next;
+        }
+        offline(next = false) {
+            return next;
+        }
+        masters() {
+            return this.offline() ? [] : [this.master(), ...this.fallback()];
+        }
+        stop() {
+            this.online(false);
+        }
+        start() {
+            this.online(true);
+            this.ready(60000);
+            return $mol_wire_sync(Date).now();
+        }
+        reconnect(offline) {
+            this.stop();
+            this.offline(offline);
+            return this.start();
+        }
+        call(command) {
+            return $mol_fail(new Error('Клиент без транспорта'));
+        }
+        ready(limit = 10000) {
+            for (let spent = 0; spent < limit; spent += 100) {
+                try {
+                    return this.call({ cmd: 'ping' });
+                }
+                catch (error) {
+                    if ($mol_promise_like(error))
+                        $mol_fail_hidden(error);
+                    this.$.$mol_wait_timeout(100);
+                }
+            }
+            return $mol_fail(new Error(`Клиент ${this} не поднялся за ${limit} мс`));
+        }
+        wait(command, limit = 30000, step = 16) {
+            for (let spent = 0; spent < limit; spent += step) {
+                const seen = this.call(command);
+                if (seen)
+                    return seen;
+                this.$.$mol_wait_timeout(step);
+            }
+            return $mol_fail(new Error(`${command.cmd} не дождался в ${this} за ${limit} мс`));
+        }
+    }
+    __decorate([
+        $mol_mem
+    ], $bog_bazabench_client_remote.prototype, "online", null);
+    __decorate([
+        $mol_mem
+    ], $bog_bazabench_client_remote.prototype, "offline", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_client_remote.prototype, "stop", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_client_remote.prototype, "start", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_client_remote.prototype, "reconnect", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_client_remote.prototype, "ready", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_client_remote.prototype, "wait", null);
+    $.$bog_bazabench_client_remote = $bog_bazabench_client_remote;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $.$bog_probe_skip = 'Chrome не найден, проба пропущена';
+    /** Переменная окружения, которой прогон объявляет, что браузер здесь обязателен. */
+    $.$bog_probe_need = 'CI';
+    function $bog_probe_needed(env = $node.process.env) {
+        return Boolean(env[$.$bog_probe_need]);
+    }
+    $.$bog_probe_needed = $bog_probe_needed;
+    function $bog_probe_done(out, ...oks) {
+        if (out.includes($.$bog_probe_skip)) {
+            if ($bog_probe_needed())
+                return $mol_fail(new Error(`Браузер объявлен обязательным переменной ${$.$bog_probe_need}, а ${$.$bog_probe_skip}:\n${out}`));
+            $node.fs.writeSync(1, `проба: пропущена, ${$.$bog_probe_need} не объявлена\n`);
+            return true;
+        }
+        for (const ok of oks)
+            if (out.includes(ok))
+                return true;
+        return false;
+    }
+    $.$bog_probe_done = $bog_probe_done;
+    /** Потолок ожидания ответа страницы: за ним страница считается мёртвой, а не занятой. */
+    $.$bog_probe_patience = 120000;
+    /** Вызов к процессу браузера, а не к странице: отвечает, даже когда отрисовщик задавлен. */
+    $.$bog_probe_beat = 'Browser.getVersion';
+    $.$bog_probe_beat_limit = 5000;
+    /** Круговой вызов пустышки на свободной машине, мс. По нему меряется, во сколько раз машина медленнее. */
+    $.$bog_probe_stretch_base = 20;
+    /** Потолок растяжки ожиданий: дальше это уже не занятость, а поломка. */
+    $.$bog_probe_stretch_max = 8;
+    $.$bog_probe_ready = `typeof $ !== 'undefined' && document.readyState === 'complete'`;
+    function $bog_probe_text(key) {
+        if (key === 'Enter')
+            return '\r';
+        return key.length === 1 ? key : '';
+    }
+    $.$bog_probe_text = $bog_probe_text;
+    function $bog_probe_code(key) {
+        if (/^[a-z]$/i.test(key))
+            return 'Key' + key.toUpperCase();
+        if (/^[0-9]$/.test(key))
+            return 'Digit' + key;
+        if (key === ' ')
+            return 'Space';
+        return key;
+    }
+    $.$bog_probe_code = $bog_probe_code;
+    function $bog_probe_pause(ms) {
+        return new Promise(done => setTimeout(done, ms));
+    }
+    $.$bog_probe_pause = $bog_probe_pause;
+    function $bog_probe_dig(source, ...path) {
+        let node = source;
+        for (const step of path) {
+            if (!node || typeof node !== 'object')
+                return undefined;
+            node = node[step];
+        }
+        return node;
+    }
+    $.$bog_probe_dig = $bog_probe_dig;
+    function $bog_probe_chrome_bin() {
+        const env = $node.process.env;
+        const listed = [
+            env['CHROME_BIN'],
+            env['CHROME_PATH'],
+            '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+            '/Applications/Chromium.app/Contents/MacOS/Chromium',
+            '/usr/bin/google-chrome',
+            '/usr/bin/google-chrome-stable',
+            '/usr/bin/chromium',
+            '/usr/bin/chromium-browser',
+            '/opt/google/chrome/chrome',
+        ];
+        for (const bin of listed) {
+            if (bin && $node.fs.existsSync(bin))
+                return String(bin);
+        }
+        for (const name of ['google-chrome', 'google-chrome-stable', 'chromium', 'chrome']) {
+            const found = $node['child_process'].spawnSync('command', ['-v', name], { encoding: 'utf8', shell: true });
+            const bin = String(found.stdout ?? '').trim().split('\n')[0] ?? '';
+            if (bin && $node.fs.existsSync(bin))
+                return bin;
+        }
+        return '';
+    }
+    $.$bog_probe_chrome_bin = $bog_probe_chrome_bin;
+    $.$bog_probe_types = {
+        '.html': 'text/html; charset=utf-8',
+        '.js': 'text/javascript; charset=utf-8',
+        '.mjs': 'text/javascript; charset=utf-8',
+        '.css': 'text/css; charset=utf-8',
+        '.json': 'application/json; charset=utf-8',
+        '.tree': 'text/plain; charset=utf-8',
+        '.map': 'application/json; charset=utf-8',
+        '.md': 'text/markdown; charset=utf-8',
+        '.svg': 'image/svg+xml',
+        '.png': 'image/png',
+        '.jpg': 'image/jpeg',
+        '.webp': 'image/webp',
+        '.woff2': 'font/woff2',
+        '.woff': 'font/woff',
+        '.ttf': 'font/ttf',
+    };
+    class $bog_probe_static {
+        root;
+        port = 0;
+        server;
+        constructor(root = String($node.path.resolve('.'))) {
+            this.root = root;
+            this.server = $node.http.createServer((req, res) => {
+                const rel = decodeURIComponent(String(req.url ?? '').split('?')[0] ?? '');
+                const file = String($node.path.join(this.root, rel));
+                if (!file.startsWith(this.root)) {
+                    res.writeHead(403);
+                    res.end();
+                    return;
+                }
+                $node.fs.readFile(file, (error, data) => {
+                    if (error) {
+                        res.writeHead(404);
+                        res.end('нет ' + rel);
+                        return;
+                    }
+                    res.writeHead(200, {
+                        'content-type': $.$bog_probe_types[String($node.path.extname(file))] ?? 'application/octet-stream',
+                    });
+                    res.end(data);
+                });
+            });
+        }
+        async open() {
+            await new Promise(done => this.server.listen(0, '127.0.0.1', done));
+            this.port = Number(this.server.address().port);
+            return this;
+        }
+        close() {
+            this.server.close();
+        }
+        destructor() {
+            this.close();
+        }
+        uri(path) {
+            if (/^https?:\/\//.test(path))
+                return path;
+            return `http://127.0.0.1:${this.port}${path.startsWith('/') ? '' : '/'}${path}`;
+        }
+    }
+    $.$bog_probe_static = $bog_probe_static;
+    class $bog_probe_browser {
+        bin;
+        profile;
+        flags;
+        child = null;
+        socket = null;
+        seq = 0;
+        waits = new Map();
+        fails = new Map();
+        frames = new Set();
+        page = '';
+        target = '';
+        dropped = '';
+        limit = 30000;
+        patience = $.$bog_probe_patience;
+        stretch = 1;
+        constructor(bin, profile, flags = []) {
+            this.bin = bin;
+            this.profile = profile;
+            this.flags = flags;
+        }
+        async open() {
+            this.child = $node['child_process'].spawn(this.bin, [
+                '--headless=new',
+                '--remote-debugging-port=0',
+                `--user-data-dir=${this.profile}`,
+                '--no-first-run',
+                '--no-default-browser-check',
+                '--no-sandbox',
+                '--disable-dev-shm-usage',
+                '--disable-gpu',
+                '--disable-extensions',
+                '--hide-scrollbars',
+                '--window-size=1400,900',
+                ...this.flags,
+                'about:blank',
+            ], { stdio: 'ignore' });
+            const port = await this.port_of(String($node.path.join(this.profile, 'DevToolsActivePort')));
+            const version = await (await fetch(`http://127.0.0.1:${port}/json/version`)).json();
+            const socket = new WebSocket(String(version.webSocketDebuggerUrl));
+            this.socket = socket;
+            await new Promise(done => { socket.onopen = () => done(); });
+            socket.onmessage = event => this.accept(JSON.parse(String(event.data)));
+            socket.onclose = () => this.drop('сокет отладки закрыт');
+            const made = await this.send('Target.createTarget', { url: 'about:blank' });
+            this.target = String($bog_probe_dig(made, 'result', 'targetId'));
+            const bound = await this.send('Target.attachToTarget', { targetId: this.target, flatten: true });
+            this.page = String($bog_probe_dig(bound, 'result', 'sessionId'));
+            await this.send('Page.enable', {}, this.page);
+            await this.send('Runtime.enable', {}, this.page);
+            await this.send('Target.setAutoAttach', {
+                autoAttach: true, waitForDebuggerOnStart: false, flatten: true,
+            }, this.page);
+            return this;
+        }
+        async port_of(stamp) {
+            const started = Date.now();
+            while (Date.now() - started < 30000) {
+                if ($node.fs.existsSync(stamp)) {
+                    const line = String($node.fs.readFileSync(stamp, 'utf8')).split('\n')[0] ?? '';
+                    if (line.trim())
+                        return Number(line.trim());
+                }
+                await $bog_probe_pause(200);
+            }
+            return $mol_fail(new Error(`Chrome не отдал порт отладки за ${Date.now() - started} мс`));
+        }
+        accept(reply) {
+            const id = reply.id;
+            if (id && this.waits.has(id)) {
+                const done = this.waits.get(id);
+                this.waits.delete(id);
+                this.fails.delete(id);
+                done(reply);
+                return;
+            }
+            if (reply.method === 'Target.attachedToTarget') {
+                const session = String($bog_probe_dig(reply, 'params', 'sessionId'));
+                this.frames.add(session);
+                const spare = (method, params = {}) => this.send(method, params, session).catch(() => null);
+                spare('Runtime.enable');
+                spare('Target.setAutoAttach', { autoAttach: true, waitForDebuggerOnStart: false, flatten: true });
+                spare('Runtime.runIfWaitingForDebugger');
+            }
+            if (reply.method === 'Target.detachedFromTarget') {
+                this.frames.delete(String($bog_probe_dig(reply, 'params', 'sessionId')));
+            }
+        }
+        drop(reason) {
+            this.dropped = reason;
+            const fails = [...this.fails.values()];
+            this.waits.clear();
+            this.fails.clear();
+            for (const fail of fails)
+                fail(new Error(reason));
+        }
+        send(method, params = {}, session = '', limit = this.limit, late = `Chrome не ответил на ${method}`) {
+            const socket = this.socket;
+            if (!socket)
+                return Promise.reject(new Error('Браузер не открыт'));
+            if (this.dropped)
+                return Promise.reject(new Error(this.dropped));
+            const id = ++this.seq;
+            const began = Date.now();
+            const patience = Math.max(limit, this.patience);
+            const alone = method === $.$bog_probe_beat;
+            return new Promise((done, fail) => {
+                let timer = null;
+                let settled = false;
+                const stop = () => {
+                    settled = true;
+                    if (timer)
+                        clearTimeout(timer);
+                };
+                const give = (note) => {
+                    if (settled)
+                        return;
+                    stop();
+                    this.waits.delete(id);
+                    this.fails.delete(id);
+                    fail(new Error(`${late} за ${Date.now() - began} мс${note}`));
+                };
+                const watch = () => {
+                    timer = setTimeout(async () => {
+                        if (settled)
+                            return;
+                        if (alone || Date.now() - began >= patience) {
+                            return give(alone ? '' : `, браузер жив, но страница молчит дольше ${patience} мс`);
+                        }
+                        const beat = await this.send($.$bog_probe_beat, {}, '', Math.min($.$bog_probe_beat_limit, Math.max(200, limit))).then(() => true, () => false);
+                        if (settled)
+                            return;
+                        if (!beat)
+                            return give(': браузер тоже не отвечает');
+                        watch();
+                    }, limit);
+                };
+                watch();
+                this.waits.set(id, reply => { stop(); done(reply); });
+                this.fails.set(id, error => { stop(); fail(error); });
+                socket.send(JSON.stringify(session ? { id, method, params, sessionId: session } : { id, method, params }));
+            });
+        }
+        async viewport(width, height, scale = 1) {
+            await this.send('Emulation.setDeviceMetricsOverride', {
+                width, height, deviceScaleFactor: scale, mobile: width < 700,
+            }, this.page);
+        }
+        async evaluate(code, limit, session = this.page) {
+            const reply = await this.send('Runtime.evaluate', {
+                expression: `(async()=>{ ${code} })()`,
+                awaitPromise: true,
+                returnByValue: true,
+            }, session, limit, 'Страница не ответила');
+            const wrong = $bog_probe_dig(reply, 'result', 'exceptionDetails');
+            if (wrong)
+                return $mol_fail(new Error('Страница бросила: ' + String($bog_probe_dig(wrong, 'exception', 'description') ?? $bog_probe_dig(wrong, 'text'))));
+            return $bog_probe_dig(reply, 'result', 'result', 'value');
+        }
+        async shot(file) {
+            let data = '';
+            let wrong = '';
+            for (let attempt = 0; attempt < 3 && !data; ++attempt) {
+                const reply = await this.send('Page.captureScreenshot', { format: 'png' }, this.page, this.limit, 'Скриншот не снялся');
+                data = String($bog_probe_dig(reply, 'result', 'data') ?? '');
+                wrong = String($bog_probe_dig(reply, 'error', 'message') ?? '');
+                if (!data)
+                    await $bog_probe_pause(1000);
+            }
+            if (!data)
+                return $mol_fail(new Error('Скриншот пустой: ' + (wrong || 'CDP не вернул data')));
+            $node.fs.mkdirSync($node.path.dirname(file), { recursive: true });
+            $node.fs.writeFileSync(file, Buffer.from(data, 'base64'));
+            return file;
+        }
+        async until(code, limit, step = 300) {
+            const began = Date.now();
+            const guarded = `return (()=>{ try { return ( ${code} ) } catch( error ) { return false } })()`;
+            for (let round = 0; round < 2; ++round) {
+                const started = Date.now();
+                const patient = limit * this.stretch;
+                while (Date.now() - started < patient) {
+                    const got = await this.evaluate(guarded, Math.min(15000, limit));
+                    if (got)
+                        return Date.now() - began;
+                    await $bog_probe_pause(step);
+                }
+                if (round)
+                    break;
+                const before = this.stretch;
+                await this.gauge();
+                if (this.stretch <= before)
+                    break;
+            }
+            return -1;
+        }
+        /** Во сколько раз машина сейчас медленнее свободной: по нему растягиваются ожидания. */
+        async gauge() {
+            const times = [];
+            for (let step = 0; step < 5; ++step) {
+                const began = Date.now();
+                await this.evaluate('return 1', 15000);
+                times.push(Date.now() - began);
+            }
+            times.sort((first, second) => first - second);
+            const middle = times[Math.floor(times.length / 2)] ?? $.$bog_probe_stretch_base;
+            this.stretch = Math.min($.$bog_probe_stretch_max, Math.max(1, Math.round(middle / $.$bog_probe_stretch_base)));
+            return this.stretch;
+        }
+        async open_page(uri, ready = $.$bog_probe_ready, limit = 30000) {
+            await this.send('Page.navigate', { url: uri }, this.page);
+            const waited = await this.until(ready, limit);
+            if (waited < 0)
+                return $mol_fail(new Error(`Страница ${uri} не готова за ${limit * this.stretch} мс: ${ready}`));
+            await this.gauge();
+            return waited;
+        }
+        async press(key, code) {
+            const text = $bog_probe_text(key);
+            for (const type of ['keyDown', 'keyUp']) {
+                await this.send('Input.dispatchKeyEvent', {
+                    type, key, code: $bog_probe_code(key), windowsVirtualKeyCode: code, nativeVirtualKeyCode: code,
+                    ...text && type === 'keyDown' ? { text } : {},
+                }, this.page);
+            }
+        }
+        close() {
+            try {
+                this.socket?.close();
+            }
+            catch (error) { }
+            try {
+                this.child?.kill('SIGKILL');
+            }
+            catch (error) { }
+        }
+        destructor() {
+            this.close();
+        }
+    }
+    $.$bog_probe_browser = $bog_probe_browser;
+    async function $bog_probe_run(opts) {
+        const bin = $bog_probe_chrome_bin();
+        if (!bin)
+            return $.$bog_probe_skip;
+        const root = String($node.path.resolve(opts.root ?? $node.process.cwd()));
+        const width = opts.width ?? 1280;
+        const height = opts.height ?? 800;
+        const limit = opts.limit ?? 30000;
+        const site = await new $bog_probe_static(root).open();
+        const profile = String($node.fs.mkdtempSync($node.path.join($node.os.tmpdir(), 'bog-probe-')));
+        const browser = new $bog_probe_browser(bin, profile, opts.flags);
+        try {
+            await browser.open();
+            await browser.viewport(width, height, opts.scale);
+            await browser.open_page(site.uri(opts.page), opts.ready ?? $.$bog_probe_ready, limit);
+            return await browser.evaluate(opts.script, limit);
+        }
+        finally {
+            browser.close();
+            site.close();
+            try {
+                $node.fs.rmSync(profile, { recursive: true, force: true });
+            }
+            catch (error) { }
+        }
+    }
+    $.$bog_probe_run = $bog_probe_run;
+    async function $bog_probe_shot(opts) {
+        const bin = $bog_probe_chrome_bin();
+        if (!bin)
+            return $.$bog_probe_skip;
+        const root = String($node.path.resolve(opts.root ?? $node.process.cwd()));
+        const width = opts.width ?? 1280;
+        const height = opts.height ?? 800;
+        const limit = opts.limit ?? 30000;
+        const site = await new $bog_probe_static(root).open();
+        const profile = String($node.fs.mkdtempSync($node.path.join($node.os.tmpdir(), 'bog-probe-')));
+        const browser = new $bog_probe_browser(bin, profile, opts.flags);
+        try {
+            await browser.open();
+            await browser.viewport(width, height, opts.scale);
+            await browser.open_page(site.uri(opts.page), opts.ready ?? $.$bog_probe_ready, limit);
+            if (opts.script)
+                await browser.evaluate(opts.script, limit);
+            return await browser.shot(opts.file);
+        }
+        finally {
+            browser.close();
+            site.close();
+            try {
+                $node.fs.rmSync(profile, { recursive: true, force: true });
+            }
+            catch (error) { }
+        }
+    }
+    $.$bog_probe_shot = $bog_probe_shot;
+    function $bog_probe_rects_script(selectors) {
+        return `
+			const rects = {}
+			for( const selector of ${JSON.stringify(selectors)} ) {
+				const node = document.querySelector( selector )
+				if( !node ) { rects[ selector ] = null; continue }
+				const box = node.getBoundingClientRect()
+				rects[ selector ] = {
+					left: box.left, top: box.top, width: box.width, height: box.height, right: box.right, bottom: box.bottom,
+				}
+			}
+			const scroller = document.scrollingElement || document.documentElement
+			return {
+				rects,
+				viewport: { width: innerWidth, height: innerHeight },
+				scroll: { width: scroller.scrollWidth, height: scroller.scrollHeight },
+			}
+		`;
+    }
+    $.$bog_probe_rects_script = $bog_probe_rects_script;
+    async function $bog_probe_rects(opts) {
+        const { selectors, ...rest } = opts;
+        const got = await $bog_probe_run({ ...rest, script: $bog_probe_rects_script(selectors) });
+        if (got === $.$bog_probe_skip)
+            return $.$bog_probe_skip;
+        return got;
+    }
+    $.$bog_probe_rects = $bog_probe_rects;
+    function $bog_probe_test(bundle, fn, timeout = 300000) {
+        const d = '$';
+        const file = String($node.path.resolve(bundle));
+        if (!$node.fs.existsSync(file))
+            return $mol_fail(new Error(`Проба: нет ${bundle}, модуль не собран`));
+        const code = `
+			const $ = require( ${JSON.stringify(file)} )
+			Promise.resolve().then( ()=> $[ ${JSON.stringify(d + fn)} ]() ).then(
+				()=> process.exit( 0 ),
+				error => { process.stdout.write( 'проба упала: ' + String( ( error && error.stack ) || error ) + '\\n' ); process.exit( 1 ) },
+			)
+		`;
+        const run = $node['child_process'].spawnSync($node.process.execPath, ['-e', code], {
+            encoding: 'utf8',
+            timeout,
+            maxBuffer: 1 << 24,
+            cwd: $node.process.cwd(),
+        });
+        const out = String(run.stdout ?? '') + String(run.stderr ?? '');
+        $node.fs.writeSync(1, out);
+        if (run.status !== 0)
+            return $mol_fail(new Error(`Проба ${fn}: код ${run.status}, сигнал ${run.signal}\n${out}`));
+        return out;
+    }
+    $.$bog_probe_test = $bog_probe_test;
+    function $bog_probe_aligned(a, b, axis, tolerance = 1) {
+        if (!a || !b)
+            return false;
+        return Math.abs(a[axis] - b[axis]) <= tolerance;
+    }
+    $.$bog_probe_aligned = $bog_probe_aligned;
+    function $bog_probe_beside(left, right, gap_max = Infinity) {
+        if (!left || !right)
+            return false;
+        if (right.left < left.right)
+            return false;
+        if (right.left - left.right > gap_max)
+            return false;
+        return left.top < right.bottom && right.top < left.bottom;
+    }
+    $.$bog_probe_beside = $bog_probe_beside;
+    function $bog_probe_inside(box, outer) {
+        if (!box || !outer)
+            return false;
+        return box.left >= outer.left && box.top >= outer.top && box.right <= outer.right && box.bottom <= outer.bottom;
+    }
+    $.$bog_probe_inside = $bog_probe_inside;
+    function $bog_probe_fits(result) {
+        return result.scroll.width <= result.viewport.width;
+    }
+    $.$bog_probe_fits = $bog_probe_fits;
+    $.$bog_probe_step_env = 'GITHUB_STEP_SUMMARY';
+    $.$bog_probe_step_head = '| сценарий | где | худший кадр, мс | средний, мс | перепланирований | порог, мс |\n| --- | --- | --- | --- | --- | --- |';
+    $.$bog_probe_step_runner = 'раннер';
+    $.$bog_probe_step_mine = 'своя машина';
+    function $bog_probe_step_where(env = $node.process.env) {
+        return $bog_probe_needed(env) ? $.$bog_probe_step_runner : $.$bog_probe_step_mine;
+    }
+    $.$bog_probe_step_where = $bog_probe_step_where;
+    function $bog_probe_step_row(frame) {
+        return `| ${frame.scene} | ${frame.where ?? ''} | ${frame.peak.toFixed(1)}`
+            + ` | ${frame.tick.toFixed(2)} | ${frame.plans} | ${frame.limit} |`;
+    }
+    $.$bog_probe_step_row = $bog_probe_step_row;
+    function $bog_probe_step_put(path, row) {
+        try {
+            let was = '';
+            try {
+                was = String($node.fs.readFileSync(path));
+            }
+            catch (error) { }
+            const head = was.includes($.$bog_probe_step_head) ? '' : $.$bog_probe_step_head + '\n';
+            $node.fs.appendFileSync(path, head + row + '\n');
+            return row;
+        }
+        catch (error) {
+            return '';
+        }
+    }
+    $.$bog_probe_step_put = $bog_probe_step_put;
+    function $bog_probe_step_add(frame, env = $node.process.env) {
+        const path = env[$.$bog_probe_step_env];
+        if (!path)
+            return '';
+        return $bog_probe_step_put(path, $bog_probe_step_row({
+            ...frame,
+            where: frame.where ?? $bog_probe_step_where(env),
+        }));
+    }
+    $.$bog_probe_step_add = $bog_probe_step_add;
+    function $bog_probe_step_file(frame, path, env = $node.process.env) {
+        if (!path)
+            return '';
+        return $bog_probe_step_put(path, $bog_probe_step_row({
+            ...frame,
+            where: frame.where ?? $bog_probe_step_where(env),
+        }));
+    }
+    $.$bog_probe_step_file = $bog_probe_step_file;
+})($ || ($ = {}));
+
+;
+	($.$bog_bazabench_client_web) = class $bog_bazabench_client_web extends ($.$mol_view) {
+		sub(){
+			return [];
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    var $$;
+    (function ($$) {
+        class $bog_bazabench_client_web extends $.$bog_bazabench_client_web {
+            Client() {
+                return new $bog_bazabench_client;
+            }
+            auto() {
+                this.Client().auto();
+            }
+        }
+        __decorate([
+            $mol_mem
+        ], $bog_bazabench_client_web.prototype, "Client", null);
+        $$.$bog_bazabench_client_web = $bog_bazabench_client_web;
+    })($$ = $.$$ || ($.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $bog_bazabench_client_remote_browser extends $bog_bazabench_client_remote {
+        toString() {
+            return `browser:${this.index()}`;
+        }
+        static server() {
+            $mol_wire_solid();
+            return new $bog_probe_static(process.cwd());
+        }
+        static site() {
+            $mol_wire_solid();
+            return $mol_wire_sync(this.server()).open();
+        }
+        probe() {
+            $mol_wire_solid();
+            const bin = $bog_probe_chrome_bin() || $mol_fail(new Error('Нет Chrome: задай CHROME_BIN'));
+            const probe = new $bog_probe_browser(bin, this.dir('browser'));
+            process.on('exit', () => probe.close());
+            return probe;
+        }
+        opened() {
+            $mol_wire_solid();
+            return $mol_wire_sync(this.probe()).open();
+        }
+        uri() {
+            const page = $bog_bazabench_client_remote_browser.site().uri('bog/bazabench/client/web/-/index.html');
+            return `${page}#!giper_baza_yard_masters=${encodeURIComponent(this.masters().join(','))}`;
+        }
+        page() {
+            $mol_wire_solid();
+            const probe = this.opened();
+            if (!this.online()) {
+                $mol_wire_sync(probe).open_page('about:blank', 'true', 30000);
+                return null;
+            }
+            $mol_wire_sync(probe).open_page(this.uri(), `!!$?.$bog_bazabench_client_web`, 30000);
+            return probe;
+        }
+        stop() {
+            super.stop();
+            this.page();
+        }
+        call(command) {
+            const page = this.page() ?? $mol_fail(new Error(`${this} остановлен`));
+            const script = `return $.$mol_wire_async( $.$bog_bazabench_client_web.Root( 0 ).Client() ).command( ${JSON.stringify(command)} )`;
+            return $mol_wire_sync(page).evaluate(script, 30000);
+        }
+    }
+    __decorate([
+        $mol_mem
+    ], $bog_bazabench_client_remote_browser.prototype, "probe", null);
+    __decorate([
+        $mol_mem
+    ], $bog_bazabench_client_remote_browser.prototype, "opened", null);
+    __decorate([
+        $mol_mem
+    ], $bog_bazabench_client_remote_browser.prototype, "page", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_client_remote_browser.prototype, "stop", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_client_remote_browser.prototype, "call", null);
+    __decorate([
+        $mol_mem
+    ], $bog_bazabench_client_remote_browser, "server", null);
+    __decorate([
+        $mol_mem
+    ], $bog_bazabench_client_remote_browser, "site", null);
+    $.$bog_bazabench_client_remote_browser = $bog_bazabench_client_remote_browser;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    function $bog_bazabench_topology(hosts) {
+        const urls = new Map(hosts.map(host => [host.name, host.url]));
+        if (urls.size !== hosts.length)
+            $mol_fail(new Error('Имена серверов повторяются'));
+        return new Map(hosts.map((host, index) => {
+            const names = host.upstream ?? (index ? hosts.filter(other => other !== host).map(other => other.name) : []);
+            if (names.includes(host.name))
+                $mol_fail(new Error(`${host.name} смотрит сам на себя`));
+            const masters = names.map(name => urls.get(name) ?? $mol_fail(new Error(`Нет сервера ${name}`)));
+            return [host.name, masters];
+        }));
+    }
+    $.$bog_bazabench_topology = $bog_bazabench_topology;
+    function $bog_bazabench_topology_shape(hosts, kind, branch = 2) {
+        if (kind === 'star')
+            return hosts.map(host => ({ ...host, upstream: undefined }));
+        if (kind !== 'tree')
+            return $mol_fail(new Error(`Топология ${kind}: нужна star или tree`));
+        const above = (index) => index ? [Math.floor((index - 1) / branch), ...above(Math.floor((index - 1) / branch))] : [];
+        return hosts.map((host, index) => ({ ...host, upstream: above(index).map(up => hosts[up].name) }));
+    }
+    $.$bog_bazabench_topology_shape = $bog_bazabench_topology_shape;
+    function $bog_bazabench_topology_hops(hosts) {
+        const index = new Map(hosts.map((host, at) => [host.name, at]));
+        const parent = hosts.map((host, at) => {
+            const up = host.upstream ? host.upstream[0] : at ? hosts[0].name : undefined;
+            return up === undefined ? -1 : index.get(up) ?? -1;
+        });
+        const path = (at) => at < 0 ? [] : [at, ...path(parent[at])];
+        return (from, to) => {
+            const one = path(from);
+            const two = path(to);
+            const common = one.find(at => two.includes(at));
+            if (common === undefined)
+                return Infinity;
+            return one.indexOf(common) + two.indexOf(common);
+        };
+    }
+    $.$bog_bazabench_topology_hops = $bog_bazabench_topology_hops;
+    function $bog_bazabench_topology_arg(masters) {
+        return 'giper_baza_yard_masters=' + masters.join(',');
+    }
+    $.$bog_bazabench_topology_arg = $bog_bazabench_topology_arg;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $bog_bazabench_client_remote_node_kid extends $mol_object2 {
+        native;
+        constructor(native) {
+            super();
+            this.native = native;
+        }
+        alive() {
+            return this.native.exitCode === null && this.native.signalCode === null;
+        }
+        destructor() {
+            this.native.kill();
+        }
+    }
+    $.$bog_bazabench_client_remote_node_kid = $bog_bazabench_client_remote_node_kid;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    function pass(data) {
+        return data;
+    }
+    function $mol_error_fence(task, fallback, loading = pass) {
+        try {
+            return task();
+        }
+        catch (error) {
+            let normalized;
+            try {
+                normalized = $mol_promise_like(error) ? loading(error) : fallback(error);
+            }
+            catch (sub_error) {
+                normalized = $mol_promise_like(sub_error) ? sub_error : new $mol_error_mix(sub_error.message, { error }, sub_error);
+            }
+            if (normalized instanceof Error || $mol_promise_like(normalized)) {
+                $mol_fail_hidden(normalized);
+            }
+            return normalized;
+        }
+    }
+    $.$mol_error_fence = $mol_error_fence;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    function $mol_error_enriched(cause, cb) {
+        return $mol_error_fence(cb, e => new $mol_error_mix(e.message, cause, e));
+    }
+    $.$mol_error_enriched = $mol_error_enriched;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $mol_fetch_response extends $mol_object {
+        native;
+        request;
+        status() {
+            const types = ['unknown', 'inform', 'success', 'redirect', 'wrong', 'failed'];
+            return types[Math.floor(this.native.status / 100)];
+        }
+        code() {
+            return this.native.status;
+        }
+        ok() {
+            return this.native.ok;
+        }
+        message() {
+            return $mol_rest_code[this.code()] || `HTTP Error ${this.code()}`;
+        }
+        headers() {
+            return this.native.headers;
+        }
+        mime() {
+            return this.headers().get('content-type');
+        }
+        stream() {
+            return this.native.body;
+        }
+        text() {
+            const buffer = this.buffer();
+            const mime = this.mime() || '';
+            const [, charset] = /charset=(.*)/.exec(mime) || [, 'utf-8'];
+            const decoder = new TextDecoder(charset);
+            return decoder.decode(buffer);
+        }
+        json() {
+            return $mol_error_enriched(this, () => $mol_wire_sync(this.native).json());
+        }
+        blob() {
+            return $mol_error_enriched(this, () => $mol_wire_sync(this.native).blob());
+        }
+        buffer() {
+            return $mol_error_enriched(this, () => $mol_wire_sync(this.native).arrayBuffer());
+        }
+        xml() {
+            return $mol_dom_parse(this.text(), 'application/xml');
+        }
+        xhtml() {
+            return $mol_dom_parse(this.text(), 'application/xhtml+xml');
+        }
+        html() {
+            return $mol_dom_parse(this.text(), 'text/html');
+        }
+    }
+    __decorate([
+        $mol_action
+    ], $mol_fetch_response.prototype, "stream", null);
+    __decorate([
+        $mol_action
+    ], $mol_fetch_response.prototype, "text", null);
+    __decorate([
+        $mol_action
+    ], $mol_fetch_response.prototype, "xml", null);
+    __decorate([
+        $mol_action
+    ], $mol_fetch_response.prototype, "xhtml", null);
+    __decorate([
+        $mol_action
+    ], $mol_fetch_response.prototype, "html", null);
+    $.$mol_fetch_response = $mol_fetch_response;
+    class $mol_fetch_request extends $mol_object {
+        native;
+        response_async() {
+            const controller = new AbortController();
+            let done = false;
+            const request = new Request(this.native, { signal: controller.signal });
+            const promise = fetch(request).finally(() => {
+                done = true;
+            });
+            return Object.assign(promise, {
+                destructor: () => {
+                    // Abort of done request breaks response parsing
+                    if (!done && !controller.signal.aborted)
+                        controller.abort();
+                },
+            });
+        }
+        response() {
+            const native = $mol_error_enriched(this, () => $mol_wire_sync(this).response_async());
+            return this.$.$mol_fetch_response.make({
+                native,
+                request: this
+            });
+        }
+        success() {
+            const response = this.response();
+            if (response.status() === 'success')
+                return response;
+            throw new Error(response.message(), { cause: response });
+        }
+    }
+    __decorate([
+        $mol_action
+    ], $mol_fetch_request.prototype, "response", null);
+    $.$mol_fetch_request = $mol_fetch_request;
+    class $mol_fetch extends $mol_object {
+        static request(input, init) {
+            return this.$.$mol_fetch_request.make({
+                native: new Request(input, init)
+            });
+        }
+        static response(input, init) {
+            return this.request(input, init).response();
+        }
+        static success(input, init) {
+            return this.request(input, init).success();
+        }
+        static stream(input, init) {
+            return this.success(input, init).stream();
+        }
+        static text(input, init) {
+            return this.success(input, init).text();
+        }
+        static json(input, init) {
+            return this.success(input, init).json();
+        }
+        static blob(input, init) {
+            return this.success(input, init).blob();
+        }
+        static buffer(input, init) {
+            return this.success(input, init).buffer();
+        }
+        static xml(input, init) {
+            return this.success(input, init).xml();
+        }
+        static xhtml(input, init) {
+            return this.success(input, init).xhtml();
+        }
+        static html(input, init) {
+            return this.success(input, init).html();
+        }
+    }
+    __decorate([
+        $mol_action
+    ], $mol_fetch, "request", null);
+    $.$mol_fetch = $mol_fetch;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $bog_bazabench_client_remote_node extends $bog_bazabench_client_remote {
+        port() {
+            return 9200 + this.index();
+        }
+        toString() {
+            return `node:${this.port()}`;
+        }
+        store() {
+            $mol_wire_solid();
+            return this.dir('node');
+        }
+        kid() {
+            $mol_wire_solid();
+            if (!this.online())
+                return null;
+            const args = [process.argv[1], 'client', `port=${this.port()}`, $bog_bazabench_topology_arg(this.masters())];
+            return new $bog_bazabench_client_remote_node_kid($node.child_process.spawn(process.execPath, args, {
+                cwd: this.store(),
+                env: { ...process.env, XDG_DATA_HOME: $node.path.join(this.store(), 'key') },
+                stdio: ['pipe', 'ignore', 'inherit'],
+            }));
+        }
+        stop() {
+            const kid = this.kid();
+            super.stop();
+            this.kid();
+            while (kid?.alive())
+                this.$.$mol_wait_timeout(20);
+        }
+        post(command) {
+            const reply = this.$.$mol_fetch.json(`http://127.0.0.1:${this.port()}/`, {
+                method: 'POST',
+                headers: { 'content-type': 'application/json' },
+                body: JSON.stringify(command),
+            });
+            return reply.result;
+        }
+        call(command) {
+            if (!this.kid())
+                $mol_fail(new Error(`${this} остановлен`));
+            for (let attempt = 1;; ++attempt) {
+                try {
+                    return this.post(command);
+                }
+                catch (error) {
+                    if ($mol_promise_like(error) || attempt === 3 || !/fetch failed/.test(error?.message))
+                        $mol_fail_hidden(error);
+                }
+            }
+        }
+    }
+    __decorate([
+        $mol_mem
+    ], $bog_bazabench_client_remote_node.prototype, "store", null);
+    __decorate([
+        $mol_mem
+    ], $bog_bazabench_client_remote_node.prototype, "kid", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_client_remote_node.prototype, "stop", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_client_remote_node.prototype, "post", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_client_remote_node.prototype, "call", null);
+    $.$bog_bazabench_client_remote_node = $bog_bazabench_client_remote_node;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    function $bog_bazabench_client_remote_make(kind, master, index, fallback = []) {
+        const Client = kind === 'browser' ? $bog_bazabench_client_remote_browser : $bog_bazabench_client_remote_node;
+        return Client.make({ master: () => master, index: () => index, fallback: () => fallback });
+    }
+    $.$bog_bazabench_client_remote_make = $bog_bazabench_client_remote_make;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /** Starts subtasks concurrently instead of serial. */
+    function $mol_wire_race(...tasks) {
+        const results = tasks.map(task => {
+            try {
+                return task();
+            }
+            catch (error) {
+                return error;
+            }
+        });
+        const promises = results.filter(res => $mol_promise_like(res));
+        if (promises.length)
+            $mol_fail(Promise.race(promises));
+        const error = results.find(res => res instanceof Error);
+        if (error)
+            $mol_fail(error);
+        return results;
+    }
+    $.$mol_wire_race = $mol_wire_race;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $bog_bazabench_journal extends $mol_object {
+        dir() {
+            return '';
+        }
+        meta() {
+            return {};
+        }
+        file() {
+            $mol_wire_solid();
+            if (!this.dir())
+                return null;
+            const stamp = new Date().toISOString();
+            const given = this.meta();
+            const baza = String(given.baza ?? 'unknown');
+            const meta = { stamp, version: `${baza} ${stamp.slice(0, 10)}`, ...given };
+            const name = `${stamp.replace(/[:.]/g, '-')}-${given.label ?? given.scenario ?? 'run'}-${baza}.jsonl`;
+            const file = $node.path.join(this.dir(), name);
+            $node.fs.mkdirSync(this.dir(), { recursive: true });
+            $node.fs.writeFileSync(file, JSON.stringify({ phase: 'meta', ...meta }) + '\n');
+            const index = $node.path.join(this.dir(), 'index.json');
+            const list = $node.fs.existsSync(index) ? JSON.parse($node.fs.readFileSync(index, 'utf8')) : [];
+            $node.fs.writeFileSync(index, JSON.stringify([...list, { file: name, ...meta }], null, '\t') + '\n');
+            return file;
+        }
+        write(line) {
+            const file = this.file();
+            if (file)
+                $node.fs.appendFileSync(file, JSON.stringify(line) + '\n');
+        }
+    }
+    __decorate([
+        $mol_mem
+    ], $bog_bazabench_journal.prototype, "file", null);
+    $.$bog_bazabench_journal = $bog_bazabench_journal;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    function $bog_bazabench_ansible(args, inherit = false, tolerant = false) {
+        const options = {
+            encoding: 'utf8',
+            stdio: inherit ? 'inherit' : 'pipe',
+            env: { ...process.env, ANSIBLE_HOST_KEY_CHECKING: 'False', ANSIBLE_SSH_RETRIES: '10', ANSIBLE_TIMEOUT: '30', ANSIBLE_SSH_ARGS: '-o ControlMaster=auto -o ControlPersist=30m -o ServerAliveInterval=15 -o ConnectionAttempts=10 -o ConnectTimeout=20' },
+        };
+        const native = $mol_run_spawn_sync('ansible-playbook', [...args], options);
+        const done = native.error ? $mol_run_spawn_sync('uvx', ['--from', 'ansible-core', 'ansible-playbook', ...args], options) : native;
+        if (done.status !== 0 && !tolerant)
+            $mol_fail(new Error(`ansible-playbook: ${done.error?.message ?? (done.stderr || done.stdout || `код ${done.status}`)}`));
+        return done;
+    }
+    $.$bog_bazabench_ansible = $bog_bazabench_ansible;
+    function $bog_bazabench_ansible_playbook(name) {
+        return $node.path.resolve('bog/bazabench/ansible', name);
+    }
+    $.$bog_bazabench_ansible_playbook = $bog_bazabench_ansible_playbook;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    function $bog_bazabench_cost(before, after) {
+        const mb = (bytes) => Math.round(bytes / 2 ** 20);
+        return Object.fromEntries(Object.entries(after).map(([host, now]) => {
+            const was = before[host];
+            return [host, {
+                    cpu_s: was ? (now.cpu_usec - was.cpu_usec) / 1e6 : null,
+                    memory_mb: mb(now.memory),
+                    peak_mb: now.peak === null ? null : mb(now.peak),
+                    disk_kb: was ? now.disk_kb - was.disk_kb : null,
+                }];
+        }));
+    }
+    $.$bog_bazabench_cost = $bog_bazabench_cost;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $bog_bazabench_part extends $mol_object {
+        base() {
+            return $mol_fail(new Error('Часть без клиента'));
+        }
+        text(command, name) {
+            return String(command[name]);
+        }
+        num(command, name) {
+            return Number(command[name]);
+        }
+        auto() { }
+        command(command, started) {
+            return $mol_fail(new Error(`Нет команды ${command.cmd}`));
+        }
+        check(wait) {
+            return $mol_fail(new Error(`Нечего ждать в ${wait.cmd}`));
+        }
+    }
+    $.$bog_bazabench_part = $bog_bazabench_part;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /** Entity dictionary Model with Title property included by default */
+    class $giper_baza_entity extends $giper_baza_dict.with({
+        /** Entity Title - default property for use */
+        Title: $giper_baza_atom_text,
+    }) {
+        title(next) {
+            return this.Title(next)?.val(next) ?? '';
+        }
+    }
+    __decorate([
+        $mol_mem
+    ], $giper_baza_entity.prototype, "title", null);
+    $.$giper_baza_entity = $giper_baza_entity;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $bog_bazabench_catalog_product extends $giper_baza_entity.with({
+        Title: $giper_baza_atom_text,
+        Price: $giper_baza_atom_real,
+        Description: $giper_baza_atom_text,
+        Image: $giper_baza_atom_text,
+        Stock: $giper_baza_atom_real,
+    }) {
+    }
+    $.$bog_bazabench_catalog_product = $bog_bazabench_catalog_product;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $bog_bazabench_catalog_shop extends $giper_baza_entity.with({
+        Products: $giper_baza_list_link.to(() => $bog_bazabench_catalog_product),
+    }) {
+    }
+    $.$bog_bazabench_catalog_shop = $bog_bazabench_catalog_shop;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $bog_bazabench_catalog_client extends $bog_bazabench_part {
+        Shop(land) {
+            return this.$.$giper_baza_glob.Land(new $giper_baza_link(land)).Data($bog_bazabench_catalog_shop);
+        }
+        products(land) {
+            return this.Shop(land).Products()?.remote_list() ?? [];
+        }
+        lands(land) {
+            return [...new Set([land, ...this.products(land).map(product => product.land().link().str)])];
+        }
+        fill(items, layout) {
+            this.$.$giper_baza_auth.current().pass();
+            const land = this.$.$giper_baza_glob.land_grab([[null, $giper_baza_rank_post('just')]]);
+            const list = land.Data($bog_bazabench_catalog_shop).Products(null);
+            const products = Array.from({ length: items }, (_, index) => {
+                const product = list.make(layout === 'area' ? land : null);
+                product.Title(null).val(`Товар ${index}`);
+                product.Price(null).val(100 + index);
+                product.Description(null).val(`Описание товара ${index} для замера каталога`);
+                product.Image(null).val(`https://example.com/${index}.jpg`);
+                product.Stock(null).val(index % 50);
+                return product;
+            });
+            return [...new Set([land, ...products.map(product => product.land())])];
+        }
+        reprice(land, from, count, base) {
+            const products = this.products(land).slice(from, from + count);
+            for (const [index, product] of products.entries())
+                product.Price(null).val(base + index);
+            return [...new Set(products.map(product => product.land()))];
+        }
+        opened(land, items) {
+            const products = this.products(land);
+            if (products.length < items)
+                return false;
+            return products.every(product => product.land().sync() && product.Price()?.val() !== undefined);
+        }
+        repriced(land, from, count, base) {
+            const products = this.products(land).slice(from, from + count);
+            if (products.length < count)
+                return false;
+            return products.every((product, index) => product.land().sync() && product.Price()?.val() === base + index);
+        }
+        command(command, started) {
+            const land = this.text(command, 'land');
+            switch (command.cmd) {
+                case 'catalog_fill': {
+                    const lands = this.fill(this.num(command, 'items'), this.text(command, 'layout'));
+                    return { land: lands[0].link().str, ...this.base().save(lands), started };
+                }
+                case 'catalog_reprice': return { ...this.base().save(this.reprice(land, this.num(command, 'from'), this.num(command, 'count'), this.num(command, 'base'))), started };
+                case 'catalog_opened':
+                case 'catalog_repriced':
+                    this.base().keep(this.lands(land));
+                    return this.base().wait(command);
+            }
+            return super.command(command, started);
+        }
+        check(wait) {
+            const land = this.text(wait, 'land');
+            switch (wait.cmd) {
+                case 'catalog_opened': return this.opened(land, this.num(wait, 'items'));
+                case 'catalog_repriced': return this.repriced(land, this.num(wait, 'from'), this.num(wait, 'count'), this.num(wait, 'base'));
+            }
+            return super.check(wait);
+        }
+    }
+    $.$bog_bazabench_catalog_client = $bog_bazabench_catalog_client;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $bog_bazabench_slot_place extends $giper_baza_entity.with({
+        Title: $giper_baza_atom_text,
+        Owner: $giper_baza_atom_text,
+    }) {
+    }
+    $.$bog_bazabench_slot_place = $bog_bazabench_slot_place;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $bog_bazabench_slot_schedule extends $giper_baza_entity.with({
+        Places: $giper_baza_list_link.to(() => $bog_bazabench_slot_place),
+    }) {
+    }
+    $.$bog_bazabench_slot_schedule = $bog_bazabench_slot_schedule;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $bog_bazabench_slot_request extends $giper_baza_entity.with({
+        Place: $giper_baza_atom_real,
+        Who: $giper_baza_atom_text,
+    }) {
+    }
+    $.$bog_bazabench_slot_request = $bog_bazabench_slot_request;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $bog_bazabench_slot_queue extends $giper_baza_entity.with({
+        Requests: $giper_baza_list_link.to(() => $bog_bazabench_slot_request),
+    }) {
+    }
+    $.$bog_bazabench_slot_queue = $bog_bazabench_slot_queue;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $bog_bazabench_slot_client extends $bog_bazabench_part {
+        arbiter(next = null) {
+            return next;
+        }
+        arbitration() {
+            const arbiter = this.arbiter();
+            return arbiter ? this.arbitrate(arbiter.requests, arbiter.schedule) : null;
+        }
+        auto() {
+            this.arbitration();
+        }
+        Schedule(land) {
+            return this.$.$giper_baza_glob.Land(new $giper_baza_link(land)).Data($bog_bazabench_slot_schedule);
+        }
+        Queue(land) {
+            return this.$.$giper_baza_glob.Land(new $giper_baza_link(land)).Data($bog_bazabench_slot_queue);
+        }
+        places(schedule) {
+            return this.Schedule(schedule).Places()?.remote_list() ?? [];
+        }
+        setup(places) {
+            this.$.$giper_baza_auth.current().pass();
+            const schedule = this.$.$giper_baza_glob.land_grab([[null, $giper_baza_rank_read]]);
+            const requests = this.$.$giper_baza_glob.land_grab([[null, $giper_baza_rank_post('just')]]);
+            const list = schedule.Data($bog_bazabench_slot_schedule).Places(null);
+            for (let index = 0; index < places; ++index)
+                list.make(null).Title(null).val(`Место ${index}`);
+            requests.Data($bog_bazabench_slot_queue).Requests(null);
+            return [schedule, requests];
+        }
+        request(requests, key, place) {
+            const request = this.Queue(requests).Requests(null).make(null);
+            request.Place(null).val(place);
+            request.Who(null).val(key);
+            return request.land();
+        }
+        arbitrate(requests, schedule) {
+            const pending = (this.Queue(requests).Requests()?.remote_list() ?? []).map(request => ({
+                key: request.Who()?.val() ?? '',
+                place: request.Place()?.val() ?? -1,
+                time: request.last_change()?.valueOf() ?? Infinity,
+            })).sort((a, b) => a.time - b.time || a.key.localeCompare(b.key));
+            const places = this.places(schedule);
+            for (const { key, place } of pending) {
+                if (!key || !places[place] || places[place].Owner()?.val())
+                    continue;
+                places[place].Owner(null).val(key);
+            }
+            return this.Schedule(schedule).land();
+        }
+        writable(requests) {
+            return this.Queue(requests).can_change();
+        }
+        winner(schedule, place) {
+            return this.places(schedule)[place]?.Owner()?.val() ?? null;
+        }
+        forge(schedule, place, key) {
+            try {
+                this.places(schedule)[place].Owner(null).val(key);
+                return 'accepted';
+            }
+            catch (error) {
+                if ($mol_promise_like(error))
+                    $mol_fail_hidden(error);
+                return 'rejected';
+            }
+        }
+        command(command, started) {
+            const schedule = this.text(command, 'schedule');
+            switch (command.cmd) {
+                case 'slot_setup': {
+                    const [made, requests] = this.setup(this.num(command, 'slots'));
+                    this.arbiter({ requests: requests.link().str, schedule: made.link().str });
+                    return { ...this.arbiter(), ...this.base().save([made, requests]), started };
+                }
+                case 'slot_request':
+                    this.base().keep([schedule]);
+                    return { ...this.base().save([this.request(this.text(command, 'requests'), this.text(command, 'key'), this.num(command, 'slot'))]), started };
+                case 'slot_winner': return this.winner(schedule, this.num(command, 'slot'));
+                case 'slot_forge': return this.forge(schedule, this.num(command, 'slot'), this.text(command, 'key'));
+                case 'slot_decided':
+                    this.base().keep([schedule]);
+                    return this.base().wait(command);
+                case 'slot_ready':
+                    this.base().keep([this.text(command, 'requests')]);
+                    return this.base().wait(command);
+            }
+            return super.command(command, started);
+        }
+        check(wait) {
+            switch (wait.cmd) {
+                case 'slot_decided': return this.winner(this.text(wait, 'schedule'), this.num(wait, 'slot')) !== null;
+                case 'slot_ready': return this.writable(this.text(wait, 'requests'));
+            }
+            return super.check(wait);
+        }
+    }
+    __decorate([
+        $mol_mem
+    ], $bog_bazabench_slot_client.prototype, "arbiter", null);
+    __decorate([
+        $mol_mem
+    ], $bog_bazabench_slot_client.prototype, "arbitration", null);
+    $.$bog_bazabench_slot_client = $bog_bazabench_slot_client;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $bog_bazabench_monitor_check extends $giper_baza_entity.with({
+        Agent: $giper_baza_atom_text,
+        Target: $giper_baza_atom_text,
+        Status: $giper_baza_atom_text,
+        Latency: $giper_baza_atom_real,
+        Tick: $giper_baza_atom_real,
+    }) {
+    }
+    $.$bog_bazabench_monitor_check = $bog_bazabench_monitor_check;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $bog_bazabench_monitor_board extends $giper_baza_entity.with({
+        Checks: $giper_baza_list_link.to(() => $bog_bazabench_monitor_check),
+    }) {
+    }
+    $.$bog_bazabench_monitor_board = $bog_bazabench_monitor_board;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $bog_bazabench_monitor_client extends $bog_bazabench_part {
+        Board(land) {
+            return this.$.$giper_baza_glob.Land(new $giper_baza_link(land)).Data($bog_bazabench_monitor_board);
+        }
+        checks(board) {
+            return this.Board(board).Checks()?.remote_list() ?? [];
+        }
+        mine(board, next = []) {
+            $mol_wire_solid();
+            return next;
+        }
+        create() {
+            this.$.$giper_baza_auth.current().pass();
+            const land = this.$.$giper_baza_glob.land_grab([[null, $giper_baza_rank_post('just')]]);
+            land.Data($bog_bazabench_monitor_board).Checks(null);
+            return land;
+        }
+        writable(board) {
+            return this.Board(board).can_change();
+        }
+        join(board, host, agents, layout) {
+            const list = this.Board(board).Checks(null);
+            const own = layout === 'host' ? this.$.$giper_baza_glob.land_grab([[null, $giper_baza_rank_read]]) : null;
+            const checks = Array.from({ length: agents }, (_, index) => {
+                const check = own
+                    ? own.Pawn($bog_bazabench_monitor_check).Head(own.self_make(index + 1))
+                    : list.make(layout === 'agent' ? [[null, $giper_baza_rank_read]] : null);
+                check.Agent(null).val(`${host}a${index}`);
+                check.Target(null).val(`https://site${index}.example/`);
+                check.Tick(null).val(0);
+                return check;
+            });
+            if (own)
+                list.splice(checks.map(check => check.link()));
+            this.mine(board, checks.map(check => check.link().str));
+            return [...new Set([this.Board(board).land(), ...checks.map(check => check.land())])];
+        }
+        tick(board, tick) {
+            const checks = this.mine(board).map(link => this.$.$giper_baza_glob.Pawn(new $giper_baza_link(link), $bog_bazabench_monitor_check));
+            for (const check of checks) {
+                check.Latency(null).val(20 + (tick * 7 + check.link().str.length) % 200);
+                check.Status(null).val(tick % 10 ? 'up' : 'slow');
+                check.Tick(null).val(tick);
+            }
+            return [...new Set(checks.map(check => check.land()))];
+        }
+        fresh(board, agents, tick) {
+            const checks = this.checks(board);
+            if (checks.length < agents)
+                return false;
+            return checks.every(check => check.land().sync() && (check.Tick()?.val() ?? -1) >= tick);
+        }
+        lands(board) {
+            return [...new Set([board, ...this.checks(board).map(check => check.land().link().str)])];
+        }
+        command(command, started) {
+            const board = this.text(command, 'board');
+            switch (command.cmd) {
+                case 'monitor_board': {
+                    const made = this.create();
+                    return { board: made.link().str, ...this.base().save([made]), started };
+                }
+                case 'monitor_join': return { ...this.base().save(this.join(board, this.text(command, 'host'), this.num(command, 'agents'), this.text(command, 'layout'))), started };
+                case 'monitor_tick': return { ...this.base().save(this.tick(board, this.num(command, 'tick'))), started };
+                case 'monitor_ready':
+                    this.base().keep([board]);
+                    return this.base().wait(command);
+                case 'monitor_fresh':
+                    this.base().keep(this.lands(board));
+                    return this.base().wait(command);
+            }
+            return super.command(command, started);
+        }
+        check(wait) {
+            const board = this.text(wait, 'board');
+            switch (wait.cmd) {
+                case 'monitor_ready': return this.writable(board);
+                case 'monitor_fresh': return this.fresh(board, this.num(wait, 'agents'), this.num(wait, 'tick'));
+            }
+            return super.check(wait);
+        }
+    }
+    __decorate([
+        $mol_mem_key
+    ], $bog_bazabench_monitor_client.prototype, "mine", null);
+    $.$bog_bazabench_monitor_client = $bog_bazabench_monitor_client;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $bog_bazabench_failover_client extends $bog_bazabench_part {
+        has(land, count) {
+            const dict = this.$.$giper_baza_glob.Land(new $giper_baza_link(land)).Data($giper_baza_dict);
+            for (let index = 0; index < count; ++index) {
+                if (dict.dive(`v${index}`, $giper_baza_atom_text)?.val() !== String(index))
+                    return false;
+            }
+            return true;
+        }
+        command(command, started) {
+            if (command.cmd !== 'failover_has')
+                return super.command(command, started);
+            this.base().keep([this.text(command, 'land')]);
+            return this.base().wait(command);
+        }
+        check(wait) {
+            if (wait.cmd !== 'failover_has')
+                return super.check(wait);
+            return this.has(this.text(wait, 'land'), this.num(wait, 'count'));
+        }
+    }
+    $.$bog_bazabench_failover_client = $bog_bazabench_failover_client;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    const points = 101;
+    function pick(sorted) {
+        const total = sorted.reduce((sum, one) => sum + one.weight, 0);
+        if (!total)
+            return [];
+        const q = [];
+        let passed = 0;
+        let at = 0;
+        for (let index = 0; index < points; ++index) {
+            const need = total * index / (points - 1);
+            while (at < sorted.length - 1 && passed + sorted[at].weight < need)
+                passed += sorted[at++].weight;
+            q.push(Math.round(sorted[at].value));
+        }
+        return q;
+    }
+    function $bog_bazabench_limit_sketch(values) {
+        const sorted = [...values].sort((a, b) => a - b).map(value => ({ value, weight: 1 }));
+        return { count: values.length, q: pick(sorted) };
+    }
+    $.$bog_bazabench_limit_sketch = $bog_bazabench_limit_sketch;
+    function $bog_bazabench_limit_sketch_merge(list) {
+        const sorted = list
+            .filter(one => one.count && one.q.length)
+            .flatMap(one => one.q.map(value => ({ value, weight: one.count / one.q.length })))
+            .sort((a, b) => a.value - b.value);
+        return { count: list.reduce((sum, one) => sum + one.count, 0), q: pick(sorted) };
+    }
+    $.$bog_bazabench_limit_sketch_merge = $bog_bazabench_limit_sketch_merge;
+    function $bog_bazabench_limit_sketch_at(sketch, share) {
+        if (share < 0 || share > 1)
+            $mol_fail(new Error(`Доля ${share} вне 0…1`));
+        if (!sketch.q.length)
+            return null;
+        return sketch.q[Math.round(share * (sketch.q.length - 1))];
+    }
+    $.$bog_bazabench_limit_sketch_at = $bog_bazabench_limit_sketch_at;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    const kinds = { a: 'main', b: 'main', p: 'photo', h: 'heavy' };
+    const mark_of = (key) => /([abph])\d+$/.exec(key)?.[1] ?? 'a';
+    const between = (min, max) => min >= max ? max : Math.floor(min + Math.random() * (max - min + 1));
+    class $bog_bazabench_limit_client extends $bog_bazabench_part {
+        Dict(land) {
+            return this.base().Land(land).Data($giper_baza_dict);
+        }
+        load(next = null) {
+            return next;
+        }
+        sources(next = {}) {
+            return next;
+        }
+        pumped = null;
+        done = 0;
+        heavy_done = false;
+        ticks = new Map();
+        seqs = new Map();
+        written = [];
+        shared = [];
+        last = new Map();
+        extra = [];
+        samples = [];
+        auto() {
+            this.pump();
+            for (const land of Object.keys(this.sources()))
+                this.scan(land);
+        }
+        pump() {
+            const load = this.load();
+            if (!load)
+                return;
+            if (this.pumped !== load) {
+                this.pumped = load;
+                this.done = 0;
+                this.heavy_done = false;
+            }
+            const now = Date.now();
+            if (load.heavy && !this.heavy_done && now - load.start >= load.heavy_at) {
+                this.heavy_done = true;
+                this.message(load.lands[0], 'h0', load.heavy, 'heavy');
+            }
+            if (!load.agents)
+                return;
+            const due = Math.floor((now - load.start) / load.interval * load.agents);
+            if (due - this.done > load.agents)
+                this.done = due - load.agents;
+            for (; this.done < due; ++this.done) {
+                const agent = this.done % load.agents;
+                const tick = (this.ticks.get(agent) ?? 0) + 1;
+                this.ticks.set(agent, tick);
+                const land = load.lands[Math.floor(agent / load.per_land) % load.lands.length];
+                if (load.photo_every > 0 && tick % load.photo_every === 0) {
+                    this.message(land, 'p' + agent, between(load.photo_min || load.photo, load.photo), 'photo');
+                    continue;
+                }
+                const shared = !!load.shared && load.every > 0 && tick % load.every === 0 && this.Dict(load.shared).can_change();
+                const bytes = between(load.bytes_min || load.bytes, load.bytes);
+                const mark = bytes > $bog_bazabench_limit_client.chunk ? 'b' : 'a';
+                this.message(shared ? load.shared : land, shared ? `${load.who}${mark}${agent}` : mark + agent, bytes, 'main');
+                this.written.push(now);
+                if (shared)
+                    this.shared.push(now);
+            }
+        }
+        message(land, key, bytes, kind) {
+            const now = Date.now();
+            const seq = (this.seqs.get(`${land}/${key}`) ?? 0) + 1;
+            this.put(land, key, seq, now, bytes);
+            this.seqs.set(`${land}/${key}`, seq);
+            if (kind !== 'main')
+                this.extra.push([now, kind]);
+        }
+        scan(land) {
+            const source = this.sources()[land];
+            const dict = this.Dict(land);
+            const now = Date.now();
+            for (const key of dict.keys()) {
+                const hops = typeof source === 'number' ? source : source[Number(/^m(\d+)/.exec(key)?.[1] ?? 0)] ?? 0;
+                const stamp = this.stamp(land, key);
+                if (!stamp)
+                    continue;
+                const [seq, at] = stamp;
+                const id = `${land}/${key}`;
+                const was = this.last.get(id) ?? 0;
+                if (seq <= was)
+                    continue;
+                this.last.set(id, seq);
+                this.samples.push([now, now - at, hops, was ? seq - was : 1, kinds[mark_of(key)]]);
+            }
+            return null;
+        }
+        static chunk = 2 ** 15;
+        put(land, key, seq, now, bytes) {
+            const dict = this.Dict(land);
+            if (mark_of(key) === 'a') {
+                dict.dive(key, $giper_baza_atom_text, null).val(`${seq} ${now} `.padEnd(bytes, 'x').trimEnd());
+                return;
+            }
+            const size = $bog_bazabench_limit_client.chunk;
+            const count = Math.ceil(bytes / size);
+            const chunks = Array.from({ length: count }, (_, index) => {
+                const chunk = new Uint8Array(Math.max(24, Math.min(size, bytes - index * size)));
+                const view = new DataView(chunk.buffer);
+                view.setFloat64(0, seq);
+                view.setFloat64(8, now);
+                view.setFloat64(16, count);
+                return chunk;
+            });
+            dict.dive(key, $giper_baza_file, null).chunks(chunks);
+        }
+        stamp(land, key) {
+            const dict = this.Dict(land);
+            if (mark_of(key) === 'a') {
+                const text = dict.dive(key, $giper_baza_atom_text)?.val();
+                if (!text)
+                    return null;
+                const [seq, at] = text.split(' ').map(Number);
+                return [seq, at];
+            }
+            const chunks = dict.dive(key, $giper_baza_file)?.chunks() ?? [];
+            if (!chunks.length || chunks[0].byteLength < 24)
+                return null;
+            const heads = chunks.map(chunk => new DataView(chunk.buffer, chunk.byteOffset, chunk.byteLength));
+            const seq = heads[0].getFloat64(0);
+            if (chunks.length < heads[0].getFloat64(16))
+                return null;
+            if (heads.some(head => head.byteLength < 24 || head.getFloat64(0) !== seq))
+                return null;
+            return [seq, heads[0].getFloat64(8)];
+        }
+        make(count) {
+            this.$.$giper_baza_auth.current().pass();
+            const links = Array.from({ length: count }, () => this.$.$giper_baza_glob.land_grab([[null, $giper_baza_rank_post('just')]]).link().str);
+            this.base().keep(links);
+            return links;
+        }
+        read(near, far, hops, shared, shared_hops) {
+            this.sources({
+                ...this.sources(),
+                ...Object.fromEntries(near.map(land => [land, 0])),
+                ...Object.fromEntries(far.map(land => [land, hops])),
+                ...shared ? { [shared]: shared_hops } : {},
+            });
+            this.base().keep([...near, ...far, ...shared ? [shared] : []]);
+            return true;
+        }
+        take(from, to) {
+            const inside = (at) => at >= from && at < to;
+            const written = this.written.filter(inside).length;
+            const shared = this.shared.filter(inside).length;
+            this.shared.splice(0, this.shared.filter(at => at < to).length);
+            const latency = {};
+            const delivered = {};
+            const other = {};
+            const slot = (kind) => other[kind] ??= { written: 0, delivered: 0, latency: [] };
+            for (const [seen, ms, hops, count, kind] of this.samples) {
+                if (!inside(seen))
+                    continue;
+                if (kind !== 'main') {
+                    slot(kind).latency.push(ms);
+                    slot(kind).delivered += count;
+                    continue;
+                }
+                ;
+                (latency[hops] ??= []).push(ms);
+                delivered[hops] = (delivered[hops] ?? 0) + count;
+            }
+            for (const [at, kind] of this.extra)
+                if (inside(at))
+                    ++slot(kind).written;
+            this.written.splice(0, this.written.filter(at => at < to).length);
+            this.extra.splice(0, this.extra.filter(([at]) => at < to).length);
+            this.samples.splice(0, this.samples.filter(([seen]) => seen < to).length);
+            return {
+                written,
+                shared,
+                hops: Object.fromEntries(Object.keys(latency).map(hops => [hops, {
+                        delivered: delivered[Number(hops)],
+                        sketch: $bog_bazabench_limit_sketch(latency[Number(hops)]),
+                    }])),
+                kinds: Object.fromEntries(Object.entries(other).map(([kind, one]) => [kind, {
+                        written: one.written,
+                        delivered: one.delivered,
+                        sketch: $bog_bazabench_limit_sketch(one.latency),
+                    }])),
+            };
+        }
+        list(command, name) {
+            return this.text(command, name).split(',').filter(Boolean);
+        }
+        command(command, started) {
+            switch (command.cmd) {
+                case 'limit_make': return this.make(this.num(command, 'lands')).join(',');
+                case 'limit_load': {
+                    if (this.text(command, 'shared'))
+                        this.base().keep([this.text(command, 'shared')]);
+                    this.load({
+                        agents: this.num(command, 'agents'),
+                        interval: this.num(command, 'interval'),
+                        per_land: this.num(command, 'per_land'),
+                        start: started,
+                        lands: this.list(command, 'lands'),
+                        shared: this.text(command, 'shared'),
+                        every: this.num(command, 'every'),
+                        who: this.text(command, 'who'),
+                        bytes: this.num(command, 'bytes') || 0,
+                        bytes_min: this.num(command, 'bytes_min') || 0,
+                        photo_every: this.num(command, 'photo_every') || 0,
+                        photo: this.num(command, 'photo') || 0,
+                        photo_min: this.num(command, 'photo_min') || 0,
+                        heavy: this.num(command, 'heavy') || 0,
+                        heavy_at: this.num(command, 'heavy_at') || 0,
+                    });
+                    return { started };
+                }
+                case 'limit_read': return this.read(this.list(command, 'near'), this.list(command, 'far'), this.num(command, 'hops'), this.text(command, 'shared'), this.list(command, 'shared_hops').map(Number));
+                case 'limit_take': return this.take(this.num(command, 'from'), this.num(command, 'to'));
+            }
+            return super.command(command, started);
+        }
+    }
+    __decorate([
+        $mol_mem
+    ], $bog_bazabench_limit_client.prototype, "load", null);
+    __decorate([
+        $mol_mem
+    ], $bog_bazabench_limit_client.prototype, "sources", null);
+    __decorate([
+        $mol_mem_key
+    ], $bog_bazabench_limit_client.prototype, "scan", null);
+    $.$bog_bazabench_limit_client = $bog_bazabench_limit_client;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    function $bog_bazabench_report(line) {
+        process.stdout.write(JSON.stringify(line) + '\n');
+    }
+    $.$bog_bazabench_report = $bog_bazabench_report;
+    class $bog_bazabench_scenario extends $mol_object {
+        arg(name, fallback) {
+            return this.$.$mol_state_arg.value(name) ?? fallback ?? $mol_fail(new Error(`Нужен ${name}=…`));
+        }
+        num(name, fallback) {
+            return Number(this.arg(name, String(fallback)));
+        }
+        stand_file(name) {
+            return $node.path.resolve('.bazabench', name);
+        }
+        masters() {
+            const given = this.$.$mol_state_arg.value('masters');
+            if (given)
+                return given.split(',');
+            const file = this.stand_file('masters.json');
+            if (!$node.fs.existsSync(file))
+                return $mol_fail(new Error('Нужен masters=… или сначала up root@ip …'));
+            return JSON.parse($node.fs.readFileSync(file, 'utf8'));
+        }
+        inventory() {
+            const given = this.$.$mol_state_arg.value('stats');
+            if (given)
+                return given;
+            if (this.$.$mol_state_arg.value('masters'))
+                return null;
+            const file = this.stand_file('inventory.json');
+            return $node.fs.existsSync(file) ? file : null;
+        }
+        kind() {
+            return this.arg('client', 'node');
+        }
+        name() {
+            return String(this.constructor).replace(/^\$bog_bazabench_/, '');
+        }
+        tags() {
+            return {};
+        }
+        master_of(index) {
+            return this.masters()[index % this.masters().length];
+        }
+        fallback(index) {
+            return [];
+        }
+        made = new Set();
+        Client(index) {
+            const client = $bog_bazabench_client_remote_make(this.kind(), this.master_of(index), index, this.fallback(index));
+            this.made.add(client);
+            return client;
+        }
+        Node(index) {
+            const client = $bog_bazabench_client_remote_make('node', this.master_of(index), index, this.fallback(index));
+            this.made.add(client);
+            return client;
+        }
+        halt() {
+            const alive = [...this.made].filter(client => $mol_wire_probe(() => client.kid?.())?.alive());
+            $mol_wire_race(...alive.map(client => () => client.stop()));
+        }
+        baza() {
+            const given = this.$.$mol_state_arg.value('baza');
+            if (given)
+                return given;
+            const git = $mol_run_spawn_sync('git', ['rev-parse', '--short', 'HEAD'], { cwd: $node.path.resolve('giper/baza') });
+            return git.status === 0 ? String(git.stdout).trim() : 'unknown';
+        }
+        machine() {
+            const cpus = $node.os.cpus();
+            return {
+                platform: process.platform,
+                cpu: cpus[0]?.model ?? '',
+                cores: cpus.length,
+                memory: Math.round($node.os.totalmem() / 2 ** 30),
+                node: process.version,
+            };
+        }
+        Journal() {
+            $mol_wire_solid();
+            const out = this.arg('out', 'bog/bazabench/reports');
+            return $bog_bazabench_journal.make({
+                dir: () => out === '-' ? '' : out,
+                meta: () => ({ scenario: this.name(), baza: this.baza(), args: process.argv.slice(3), machine: this.machine() }),
+            });
+        }
+        report(phase, line) {
+            const record = { scenario: this.name(), client: this.kind(), ...this.tags(), phase, ...line };
+            $bog_bazabench_report(record);
+            this.Journal().write(record);
+        }
+        snapshot(moment) {
+            const inventory = this.inventory();
+            if (!inventory)
+                return null;
+            const out = this.stand_file(`stats-${moment}.json`);
+            $bog_bazabench_ansible(['-i', inventory, $bog_bazabench_ansible_playbook('stats.yml'), '-e', `out=${out}`]);
+            return JSON.parse($node.fs.readFileSync(out, 'utf8'));
+        }
+        go() {
+            const before = this.snapshot('before');
+            this.run();
+            const after = this.snapshot('after');
+            if (before && after)
+                this.report('stats', { masters: $bog_bazabench_cost(before, after) });
+        }
+        run() {
+            $mol_fail(new Error(`${this.name()} без run`));
+        }
+    }
+    __decorate([
+        $mol_mem_key
+    ], $bog_bazabench_scenario.prototype, "Client", null);
+    __decorate([
+        $mol_mem_key
+    ], $bog_bazabench_scenario.prototype, "Node", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_scenario.prototype, "halt", null);
+    __decorate([
+        $mol_mem
+    ], $bog_bazabench_scenario.prototype, "Journal", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_scenario.prototype, "snapshot", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_scenario.prototype, "go", null);
+    $.$bog_bazabench_scenario = $bog_bazabench_scenario;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    function $bog_bazabench_inventory_domain(stand, host) {
+        return `${stand.name}-${host.name}.${host.ip}.ip.giper.dev`;
+    }
+    $.$bog_bazabench_inventory_domain = $bog_bazabench_inventory_domain;
+    function $bog_bazabench_inventory(stand) {
+        for (const name of [stand.name, ...stand.hosts.map(host => host.name)]) {
+            if (!/^[a-z0-9-]+$/.test(name))
+                $mol_fail(new Error(`Имя «${name}» не годится для домена`));
+        }
+        const domain = (host) => $bog_bazabench_inventory_domain(stand, host);
+        const masters_all = stand.hosts.filter(host => host.role !== 'gen');
+        const gens = stand.hosts.filter(host => host.role === 'gen');
+        const masters = $bog_bazabench_topology(masters_all.filter(host => !host.off).map(host => ({
+            name: host.name,
+            url: `https://${domain(host)}/`,
+            upstream: host.upstream,
+        })));
+        const ssh = (host) => ({
+            ansible_host: host.ip,
+            ...host.user ? { ansible_user: host.user } : {},
+            ...host.jump ? { ansible_ssh_common_args: `-o ProxyJump=${host.jump}` } : {},
+        });
+        const master_hosts = Object.fromEntries(masters_all.map(host => [host.name, {
+                ...ssh(host),
+                baza_domain: domain(host),
+                baza_masters: masters.get(host.name)?.join(',') ?? '',
+                baza_tag: stand.tag ?? 'master',
+                ...host.off ? { baza_on: false } : {},
+                ...host.netem ? { netem: host.netem } : {},
+            }]));
+        const gen_hosts = Object.fromEntries(gens.map((host, index) => [host.name, { ...ssh(host), gen_index: index }]));
+        return { all: {
+                ...stand.jump ? { vars: { ansible_ssh_common_args: `-o ProxyJump=${stand.jump}` } } : {},
+                children: {
+                    masters: { hosts: master_hosts },
+                    gens: { hosts: gen_hosts },
+                },
+            } };
+    }
+    $.$bog_bazabench_inventory = $bog_bazabench_inventory;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    function $bog_bazabench_local_hosts(count, port) {
+        return Array.from({ length: count }, (_, index) => ({
+            name: 'm' + index,
+            url: `http://127.0.0.1:${port + index}/`,
+        }));
+    }
+    $.$bog_bazabench_local_hosts = $bog_bazabench_local_hosts;
+    function $bog_bazabench_local_master(root, name, port, masters, log, say) {
+        const bundle = $node.path.resolve(root, 'giper/baza/app/run/-/node.js');
+        if (!$node.fs.existsSync(bundle))
+            $mol_fail(new Error(`Нет ${bundle}, собери: npx mam giper/baza/app/run`));
+        const dir = $node.path.resolve(root, '.bazabench', name);
+        $node.fs.mkdirSync($node.path.join(dir, 'key'), { recursive: true });
+        const args = [bundle, `port=${port}`, ...log ? ['giper_baza_log'] : [], $bog_bazabench_topology_arg(masters)];
+        const kid = $node.child_process.spawn('node', args, {
+            cwd: dir,
+            env: { ...process.env, XDG_DATA_HOME: $node.path.join(dir, 'key') },
+        });
+        const out = (chunk) => {
+            for (const line of chunk.toString().split('\n'))
+                if (line)
+                    say(`${name} ${line}`);
+        };
+        kid.stdout.on('data', out);
+        kid.stderr.on('data', out);
+        say(`${name} http://127.0.0.1:${port}/ → [${masters.join(', ')}]`);
+        return kid;
+    }
+    $.$bog_bazabench_local_master = $bog_bazabench_local_master;
+    function $bog_bazabench_local(count, port, root, log = false, say = line => { process.stdout.write(line + '\n'); }) {
+        const hosts = $bog_bazabench_local_hosts(count, port);
+        const masters = $bog_bazabench_topology(hosts);
+        return hosts.map((host, index) => $bog_bazabench_local_master(root, host.name, port + index, masters.get(host.name), log, say));
+    }
+    $.$bog_bazabench_local = $bog_bazabench_local;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $bog_bazabench_stand extends $mol_object2 {
+        count;
+        port;
+        root;
+        verbose;
+        lines = [];
+        hosts;
+        topology;
+        kids;
+        constructor(count, port, root, kind = 'star', branch = 2, verbose = true) {
+            super();
+            this.count = count;
+            this.port = port;
+            this.root = root;
+            this.verbose = verbose;
+            this.hosts = $bog_bazabench_local_hosts(count, port);
+            this.topology = $bog_bazabench_topology($bog_bazabench_topology_shape(this.hosts, kind, branch));
+            for (const host of this.hosts)
+                $node.fs.rmSync($node.path.join(root, '.bazabench', host.name), { recursive: true, force: true });
+            this.kids = this.hosts.map((_, index) => this.spawn(index));
+        }
+        spawn(index) {
+            const host = this.hosts[index];
+            return $bog_bazabench_local_master(this.root, host.name, this.port + index, this.topology.get(host.name), this.verbose, line => this.lines.push(line));
+        }
+        urls() {
+            return this.hosts.map(host => host.url);
+        }
+        up(index) {
+            if (this.alive(index))
+                return;
+            this.kids[index] = this.spawn(index);
+        }
+        down(index) {
+            this.kids[index].kill();
+        }
+        alive(index) {
+            const kid = this.kids[index];
+            return kid.exitCode === null && kid.signalCode === null;
+        }
+        log() {
+            return this.lines.join('\n');
+        }
+        destructor() {
+            for (const kid of this.kids)
+                kid.kill();
+        }
+    }
+    $.$bog_bazabench_stand = $bog_bazabench_stand;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    function $bog_bazabench_stats(values) {
+        const sorted = [...values].sort((a, b) => a - b);
+        const at = (share) => sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * share))] ?? null;
+        return { count: sorted.length, median: at(.5), p95: at(.95), max: at(1) };
+    }
+    $.$bog_bazabench_stats = $bog_bazabench_stats;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $bog_bazabench_collab extends $bog_bazabench_scenario {
+        members() {
+            return this.num('members', 5);
+        }
+        items() {
+            return this.num('items', 50);
+        }
+        rounds() {
+            return this.num('rounds', 10);
+        }
+        offline() {
+            return this.num('offline', 2);
+        }
+        Member(index) {
+            return this.Client(index);
+        }
+        member_list() {
+            return Array.from({ length: this.members() }, (_, index) => this.Member(index));
+        }
+        open() {
+            const filled = this.Member(0).call({ cmd: 'collab_fill', items: this.items() });
+            const opened = { cmd: 'collab_opened', land: filled.land, items: this.items() };
+            const seen = $mol_wire_race(...this.member_list().map(member => () => member.wait(opened, 60000, 50)));
+            this.report('open', { items: this.items(), fill: filled.saved - filled.started, ...$bog_bazabench_stats(seen.map(stamp => stamp - filled.saved)) });
+            return filled.land;
+        }
+        edits(round) {
+            return this.member_list().map((_, member) => ({
+                index: (round * this.members() + member) % this.items(),
+                field: 'Note',
+                value: `m${member}r${round}`,
+            }));
+        }
+        round(land, round) {
+            const edits = this.edits(round);
+            const has = { cmd: 'collab_has', land, edits: JSON.stringify(edits) };
+            $mol_wire_race(...this.member_list().map(member => () => member.call(has)));
+            const started = $mol_wire_sync(Date).now();
+            const written = $mol_wire_race(...this.member_list().map((member, index) => () => member.call({
+                cmd: 'collab_edit', land, edits: JSON.stringify([edits[index]]),
+            })));
+            const seen = $mol_wire_race(...this.member_list().map(member => () => member.wait(has, 30000, 50)));
+            const times = seen.map(stamp => stamp - started);
+            this.report('round', {
+                round,
+                write: $bog_bazabench_stats(written.map(saved => saved.saved - saved.started)),
+                converge: $bog_bazabench_stats(times),
+            });
+            return times;
+        }
+        titles(land) {
+            for (let attempt = 0; attempt < 50; ++attempt) {
+                const read = { cmd: 'collab_read', land, index: 0, field: 'Title' };
+                const titles = $mol_wire_race(...this.member_list().map(member => () => member.call(read)));
+                if (new Set(titles).size === 1)
+                    return titles;
+                this.$.$mol_wait_timeout(100);
+            }
+            return $mol_wire_race(...this.member_list().map(member => () => member.call({ cmd: 'collab_read', land, index: 0, field: 'Title' })));
+        }
+        away(land) {
+            const members = this.member_list();
+            const away = Math.max(1, Math.min(this.offline(), this.members() - 1));
+            const gone = members.slice(-away);
+            $mol_wire_race(...gone.map(member => () => member.reconnect(true)));
+            const edits = members.map((_, member) => ({
+                index: (this.rounds() * this.members() + member) % this.items(),
+                field: 'Note',
+                value: `away m${member}`,
+            }));
+            $mol_wire_race(...members.map((member, index) => () => member.call({
+                cmd: 'collab_edit', land, edits: JSON.stringify([edits[index], { index: 0, field: 'Title', value: `conflict m${index}` }]),
+            })));
+            const has = { cmd: 'collab_has', land, edits: JSON.stringify(edits) };
+            $mol_wire_race(...members.map(member => () => member.call(has)));
+            this.$.$mol_wait_timeout(300);
+            const hidden = edits[this.members() - 1];
+            const leaked = $mol_wire_race(...members.slice(0, -away).map(member => () => member.call({
+                cmd: 'collab_read', land, index: hidden.index, field: hidden.field,
+            }) === hidden.value)).filter(Boolean).length;
+            const back = $mol_wire_race(...gone.map(member => () => member.reconnect(false)));
+            const started = Math.max(...back);
+            $mol_wire_race(...gone.map(member => () => member.call(has)));
+            const seen = $mol_wire_race(...members.map(member => () => member.wait(has, 60000, 50)));
+            const converge = seen.map(stamp => Math.max(0, stamp - started));
+            const titles = this.titles(land);
+            this.report('offline', {
+                away,
+                converge: $bog_bazabench_stats(converge),
+                leaked,
+                conflict: { consistent: new Set(titles).size === 1, winner: titles[0] },
+            });
+            return converge;
+        }
+        run() {
+            $mol_wire_race(...this.member_list().map(member => () => member.ready(60000)));
+            const land = this.open();
+            const rounds = Array.from({ length: this.rounds() }, (_, round) => this.round(land, round));
+            const away = this.away(land);
+            this.report('summary', {
+                members: this.members(),
+                masters: this.masters().length,
+                items: this.items(),
+                converge: $bog_bazabench_stats(rounds.flat()),
+                offline: $bog_bazabench_stats(away),
+            });
+        }
+    }
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_collab.prototype, "open", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_collab.prototype, "round", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_collab.prototype, "titles", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_collab.prototype, "away", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_collab.prototype, "run", null);
+    $.$bog_bazabench_collab = $bog_bazabench_collab;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $bog_bazabench_collab_task extends $giper_baza_entity.with({
+        Title: $giper_baza_atom_text,
+        Status: $giper_baza_atom_text,
+        Note: $giper_baza_atom_text,
+    }) {
+    }
+    $.$bog_bazabench_collab_task = $bog_bazabench_collab_task;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $bog_bazabench_collab_board extends $giper_baza_entity.with({
+        Tasks: $giper_baza_list_link.to(() => $bog_bazabench_collab_task),
+    }) {
+    }
+    $.$bog_bazabench_collab_board = $bog_bazabench_collab_board;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $bog_bazabench_collab_client extends $bog_bazabench_part {
+        tasks(land) {
+            return this.$.$giper_baza_glob.Land(new $giper_baza_link(land)).Data($bog_bazabench_collab_board).Tasks()?.remote_list() ?? [];
+        }
+        fill(items) {
+            this.$.$giper_baza_auth.current().pass();
+            const land = this.$.$giper_baza_glob.land_grab([[null, $giper_baza_rank_post('just')]]);
+            const list = land.Data($bog_bazabench_collab_board).Tasks(null);
+            for (let index = 0; index < items; ++index) {
+                const task = list.make(null);
+                task.Title(null).val(`Задача ${index}`);
+                task.Status(null).val('todo');
+                task.Note(null).val('');
+            }
+            return land;
+        }
+        edit(land, edits) {
+            const tasks = this.tasks(land);
+            for (const edit of edits)
+                tasks[edit.index][edit.field](null).val(edit.value);
+            return this.$.$giper_baza_glob.Land(new $giper_baza_link(land));
+        }
+        read(land, index, field) {
+            return this.tasks(land)[index]?.[field]()?.val() ?? null;
+        }
+        opened(land, items) {
+            const tasks = this.tasks(land);
+            return tasks.length >= items && tasks.every(task => task.Title()?.val() !== undefined);
+        }
+        has(land, edits) {
+            const tasks = this.tasks(land);
+            return edits.every(edit => tasks[edit.index]?.[edit.field]()?.val() === edit.value);
+        }
+        command(command, started) {
+            const land = this.text(command, 'land');
+            switch (command.cmd) {
+                case 'collab_fill': {
+                    const made = this.fill(this.num(command, 'items'));
+                    return { land: made.link().str, ...this.base().save([made]), started };
+                }
+                case 'collab_edit': return { ...this.base().save([this.edit(land, JSON.parse(this.text(command, 'edits')))]), started };
+                case 'collab_read': return this.read(land, this.num(command, 'index'), this.text(command, 'field'));
+                case 'collab_opened':
+                case 'collab_has':
+                    this.base().keep([land]);
+                    return this.base().wait(command);
+            }
+            return super.command(command, started);
+        }
+        check(wait) {
+            const land = this.text(wait, 'land');
+            switch (wait.cmd) {
+                case 'collab_opened': return this.opened(land, this.num(wait, 'items'));
+                case 'collab_has': return this.has(land, JSON.parse(this.text(wait, 'edits')));
+            }
+            return super.check(wait);
+        }
+    }
+    $.$bog_bazabench_collab_client = $bog_bazabench_collab_client;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $bog_bazabench_catalog extends $bog_bazabench_scenario {
+        readers() {
+            return this.num('readers', 10);
+        }
+        items() {
+            return this.num('items', 100);
+        }
+        rounds() {
+            return this.num('rounds', 10);
+        }
+        changes() {
+            return this.num('changes', 10);
+        }
+        layout() {
+            return this.arg('layout', 'node');
+        }
+        tags() {
+            return { layout: this.layout() };
+        }
+        Writer() {
+            return this.Client(0);
+        }
+        Reader(index) {
+            return this.Client(index + 1);
+        }
+        reader_list() {
+            return Array.from({ length: this.readers() }, (_, index) => this.Reader(index));
+        }
+        fill() {
+            const filled = this.Writer().call({ cmd: 'catalog_fill', items: this.items(), layout: this.layout() });
+            this.report('fill', { items: this.items(), ms: filled.saved - filled.started });
+            return filled.land;
+        }
+        open(land) {
+            const started = $mol_wire_sync(Date).now();
+            const opened = { cmd: 'catalog_opened', land, items: this.items() };
+            const seen = $mol_wire_race(...this.reader_list().map(reader => () => reader.wait(opened, 60000, 50)));
+            const times = seen.map(stamp => stamp - started);
+            this.report('open', { items: this.items(), ...$bog_bazabench_stats(times) });
+            return times;
+        }
+        round(land, round) {
+            const priced = { cmd: 'catalog_repriced', land, from: round % this.items(), count: 1, base: 1000 + round };
+            $mol_wire_race(...this.reader_list().map(reader => () => reader.call(priced)));
+            const written = this.Writer().call({ ...priced, cmd: 'catalog_reprice' });
+            const seen = $mol_wire_race(...this.reader_list().map(reader => () => reader.wait(priced, 30000, 50)));
+            const times = seen.map(stamp => stamp - written.started);
+            this.report('update', { round, write: written.saved - written.started, ...$bog_bazabench_stats(times) });
+            return times;
+        }
+        come(index, ...waits) {
+            const started = this.Reader(index).start();
+            for (const wait of waits)
+                this.Reader(index).call(wait);
+            return started;
+        }
+        back(land) {
+            const readers = this.reader_list();
+            const changes = Math.min(this.changes(), this.items());
+            $mol_wire_race(...readers.map(reader => () => reader.stop()));
+            const opened = { cmd: 'catalog_opened', land, items: this.items() };
+            const repriced = { cmd: 'catalog_repriced', land, from: 0, count: changes, base: 5000 };
+            this.Writer().call({ ...repriced, cmd: 'catalog_reprice' });
+            const started = $mol_wire_race(...readers.map((_, index) => () => this.come(index, opened, repriced)));
+            const shown = $mol_wire_race(...readers.map(reader => () => reader.wait(opened, 60000, 20)));
+            const caught = $mol_wire_race(...readers.map(reader => () => reader.wait(repriced, 60000, 50)));
+            const show = shown.map((stamp, index) => stamp - started[index]);
+            const caught_up = caught.map((stamp, index) => stamp - started[index]);
+            this.report('back', { changes, show: $bog_bazabench_stats(show), caught: $bog_bazabench_stats(caught_up) });
+            return { show, caught: caught_up };
+        }
+        run() {
+            this.Writer().ready();
+            $mol_wire_race(...this.reader_list().map(reader => () => reader.ready(60000)));
+            const land = this.fill();
+            const open = this.open(land);
+            const updates = Array.from({ length: this.rounds() }, (_, round) => this.round(land, round));
+            const back = this.back(land);
+            for (const master of this.masters()) {
+                const mine = (_, reader) => this.master_of(reader + 1) === master;
+                this.report('master', {
+                    master,
+                    open: $bog_bazabench_stats(open.filter(mine)),
+                    update: $bog_bazabench_stats(updates.flatMap(times => times.filter(mine))),
+                    show: $bog_bazabench_stats(back.show.filter(mine)),
+                    caught: $bog_bazabench_stats(back.caught.filter(mine)),
+                });
+            }
+            this.report('summary', {
+                readers: this.readers(),
+                masters: this.masters().length,
+                items: this.items(),
+                open: $bog_bazabench_stats(open),
+                update: $bog_bazabench_stats(updates.flat()),
+                changes: Math.min(this.changes(), this.items()),
+                show: $bog_bazabench_stats(back.show),
+                caught: $bog_bazabench_stats(back.caught),
+            });
+        }
+    }
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_catalog.prototype, "fill", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_catalog.prototype, "open", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_catalog.prototype, "round", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_catalog.prototype, "come", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_catalog.prototype, "back", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_catalog.prototype, "run", null);
+    $.$bog_bazabench_catalog = $bog_bazabench_catalog;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $bog_bazabench_slot extends $bog_bazabench_scenario {
+        clients() {
+            return this.num('clients', 20);
+        }
+        slots() {
+            return this.num('slots', 5);
+        }
+        Arbiter() {
+            return this.Node(0);
+        }
+        Booker(index) {
+            return this.Client(index + 1);
+        }
+        client_list() {
+            return Array.from({ length: this.clients() }, (_, index) => this.Booker(index));
+        }
+        slot_of(client) {
+            return client % this.slots();
+        }
+        key_of(client) {
+            return `c${client}`;
+        }
+        view(index, schedule) {
+            const slots = Array.from({ length: this.slots() }, (_, slot) => this.Booker(index).call({ cmd: 'slot_winner', schedule, slot }));
+            return slots.join(',');
+        }
+        views(schedule) {
+            return $mol_wire_race(...this.client_list().map((_, index) => () => this.view(index, schedule)));
+        }
+        forge(schedule, views) {
+            const loser = this.client_list().findIndex((_, index) => views[0].split(',')[this.slot_of(index)] !== this.key_of(index));
+            if (loser < 0)
+                return { local: 'no loser', visible: 0 };
+            const slot = this.slot_of(loser);
+            const local = this.Booker(loser).call({ cmd: 'slot_forge', schedule, slot, key: this.key_of(loser) });
+            this.$.$mol_wait_timeout(500);
+            const seen = $mol_wire_race(...this.client_list().map((client, index) => () => index === loser ? null : client.call({ cmd: 'slot_winner', schedule, slot })));
+            return { local, visible: seen.filter(winner => winner === this.key_of(loser)).length };
+        }
+        run() {
+            this.Arbiter().ready();
+            $mol_wire_race(...this.client_list().map(client => () => client.ready(60000)));
+            const { requests, schedule } = this.Arbiter().call({ cmd: 'slot_setup', slots: this.slots() });
+            const ready = { cmd: 'slot_ready', requests };
+            $mol_wire_race(...this.client_list().map(client => () => client.wait(ready, 30000, 20)));
+            const decided = (index) => ({ cmd: 'slot_decided', schedule, slot: this.slot_of(index) });
+            $mol_wire_race(...this.client_list().map((client, index) => () => client.call(decided(index))));
+            const sent = $mol_wire_race(...this.client_list().map((client, index) => () => client.call({
+                cmd: 'slot_request', requests, schedule, key: this.key_of(index), slot: this.slot_of(index),
+            })));
+            const seen = $mol_wire_race(...this.client_list().map((client, index) => () => client.wait(decided(index), 30000, 20)));
+            const times = seen.map((stamp, index) => stamp - sent[index].started);
+            const views = this.views(schedule);
+            const winners = views[0].split(',');
+            const booked = this.client_list().filter((_, index) => winners[this.slot_of(index)] === this.key_of(index)).length;
+            this.report('summary', {
+                clients: this.clients(),
+                slots: this.slots(),
+                masters: this.masters().length,
+                decision: $bog_bazabench_stats(times),
+                booked,
+                consistent: new Set(views).size === 1,
+                forge: this.forge(schedule, views),
+            });
+        }
+    }
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_slot.prototype, "view", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_slot.prototype, "views", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_slot.prototype, "forge", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_slot.prototype, "run", null);
+    $.$bog_bazabench_slot = $bog_bazabench_slot;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $bog_bazabench_monitor extends $bog_bazabench_scenario {
+        hosts() {
+            return this.num('hosts', 10);
+        }
+        agents() {
+            return this.num('agents', 10);
+        }
+        ticks() {
+            return this.num('ticks', 10);
+        }
+        interval() {
+            return this.num('interval', 1000);
+        }
+        layout() {
+            return this.arg('layout', 'shared');
+        }
+        tags() {
+            return { layout: this.layout() };
+        }
+        total() {
+            return this.hosts() * this.agents();
+        }
+        Dashboard() {
+            return this.Client(0);
+        }
+        Host(index) {
+            return this.Node(index + 1);
+        }
+        host_list() {
+            return Array.from({ length: this.hosts() }, (_, index) => this.Host(index));
+        }
+        join() {
+            const { board } = this.Dashboard().call({ cmd: 'monitor_board' });
+            $mol_wire_race(...this.host_list().map(host => () => host.wait({ cmd: 'monitor_ready', board }, 30000, 20)));
+            const fresh = { cmd: 'monitor_fresh', board, agents: this.total(), tick: 0 };
+            this.Dashboard().call(fresh);
+            const joined = $mol_wire_race(...this.host_list().map((host, index) => () => host.call({
+                cmd: 'monitor_join', board, host: `h${index}`, agents: this.agents(), layout: this.layout(),
+            })));
+            const seen = this.Dashboard().wait(fresh, 120000, 50);
+            const started = Math.min(...joined.map(saved => saved.started));
+            this.report('join', {
+                agents: this.total(),
+                write: $bog_bazabench_stats(joined.map(saved => saved.saved - saved.started)),
+                discover: seen - started,
+            });
+            return board;
+        }
+        tick(board, tick) {
+            const fresh = { cmd: 'monitor_fresh', board, agents: this.total(), tick };
+            this.Dashboard().call(fresh);
+            const written = $mol_wire_race(...this.host_list().map(host => () => host.call({ cmd: 'monitor_tick', board, tick })));
+            const seen = this.Dashboard().wait(fresh, 120000, 20);
+            const started = Math.min(...written.map(saved => saved.started));
+            const lag = seen - started;
+            const rest = this.interval() - ($mol_wire_sync(Date).now() - started);
+            if (rest > 0)
+                this.$.$mol_wait_timeout(rest);
+            this.report('tick', { tick, write: $bog_bazabench_stats(written.map(saved => saved.saved - saved.started)), lag });
+            return lag;
+        }
+        run() {
+            this.Dashboard().ready();
+            $mol_wire_race(...this.host_list().map(host => () => host.ready(60000)));
+            const board = this.join();
+            const lags = Array.from({ length: this.ticks() }, (_, tick) => this.tick(board, tick + 1));
+            const lag = $bog_bazabench_stats(lags);
+            this.report('summary', {
+                hosts: this.hosts(),
+                agents: this.total(),
+                masters: this.masters().length,
+                interval: this.interval(),
+                lag,
+                keeps_up: (lag.p95 ?? Infinity) < this.interval(),
+            });
+        }
+    }
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_monitor.prototype, "join", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_monitor.prototype, "tick", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_monitor.prototype, "run", null);
+    $.$bog_bazabench_monitor = $bog_bazabench_monitor;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    class $bog_bazabench_failover extends $bog_bazabench_scenario {
+        readers() {
+            return this.num('readers', 3);
+        }
+        writes() {
+            return this.num('writes', 20);
+        }
+        interval() {
+            return this.num('interval', 100);
+        }
+        port() {
+            return this.num('port', 9100);
+        }
+        Stand() {
+            $mol_wire_solid();
+            return new $bog_bazabench_stand(3, this.port(), process.cwd());
+        }
+        masters() {
+            return [0, 1, 2].map(index => `http://127.0.0.1:${this.port() + index}/`);
+        }
+        pinned() {
+            return this.readers() + 1;
+        }
+        rejoiner() {
+            return this.readers() + 2;
+        }
+        master_of(index) {
+            if (index === 0)
+                return this.masters()[2];
+            if (index === this.rejoiner())
+                return this.masters()[0];
+            return this.masters()[1];
+        }
+        fallback(index) {
+            if (index >= this.pinned())
+                return [];
+            return this.masters().filter(master => master !== this.master_of(index));
+        }
+        reader_list() {
+            return Array.from({ length: this.readers() }, (_, index) => this.Client(index + 1));
+        }
+        down(index) {
+            const downed = $mol_wire_sync(Date).now();
+            this.Stand().down(index);
+            while (this.Stand().alive(index))
+                this.$.$mol_wait_timeout(20);
+            return downed;
+        }
+        up(index) {
+            this.Stand().up(index);
+            this.$.$mol_wait_timeout(1000);
+        }
+        burst(land, from, count) {
+            const written = Array.from({ length: count }, (_, offset) => {
+                const index = from + offset;
+                const saved = this.Client(0).call({ cmd: 'write', land, key: `v${index}`, value: String(index) });
+                this.$.$mol_wait_timeout(this.interval());
+                return saved;
+            });
+            return { first: written[0].started, last: written.at(-1).started };
+        }
+        seen(client, wait, limit) {
+            try {
+                return client.wait(wait, limit, 20);
+            }
+            catch (error) {
+                if ($mol_promise_like(error))
+                    $mol_fail_hidden(error);
+                return null;
+            }
+        }
+        arm(client, ...waits) {
+            for (const wait of waits)
+                client.call(wait);
+        }
+        outage(phase, land, master, from, readers) {
+            const count = this.writes();
+            const first = { cmd: 'failover_has', land, count: from + 1 };
+            const all = { cmd: 'failover_has', land, count: from + count };
+            $mol_wire_race(...readers.map(reader => () => this.arm(reader, first, all)));
+            const downed = this.down(master);
+            const burst = this.burst(land, from, count);
+            const switched = $mol_wire_race(...readers.map(reader => () => this.seen(reader, first, 60000)));
+            const completed = $mol_wire_race(...readers.map(reader => () => this.seen(reader, all, 60000)));
+            this.report(phase, {
+                master: `m${master}`,
+                writes: count,
+                switch: $bog_bazabench_stats(switched.filter($mol_guard_defined).map(stamp => stamp - downed)),
+                complete: $bog_bazabench_stats(completed.filter($mol_guard_defined).map(stamp => Math.max(0, stamp - burst.last))),
+                lost: completed.filter(stamp => stamp === null).length,
+            });
+            return from + count;
+        }
+        baseline() {
+            const land = this.Client(0).call({ cmd: 'make' });
+            this.burst(land, 0, 1);
+            const seen = $mol_wire_race(...this.reader_list().map(reader => () => this.seen(reader, { cmd: 'failover_has', land, count: 1 }, 30000)));
+            this.report('baseline', { ok: seen.every($mol_guard_defined) });
+            return land;
+        }
+        run() {
+            this.Stand();
+            this.$.$mol_wait_timeout(8000);
+            $mol_wire_race(...[this.Client(0), ...this.reader_list()].map(client => () => client.ready(60000)));
+            const land = this.baseline();
+            const peer = this.outage('peer_down', land, 1, 1, this.reader_list());
+            this.up(1);
+            this.Client(this.pinned()).ready(60000);
+            const root = this.outage('root_down', land, 0, peer, [...this.reader_list(), this.Client(this.pinned())]);
+            this.up(0);
+            const rejoiner = this.Client(this.rejoiner());
+            rejoiner.ready(60000);
+            const started = $mol_wire_sync(Date).now();
+            const rejoined = this.seen(rejoiner, { cmd: 'failover_has', land, count: root }, 20000);
+            this.report('rejoin', { master: 'm0', values: root, limit: 20000, ms: rejoined === null ? null : rejoined - started, lost: rejoined === null });
+            this.Stand().destructor();
+        }
+    }
+    __decorate([
+        $mol_mem
+    ], $bog_bazabench_failover.prototype, "Stand", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_failover.prototype, "down", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_failover.prototype, "up", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_failover.prototype, "burst", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_failover.prototype, "seen", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_failover.prototype, "arm", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_failover.prototype, "outage", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_failover.prototype, "baseline", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_failover.prototype, "run", null);
+    $.$bog_bazabench_failover = $bog_bazabench_failover;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    function seconds(time) {
+        const [days, clock] = time.includes('-') ? time.split('-') : ['0', time];
+        return clock.split(':').reverse().reduce((sum, part, index) => sum + Number(part) * 60 ** index, Number(days) * 86400);
+    }
+    function parse(text) {
+        return text.split('\n').filter(line => line.startsWith('{')).map(line => JSON.parse(line));
+    }
+    class $bog_bazabench_limit extends $bog_bazabench_scenario {
+        sizes() {
+            return this.arg('sizes', '1,2,4,8').split(',').map(Number);
+        }
+        shapes() {
+            return this.arg('shapes', 'star,tree').split(',');
+        }
+        branch() {
+            return this.num('branch', 2);
+        }
+        profile() {
+            return $bog_bazabench_limit_profile(this.arg('profile', 'limit'));
+        }
+        steps() {
+            return this.arg('steps', this.profile().steps).split(',').map(Number);
+        }
+        hold() {
+            return this.num('hold', 30000);
+        }
+        slo() {
+            return this.num('slo', this.profile().slo);
+        }
+        cpu_limit() {
+            return this.num('cpu', .9);
+        }
+        place() {
+            if (this.$.$mol_state_arg.value('local') !== null)
+                return 'local';
+            return $node.fs.existsSync(this.stand_file('stand.json')) ? 'servers' : 'local';
+        }
+        lead() {
+            return this.num('lead', this.place() === 'servers' ? 60000 : 20000);
+        }
+        poll_every() {
+            return this.num('poll', this.place() === 'servers' ? 10000 : 5000);
+        }
+        inventory() {
+            return null;
+        }
+        stand() {
+            return JSON.parse($node.fs.readFileSync(this.stand_file('stand.json'), 'utf8'));
+        }
+        master_hosts() {
+            if (this.place() === 'local')
+                return Array.from({ length: Math.max(...this.sizes()) }, (_, index) => ({ name: 'm' + index, ip: '127.0.0.1' }));
+            return this.stand().hosts.filter(host => host.role !== 'gen');
+        }
+        gens_here() {
+            return this.place() === 'local' || this.$.$mol_state_arg.value('gens') !== null;
+        }
+        gen_count() {
+            if (this.gens_here())
+                return this.num('gens', 2);
+            return this.stand().hosts.filter(host => host.role === 'gen').length;
+        }
+        masters() {
+            if (this.place() === 'local')
+                return $bog_bazabench_local_hosts(this.master_hosts().length, this.num('port', 9100)).map(host => host.url);
+            return this.master_hosts().map(host => `https://${$bog_bazabench_inventory_domain(this.stand(), host)}/`);
+        }
+        configs() {
+            const most = this.master_hosts().length;
+            return this.sizes().filter(size => size <= most).flatMap(size => size > 2 ? this.shapes().map(shape => [size, shape]) : [[size, 'star']]);
+        }
+        Journal() {
+            $mol_wire_solid();
+            const out = this.arg('out', 'bog/bazabench/reports');
+            return $bog_bazabench_journal.make({
+                dir: () => out === '-' ? '' : out,
+                meta: () => ({
+                    label: 'limit',
+                    baza: this.baza(),
+                    place: this.place(),
+                    masters: this.masters(),
+                    gens: this.gen_count(),
+                    scenarios: ['limit'],
+                    args: process.argv.slice(3),
+                    machine: this.machine(),
+                }),
+            });
+        }
+        stamp() {
+            $mol_wire_solid();
+            return new Date().toISOString().replace(/[:.]/g, '-');
+        }
+        run_id(size, shape) {
+            return `${this.stamp()}-${size}-${shape}`;
+        }
+        run_dir(run) {
+            return this.stand_file(`limit/${run}`);
+        }
+        Stand(run) {
+            $mol_wire_solid();
+            const [size, shape] = run.split('-').slice(-2);
+            return new $bog_bazabench_stand(Number(size), this.num('port', 9100), process.cwd(), shape, this.branch(), false);
+        }
+        inventory_file(run) {
+            return $node.path.join(this.run_dir(run), 'inventory.json');
+        }
+        deploy(run, size, shape) {
+            $node.fs.mkdirSync(this.run_dir(run), { recursive: true });
+            if (this.place() === 'local')
+                return this.Stand(run).urls();
+            const all = this.master_hosts();
+            const active = $bog_bazabench_topology_shape(all.slice(0, size), shape, this.branch());
+            const stand = {
+                ...this.stand(),
+                hosts: [
+                    ...active,
+                    ...all.slice(size).map(host => ({ ...host, off: true })),
+                    ...this.stand().hosts.filter(host => host.role === 'gen'),
+                ],
+            };
+            $node.fs.writeFileSync(this.inventory_file(run), JSON.stringify($bog_bazabench_inventory(stand), null, '\t'));
+            $bog_bazabench_ansible(['-i', this.inventory_file(run), $bog_bazabench_ansible_playbook('shape.yml')]);
+            return this.masters().slice(0, size);
+        }
+        load_args(urls, shape, at) {
+            const given = ['warm', 'interval', 'writers', 'per_land', 'mode', 'every', 'bytes', 'bytes_min', 'photo_every', 'photo', 'photo_min', 'heavy', 'profile'].flatMap(name => {
+                const value = this.$.$mol_state_arg.value(name);
+                return value === null ? [] : [`${name}=${value}`];
+            });
+            return [
+                `masters=${urls.join(',')}`,
+                `shape=${shape}`,
+                `branch=${this.branch()}`,
+                `gens=${this.gen_count()}`,
+                `at=${at}`,
+                `baza=${this.baza()}`,
+                `steps=${this.steps().join(',')}`,
+                `hold=${this.hold()}`,
+                `slo=${this.slo()}`,
+                ...given,
+            ];
+        }
+        gen_out(run, gen) {
+            return $node.path.join(this.run_dir(run), 'g' + gen);
+        }
+        Gen(key) {
+            $mol_wire_solid();
+            const { run, gen, args } = JSON.parse(key);
+            const kid = $node.child_process.spawn(process.execPath, [
+                process.argv[1], 'load', ...args, `gen=${gen}`, `first=${gen * 100}`, `out=${this.gen_out(run, gen)}`,
+            ], { cwd: process.cwd(), stdio: ['ignore', 'ignore', 'inherit'] });
+            process.on('exit', () => kid.kill());
+            return kid;
+        }
+        launched = new Map();
+        launch(run, urls, shape) {
+            const at = $mol_wire_sync(Date).now() + this.lead();
+            const args = this.load_args(urls, shape, at);
+            if (this.gens_here()) {
+                const keys = Array.from({ length: this.gen_count() }, (_, gen) => JSON.stringify({ run, gen, args }));
+                this.launched.set(run, keys);
+                for (const key of keys)
+                    this.Gen(key);
+                return at;
+            }
+            $bog_bazabench_ansible([
+                '-i', this.inventory_file(run), $bog_bazabench_ansible_playbook('load.yml'),
+                '-e', JSON.stringify({ run, args: args.join(' ') }),
+            ]);
+            return at;
+        }
+        snaps = new Map();
+        snaps_of(run) {
+            if (!this.snaps.has(run))
+                this.snaps.set(run, {});
+            return this.snaps.get(run);
+        }
+        snap_local(run) {
+            const stand = this.Stand(run);
+            return Object.fromEntries(stand.kids.flatMap((kid, index) => {
+                const ps = $mol_run_spawn_sync('ps', ['-o', 'time=,rss=', '-p', String(kid.pid)], { encoding: 'utf8' });
+                const [time, rss] = String(ps.stdout).trim().split(/\s+/);
+                if (!time)
+                    return [];
+                return [[stand.hosts[index].name, {
+                            at: Date.now(),
+                            cpu_usec: seconds(time) * 1e6,
+                            memory: Number(rss) * 1024,
+                            cores: $node.os.cpus().length,
+                            ram_kb: Math.round($node.os.totalmem() / 1024),
+                        }]];
+            }));
+        }
+        gen_text_local(run, gen) {
+            const dir = this.gen_out(run, gen);
+            if (!$node.fs.existsSync(dir))
+                return '';
+            return $node.fs.readdirSync(dir).filter(name => name.endsWith('.jsonl')).map(name => $node.fs.readFileSync($node.path.join(dir, name), 'utf8')).join('\n');
+        }
+        poll(run, round) {
+            const texts = [];
+            const found = {};
+            if (this.gens_here()) {
+                for (let gen = 0; gen < this.gen_count(); ++gen)
+                    texts.push(this.gen_text_local(run, gen));
+            }
+            if (this.place() === 'local') {
+                for (const [host, snap] of Object.entries(this.snap_local(run)))
+                    found[host] = [snap];
+            }
+            else {
+                const dir = $node.path.join(this.run_dir(run), 'poll', String(round));
+                $node.fs.mkdirSync(dir, { recursive: true });
+                $bog_bazabench_ansible(['-i', this.inventory_file(run), $bog_bazabench_ansible_playbook('poll.yml'), '-e', JSON.stringify({ run, dir })], false, true);
+                const gens = this.stand().hosts.filter(host => host.role === 'gen');
+                for (const name of $node.fs.readdirSync(dir)) {
+                    if (!name.endsWith('.stats.jsonl'))
+                        continue;
+                    found[name.replace('.stats.jsonl', '')] = $node.fs.readFileSync($node.path.join(dir, name), 'utf8').split('\n').flatMap(line => {
+                        try {
+                            const snap = JSON.parse(line);
+                            return typeof snap.cpu_usec === 'number' ? [snap] : [];
+                        }
+                        catch {
+                            return [];
+                        }
+                    });
+                }
+                if (!this.gens_here())
+                    for (const host of gens) {
+                        const file = $node.path.join(dir, host.name + '.jsonl');
+                        texts.push($node.fs.existsSync(file) ? $node.fs.readFileSync(file, 'utf8') : '');
+                    }
+            }
+            const snaps = this.snaps_of(run);
+            for (const [host, list] of Object.entries(found)) {
+                const known = snaps[host] ??= [];
+                const last = known.at(-1)?.at ?? 0;
+                known.push(...list.filter(snap => snap.at > last));
+            }
+            const lines = texts.map(parse);
+            return {
+                lines: lines.map(list => list.filter(line => line.phase === 'step')),
+                done: lines.map(list => list.some(line => line.phase === 'summary' || line.phase === 'error')),
+            };
+        }
+        halt_gens(run, kill) {
+            if (this.gens_here()) {
+                for (let gen = 0; gen < this.gen_count(); ++gen) {
+                    $node.fs.mkdirSync(this.gen_out(run, gen), { recursive: true });
+                    $node.fs.writeFileSync($node.path.join(this.gen_out(run, gen), 'stop'), '');
+                }
+                if (kill)
+                    for (const key of this.launched.get(run) ?? [])
+                        this.Gen(key).kill();
+                return null;
+            }
+            $bog_bazabench_ansible(['-i', this.inventory_file(run), $bog_bazabench_ansible_playbook('halt.yml'), '-e', JSON.stringify({ run, kill })], false, true);
+            return null;
+        }
+        merge_options(size) {
+            return { masters: size, slo: this.slo(), cpu: this.cpu_limit(), root: this.master_hosts()[0].name };
+        }
+        watch(run, size, at) {
+            const limit = at + this.steps().length * this.hold() + 120000;
+            let halted = false;
+            for (let round = 0;; ++round) {
+                const polled = this.poll(run, round);
+                const steps = $bog_bazabench_limit_merge(polled.lines, this.snaps_of(run), this.merge_options(size));
+                if (!halted && steps.some(step => step.verdict !== 'ok')) {
+                    this.halt_gens(run, false);
+                    halted = true;
+                }
+                if (polled.done.every(Boolean))
+                    return polled;
+                const now = $mol_wire_sync(Date).now();
+                if (now > limit) {
+                    this.halt_gens(run, true);
+                    return polled;
+                }
+                this.$.$mol_wait_timeout(this.poll_every());
+            }
+        }
+        publish(size, shape, polled) {
+            const run = this.run_id(size, shape);
+            const steps = $bog_bazabench_limit_merge(polled.lines, this.snaps_of(run), this.merge_options(size));
+            const bytes = this.num('bytes', this.profile().bytes);
+            const profile = this.arg('profile', 'limit');
+            const interval = this.num('interval', this.profile().interval);
+            const heavy = this.num('heavy', 0);
+            for (const step of steps)
+                this.report('step', { shape, profile, bytes, heavy, interval, ...step });
+            const capacity = $bog_bazabench_limit_capacity(steps, this.master_hosts()[0].name);
+            this.report('capacity', {
+                shape,
+                profile,
+                bytes,
+                heavy,
+                interval,
+                ...capacity,
+                slo: this.slo(),
+                steps: steps.length,
+                gens: this.gen_count(),
+                unfinished: polled.done.filter(done => !done).length,
+                stalled: size > 1 && steps.some(step => !Object.keys(step.hops).some(key => key !== '0')),
+            });
+            return capacity;
+        }
+        free(run) {
+            if (this.place() !== 'local')
+                return;
+            const stand = this.Stand(run);
+            stand.destructor();
+            for (let round = 0; round < 20 || stand.kids.some((_, index) => stand.alive(index)); ++round)
+                this.$.$mol_wait_timeout(50);
+        }
+        failed(size, shape, message) {
+            this.report('error', { masters: size, shape, message });
+        }
+        config(size, shape) {
+            const run = this.run_id(size, shape);
+            try {
+                const urls = this.deploy(run, size, shape);
+                const at = this.launch(run, urls, shape);
+                this.publish(size, shape, this.watch(run, size, at));
+            }
+            catch (error) {
+                if ($mol_promise_like(error))
+                    $mol_fail_hidden(error);
+                this.failed(size, shape, String(error?.message ?? error));
+            }
+            this.free(run);
+        }
+        run() {
+            if (!this.gen_count())
+                $mol_fail(new Error('Нет генераторов нагрузки: up … gen=2 или gens=2 локально'));
+            this.Journal().file();
+            for (const [size, shape] of this.configs())
+                this.config(size, shape);
+        }
+    }
+    __decorate([
+        $mol_mem
+    ], $bog_bazabench_limit.prototype, "stand", null);
+    __decorate([
+        $mol_mem
+    ], $bog_bazabench_limit.prototype, "Journal", null);
+    __decorate([
+        $mol_mem
+    ], $bog_bazabench_limit.prototype, "stamp", null);
+    __decorate([
+        $mol_mem_key
+    ], $bog_bazabench_limit.prototype, "Stand", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_limit.prototype, "deploy", null);
+    __decorate([
+        $mol_mem_key
+    ], $bog_bazabench_limit.prototype, "Gen", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_limit.prototype, "launch", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_limit.prototype, "poll", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_limit.prototype, "halt_gens", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_limit.prototype, "watch", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_limit.prototype, "publish", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_limit.prototype, "free", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_limit.prototype, "failed", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_limit.prototype, "config", null);
+    __decorate([
+        $mol_action
+    ], $bog_bazabench_limit.prototype, "run", null);
+    $.$bog_bazabench_limit = $bog_bazabench_limit;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    const round = (value, digits = 0) => Math.round(value * 10 ** digits) / 10 ** digits;
+    function $bog_bazabench_limit_merge_cpu(snaps, from, to) {
+        const sorted = [...snaps].sort((a, b) => a.at - b.at);
+        const begin = sorted.find(one => one.at >= from - 2000);
+        const end = [...sorted].reverse().find(one => one.at <= to + 2000);
+        if (!begin || !end || end.at - begin.at < (to - from) / 2)
+            return null;
+        const cores_used = (end.cpu_usec - begin.cpu_usec) / (end.at - begin.at) / 1000;
+        return {
+            cores_used: round(cores_used, 2),
+            share: round(cores_used / (end.cores || 1), 2),
+            memory_mb: round(end.memory / 2 ** 20),
+            cores: end.cores,
+            ram_gb: round(end.ram_kb / 2 ** 20, 1),
+        };
+    }
+    $.$bog_bazabench_limit_merge_cpu = $bog_bazabench_limit_merge_cpu;
+    function $bog_bazabench_limit_merge_step(lines, snaps, options) {
+        const from = Math.max(...lines.map(one => one.from));
+        const to = Math.min(...lines.map(one => one.to));
+        const seconds = Math.max(1, to - from) / 1000;
+        const keys = [...new Set(lines.flatMap(one => Object.keys(one.hops)))].sort((a, b) => Number(a) - Number(b));
+        const hops = Object.fromEntries(keys.map(key => {
+            const sketch = $bog_bazabench_limit_sketch_merge(lines.flatMap(one => one.hops[key] ? [one.hops[key].sketch] : []));
+            const delivered = lines.reduce((sum, one) => sum + (one.hops[key]?.delivered ?? 0), 0);
+            return [key, {
+                    rate: round(delivered / seconds, 1),
+                    median: $bog_bazabench_limit_sketch_at(sketch, .5),
+                    p95: $bog_bazabench_limit_sketch_at(sketch, .95),
+                    sketch,
+                }];
+        }));
+        const all = $bog_bazabench_limit_sketch_merge(Object.values(hops).map(one => one.sketch));
+        const written = lines.reduce((sum, one) => sum + one.written, 0) / seconds;
+        const near = hops['0']?.rate ?? 0;
+        const far = keys.filter(key => key !== '0').reduce((sum, key) => sum + hops[key].rate, 0);
+        const far_expected = lines.reduce((sum, one) => sum + (one.far_expected ?? one.written), 0) / seconds;
+        const passed = options.masters > 1 && far_expected ? Math.min(near, far / far_expected * written) : near;
+        const cpu = Object.fromEntries(Object.entries(snaps).flatMap(([host, list]) => {
+            const one = $bog_bazabench_limit_merge_cpu(list, from, to);
+            return one ? [[host, one]] : [];
+        }));
+        const shares = Object.entries(cpu).sort((a, b) => b[1].share - a[1].share);
+        const cpu_max = shares[0]?.[1].share ?? null;
+        const gen_cpu = Math.max(...lines.map(one => one.gen_cpu));
+        const names = [...new Set(lines.flatMap(one => Object.keys(one.kinds ?? {})))];
+        const kinds = Object.fromEntries(names.map(name => {
+            const sketch = $bog_bazabench_limit_sketch_merge(lines.flatMap(one => one.kinds?.[name] ? [one.kinds[name].sketch] : []));
+            return [name, {
+                    written: round(lines.reduce((sum, one) => sum + (one.kinds?.[name]?.written ?? 0), 0) / seconds, 1),
+                    delivered: round(lines.reduce((sum, one) => sum + (one.kinds?.[name]?.delivered ?? 0), 0) / seconds, 1),
+                    median: $bog_bazabench_limit_sketch_at(sketch, .5),
+                    p95: $bog_bazabench_limit_sketch_at(sketch, .95),
+                    max: $bog_bazabench_limit_sketch_at(sketch, 1),
+                }];
+        }));
+        const latency = {
+            median: $bog_bazabench_limit_sketch_at(all, .5),
+            p95: $bog_bazabench_limit_sketch_at(all, .95),
+            max: $bog_bazabench_limit_sketch_at(all, 1),
+        };
+        const verdict = latency.p95 === null ? 'none'
+            : latency.p95 > options.slo ? 'slow'
+                : (cpu_max ?? 0) >= options.cpu ? 'cpu'
+                    : gen_cpu >= .9 ? 'gen'
+                        : passed < written * .8 ? 'behind'
+                            : 'ok';
+        return {
+            step: lines[0].step,
+            agents: lines[0].agents,
+            masters: options.masters,
+            gens: lines.length,
+            from,
+            to,
+            written: round(written, 1),
+            passed: round(passed, 1),
+            latency,
+            hops: Object.fromEntries(Object.entries(hops).map(([key, { sketch, ...rest }]) => [key, rest])),
+            kinds,
+            cpu,
+            cpu_max,
+            busiest: shares[0]?.[0] ?? null,
+            root_share: cpu[options.root]?.share ?? null,
+            gen_cpu,
+            verdict,
+        };
+    }
+    $.$bog_bazabench_limit_merge_step = $bog_bazabench_limit_merge_step;
+    function $bog_bazabench_limit_merge(gens, snaps, options) {
+        const steps = [];
+        for (let index = 0;; ++index) {
+            const lines = gens.map(list => list.find(one => one.step === index));
+            if (!lines.length || lines.some(one => !one))
+                return steps;
+            steps.push($bog_bazabench_limit_merge_step(lines, snaps, options));
+        }
+    }
+    $.$bog_bazabench_limit_merge = $bog_bazabench_limit_merge;
+    function $bog_bazabench_limit_hop_ms(step) {
+        const points = Object.entries(step.hops).flatMap(([key, one]) => one.median === null ? [] : [[Number(key), one.median]]);
+        if (new Set(points.map(([hops]) => hops)).size < 2)
+            return null;
+        const mean = (list) => list.reduce((a, b) => a + b, 0) / list.length;
+        const x = mean(points.map(one => one[0]));
+        const y = mean(points.map(one => one[1]));
+        const top = points.reduce((sum, [a, b]) => sum + (a - x) * (b - y), 0);
+        const bottom = points.reduce((sum, [a]) => sum + (a - x) ** 2, 0);
+        return round(top / bottom);
+    }
+    $.$bog_bazabench_limit_hop_ms = $bog_bazabench_limit_hop_ms;
+    function $bog_bazabench_limit_capacity(steps, root) {
+        const ok = steps.filter(one => one.verdict === 'ok');
+        const best = ok.reduce((top, one) => !top || one.passed > top.passed ? one : top, null);
+        const limit = steps.find(one => one.verdict !== 'ok' && (!best || one.step > best.step)) ?? null;
+        const masters = steps[0]?.masters ?? 0;
+        const used = (step) => step ? Object.values(step.cpu).reduce((sum, one) => sum + one.cores_used, 0) : 0;
+        const leaf = (step) => {
+            const list = Object.entries(step?.cpu ?? {}).filter(([host]) => host !== root).map(([, one]) => one.share);
+            return list.length ? Math.max(...list) : null;
+        };
+        const size = steps.flatMap(one => Object.values(one.cpu))[0] ?? null;
+        const hop = steps.find(one => $bog_bazabench_limit_hop_ms(one) !== null) ?? null;
+        return {
+            masters,
+            capacity: best?.passed ?? 0,
+            per_master: best ? round(best.passed / masters) : 0,
+            agents: best?.agents ?? null,
+            p95: best?.latency.p95 ?? null,
+            cpu_per_1000: best && best.passed && Object.keys(best.cpu).length ? round(used(best) / best.passed * 1000, 2) : null,
+            root_share: best?.root_share ?? null,
+            leaf_share: leaf(best),
+            reason: limit?.verdict ?? 'top',
+            limit_agents: limit?.agents ?? null,
+            limit_written: limit?.written ?? null,
+            limit_p95: limit?.latency.p95 ?? null,
+            limit_root_share: limit?.root_share ?? null,
+            limit_leaf_share: leaf(limit),
+            bottleneck: (limit ?? best)?.busiest ?? null,
+            hop_ms: hop ? $bog_bazabench_limit_hop_ms(hop) : null,
+            cores: size?.cores ?? null,
+            ram_gb: size?.ram_gb ?? null,
+        };
+    }
+    $.$bog_bazabench_limit_capacity = $bog_bazabench_limit_capacity;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
     const titles = {
         delivery: 'Доставка',
         catalog: 'Каталог',
@@ -15941,12 +29113,50 @@ var $;
         const value = bytes / 2 ** 20;
         return `${value < 10 ? Math.round(value * 10) / 10 : Math.round(value)} МБ/с`.replace('.', ',');
     }
+    const dialogs_forms = ['диалог', 'диалога', 'диалогов'];
+    const dialogs_where = ['диалоге', 'диалогах', 'диалогах'];
+    function chat_brief(lines, caps) {
+        const notes = [];
+        const per_land = $bog_bazabench_limit_profile('chat').per_land;
+        const dialogs = (agents) => agents === null ? null : Math.floor(agents / per_land);
+        for (const cap of caps) {
+            const steps = ladder(lines, cap);
+            const best = steps.find(one => num(one, 'agents') === num(cap, 'agents'));
+            const limit = steps.find(one => one.verdict !== 'ok');
+            const masters = num(cap, 'masters') ?? 1;
+            const who = masters === 1 ? 'Один мастер' : `${count(masters, masters_forms)}${cap.shape === 'tree' ? ' деревом' : ''}`;
+            const every = (num(cap, 'interval') ?? 5000) / 1000;
+            if (!best) {
+                notes.push(`${who}: уже при ${count(dialogs(num(limit, 'agents')), dialogs_where)} на мастер p95 текста ${ms(num(limit, 'latency.p95'))}, выше порога ${ms(num(cap, 'slo'))}.`);
+                continue;
+            }
+            const lower = lower_bound(cap) ? 'не меньше ' : '';
+            const base = num(steps[0], 'latency.p95');
+            notes.push(`${who} ${masters === 1 ? 'держит' : 'держат'} ${lower}${count(dialogs(num(best, 'agents')), dialogs_forms)}${masters > 1 ? ' на каждом' : ''}, каждый участник пишет раз в ${show(every)} с: p95 текста ${ms(num(best, 'latency.p95'))} при пороге ${ms(num(cap, 'slo'))}. Эталон на ${count(dialogs(num(steps[0], 'agents')), dialogs_where)}: ${ms(base)}.`);
+            const photo = num(best, 'kinds.photo.p95');
+            const cores = Object.values((best.cpu ?? {})).reduce((top, one) => Math.max(top, one.cores_used), 0);
+            const extra = [
+                photo === null ? '' : `фото p95 ${ms(photo)}`,
+                cores ? `самый занятый мастер использует ${show(cores)} ядра` : '',
+                limit ? `при ${count(dialogs(num(limit, 'agents')), dialogs_where)} p95 текста ${ms(num(limit, 'latency.p95'))}` : '',
+            ].filter(Boolean);
+            if (extra.length)
+                notes.push(extra.join(', ').replace(/^./, letter => letter.toUpperCase()) + '.');
+            const heavy = num(cap, 'heavy');
+            const took = num(best, 'kinds.heavy.max');
+            if (heavy)
+                notes.push(`На каждой ступени один клиент заливал файл ${volume(heavy)}${took === null ? ', до читателей он не дошёл за ступень' : `, он дошёл за ${show(took / 1000)} с`}. Задержки текста выше — с этой загрузкой.`);
+        }
+        return { notes, problems: [] };
+    }
     function limit_brief(lines, other = []) {
         const caps = capacities(lines);
         const notes = [];
         const problems = [];
         if (!caps.length)
             return { notes, problems };
+        if (caps.some(cap => cap.profile === 'chat'))
+            return chat_brief(lines, caps);
         const was = capacities(other);
         const sized = (cap) => num(cap, 'cores') ? ` на ${master_size(cap)}` : '';
         const best = (size) => best_capacity(caps, size).value;
@@ -16572,276 +29782,6 @@ var $;
 
 ;
 "use strict";
-var $;
-(function ($) {
-    let $mol_rest_code;
-    (function ($mol_rest_code) {
-        $mol_rest_code[$mol_rest_code["Continue"] = 100] = "Continue";
-        $mol_rest_code[$mol_rest_code["Switching protocols"] = 101] = "Switching protocols";
-        $mol_rest_code[$mol_rest_code["Processing"] = 102] = "Processing";
-        $mol_rest_code[$mol_rest_code["OK"] = 200] = "OK";
-        $mol_rest_code[$mol_rest_code["Created"] = 201] = "Created";
-        $mol_rest_code[$mol_rest_code["Accepted"] = 202] = "Accepted";
-        $mol_rest_code[$mol_rest_code["Non-Authoritative Information"] = 203] = "Non-Authoritative Information";
-        $mol_rest_code[$mol_rest_code["No Content"] = 204] = "No Content";
-        $mol_rest_code[$mol_rest_code["Reset Content"] = 205] = "Reset Content";
-        $mol_rest_code[$mol_rest_code["Partial Content"] = 206] = "Partial Content";
-        $mol_rest_code[$mol_rest_code["Multi Status"] = 207] = "Multi Status";
-        $mol_rest_code[$mol_rest_code["Already Reported"] = 208] = "Already Reported";
-        $mol_rest_code[$mol_rest_code["IM Used"] = 226] = "IM Used";
-        $mol_rest_code[$mol_rest_code["Multiple Choices"] = 300] = "Multiple Choices";
-        $mol_rest_code[$mol_rest_code["Moved Permanently"] = 301] = "Moved Permanently";
-        $mol_rest_code[$mol_rest_code["Found"] = 302] = "Found";
-        $mol_rest_code[$mol_rest_code["See Other"] = 303] = "See Other";
-        $mol_rest_code[$mol_rest_code["Not Modified"] = 304] = "Not Modified";
-        $mol_rest_code[$mol_rest_code["Use Proxy"] = 305] = "Use Proxy";
-        $mol_rest_code[$mol_rest_code["Temporary Redirect"] = 307] = "Temporary Redirect";
-        $mol_rest_code[$mol_rest_code["Bad Request"] = 400] = "Bad Request";
-        $mol_rest_code[$mol_rest_code["Unauthorized"] = 401] = "Unauthorized";
-        $mol_rest_code[$mol_rest_code["Payment Required"] = 402] = "Payment Required";
-        $mol_rest_code[$mol_rest_code["Forbidden"] = 403] = "Forbidden";
-        $mol_rest_code[$mol_rest_code["Not Found"] = 404] = "Not Found";
-        $mol_rest_code[$mol_rest_code["Method Not Allowed"] = 405] = "Method Not Allowed";
-        $mol_rest_code[$mol_rest_code["Not Acceptable"] = 406] = "Not Acceptable";
-        $mol_rest_code[$mol_rest_code["Proxy Authentication Required"] = 407] = "Proxy Authentication Required";
-        $mol_rest_code[$mol_rest_code["Request Timeout"] = 408] = "Request Timeout";
-        $mol_rest_code[$mol_rest_code["Conflict"] = 409] = "Conflict";
-        $mol_rest_code[$mol_rest_code["Gone"] = 410] = "Gone";
-        $mol_rest_code[$mol_rest_code["Length Required"] = 411] = "Length Required";
-        $mol_rest_code[$mol_rest_code["Precondition Failed"] = 412] = "Precondition Failed";
-        $mol_rest_code[$mol_rest_code["Request Entity Too Large"] = 413] = "Request Entity Too Large";
-        $mol_rest_code[$mol_rest_code["Request URI Too Long"] = 414] = "Request URI Too Long";
-        $mol_rest_code[$mol_rest_code["Unsupported Media Type"] = 415] = "Unsupported Media Type";
-        $mol_rest_code[$mol_rest_code["Requested Range Not Satisfiable"] = 416] = "Requested Range Not Satisfiable";
-        $mol_rest_code[$mol_rest_code["Expectation Failed"] = 417] = "Expectation Failed";
-        $mol_rest_code[$mol_rest_code["Teapot"] = 418] = "Teapot";
-        $mol_rest_code[$mol_rest_code["Unprocessable Entity"] = 422] = "Unprocessable Entity";
-        $mol_rest_code[$mol_rest_code["Locked"] = 423] = "Locked";
-        $mol_rest_code[$mol_rest_code["Failed Dependency"] = 424] = "Failed Dependency";
-        $mol_rest_code[$mol_rest_code["Upgrade Required"] = 426] = "Upgrade Required";
-        $mol_rest_code[$mol_rest_code["Precondition Required"] = 428] = "Precondition Required";
-        $mol_rest_code[$mol_rest_code["Too Many Requests"] = 429] = "Too Many Requests";
-        $mol_rest_code[$mol_rest_code["Request Header Fields Too Large"] = 431] = "Request Header Fields Too Large";
-        $mol_rest_code[$mol_rest_code["Unavailable For Legal Reasons"] = 451] = "Unavailable For Legal Reasons";
-        $mol_rest_code[$mol_rest_code["Internal Server Error"] = 500] = "Internal Server Error";
-        $mol_rest_code[$mol_rest_code["Not Implemented"] = 501] = "Not Implemented";
-        $mol_rest_code[$mol_rest_code["Bad Gateway"] = 502] = "Bad Gateway";
-        $mol_rest_code[$mol_rest_code["Service Unavailable"] = 503] = "Service Unavailable";
-        $mol_rest_code[$mol_rest_code["Gateway Timeout"] = 504] = "Gateway Timeout";
-        $mol_rest_code[$mol_rest_code["HTTP Version Not Supported"] = 505] = "HTTP Version Not Supported";
-        $mol_rest_code[$mol_rest_code["Insufficient Storage"] = 507] = "Insufficient Storage";
-        $mol_rest_code[$mol_rest_code["Loop Detected"] = 508] = "Loop Detected";
-        $mol_rest_code[$mol_rest_code["Not Extended"] = 510] = "Not Extended";
-        $mol_rest_code[$mol_rest_code["Network Authentication Required"] = 511] = "Network Authentication Required";
-        $mol_rest_code[$mol_rest_code["Network Read Timeout Error"] = 598] = "Network Read Timeout Error";
-        $mol_rest_code[$mol_rest_code["Network Connect Timeout Error"] = 599] = "Network Connect Timeout Error";
-    })($mol_rest_code = $.$mol_rest_code || ($.$mol_rest_code = {}));
-})($ || ($ = {}));
-
-;
-"use strict";
-var $;
-(function ($) {
-    function pass(data) {
-        return data;
-    }
-    function $mol_error_fence(task, fallback, loading = pass) {
-        try {
-            return task();
-        }
-        catch (error) {
-            let normalized;
-            try {
-                normalized = $mol_promise_like(error) ? loading(error) : fallback(error);
-            }
-            catch (sub_error) {
-                normalized = $mol_promise_like(sub_error) ? sub_error : new $mol_error_mix(sub_error.message, { error }, sub_error);
-            }
-            if (normalized instanceof Error || $mol_promise_like(normalized)) {
-                $mol_fail_hidden(normalized);
-            }
-            return normalized;
-        }
-    }
-    $.$mol_error_fence = $mol_error_fence;
-})($ || ($ = {}));
-
-;
-"use strict";
-var $;
-(function ($) {
-    function $mol_error_enriched(cause, cb) {
-        return $mol_error_fence(cb, e => new $mol_error_mix(e.message, cause, e));
-    }
-    $.$mol_error_enriched = $mol_error_enriched;
-})($ || ($ = {}));
-
-;
-"use strict";
-var $;
-(function ($) {
-    function $mol_dom_parse(text, type = 'application/xhtml+xml') {
-        const parser = new $mol_dom_context.DOMParser();
-        const doc = parser.parseFromString(text, type);
-        const error = doc.getElementsByTagName('parsererror');
-        if (error.length)
-            throw new Error(error[0].textContent);
-        return doc;
-    }
-    $.$mol_dom_parse = $mol_dom_parse;
-})($ || ($ = {}));
-
-;
-"use strict";
-var $;
-(function ($) {
-    class $mol_fetch_response extends $mol_object {
-        native;
-        request;
-        status() {
-            const types = ['unknown', 'inform', 'success', 'redirect', 'wrong', 'failed'];
-            return types[Math.floor(this.native.status / 100)];
-        }
-        code() {
-            return this.native.status;
-        }
-        ok() {
-            return this.native.ok;
-        }
-        message() {
-            return $mol_rest_code[this.code()] || `HTTP Error ${this.code()}`;
-        }
-        headers() {
-            return this.native.headers;
-        }
-        mime() {
-            return this.headers().get('content-type');
-        }
-        stream() {
-            return this.native.body;
-        }
-        text() {
-            const buffer = this.buffer();
-            const mime = this.mime() || '';
-            const [, charset] = /charset=(.*)/.exec(mime) || [, 'utf-8'];
-            const decoder = new TextDecoder(charset);
-            return decoder.decode(buffer);
-        }
-        json() {
-            return $mol_error_enriched(this, () => $mol_wire_sync(this.native).json());
-        }
-        blob() {
-            return $mol_error_enriched(this, () => $mol_wire_sync(this.native).blob());
-        }
-        buffer() {
-            return $mol_error_enriched(this, () => $mol_wire_sync(this.native).arrayBuffer());
-        }
-        xml() {
-            return $mol_dom_parse(this.text(), 'application/xml');
-        }
-        xhtml() {
-            return $mol_dom_parse(this.text(), 'application/xhtml+xml');
-        }
-        html() {
-            return $mol_dom_parse(this.text(), 'text/html');
-        }
-    }
-    __decorate([
-        $mol_action
-    ], $mol_fetch_response.prototype, "stream", null);
-    __decorate([
-        $mol_action
-    ], $mol_fetch_response.prototype, "text", null);
-    __decorate([
-        $mol_action
-    ], $mol_fetch_response.prototype, "xml", null);
-    __decorate([
-        $mol_action
-    ], $mol_fetch_response.prototype, "xhtml", null);
-    __decorate([
-        $mol_action
-    ], $mol_fetch_response.prototype, "html", null);
-    $.$mol_fetch_response = $mol_fetch_response;
-    class $mol_fetch_request extends $mol_object {
-        native;
-        response_async() {
-            const controller = new AbortController();
-            let done = false;
-            const request = new Request(this.native, { signal: controller.signal });
-            const promise = fetch(request).finally(() => {
-                done = true;
-            });
-            return Object.assign(promise, {
-                destructor: () => {
-                    // Abort of done request breaks response parsing
-                    if (!done && !controller.signal.aborted)
-                        controller.abort();
-                },
-            });
-        }
-        response() {
-            const native = $mol_error_enriched(this, () => $mol_wire_sync(this).response_async());
-            return this.$.$mol_fetch_response.make({
-                native,
-                request: this
-            });
-        }
-        success() {
-            const response = this.response();
-            if (response.status() === 'success')
-                return response;
-            throw new Error(response.message(), { cause: response });
-        }
-    }
-    __decorate([
-        $mol_action
-    ], $mol_fetch_request.prototype, "response", null);
-    $.$mol_fetch_request = $mol_fetch_request;
-    class $mol_fetch extends $mol_object {
-        static request(input, init) {
-            return this.$.$mol_fetch_request.make({
-                native: new Request(input, init)
-            });
-        }
-        static response(input, init) {
-            return this.request(input, init).response();
-        }
-        static success(input, init) {
-            return this.request(input, init).success();
-        }
-        static stream(input, init) {
-            return this.success(input, init).stream();
-        }
-        static text(input, init) {
-            return this.success(input, init).text();
-        }
-        static json(input, init) {
-            return this.success(input, init).json();
-        }
-        static blob(input, init) {
-            return this.success(input, init).blob();
-        }
-        static buffer(input, init) {
-            return this.success(input, init).buffer();
-        }
-        static xml(input, init) {
-            return this.success(input, init).xml();
-        }
-        static xhtml(input, init) {
-            return this.success(input, init).xhtml();
-        }
-        static html(input, init) {
-            return this.success(input, init).html();
-        }
-    }
-    __decorate([
-        $mol_action
-    ], $mol_fetch, "request", null);
-    $.$mol_fetch = $mol_fetch;
-})($ || ($ = {}));
-
-;
-"use strict";
 
 
 ;
@@ -17119,26 +30059,6 @@ var $;
 	($mol_mem(($.$bog_bazabench_app.prototype), "Menu_links_empty"));
 	($mol_mem_key(($.$bog_bazabench_app.prototype), "Sheet"));
 
-
-;
-"use strict";
-var $;
-(function ($) {
-    function $mol_offline() { }
-    $.$mol_offline = $mol_offline;
-})($ || ($ = {}));
-
-;
-"use strict";
-var $;
-(function ($) {
-    try {
-        $mol_offline();
-    }
-    catch (error) {
-        console.error(error);
-    }
-})($ || ($ = {}));
 
 ;
 "use strict";
@@ -18311,17 +31231,6 @@ var $;
 
 ;
 "use strict";
-
-;
-"use strict";
-var $;
-(function ($) {
-    function $mol_dom_serialize(node) {
-        const serializer = new $mol_dom_context.XMLSerializer;
-        return serializer.serializeToString(node);
-    }
-    $.$mol_dom_serialize = $mol_dom_serialize;
-})($ || ($ = {}));
 
 ;
 "use strict";
@@ -21012,6 +33921,3807 @@ var $;
 ;
 "use strict";
 var $;
+(function ($_1) {
+    $mol_test({
+        'Watch one value'($) {
+            class App extends $mol_object2 {
+                static $ = $;
+                static set = new $mol_wire_set();
+                static lucky() {
+                    return this.set.has(777);
+                }
+            }
+            __decorate([
+                $mol_wire_solo
+            ], App, "lucky", null);
+            $mol_assert_equal(App.lucky(), false);
+            App.set.add(666);
+            $mol_assert_equal(App.lucky(), false);
+            App.set.add(777);
+            $mol_assert_equal(App.lucky(), true);
+            App.set.delete(777);
+            $mol_assert_equal(App.lucky(), false);
+        },
+        'Watch item channel'($) {
+            class App extends $mol_object2 {
+                static $ = $;
+                static set = new $mol_wire_set();
+                static lucky() {
+                    return this.set.item(777);
+                }
+            }
+            __decorate([
+                $mol_wire_solo
+            ], App, "lucky", null);
+            $mol_assert_equal(App.lucky(), false);
+            App.set.item(666, true);
+            $mol_assert_equal(App.lucky(), false);
+            App.set.item(777, true);
+            $mol_assert_equal(App.lucky(), true);
+            App.set.item(777, false);
+            $mol_assert_equal(App.lucky(), false);
+        },
+        'Watch size'($) {
+            class App extends $mol_object2 {
+                static $ = $;
+                static set = new $mol_wire_set();
+                static size() {
+                    return this.set.size;
+                }
+            }
+            __decorate([
+                $mol_wire_solo
+            ], App, "size", null);
+            $mol_assert_equal(App.size(), 0);
+            App.set.add(666);
+            $mol_assert_equal(App.size(), 1);
+            App.set.add(777);
+            $mol_assert_equal(App.size(), 2);
+            App.set.delete(777);
+            $mol_assert_equal(App.size(), 1);
+        },
+        'Watch for-of'($) {
+            class App extends $mol_object2 {
+                static $ = $;
+                static set = new $mol_wire_set();
+                static sum() {
+                    let res = 0;
+                    for (const val of this.set) {
+                        res += val;
+                    }
+                    return res;
+                }
+            }
+            __decorate([
+                $mol_wire_solo
+            ], App, "sum", null);
+            $mol_assert_equal(App.sum(), 0);
+            App.set.add(111);
+            $mol_assert_equal(App.sum(), 111);
+            App.set.add(222);
+            $mol_assert_equal(App.sum(), 333);
+            App.set.delete(111);
+            $mol_assert_equal(App.sum(), 222);
+        },
+        'Watch forEach'($) {
+            class App extends $mol_object2 {
+                static $ = $;
+                static set = new $mol_wire_set();
+                static sum() {
+                    let res = 0;
+                    this.set.forEach(val => res += val);
+                    return res;
+                }
+            }
+            __decorate([
+                $mol_wire_solo
+            ], App, "sum", null);
+            $mol_assert_equal(App.sum(), 0);
+            App.set.add(111);
+            $mol_assert_equal(App.sum(), 111);
+            App.set.add(222);
+            $mol_assert_equal(App.sum(), 333);
+            App.set.delete(111);
+            $mol_assert_equal(App.sum(), 222);
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    const png = new Uint8Array([0x1a, 0x0a, 0x00, 0x49, 0x48, 0x78, 0xda]);
+    $mol_test({
+        'base64 encode string'() {
+            $mol_assert_equal($mol_base64_encode($mol_charset_encode('Hello, ΧΨΩЫ')), 'SGVsbG8sIM6nzqjOqdCr');
+        },
+        'base64 encode binary'() {
+            $mol_assert_equal($mol_base64_encode(png), 'GgoASUh42g==');
+        },
+        'base64 encode string with plus'() {
+            $mol_assert_equal($mol_base64_encode($mol_charset_encode('шоешпо')), '0YjQvtC10YjQv9C+');
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    const png = new Uint8Array([0x1a, 0x0a, 0x00, 0x49, 0x48, 0x78, 0xda]);
+    const with_plus = new TextEncoder().encode('шоешпо');
+    $mol_test({
+        'base64 decode string'() {
+            $mol_assert_equal($mol_base64_decode('SGVsbG8sIM6nzqjOqdCr'), new TextEncoder().encode('Hello, ΧΨΩЫ'));
+        },
+        'base64 decode binary'() {
+            $mol_assert_equal($mol_base64_decode('GgoASUh42g=='), png);
+        },
+        'base64 decode binary - without equals'() {
+            $mol_assert_equal($mol_base64_decode('GgoASUh42g'), png);
+        },
+        'base64 decode with plus'() {
+            $mol_assert_equal($mol_base64_decode('0YjQvtC10YjQv9C+'), with_plus);
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_test({
+        'empty hash'() {
+            $mol_assert_equal($mol_crypto2_hash(new Uint8Array([])), new Uint8Array([218, 57, 163, 238, 94, 107, 75, 13, 50, 85, 191, 239, 149, 96, 24, 144, 175, 216, 7, 9]));
+        },
+        'three bytes hash'() {
+            $mol_assert_equal($mol_crypto2_hash(new Uint8Array([255, 254, 253])), new Uint8Array([240, 150, 38, 243, 255, 128, 96, 0, 72, 215, 207, 228, 19, 149, 113, 52, 2, 125, 27, 77]));
+        },
+        'six bytes hash'() {
+            $mol_assert_equal($mol_crypto2_hash(new Uint8Array([0, 255, 10, 250, 32, 128])), new Uint8Array([23, 25, 155, 181, 46, 200, 221, 83, 254, 0, 166, 68, 91, 255, 67, 140, 114, 88, 218, 155]));
+        },
+        'seven bytes hash'() {
+            $mol_assert_equal($mol_crypto2_hash(new Uint8Array([1, 2, 3, 4, 5, 6, 7])), new Uint8Array([140, 31, 40, 252, 47, 72, 194, 113, 214, 196, 152, 240, 242, 73, 205, 222, 54, 92, 84, 197]));
+        },
+        'unaligned hash'() {
+            const data = new Uint8Array([0, 1, 2, 3, 4, 5, 6, 7]);
+            $mol_assert_equal($mol_crypto2_hash(new Uint8Array(data.buffer, 1, 7)), new Uint8Array([140, 31, 40, 252, 47, 72, 194, 113, 214, 196, 152, 240, 242, 73, 205, 222, 54, 92, 84, 197]));
+        },
+        async 'reference'() {
+            const data = new Uint8Array([255, 254, 253]);
+            $mol_assert_equal($mol_crypto2_hash(data), new Uint8Array(await $mol_crypto_native.subtle.digest('SHA-1', data)));
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($_1) {
+    var $$;
+    (function ($$) {
+        $mol_test({
+            "Float schema"($) {
+                $mol_assert_equal('$mol_schema_float', $mol_schema_float + '', $mol_key($mol_schema_float));
+                $mol_assert_equal(true, $mol_schema_float.check(0));
+                $mol_assert_equal(true, $mol_schema_float.check(Number.NaN));
+                $mol_assert_equal(true, $mol_schema_float.check(Number.POSITIVE_INFINITY));
+                $mol_assert_equal(false, $mol_schema_float.check(null));
+                $mol_assert_equal(1.5, $mol_schema_float.cast(1.5));
+                $mol_assert_equal(Number.NaN, $mol_schema_float.cast('0'));
+                $mol_assert_equal(Number.EPSILON, $mol_schema_float.guard(Number.EPSILON));
+                $mol_assert_fail(() => $mol_schema_float.guard('0'), 'Wrong type');
+            },
+        });
+    })($$ = $_1.$$ || ($_1.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($_1) {
+    var $$;
+    (function ($$) {
+        $mol_test({
+            "String schema"($) {
+                $mol_assert_equal('$mol_schema_string', $mol_schema_string + '', $mol_key($mol_schema_string));
+                $mol_assert_equal(true, $mol_schema_string.check('foo'));
+                $mol_assert_equal(false, $mol_schema_string.check(123));
+                $mol_assert_equal('foo', $mol_schema_string.cast('foo'));
+                $mol_assert_equal('', $mol_schema_string.cast(123));
+                $mol_assert_equal('foo', $mol_schema_string.guard('foo'));
+                $mol_assert_fail(() => $mol_schema_string.guard(123), 'Wrong type');
+            },
+        });
+    })($$ = $_1.$$ || ($_1.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($_1) {
+    var $$;
+    (function ($$) {
+        $mol_test({
+            "Cache of maybe schema"($) {
+                $mol_assert_equal($mol_schema_maybe($mol_schema_float), $mol_schema_maybe($mol_schema_float));
+                $mol_assert_unique($mol_schema_maybe($mol_schema_float), $mol_schema_maybe($mol_schema_string));
+            },
+            "Optional value"($) {
+                const Config = $mol_schema_maybe($mol_schema_string);
+                $mol_assert_equal('$mol_schema_maybe<$mol_schema_string>', Config + '');
+                $mol_assert_equal(true, Config.check('foo'));
+                $mol_assert_equal(true, Config.check(undefined));
+                $mol_assert_equal(true, Config.check(null));
+                $mol_assert_equal(false, Config.check(0));
+                $mol_assert_equal('foo', Config.cast('foo'));
+                $mol_assert_equal(undefined, Config.cast(undefined));
+                $mol_assert_equal(null, Config.cast(null));
+                $mol_assert_equal(null, Config.cast(0));
+                $mol_assert_equal('foo', Config.guard('foo'));
+                $mol_assert_fail(() => Config.guard(123), 'Wrong type');
+            },
+        });
+    })($$ = $_1.$$ || ($_1.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($_1) {
+    var $$;
+    (function ($$) {
+        $mol_test({
+            "Cache of instance schema"($) {
+                $mol_assert_equal($mol_schema_instance(Uint8Array), $mol_schema_instance(Uint8Array));
+                $mol_assert_unique($mol_schema_instance(Uint8Array), $mol_schema_instance(Int8Array));
+            },
+            "Class instance schema"($) {
+                const Blob = $mol_schema_instance(Uint8Array);
+                $mol_assert_equal('$mol_schema_instance<Uint8Array>', Blob + '', $mol_key(Blob));
+                $mol_assert_equal(true, Blob.check(new Uint8Array));
+                $mol_assert_equal(false, Blob.check(new Int8Array));
+                $mol_assert_equal(false, Blob.check(null));
+                $mol_assert_equal(new Uint8Array([0, 1]), Blob.cast(new Uint8Array([0, 1])));
+                $mol_assert_fail(() => Blob.cast(new Int8Array), 'Wrong class');
+                $mol_assert_equal(new Uint8Array, Blob.guard(new Uint8Array));
+                $mol_assert_fail(() => Blob.guard(new Int8Array), 'Wrong class');
+            },
+            "Boxed instance schema"($) {
+                const Str = $mol_schema_instance(String);
+                $mol_assert_equal('$mol_schema_instance<String>', Str + '', $mol_key(Str));
+                $mol_assert_equal(true, Str.check(Object('')));
+                $mol_assert_equal(true, Str.check(''));
+                $mol_assert_equal(true, Object('') instanceof Str);
+            },
+            "Schema instance schema"($) {
+                const Str = $mol_schema_instance($mol_schema_instance(String));
+                $mol_assert_equal('$mol_schema_instance<String>', Str + '', $mol_key(Str));
+                $mol_assert_equal(true, Str.check(Object('')));
+                $mol_assert_equal(true, Str.check(''));
+                $mol_assert_equal(true, Object('') instanceof Str);
+            },
+        });
+    })($$ = $_1.$$ || ($_1.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($_1) {
+    var $$;
+    (function ($$) {
+        $mol_test({
+            "Validation"($) {
+                $mol_assert_fail(() => new $giper_baza_link('qwertyui_asdfghjk123'), 'Wrong Link');
+            },
+            "From integer"($) {
+                $mol_assert_equal($giper_baza_link.from_int(178308648732587), new $giper_baza_link('qwertyui'));
+            },
+            "Pick Lord only"($) {
+                $mol_assert_equal(new $giper_baza_link('qwertyui_asdfghjk_qazwsxed_zxcvbnm0').lord(), new $giper_baza_link('qwertyui_asdfghjk_qazwsxed').lord(), new $giper_baza_link('qwertyui_asdfghjk').lord(), new $giper_baza_link('qwertyui_asdfghjk'));
+            },
+            "Pick Land only"($) {
+                $mol_assert_equal(new $giper_baza_link('qwertyui_asdfghjk__zxcvbnm0').land(), new $giper_baza_link('qwertyui_asdfghjk').land(), new $giper_baza_link('qwertyui_asdfghjk'));
+                $mol_assert_equal(new $giper_baza_link('qwertyui_asdfghjk_qazwsxed_zxcvbnm0').land(), new $giper_baza_link('qwertyui_asdfghjk_qazwsxed').land(), new $giper_baza_link('qwertyui_asdfghjk_qazwsxed'));
+            },
+            "Pick Peer only"($) {
+                $mol_assert_equal(new $giper_baza_link('qwertyui_asdfghjk_qazwsxed_zxcvbnm0').peer(), new $giper_baza_link('qwertyui_asdfghjk__zxcvbnm0').peer(), new $giper_baza_link('qwertyui'));
+                $mol_assert_equal(new $giper_baza_link('___qazwsxed').peer(), new $giper_baza_link(''));
+            },
+            "Pick Head only"($) {
+                $mol_assert_equal(new $giper_baza_link('qwertyui_asdfghjk_qazwsxed_zxcvbnm0').head(), new $giper_baza_link('qwertyui_asdfghjk__zxcvbnm0').head(), new $giper_baza_link('zxcvbnm0'));
+                $mol_assert_equal(new $giper_baza_link('qwertyui_asdfghjk_qazwsxed').head(), new $giper_baza_link('qwertyui_asdfghjk').head(), new $giper_baza_link(''));
+            },
+            "Pick Area only"($) {
+                $mol_assert_equal(new $giper_baza_link('qwertyui_asdfghjk_qazwsxed').area(), new $giper_baza_link('qwertyui_asdfghjk_qazwsxed_zxcvbnm0').area(), new $giper_baza_link('qazwsxed'));
+                $mol_assert_equal(new $giper_baza_link('qwertyui_asdfghjk__zxcvbnm0').area(), new $giper_baza_link('qwertyui_asdfghjk').area(), new $giper_baza_link('').area(), new $giper_baza_link(''));
+            },
+            "Binary encoding"($) {
+                const pawn = new $giper_baza_link('qwertyui_asdfghjk_qazwsxed_zxcvbnm0').toBin();
+                const land = new $giper_baza_link('qwertyui_asdfghjk_qazwsxed').toBin();
+                const lord = new $giper_baza_link('qwertyui_asdfghjk').toBin();
+                const rel_pawn = new $giper_baza_link('___zxcvbnm0').toBin();
+                const rel_root = new $giper_baza_link('').toBin();
+                $mol_assert_equal(pawn.length, 24);
+                $mol_assert_equal(land.length, 18);
+                $mol_assert_equal(lord.length, 12);
+                $mol_assert_equal(rel_pawn.length, 6);
+                $mol_assert_equal(rel_root.length, 0);
+                $mol_assert_equal($giper_baza_link.from_bin(pawn), new $giper_baza_link('qwertyui_asdfghjk_qazwsxed_zxcvbnm0'));
+                $mol_assert_equal($giper_baza_link.from_bin(land), new $giper_baza_link('qwertyui_asdfghjk_qazwsxed'));
+                $mol_assert_equal($giper_baza_link.from_bin(lord), new $giper_baza_link('qwertyui_asdfghjk'));
+                $mol_assert_equal($giper_baza_link.from_bin(rel_pawn), new $giper_baza_link('zxcvbnm0'));
+                $mol_assert_equal($giper_baza_link.from_bin(rel_root), new $giper_baza_link(''));
+            },
+            "Relate to base"($) {
+                $mol_assert_equal(new $giper_baza_link('qwertyui_asdfghjk__zxcvbnm0').relate(new $giper_baza_link('QWERTYUI_ASDFGHJK')), new $giper_baza_link('qwertyui_asdfghjk__zxcvbnm0').relate(new $giper_baza_link('QWERTYUI_ASDFGHJK__ZXCVBNM0')), new $giper_baza_link('qwertyui_asdfghjk__zxcvbnm0'));
+                $mol_assert_equal(new $giper_baza_link('qwertyui_asdfghjk_qazwsxed_zxcvbnm0').relate(new $giper_baza_link('qwertyui_asdfghjk_qazwsxed')), new $giper_baza_link('qwertyui_asdfghjk_qazwsxed_zxcvbnm0').relate(new $giper_baza_link('qwertyui_asdfghjk_qazwsxed_12345678')), new $giper_baza_link('qwertyui_asdfghjk__zxcvbnm0').relate(new $giper_baza_link('qwertyui_asdfghjk')), new $giper_baza_link('qwertyui_asdfghjk__zxcvbnm0').relate(new $giper_baza_link('qwertyui_asdfghjk__12345678')), new $giper_baza_link('___zxcvbnm0'));
+                $mol_assert_equal(new $giper_baza_link('qwertyui_asdfghjk_qazwsxed').relate(new $giper_baza_link('qwertyui_asdfghjk_qazwsxed_zxcvbnm0')), new $giper_baza_link('qwertyui_asdfghjk_qazwsxed').relate(new $giper_baza_link('qwertyui_asdfghjk_qazwsxed')), new $giper_baza_link('qwertyui_asdfghjk').relate(new $giper_baza_link('qwertyui_asdfghjk__zxcvbnm0')), new $giper_baza_link('qwertyui_asdfghjk').relate(new $giper_baza_link('qwertyui_asdfghjk')), new $giper_baza_link(''));
+            },
+            "Resolve Link from base"($) {
+                $mol_assert_equal(new $giper_baza_link('qwertyui_asdfghjk__zxcvbnm0').resolve(new $giper_baza_link('QWERTYUI_ASDFGHJK__ZXCVBNM0')), new $giper_baza_link('qwertyui_asdfghjk__zxcvbnm0').resolve(new $giper_baza_link('QWERTYUI_ASDFGHJK')), new $giper_baza_link('qwertyui_asdfghjk__zxcvbnm0').resolve(new $giper_baza_link('qwertyui_asdfghjk')), new $giper_baza_link('qwertyui_asdfghjk__zxcvbnm0'));
+                $mol_assert_equal(new $giper_baza_link('___12345678').resolve(new $giper_baza_link('qwertyui_asdfghjk')), new $giper_baza_link('___12345678').resolve(new $giper_baza_link('qwertyui_asdfghjk__zxcvbnm0')), new $giper_baza_link('qwertyui_asdfghjk__12345678'));
+                $mol_assert_equal(new $giper_baza_link('___12345678').resolve(new $giper_baza_link('qwertyui_asdfghjk_qazwsxed')), new $giper_baza_link('___12345678').resolve(new $giper_baza_link('qwertyui_asdfghjk_qazwsxed_zxcvbnm0')), new $giper_baza_link('qwertyui_asdfghjk_qazwsxed_12345678'));
+                $mol_assert_equal(new $giper_baza_link('').resolve(new $giper_baza_link('qwertyui_asdfghjk')), new $giper_baza_link('').resolve(new $giper_baza_link('qwertyui_asdfghjk__zxcvbnm0')), new $giper_baza_link('qwertyui_asdfghjk'));
+                $mol_assert_equal(new $giper_baza_link('').resolve(new $giper_baza_link('qwertyui_asdfghjk_qazwsxed')), new $giper_baza_link('').resolve(new $giper_baza_link('qwertyui_asdfghjk_qazwsxed_zxcvbnm0')), new $giper_baza_link('qwertyui_asdfghjk_qazwsxed'));
+            },
+            'Hashing'() {
+                $mol_assert_equal($giper_baza_link.hash_bin(new Uint8Array([1, 2, 3])), new $giper_baza_link('cDeAcZjC_Kn0rCAc3'));
+                $mol_assert_equal($giper_baza_link.hash_str('foo bar'), new $giper_baza_link('N3PeplFW_kJg4æmwi'));
+            }
+        });
+    })($$ = $_1.$$ || ($_1.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_test({
+        async 'str & bin sizes'() {
+            const signer = await $$.$mol_crypto2_signer.generate();
+            const auditor = signer.auditor();
+            $mol_assert_equal(signer.toStringPrivate().length, $mol_crypto2_signer.size_str);
+            $mol_assert_equal(auditor.toString().length, $mol_crypto2_auditor.size_str);
+            $mol_assert_equal(signer.asArrayPrivate().length, $mol_crypto2_signer.size_bin);
+            $mol_assert_equal(auditor.asArray().length, $mol_crypto2_auditor.size_bin);
+            const data = new Uint8Array([1, 2, 3]);
+            const sign = await signer.sign(data);
+            $mol_assert_equal(sign.byteLength, $mol_crypto2_signer.size_sign);
+        },
+        async 'verify self signed with auto generated key'() {
+            const Alice = await $$.$mol_crypto2_signer.generate();
+            const data = new Uint8Array([1, 2, 3]);
+            const sign = await Alice.sign(data);
+            $mol_assert_equal(true, await Alice.auditor().verify(data, sign));
+        },
+        async 'verify signed with str exported auto generated key'() {
+            const Alice = await $$.$mol_crypto2_signer.generate();
+            const data = new Uint8Array([1, 2, 3]);
+            const Bella = $mol_crypto2_signer.from(Alice.toString() + Alice.toStringPrivate());
+            const sign = await Bella.sign(data);
+            const Catie = $mol_crypto2_auditor.from(Alice.auditor().toString());
+            $mol_assert_equal(true, await Catie.verify(data, sign));
+            const Diana = $mol_crypto2_auditor.from(Alice.toString());
+            $mol_assert_equal(true, await Diana.verify(data, sign));
+        },
+        async 'verify signed with bin exported auto generated key'() {
+            const Alice = await $$.$mol_crypto2_signer.generate();
+            const data = new Uint8Array([1, 2, 3]);
+            const Bella = $mol_crypto2_signer.from(new Uint8Array([...Alice.asArray(), ...Alice.asArrayPrivate()]));
+            const sign = await Bella.sign(data);
+            const Catie = $mol_crypto2_auditor.from(Alice.auditor().asArray());
+            $mol_assert_equal(true, await Catie.verify(data, sign));
+            const Diana = $mol_crypto2_auditor.from(Alice.asArray());
+            $mol_assert_equal(true, await Diana.verify(data, sign));
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_test({
+        async 'Sizes'() {
+            const secret = $mol_crypto2_secret.make();
+            $mol_assert_equal(secret.asArray().byteLength, $mol_crypto2_secret.size);
+            const data = new Uint8Array([1, 2, 3]);
+            const nonce = $mol_crypto2_nonce();
+            const closed = await secret.encrypt(data, nonce);
+            $mol_assert_equal(closed.byteLength, data.byteLength);
+        },
+        'Wrong key size'() {
+            $mol_assert_fail(() => $mol_crypto2_secret.from(new Uint8Array(8)), 'Wrong key size');
+        },
+        async 'Decrypt self encrypted'() {
+            const secret = $mol_crypto2_secret.make();
+            const nonce = $mol_crypto2_nonce();
+            const data = new Uint8Array([1, 2, 3]);
+            const closed = await secret.encrypt(data, nonce);
+            $mol_assert_equal(closed.byteLength, 3);
+            const opened = await secret.decrypt(closed, nonce);
+            $mol_assert_equal(opened, data);
+        },
+        async 'Decrypt encrypted with exported key'() {
+            const data = new Uint8Array([1, 2, 3]);
+            const nonce = $mol_crypto2_nonce();
+            const Alice = $mol_crypto2_secret.make();
+            const closed = await Alice.encrypt(data, nonce);
+            const Bob = $mol_crypto2_secret.from(Alice.asArray());
+            const opened = await Bob.decrypt(closed, nonce);
+            $mol_assert_equal(data, opened);
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_test({
+        async 'str & bin sizes'() {
+            const cipher = await $$.$mol_crypto2_cipher.generate();
+            const socket = cipher.socket();
+            $mol_assert_equal(cipher.toStringPrivate().length, $mol_crypto2_cipher.size_str);
+            $mol_assert_equal(socket.toString().length, $mol_crypto2_socket.size_str);
+            $mol_assert_equal(cipher.asArrayPrivate().length, $mol_crypto2_cipher.size_bin);
+            $mol_assert_equal(socket.asArray().length, $mol_crypto2_socket.size_bin);
+            const secret = await cipher.secret(socket);
+            $mol_assert_equal(secret.byteLength, $mol_crypto2_cipher.size_secret);
+        },
+        async 'Shared secret from public & private keys'() {
+            const A = await $mol_crypto2_cipher.generate();
+            const B = await $mol_crypto2_cipher.generate();
+            const SA = await A.secret(B.socket());
+            const SB = await B.secret(A.socket());
+            $mol_assert_equal(SA.asArray(), SB.asArray());
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($_1) {
+    var $$;
+    (function ($$) {
+        $mol_test({
+            async "Signing & encryption"($) {
+                const Alice = await $mol_crypto2_private.generate();
+                const Bella = await $mol_crypto2_private.generate();
+                const secretA = await Alice.cipher().secret(Bella.socket());
+                const secretB = await Bella.cipher().secret(Alice.socket());
+                $mol_assert_equal(secretA, secretB);
+                const data = new Uint8Array([1, 2, 3]);
+                const nonce = $mol_crypto2_nonce();
+                const closed = await secretA.encrypt(data, nonce);
+                const digest = $mol_crypto2_hash(closed);
+                const sign = await Alice.signer().sign(digest);
+                $mol_assert_equal(true, await Alice.auditor().verify(digest, sign));
+                $mol_assert_equal(data, await secretA.decrypt(closed, nonce));
+            },
+            async "Serial & Deserial"($) {
+                const orig = await $mol_crypto2_private.generate();
+                const bin = new Uint8Array([...orig.asArray(), ...orig.asArrayPrivate()]);
+                const str = orig.toString() + orig.toStringPrivate();
+                $mol_assert_equal(orig, $mol_crypto2_private.from(bin), $mol_crypto2_private.from(str));
+            },
+        });
+    })($$ = $_1.$$ || ($_1.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($_1) {
+    $mol_test_mocks.push($ => {
+        class $giper_baza_auth_mock extends $.$giper_baza_auth {
+            static current() {
+                return this.from('_7uaNxSijvQDjZ-9a9r22hpcROZwhgBTaWZrcDIMwkU3e6xFHq_7h9-Dfxgif7E_szNlubYXJLUWFNt8x5ko3wb0YsrNPmwb8tahStoyKB_J5_gj8LqmJItGnwJHsGmRs17BgVIMzCEMbNqhiBiz6-dkW9PFWp346RUya2lNHzpk');
+            }
+            static embryos = [
+                '_7bJySpjwMJr-9xpQtl3XIQhiiHIAJ3mJGJ9Z8XJXOMbKLhjUHMrA4RZzmscCgO0c7xnXnw_UFhwhDN7CRHOTca4x_vAJdIvjnNNRkBaYqJJRHBiLn6Cjf1Iv7ZYsHBZQZ72WxwYK8xKs8L3Kokv5RZ-jqBoozqc8JIFI1DWayJM',
+                '_zOldFN6un21Kk9V_Z51D84ZJXdDoSfkxZZl5iNdSJ8mN-zcOuKh0tUTajmynoVmYG73krPQXIkIlGLAEwx5n03Fju-SIG0_fENxSNDRH8Pukvibs6nnMDPgXCYRvJi6gL8ZVwedP7LYkwa1qpsaUN7nmjWvhkkgVcVMLYK0Jk7g',
+                '_8-GDFlnyEYoMzoeCiH1H7lBLuqMyZ1S_2ZEt0o4YIE4frZ1syTbDar0RqkFzC78BhVCYVykYxDTewnzyq4nEwG3y1Al3BskP59eYuDeaH0UKbBNF407K7kGJrMpJXZtMj0kZdX16E3aKfUmeLp0NL9VWFrAg6QiVQd1jJ5-MU5w',
+                '_9GnExCEqMmBM5nBUnfdGBPjYSVHOUjHygAFipsPU0UU8mOgMS9JC8Wwkv0waX-JgfPrI_em3gPznH-2_C9MDcP03zEmIAoLRltMEBftax-lHJ52kciH3GUFAdQ1glc9Ej8ypgYHvfvO5gkQA6q0DhCEcWUPkOok5OvJre6iO358',
+                '_y1XB55LywSvOEtuyr_hh3wjRaW7gFW_aebG1eSQFmcFTzFvw50xd9Vft_jXFvP3Cd9T4jL-eIPMizBX9gafRcaW8XDdjaWW6GDCJLeXBSoFQH4PpNjufNT7BaPCZfAwY_12rLEO66Pse1GrzdVHU6wSOciL99w56zQLgzFLHErc',
+                '_62jup6y61Rt8SN8Oq1Lzu5GXA_WL7oxoRPkRPQNkiwvKz8z4D2p8g_Qa5QWvBYmFrgBwAZmarD1UJ1ucA_zUQbrgMUBmEiYv7S4AApUa1Obo6r2KQ_70BebGOo_F3lNUtzfNxEnMh4FRLShzu0hLlp6gZyFjW7aZKoqLRXR68bw',
+                '_yXB4FEZnF35nrJxHpsiS3YB18ADNOwbrKIYKcXAdpAIjWy6A4-Nx6K44RWNvgnreWlACm6PaaymM6he1TaCAAyS8ouYHqSezBbGRPyKmKVXjcyHYfQ33W3tQvipwLM8YB3VcOAuvRBNaiQLLzPb9saE5HT2cU25EJE34hpAVm6I',
+                '_6iVZXF5fD2ztELDFvmhTAJWMRNLBMRv3W6GArqcVLwcCM6WeoqPAySo05cG-XaqXTme0iC3Pzf5jvlHqY1GgAO4qfQcF3EWV66Uw9sYD1T_tu_rmKYjYT5YXyaxtki08r50YHA-Jw4obKcDHt6_sDONANUA7pCYjIeFGt0mv1Zs',
+                '_yPV-YZgPu0_edJc3I8o1SUKqUucgYVKlbTrKqVyl3sxjQo3u73nGtQq190q3W_ebhVnQWLC8A4JFhbjWDCTzY8i7shadOvvSEeAfuPqsyK5JERqw-tbJm_0nvR8bShIcXzyrYDIg_ZBU_wNKbFzoCXHmh-CNsuKpb6NyBQPsIrU',
+                '_-67MXDuic5c7e4Febc1QuI456bgmfeMnmp3rWcGWzcMIPytythDMqmZISsGGsLVFUOQxsGjm7s3ULV-307L3wd47B4K4BtUhTR5cyKMI4y5Ld-UstbevtgOURqLsc_XIhyFilGTJ8ORTRW7RI3O83xtRu-_0lRg9WcmnhWERBIU',
+            ];
+        }
+        __decorate([
+            $mol_mem
+        ], $giper_baza_auth_mock, "current", null);
+        $.$giper_baza_auth = $giper_baza_auth_mock;
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_test({
+        'ordered links'() {
+            var graph = new $mol_graph();
+            graph.link('A', 'B', 'E');
+            $mol_assert_equal(graph.edge_out('A', 'B'), 'E');
+            $mol_assert_equal(graph.edge_in('B', 'A'), 'E');
+            $mol_assert_equal(graph.edge_out('B', 'A'), null);
+            $mol_assert_equal(graph.edge_in('A', 'B'), null);
+        },
+        'nodes without edges'() {
+            var graph = new $mol_graph();
+            graph.nodes.add('A');
+            graph.nodes.add('B');
+            graph.nodes.add('C');
+            graph.nodes.add('D');
+            graph.acyclic(edge => 0);
+            $mol_assert_equal([...graph.sorted].join(''), 'ABCD');
+        },
+        'partial ordering'() {
+            var graph = new $mol_graph();
+            graph.nodes.add('A');
+            graph.nodes.add('B');
+            graph.nodes.add('C');
+            graph.nodes.add('D');
+            graph.link('B', 'C', { priority: 0 });
+            graph.acyclic(edge => edge.priority);
+            $mol_assert_equal([...graph.sorted].join(''), 'ACBD');
+        },
+        'sorting must cut cycles at low priority edges A'() {
+            var graph = new $mol_graph();
+            graph.link('A', 'B', { priority: 0 });
+            graph.link('B', 'C', { priority: -2 });
+            graph.link('C', 'D', { priority: 0 });
+            graph.link('D', 'A', { priority: -1 });
+            graph.acyclic(edge => edge.priority);
+            $mol_assert_equal([...graph.sorted].join(''), 'BADC');
+        },
+        'sorting must cut cycles at low priority edges B'() {
+            var graph = new $mol_graph();
+            graph.link('B', 'C', { priority: -2 });
+            graph.link('C', 'D', { priority: 0 });
+            graph.link('D', 'A', { priority: -1 });
+            graph.link('A', 'B', { priority: 0 });
+            graph.acyclic(edge => edge.priority);
+            $mol_assert_equal([...graph.sorted].join(''), 'BADC');
+        },
+        'sorting must cut cycles at low priority edges C'() {
+            var graph = new $mol_graph();
+            graph.link('C', 'D', { priority: 0 });
+            graph.link('D', 'A', { priority: -1 });
+            graph.link('A', 'B', { priority: 0 });
+            graph.link('B', 'C', { priority: -2 });
+            graph.acyclic(edge => edge.priority);
+            $mol_assert_equal([...graph.sorted].join(''), 'BADC');
+        },
+        'sorting must cut cycles at low priority edges D'() {
+            var graph = new $mol_graph();
+            graph.link('D', 'A', { priority: -1 });
+            graph.link('A', 'B', { priority: 0 });
+            graph.link('B', 'C', { priority: -2 });
+            graph.link('C', 'D', { priority: 0 });
+            graph.acyclic(edge => edge.priority);
+            $mol_assert_equal([...graph.sorted].join(''), 'BADC');
+        },
+        'sorting must group cutted cycles'() {
+            var graph = new $mol_graph();
+            graph.link('A', 'B', 0);
+            graph.link('B', 'C', 0);
+            graph.link('C', 'D', -2);
+            graph.link('D', 'E', 0);
+            graph.link('E', 'C', 0);
+            graph.acyclic(edge => edge);
+            $mol_assert_equal([...graph.sorted].join(''), 'CEDBA');
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_test({
+        'parse and serial'() {
+            $mol_assert_equal(new $mol_time_duration('P42.1Y').toString(), 'P42.1YT');
+            $mol_assert_equal(new $mol_time_duration('P42.1M').toString(), 'P42.1MT');
+            $mol_assert_equal(new $mol_time_duration('P42.1D').toString(), 'P42.1DT');
+            $mol_assert_equal(new $mol_time_duration('PT42.1h').toString(), 'PT42.1H');
+            $mol_assert_equal(new $mol_time_duration('PT42.1m').toString(), 'PT42.1M');
+            $mol_assert_equal(new $mol_time_duration('PT42.1s').toString(), 'PT42.1S');
+            $mol_assert_equal(new $mol_time_duration('P1Y2M3DT4h5m6.7s').toString(), 'P1Y2M3DT4H5M6.7S');
+        },
+        'negatives'() {
+            $mol_assert_equal(new $mol_time_duration('P-1Y-2M-3DT-4h-5m-6.7s').toString(), new $mol_time_duration('-P1Y2M3DT4h5m6.7s').toString(), 'P-1Y-2M-3DT-4H-5M-6.7S');
+            $mol_assert_equal(new $mol_time_duration('-P-1Y-2M-3DT-4h-5m-6.7s').toString(), 'P1Y2M3DT4H5M6.7S');
+        },
+        'format typed'() {
+            $mol_assert_equal(new $mol_time_duration('P1Y2M3DT4h5m6s').toString('P#Y#M#DT#h#m#s'), 'P1Y2M3DT4H5M6S');
+        },
+        'format readable'() {
+            $mol_assert_equal(new $mol_time_duration('P1Y2M3DT4h5m6s').toString('hh:mm:ss.sss'), '04:05:06.000');
+        },
+        'normalization'() {
+            $mol_assert_equal(new $mol_time_duration('P1Y2M3DT44h55m66s').normal.toString(), 'P1Y2M4DT20H56M6S');
+            $mol_assert_equal(new $mol_time_duration('P-1Y-2M-3DT-44h-55m-66s').normal.toString(), 'P-1Y-2M-4DT-20H-56M-6S');
+        },
+        'comparison'() {
+            const iso = 'P1Y1M1DT1h1m1s';
+            $mol_assert_equal(new $mol_time_duration(iso), new $mol_time_duration(iso));
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_test({
+        'parse and serial'() {
+            $mol_assert_equal(new $mol_time_moment('2014').toString(), '2014');
+            $mol_assert_equal(new $mol_time_moment('2014-01').toString(), '2014-01');
+            $mol_assert_equal(new $mol_time_moment('2014-01-02').toString(), '2014-01-02');
+            $mol_assert_equal(new $mol_time_moment('2014-01-02T03').toString(), '2014-01-02T03');
+            $mol_assert_equal(new $mol_time_moment('2014-01-02T03:04').toString(), '2014-01-02T03:04');
+            $mol_assert_equal(new $mol_time_moment('2014-01-02T03:04:05').toString(), '2014-01-02T03:04:05');
+            $mol_assert_equal(new $mol_time_moment('2014-01-02T03:04:05.006').toString(), '2014-01-02T03:04:05.006');
+            $mol_assert_equal(new $mol_time_moment('2014-01-02T03:04:05.006Z').toString(), '2014-01-02T03:04:05.006+00:00');
+            $mol_assert_equal(new $mol_time_moment('2014-01-02T03:04:05.006+07:00').toString(), '2014-01-02T03:04:05.006+07:00');
+            $mol_assert_equal(new $mol_time_moment('2014-01-02T03:04:05+07:08').toString(), '2014-01-02T03:04:05+07:08');
+            $mol_assert_equal(new $mol_time_moment('2014-01-02T03:04+07:08').toString(), '2014-01-02T03:04+07:08');
+            $mol_assert_equal(new $mol_time_moment('T03:04+07:08').toString(), 'T03:04+07:08');
+            $mol_assert_equal(new $mol_time_moment('T03:04:05').toString(), 'T03:04:05');
+            $mol_assert_equal(new $mol_time_moment('T03:04').toString(), 'T03:04');
+            $mol_assert_equal(new $mol_time_moment('T03').toString(), 'T03');
+        },
+        'format simple'() {
+            $mol_assert_equal(new $mol_time_moment('2014-01-02T01:02:03.000000').toString('AD YY-M-D h:m:s'), '21 14-1-2 1:2:3');
+        },
+        'format padded'() {
+            $mol_assert_equal(new $mol_time_moment('2014-01-02T01:02:03.000').toString('YYYY-MM-DD hh:mm:ss'), '2014-01-02 01:02:03');
+        },
+        'format time zone'() {
+            $mol_assert_equal(new $mol_time_moment('2014-01-02T01:02:03+05:00').toString('Z'), '+05:00');
+        },
+        'format names'() {
+            new $mol_time_moment('2014-01-02T01:02:03.000').toString('Month Mon | WeekDay WD');
+        },
+        'shifting'() {
+            $mol_assert_equal(new $mol_time_moment('T15:54:58.243+03:00').shift({}).toString(), 'T15:54:58.243+03:00');
+            $mol_assert_equal(new $mol_time_moment('2014-01-02').shift('P1Y').toString(), '2015-01-02');
+            $mol_assert_equal(new $mol_time_moment('2014-01-02').shift('P12M').toString(), '2015-01-02');
+            $mol_assert_equal(new $mol_time_moment('2014-01-02').shift('P365D').toString(), '2015-01-02');
+            $mol_assert_equal(new $mol_time_moment('2014-01-02').shift('PT8760h').toString(), '2015-01-02');
+            $mol_assert_equal(new $mol_time_moment('2014-01').shift('PT8760h').toString(), '2015-01');
+            $mol_assert_equal(new $mol_time_moment('2014-01').shift('PT-8760h').toString(), '2013-01');
+        },
+        'native from reduced'() {
+            $mol_assert_equal(new $mol_time_moment('T15:00').native.toISOString().slice(0, -5), new $mol_time_moment().merge('T15:00:00').toOffset('Z').toString().slice(0, -6));
+        },
+        'normalization'() {
+            $mol_assert_equal(new $mol_time_moment({ year: 2015, month: 6, day: 34 }).normal.toString(), '2015-08-04');
+            $mol_assert_equal(new $mol_time_moment('2024-09-30 19:00+03:00').normal.month, 8);
+        },
+        'renormalization'() {
+            $mol_assert_equal(new $mol_time_moment('2024-08').normal.toString(), '2024-08');
+            $mol_assert_equal(new $mol_time_moment('2024-11').normal.toString(), '2024-11');
+        },
+        'iso week day'() {
+            $mol_assert_equal(new $mol_time_moment('2017-09-17').weekday, $mol_time_moment_weekdays.sunday);
+            $mol_assert_equal(new $mol_time_moment('2017-09-18').weekday, $mol_time_moment_weekdays.monday);
+        },
+        'change offset'() {
+            $mol_assert_equal(new $mol_time_moment('2021-04-10 +03:00').toOffset('Z').toString(), '2021-04-09T21:00:00+00:00');
+        },
+        'comparison'() {
+            const iso = '2021-01-02T03:04:05.678+09:10';
+            $mol_assert_equal(new $mol_time_moment(iso), new $mol_time_moment(iso));
+        },
+        'array keeps zero offset'() {
+            const moment = new $mol_time_moment('2026-01-25T16:37:36.129+00:00');
+            const restored = new $mol_time_moment(moment.toArray());
+            $mol_assert_equal(restored.offset?.count('PT1m'), 0);
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_test({
+        'Is number'() {
+            $mol_data_number(0);
+        },
+        'Is not number'() {
+            $mol_assert_fail(() => {
+                $mol_data_number('x');
+            }, 'x is not a number');
+        },
+        'Is object number'() {
+            $mol_assert_fail(() => {
+                $mol_data_number(new Number(''));
+            }, '0 is not a number');
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_test({
+        'Is integer'() {
+            $mol_data_integer(0);
+        },
+        'Is float'() {
+            $mol_assert_fail(() => {
+                $mol_data_integer(1.1);
+            }, '1.1 is not an integer');
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_test({
+        'tagged typing'() {
+            const { Weight, Length } = $mol_data_tagged({
+                Weight: $mol_data_integer,
+                Length: $mol_data_integer,
+            });
+            Length(20); // Validate
+            let len = Length(10); // Inferred type
+            len = 20; // Explicit type
+            let num = len; // Implicit cast
+            len = Length(Weight(20)); // Explicit cast
+            // len = 20 // Compile time error
+            // len = Weight( 20 ) // Compile time error
+            // len = Length( 20.1 ) // Run time error
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_test({
+        'config by value'() {
+            const N = $mol_data_setup((a) => a, 5);
+            $mol_assert_equal(N.config, 5);
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_test({
+        'function'() {
+            $mol_assert_not($mol_func_is_class(function () { }));
+        },
+        'generator'() {
+            $mol_assert_not($mol_func_is_class(function* () { }));
+        },
+        'async'() {
+            $mol_assert_not($mol_func_is_class(async function () { }));
+        },
+        'arrow'() {
+            $mol_assert_not($mol_func_is_class(() => null));
+        },
+        'named class'() {
+            $mol_assert_ok($mol_func_is_class(class Foo {
+            }));
+        },
+        'unnamed class'() {
+            $mol_assert_ok($mol_func_is_class(class {
+            }));
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_test({
+        // @todo enable on strict
+        // 'no functions'() {
+        // 	const stringify = $mol_data_pipe()
+        // 	type Type = $mol_type_assert<
+        // 		typeof stringify,
+        // 		( input : never )=> never
+        // 	>
+        // },
+        'single function'() {
+            const stringify = $mol_data_pipe((input) => input.toString());
+            $mol_assert_equal(stringify(5), '5');
+        },
+        'two functions'() {
+            const isLong = $mol_data_pipe((input) => input.toString(), (input) => input.length > 2);
+            $mol_assert_equal(isLong(5.0), false);
+            $mol_assert_equal(isLong(5.1), true);
+        },
+        'three functions'() {
+            const pattern = $mol_data_pipe((input) => input.toString(), (input) => new RegExp(input), (input) => input.toString());
+            $mol_assert_equal(pattern(5), '/5/');
+        },
+        'classes'() {
+            class Box {
+                value;
+                constructor(value) {
+                    this.value = value;
+                }
+            }
+            const boxify = $mol_data_pipe((input) => input.toString(), Box);
+            $mol_assert_ok(boxify(5) instanceof Box);
+            $mol_assert_like(boxify(5).value, '5');
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($_1) {
+    $mol_test({
+        'Watch one value'($) {
+            class App extends $mol_object2 {
+                static $ = $;
+                static dict = new $mol_wire_dict();
+                static lucky() {
+                    return this.dict.get(777);
+                }
+            }
+            __decorate([
+                $mol_wire_solo
+            ], App, "lucky", null);
+            $mol_assert_equal(App.lucky(), undefined);
+            App.dict.set(666, 6666);
+            $mol_assert_equal(App.lucky(), undefined);
+            App.dict.set(777, 7777);
+            $mol_assert_equal(App.lucky(), 7777);
+            App.dict.delete(777);
+            $mol_assert_equal(App.lucky(), undefined);
+        },
+        'Watch item channel'($) {
+            class App extends $mol_object2 {
+                static $ = $;
+                static dict = new $mol_wire_dict();
+                static lucky() {
+                    return this.dict.item(777);
+                }
+            }
+            __decorate([
+                $mol_wire_solo
+            ], App, "lucky", null);
+            $mol_assert_equal(App.lucky(), null);
+            App.dict.item(666, 6666);
+            $mol_assert_equal(App.lucky(), null);
+            App.dict.item(777, 7777);
+            $mol_assert_equal(App.lucky(), 7777);
+            App.dict.item(777, null);
+            $mol_assert_equal(App.lucky(), null);
+        },
+        'Watch size'($) {
+            class App extends $mol_object2 {
+                static $ = $;
+                static dict = new $mol_wire_dict();
+                static size() {
+                    return this.dict.size;
+                }
+            }
+            __decorate([
+                $mol_wire_solo
+            ], App, "size", null);
+            $mol_assert_equal(App.size(), 0);
+            App.dict.set(666, 6666);
+            $mol_assert_equal(App.size(), 1);
+            App.dict.set(777, 7777);
+            $mol_assert_equal(App.size(), 2);
+            App.dict.delete(777);
+            $mol_assert_equal(App.size(), 1);
+        },
+        'Watch for-of'($) {
+            class App extends $mol_object2 {
+                static $ = $;
+                static dict = new $mol_wire_dict();
+                static sum() {
+                    let keys = 0;
+                    let vals = 0;
+                    for (const [key, val] of this.dict) {
+                        keys += key;
+                        vals += val;
+                    }
+                    return [keys, vals];
+                }
+            }
+            __decorate([
+                $mol_wire_solo
+            ], App, "sum", null);
+            $mol_assert_like(App.sum(), [0, 0]);
+            App.dict.set(111, 1111);
+            $mol_assert_like(App.sum(), [111, 1111]);
+            App.dict.set(222, 2222);
+            $mol_assert_like(App.sum(), [333, 3333]);
+            App.dict.delete(111);
+            $mol_assert_like(App.sum(), [222, 2222]);
+        },
+        'Watch forEach'($) {
+            class App extends $mol_object2 {
+                static $ = $;
+                static dict = new $mol_wire_dict();
+                static sum() {
+                    let keys = 0;
+                    let vals = 0;
+                    this.dict.forEach((val, key) => {
+                        keys += key;
+                        vals += val;
+                    });
+                    return [keys, vals];
+                }
+            }
+            __decorate([
+                $mol_wire_solo
+            ], App, "sum", null);
+            $mol_assert_like(App.sum(), [0, 0]);
+            App.dict.set(111, 1111);
+            $mol_assert_like(App.sum(), [111, 1111]);
+            App.dict.set(222, 2222);
+            $mol_assert_like(App.sum(), [333, 3333]);
+            App.dict.delete(111);
+            $mol_assert_like(App.sum(), [222, 2222]);
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_test({
+        'triplets'() {
+            $mol_assert_equal(new $mol_time_interval('2015-01-01/P1M').end.toString(), '2015-02-01');
+            $mol_assert_equal(new $mol_time_interval('P1M/2015-02-01').start.toString(), '2015-01-01');
+            $mol_assert_equal(new $mol_time_interval('2015-01-01/2015-02-01').duration.toString(), 'PT2678400S');
+        },
+        'comparison'() {
+            const iso = '2021-01-02/2022-03-04';
+            $mol_assert_like(new $mol_time_interval(iso), new $mol_time_interval(iso));
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($_1) {
+    var $$;
+    (function ($$) {
+        $mol_test({
+            "1 byte int"($) {
+                $mol_assert_equal($mol_bigint_encode(0n), new Uint8Array(new Int8Array([0]).buffer));
+                $mol_assert_equal($mol_bigint_encode(1n), new Uint8Array(new Int8Array([1]).buffer));
+                $mol_assert_equal($mol_bigint_encode(-1n), new Uint8Array(new Int8Array([-1]).buffer));
+                $mol_assert_equal($mol_bigint_encode(127n), new Uint8Array(new Int8Array([127]).buffer));
+                $mol_assert_equal($mol_bigint_encode(-128n), new Uint8Array(new Int8Array([-128]).buffer));
+            },
+            "2 byte int"($) {
+                $mol_assert_equal($mol_bigint_encode(128n), new Uint8Array(new Int16Array([128]).buffer));
+                $mol_assert_equal($mol_bigint_encode(-129n), new Uint8Array(new Int16Array([-129]).buffer));
+                $mol_assert_equal($mol_bigint_encode(128n * 256n - 1n), new Uint8Array(new Int16Array([128 * 256 - 1]).buffer));
+                $mol_assert_equal($mol_bigint_encode(-128n * 256n), new Uint8Array(new Int16Array([-128 * 256]).buffer));
+            },
+            "3 byte int"($) {
+                $mol_assert_equal($mol_bigint_encode(128n * 256n), new Uint8Array(new Int32Array([128 * 256]).buffer).slice(0, 3));
+                $mol_assert_equal($mol_bigint_encode(-128n * 256n - 1n), new Uint8Array(new Int32Array([-128 * 256 - 1]).buffer).slice(0, 3));
+                $mol_assert_equal($mol_bigint_encode(128n * 256n ** 2n - 1n), new Uint8Array(new Int32Array([128 * 256 ** 2 - 1]).buffer).slice(0, 3));
+                $mol_assert_equal($mol_bigint_encode(-128n * 256n ** 2n), new Uint8Array(new Int32Array([-128 * 256 ** 2]).buffer).slice(0, 3));
+            },
+            "4 byte int"($) {
+                $mol_assert_equal($mol_bigint_encode(128n * 256n ** 2n), new Uint8Array(new Int32Array([128 * 256 ** 2]).buffer));
+                $mol_assert_equal($mol_bigint_encode(-128n * 256n ** 2n - 1n), new Uint8Array(new Int32Array([-128 * 256 ** 2 - 1]).buffer));
+                $mol_assert_equal($mol_bigint_encode(128n * 256n ** 3n - 1n), new Uint8Array(new Int32Array([128 * 256 ** 3 - 1]).buffer));
+                $mol_assert_equal($mol_bigint_encode(-128n * 256n ** 3n), new Uint8Array(new Int32Array([-128 * 256 ** 3]).buffer));
+            },
+            "8 byte int"($) {
+                $mol_assert_equal($mol_bigint_encode(128n * 256n ** 7n - 1n), new Uint8Array(new BigInt64Array([128n * 256n ** 7n - 1n]).buffer));
+                $mol_assert_equal($mol_bigint_encode(-128n * 256n ** 7n), new Uint8Array(new BigInt64Array([-128n * 256n ** 7n]).buffer));
+            },
+        });
+    })($$ = $_1.$$ || ($_1.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($_1) {
+    var $$;
+    (function ($$) {
+        function check(text, bytes) {
+            const ideal = new Uint8Array(bytes);
+            const actual = $mol_charset_ucf_encode(text);
+            $mol_assert_equal($mol_charset_ucf_decode(actual), text);
+            $mol_assert_equal(actual, ideal);
+        }
+        $mol_test({
+            "Full ASCII compatible"($) {
+                check('hi', [0x68, 0x69]);
+            },
+            "1B ASCII with diacritic"($) {
+                check('allo\u0300', [0x61, 0x6C, 0x6C, 0x6F, 0xE2]);
+            },
+            "1B Cyrillic"($) {
+                check('мир', [0x88, 0x3C, 0xE2, 0x40, 0xF8]);
+            },
+            "1B Cyrillic with nummbers and punctuation"($) {
+                check('м.1', [0x88, 0x3C, 0x2E, 0x31, 0xF8]);
+            },
+            "2B Kanji"($) {
+                check('美', [0xF9, 0x0E, 0x63, 0x87]);
+            },
+            "3B rare Kanji"($) {
+                check('𲎯', [0xF7, 0x2F, 0x47, 0x0C, 0x89]);
+            },
+            "1B Kana"($) {
+                check('しい', [0xE0, 0x57, 0x44, 0xA0]);
+            },
+            "2B Emoji"($) {
+                check('🏴', [0xFF, 0x74, 0x4B, 0x81]);
+            },
+            "2B Emoji with 1B modifiers"($) {
+                check('🏴‍☠', [0xFF, 0x74, 0x4B, 0xC1, 0x0D, 0x8C, 0xA9, 0xB4]);
+            },
+            "2B Emoji with 3B Tag"($) {
+                check('🏴\u{E007F}', [0xFF, 0x74, 0x4B, 0xF8, 0x7F, 0x00, 0xF3, 0x89]);
+            },
+            "Mixed scripts"($) {
+                check('allô 美しい мир, 🏴‍☠\n', [
+                    0x61, 0x6C, 0x6C, 0x6F, 0xEA, 0x20, // allô 
+                    0xF9, 0x0E, 0x63, 0xE7, 0x57, 0x44, 0x20, // 美しい 
+                    0xA8, 0x3C, 0xE2, 0x40, 0x2C, 0x20, // мир, 
+                    0xF7, 0x74, 0x4B, 0xC1, 0x0D, 0x8C, 0xA9, 0x0A, // 🏴‍☠\n
+                    0xB4,
+                ]);
+            },
+            "Wrong ending"($) {
+                const bin = new Uint8Array([0x88, 0x3C, 0xE2, 0x40]);
+                const error = $mol_assert_fail(() => $mol_charset_ucf_decode(bin), 'Wrong ending');
+                $mol_assert_equal(error.cause.mode, 166);
+                $mol_assert_equal(error.cause.text, 'мир');
+            },
+            "Wrong byte"($) {
+                const bin = new Uint8Array([0xFF, 0x74, 0x4B, 0x74, 0x9B, 0x81]);
+                const error = $mol_assert_fail(() => $mol_charset_ucf_decode(bin), 'Wrong byte');
+                $mol_assert_equal(error.cause.pos, 4);
+                $mol_assert_equal(error.cause.text, '🏴');
+            },
+            "Wrong 2B sequence length"($) {
+                const bin = new Uint8Array([0x78, 0xF9, 0x0E]);
+                const error = $mol_assert_fail(() => $mol_charset_ucf_decode(bin), 'Expected 2 bytes');
+                $mol_assert_equal(error.cause.pos, 2);
+                $mol_assert_equal(error.cause.text, 'x');
+            },
+            "Wrong 3B sequence length"($) {
+                const bin = new Uint8Array([0x78, 0xF7, 0x2F, 0x47]);
+                const error = $mol_assert_fail(() => $mol_charset_ucf_decode(bin), 'Expected 3 bytes');
+                $mol_assert_equal(error.cause.pos, 2);
+                $mol_assert_equal(error.cause.text, 'x');
+            },
+        });
+    })($$ = $_1.$$ || ($_1.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($_1) {
+    var $$;
+    (function ($$) {
+        $mol_test({
+            "1 byte int"($) {
+                $mol_assert_equal($mol_bigint_decode(new Uint8Array), 0n);
+                $mol_assert_equal($mol_bigint_decode(new Uint8Array(new Int8Array([1]).buffer)), 1n);
+                $mol_assert_equal($mol_bigint_decode(new Uint8Array(new Int8Array([-1]).buffer)), -1n);
+                $mol_assert_equal($mol_bigint_decode(new Uint8Array(new Int8Array([127]).buffer)), 127n);
+                $mol_assert_equal($mol_bigint_decode(new Uint8Array(new Int8Array([-128]).buffer)), -128n);
+            },
+            "2 byte int"($) {
+                $mol_assert_equal($mol_bigint_decode(new Uint8Array(new Int16Array([128]).buffer)), 128n);
+                $mol_assert_equal($mol_bigint_decode(new Uint8Array(new Int16Array([-129]).buffer)), -129n);
+                $mol_assert_equal($mol_bigint_decode(new Uint8Array(new Int16Array([128 * 256 - 1]).buffer)), 128n * 256n - 1n);
+                $mol_assert_equal($mol_bigint_decode(new Uint8Array(new Int16Array([-128 * 256]).buffer)), -128n * 256n);
+            },
+            "3 byte int"($) {
+                $mol_assert_equal($mol_bigint_decode(new Uint8Array(new Int32Array([128 * 256]).buffer).slice(0, 3)), 128n * 256n);
+                $mol_assert_equal($mol_bigint_decode(new Uint8Array(new Int32Array([-128 * 256 - 1]).buffer).slice(0, 3)), -128n * 256n - 1n);
+                $mol_assert_equal($mol_bigint_decode(new Uint8Array(new Int32Array([128 * 256 ** 2 - 1]).buffer).slice(0, 3)), 128n * 256n ** 2n - 1n);
+                $mol_assert_equal($mol_bigint_decode(new Uint8Array(new Int32Array([-128 * 256 ** 2]).buffer).slice(0, 3)), -128n * 256n ** 2n);
+            },
+            "4 byte int"($) {
+                $mol_assert_equal($mol_bigint_decode(new Uint8Array(new Int32Array([128 * 256 ** 2]).buffer)), 128n * 256n ** 2n);
+                $mol_assert_equal($mol_bigint_decode(new Uint8Array(new Int32Array([-128 * 256 ** 2 - 1]).buffer)), -128n * 256n ** 2n - 1n);
+                $mol_assert_equal($mol_bigint_decode(new Uint8Array(new Int32Array([128 * 256 ** 3 - 1]).buffer)), 128n * 256n ** 3n - 1n);
+                $mol_assert_equal($mol_bigint_decode(new Uint8Array(new Int32Array([-128 * 256 ** 3]).buffer)), -128n * 256n ** 3n);
+            },
+            "8 byte int"($) {
+                $mol_assert_equal($mol_bigint_decode(new Uint8Array(new BigInt64Array([128n * 256n ** 7n - 1n]).buffer)), 128n * 256n ** 7n - 1n);
+                $mol_assert_equal($mol_bigint_decode(new Uint8Array(new BigInt64Array([-128n * 256n ** 7n]).buffer)), -128n * 256n ** 7n);
+            },
+        });
+    })($$ = $_1.$$ || ($_1.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($_1) {
+    var $$;
+    (function ($$) {
+        $mol_test({
+            "Zero int"($) {
+                $mol_assert_equal($mol_bigint_decode($mol_bigint_encode(0n)), 0n);
+            },
+            "Large positive int"($) {
+                $mol_assert_equal($mol_bigint_decode($mol_bigint_encode(12345678901234567890n)), 12345678901234567890n);
+            },
+            "Large negative int"($) {
+                $mol_assert_equal($mol_bigint_decode($mol_bigint_encode(-12345678901234567890n)), -12345678901234567890n);
+            },
+        });
+    })($$ = $_1.$$ || ($_1.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+/** @jsx $mol_jsx */
+var $;
+(function ($_1) {
+    var $$;
+    (function ($$) {
+        const { uint, link, spec, blob, text, list, tupl, sint } = $mol_vary_tip;
+        const { none, both, fp16, fp32, fp64 } = $mol_vary_spec;
+        const { L1, L2, L4, L8, LA } = $mol_vary_len;
+        const str = $mol_charset_ucf_encode;
+        function check(vary, ideal, Vary = $mol_vary) {
+            const pack = Vary.pack(vary);
+            $mol_assert_equal(Vary.take(pack), vary);
+            $mol_assert_equal(pack, new Uint8Array(ideal));
+        }
+        $mol_test({
+            "vary pack logical"($) {
+                check([null], [spec | none]);
+                check([true], [$mol_vary_spec.true]);
+                check([false], [$mol_vary_spec.fake]);
+                check([undefined], [spec | both]);
+            },
+            "vary pack uint0"($) {
+                check([0], [0]);
+                check([27], [27]);
+            },
+            "vary pack uint1"($) {
+                check([28], [uint | L1, 28]);
+                check([255], [uint | L1, 255]);
+            },
+            "vary pack uint2"($) {
+                check([256], [uint | L2, 0, 1]);
+                check([256 ** 2 - 1], [uint | L2, 255, 255]);
+            },
+            "vary pack uint4"($) {
+                check([256 ** 2], [uint | L4, 0, 0, 1, 0]);
+                check([256 ** 4 - 1], [uint | L4, 255, 255, 255, 255]);
+            },
+            "vary pack uint8"($) {
+                check([256 ** 4], [uint | L8, 0, 0, 0, 0, 1, 0, 0, 0]);
+                check([Number.MAX_SAFE_INTEGER], [uint | L8, 255, 255, 255, 255, 255, 255, 31, 0]);
+                check([256n ** 8n - 1n], [uint | L8, 255, 255, 255, 255, 255, 255, 255, 255]);
+            },
+            "vary pack sint0"($) {
+                check([-1], [-1]);
+                check([-27], [-27]);
+            },
+            "vary pack sint1"($) {
+                check([-28,], [sint | -L1, -28]);
+                check([-256 / 2], [sint | -L1, 128]);
+            },
+            "vary pack sint2"($) {
+                check([-256 / 2 - 1], [sint | -L2, 127, 255]);
+                check([-(256 ** 2) / 2], [sint | -L2, 0, 128]);
+            },
+            "vary pack sint4"($) {
+                check([-(256 ** 2) / 2 - 1], [sint | -L4, 255, 127, 255, 255]);
+                check([-(256 ** 4) / 2], [sint | -L4, 0, 0, 0, 128]);
+            },
+            "vary pack sint8"($) {
+                check([-(256 ** 4) / 2 - 1], [sint | -L8, 255, 255, 255, 127, 255, 255, 255, 255]);
+                check([Number.MIN_SAFE_INTEGER], [sint | -L8, 1, 0, 0, 0, 0, 0, 224, 255]);
+                check([-(2n ** 63n)], [sint | -L8, 0, 0, 0, 0, 0, 0, 0, 128]);
+            },
+            "vary pack bigint"($) {
+                check([2n ** 64n], [sint | -LA, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]);
+                check([2n ** 2111n], [sint | -LA, 0, 1, ...Array.from({ length: 263 }, () => 0), 128, 0]);
+                check([-1n - 2n ** 64n], [sint | -LA, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 254]);
+                check([-1n - 2n ** 2111n], [sint | -LA, 0, 1, ...Array.from({ length: 263 }, () => 255), -129, 255]);
+            },
+            "vary pack float"($) {
+                check([1.5], [fp64, ...new Uint8Array(new Float64Array([1.5]).buffer)]);
+            },
+            "vary pack list"($) {
+                check([[1, 2, 3]], [list | 3, 1, 2, 3]);
+                check([[[], [1], [2, 3]]], [list | 3, list | 0, list | 1, 1, list | 2, 2, 3]);
+            },
+            "vary pack dedup list"($) {
+                const pair = [1, 2];
+                check([[pair, pair]], [list | 2, list | 2, 1, 2, link | 0]);
+                const seven = [7];
+                const box = [seven];
+                check([[box, box, seven]], [list | 3, list | 1, list | 1, 7, link | 1, link | 0]);
+            },
+            "vary pack cyclic list"($) {
+                const foo = [];
+                foo.push([foo]);
+                $mol_assert_fail(() => $mol_vary.pack([foo]), 'Cyclic refs');
+            },
+            "vary pack dedup uint"($) {
+                check([[28, 28]], [list | 2, uint | L1, 28, link | 0]);
+                check([[2n ** 64n, 2n ** 64n]], [list | 2, sint | -LA, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, link | 0]);
+            },
+            "vary pack dedup float"($) {
+                check([[1.5, 1.5]], [list | 2, fp64, ...new Uint8Array(new Float64Array([1.5]).buffer), link | 0]);
+            },
+            "vary pack text"($) {
+                check(['foo'], [text | 3, ...str('foo')]);
+                check(['абв'], [text | 5, ...str('абв')]);
+                const long_lat = 'abcdefghijklmnopqrst';
+                check([long_lat], [text | L1, 20, ...str(long_lat)]);
+                const long_cyr = 'абвгдеёжзийклмнопрст';
+                check([long_cyr], [text | L1, 22, ...str(long_cyr)]);
+            },
+            "vary pack dedup text"($) {
+                check([["f", "f"]], [list | 2, text | 1, ...str('f'), link | 0]);
+            },
+            "vary pack blob"($) {
+                check([new Uint8Array([1, 255])], [blob | 2, uint | L1, 1, 255]);
+                check([new Int8Array([-128, 127])], [blob | 2, sint | ~L1, -128, 127]);
+                check([new Uint32Array([255])], [blob | 4, uint | L4, 255, 0, 0, 0]);
+                check([new Int32Array([-128])], [blob | 4, sint | ~L4, -128, 255, 255, 255]);
+                check([new BigUint64Array([255n])], [blob | 8, uint | L8, 255, 0, 0, 0, 0, 0, 0, 0]);
+                check([new BigInt64Array([-128n])], [blob | 8, sint | ~L8, -128, 255, 255, 255, 255, 255, 255, 255]);
+                check([new Float32Array([1.5])], [blob | 4, fp32, ...new Uint8Array(new Float32Array([1.5]).buffer)]);
+                check([new Float64Array([1.5])], [blob | 8, fp64, ...new Uint8Array(new Float64Array([1.5]).buffer)]);
+            },
+            "vary pack dedup blob"($) {
+                const part = new Uint8Array([1, 2]);
+                check([[part, part]], [list | 2, blob | 2, uint | L1, 1, 2, link | 0]);
+            },
+            "vary pack struct"($) {
+                check([{ x: 1, y: 2 }], [tupl | 2, list | 2, text | 1, ...str('x'), text | 1, ...str('y'), 1, 2]);
+                check([{ x: {}, y: { a: 1 } }], [tupl | 2, list | 2, text | 1, ...str('x'), text | 1, ...str('y'), tupl | 0, list | 0, tupl | 1, list | 1, text | 1, ...str('a'), 1]);
+            },
+            "vary pack struct shape dedup"($) {
+                check([[{}, { foo: 1 }, { foo: 2 }]], [list | 3, tupl | 0, list | 0, tupl | 1, list | 1, text | 3, ...str('foo'), 1, tupl | 1, link | 3, 2]);
+                check([{ x: 1, y: { x: 2, y: 3 } }], [tupl | 2, list | 2, text | 1, ...str('x'), text | 1, ...str('y'), 1, tupl | 2, link | 2, 2, 3]);
+            },
+            "vary pack struct full dedup"($) {
+                const item = { x: 1 };
+                check([[item, item]], [list | 2, tupl | 1, list | 1, text | 1, ...str('x'), 1, link | 2]);
+                const part = { x: 1, y: 2 };
+                check([{ x: part, y: part }], [tupl | 2, list | 2, text | 1, ...str('x'), text | 1, ...str('y'), tupl | 2, link | 2, 1, 2, link | 3]);
+            },
+            "vary pack cyclic struct"($) {
+                const foo = { bar: null };
+                foo.bar = foo;
+                $mol_assert_fail(() => $mol_vary.pack([foo]), 'Cyclic refs');
+            },
+            "vary pack Map"($) {
+                check([new Map([['foo', 1], [2, 'bar']])], [tupl | 2, list | 2, text | 4, ...str('keys'), text | 4, ...str('vals'), list | 2, text | 3, ...str('foo'), 2, list | 2, 1, text | 3, ...str('bar')]);
+            },
+            "vary pack Set"($) {
+                check([new Set([7, 'foo'])], [tupl | 1, list | 1, text | 3, ...str('set'), list | 2, 7, text | 3, ...str('foo')]);
+            },
+            "vary pack Date"($) {
+                const date1 = new Date('2025-01-02T03:04:05');
+                check([date1], [tupl | 1, list | 1, text | $mol_vary_len.L1, 9, ...str('unix_time'), uint | L4, ...new Uint8Array(new Uint32Array([date1.valueOf() / 1000]).buffer)]);
+                const date2 = new Date('2025-01-02T03:04:05.678');
+                check([date2], [tupl | 1, list | 1, text | $mol_vary_len.L1, 9, ...str('unix_time'), fp64, ...new Uint8Array(new Float64Array([date2.valueOf() / 1000]).buffer)]);
+            },
+            "vary pack DOM Element"($) {
+                $mol_assert_equal($mol_dom_serialize($mol_jsx("div", null,
+                    $mol_jsx("span", null),
+                    $mol_jsx("br", null),
+                    " ")), $mol_dom_serialize($mol_vary.take($mol_vary.pack([$mol_jsx("div", null,
+                        $mol_jsx("span", null),
+                        $mol_jsx("br", null),
+                        " ")]))[0]));
+            },
+            "vary pack custom types in rooms"($) {
+                class Foo {
+                    a;
+                    b;
+                    constructor(a, b) {
+                        this.a = a;
+                        this.b = b;
+                    }
+                    ;
+                    [Symbol.iterator]() {
+                        return [this.a, this.b].values();
+                    }
+                }
+                const Vary = $mol_vary.zone();
+                Vary.type({
+                    type: Foo,
+                    keys: ['summ', 'diff'],
+                    lean: foo => [foo.a + foo.b, foo.a - foo.b],
+                    rich: ([summ, diff]) => new Foo((summ + diff) / 2, (summ - diff) / 2),
+                });
+                // restore
+                check([new Foo(4, 2)], [tupl | 2, list | 2, text | 4, ...str('summ'), text | 4, ...str('diff'), 6, 2], Vary);
+                // isolated
+                $mol_assert_equal($mol_vary.take($mol_vary.pack([new Foo(4, 2)])), [{ a: 4, b: 2 }]);
+                // inherited
+                $mol_assert_equal(Vary.take(Vary.pack([new Map([[1, 2]])])), [new Map([[1, 2]])]);
+            },
+            "vary pack sequences"($) {
+                check([], []);
+                check([7], [7]);
+                check([3, 4], [3, 4]);
+                check([['foo', 'foo'], ['bar', 'bar']], [list | 2, text | 3, ...str('foo'), link | 0, list | 2, text | 3, ...str('bar'), link | 0]);
+            },
+        });
+    })($$ = $_1.$$ || ($_1.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+/** @jsx $mol_jsx */
+var $;
+(function ($_1) {
+    var $$;
+    (function ($$) {
+        function check(vary) {
+            $mol_assert_equal(vary, $giper_baza_vary.take($giper_baza_vary.pack([vary]))[0]);
+        }
+        $mol_test({
+            "Bin"($) {
+                check(null);
+                check(new Uint8Array([1, 2, 3]));
+            },
+            "Bool"($) {
+                check(false);
+                check(true);
+            },
+            "Int"($) {
+                check(0);
+                check(4611686018427387904n);
+            },
+            "Real"($) {
+                check(0);
+                check(Math.PI);
+                check(Number.NaN);
+                check(Number.POSITIVE_INFINITY);
+                check(Number.NEGATIVE_INFINITY);
+                check(Number.MAX_SAFE_INTEGER);
+                check(Number.MIN_SAFE_INTEGER);
+                check(BigInt(Number.MAX_VALUE));
+                check(Number.MIN_VALUE);
+            },
+            "Link"($) {
+                check(new $giper_baza_link(''));
+                check($giper_baza_link.from_int(123456789));
+            },
+            "Str"($) {
+                check('');
+                check('123');
+                check('🐱‍👤');
+            },
+            "Time"($) {
+                check(new $mol_time_moment('1984-08-04T09:05:13.666+03:00'));
+                check(new $mol_time_moment);
+            },
+            "Dura"($) {
+                check(new $mol_time_duration('P1Y2M3DT4h5m6.6s'));
+            },
+            "Span"($) {
+                check(new $mol_time_interval('T09:00/PT9h'));
+            },
+            "JSON"($) {
+                check({ foo: ['bar'] });
+                check([{ foo: 'bar' }]);
+            },
+            "DOM"($) {
+                const xml = ($mol_jsx("div", null,
+                    $mol_jsx("span", { class: "bar" }, "xxx")));
+                $mol_assert_equal($mol_dom_serialize($giper_baza_vary.take($giper_baza_vary.pack([xml]))[0]), $mol_dom_serialize(xml));
+            },
+            "Tree"($) {
+                const tree = $.$mol_tree2_from_string(`
+				foo \\bar
+					foo \\bar
+			`);
+                $mol_assert_equal($.$mol_tree2_to_string($giper_baza_vary.take($giper_baza_vary.pack([tree]))[0]), $.$mol_tree2_to_string(tree));
+            },
+        });
+    })($$ = $_1.$$ || ($_1.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($_1) {
+    $mol_test_mocks.push($ => {
+        class $mol_bus extends $.$mol_bus {
+            send() { }
+        }
+        $.$mol_bus = $mol_bus;
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($_1) {
+    $mol_test_mocks.push($ => {
+        class $giper_baza_land_mock extends $.$giper_baza_land {
+            sync() {
+                return this;
+            }
+        }
+        $.$giper_baza_land = $giper_baza_land_mock;
+    });
+    $mol_test({
+        async 'Give rights'($) {
+            const auth0 = await $.$giper_baza_auth.grab();
+            const auth1 = await $.$giper_baza_auth.grab();
+            const auth2 = await $.$giper_baza_auth.grab();
+            const land0 = $giper_baza_land.make({ $, auth: () => auth0 });
+            const land1 = $giper_baza_land.make({ $, link: () => land0.link(), auth: () => auth1 });
+            $mol_assert_equal(land0.lord_rank(land0.link()), $giper_baza_rank_rule);
+            $mol_assert_equal(land0.lord_rank(auth1.pass().lord()), $giper_baza_rank_read);
+            land1.give(auth2.pass(), $giper_baza_rank_post('just'));
+            $mol_assert_equal(land0.pass_rank(auth1.pass()), $giper_baza_rank_read);
+            land0.give(auth1.pass(), $giper_baza_rank_read);
+            $mol_assert_equal(land0.pass_rank(auth1.pass()), $giper_baza_rank_read);
+            land0.give(auth1.pass(), $giper_baza_rank_read);
+            $mol_assert_equal(land0.pass_rank(auth1.pass()), $giper_baza_rank_read);
+            land0.give(auth1.pass(), $giper_baza_rank_post('just'));
+            $mol_assert_equal(land0.pass_rank(auth1.pass()), $giper_baza_rank_post('just'));
+            land0.give(auth1.pass(), $giper_baza_rank_pull('just'));
+            $mol_assert_equal(land0.pass_rank(auth1.pass()), $giper_baza_rank_pull('just'));
+            land0.give(auth1.pass(), $giper_baza_rank_rule);
+            $mol_assert_equal(land0.pass_rank(auth1.pass()), $giper_baza_rank_rule);
+            land0.give(auth1.pass(), $giper_baza_rank_post('just'));
+            $mol_assert_equal(land0.pass_rank(auth1.pass()), $giper_baza_rank_post('just'));
+            await $mol_wire_async(land1).units_steal(land0);
+            $mol_assert_equal(land1.pass_rank(auth1.pass()), $giper_baza_rank_post('just'));
+            land1.give(auth2.pass(), $giper_baza_rank_post('just'));
+        },
+        async 'Post Data and pick Delta'($) {
+            const auth1 = $.$giper_baza_auth.grab();
+            const auth2 = $.$giper_baza_auth.grab();
+            const land1 = $giper_baza_land.make({ $, auth: () => auth1 });
+            const land2 = $giper_baza_land.make({ $, link: () => land1.link(), auth: () => auth2 });
+            $mol_assert_equal(await $mol_wire_async(land1).diff_units(), []);
+            land1.post($giper_baza_link.hole, $giper_baza_link.hole, new $giper_baza_link('AA111111'), new Uint8Array([1]));
+            $mol_assert_equal((await $mol_wire_async(land1).diff_units()).length, 4);
+            const face = land1.faces.clone();
+            land1.post(new $giper_baza_link('AA111111'), $giper_baza_link.hole, new $giper_baza_link('AA222222'), new Uint8Array([2]));
+            $mol_assert_equal((await $mol_wire_async(land1).diff_units()).length, 5);
+            $mol_assert_equal((await $mol_wire_async(land1).diff_units(face)).length, 2);
+            await $mol_wire_async(land2).units_steal(land1);
+            land2.post(new $giper_baza_link('AA222222'), $giper_baza_link.hole, new $giper_baza_link('AA333333'), new Uint8Array([3]));
+            $mol_assert_equal((await $mol_wire_async(land2).diff_units()).length, 5);
+            $mol_assert_equal((await $mol_wire_async(land2).diff_units(face)).length, 2);
+            land1.give(auth2.pass(), $giper_baza_rank_post('just'));
+            await $mol_wire_async(land2).units_steal(land1);
+            land2.post(new $giper_baza_link('AA222222'), $giper_baza_link.hole, new $giper_baza_link('AA333333'), new Uint8Array([5]));
+            $mol_assert_equal((await $mol_wire_async(land2).diff_units()).length, 9);
+            $mol_assert_equal((await $mol_wire_async(land2).diff_units(face)).length, 6);
+            land1.give(auth2.pass(), $giper_baza_rank_read);
+            await $mol_wire_async(land2).units_steal(land1);
+            $mol_assert_equal((await $mol_wire_async(land2).diff_units()).length, 7);
+        },
+        async 'Land encryption'($) {
+            const land = $mol_wire_async($giper_baza_land.make({ $ }));
+            $mol_assert_equal(await land.encrypted(), false);
+            await land.encrypted(true);
+            $mol_assert_equal(await land.encrypted(), true);
+            const material = await land.post($giper_baza_link.hole, $giper_baza_link.hole, null, new Uint8Array([1, 2, 3]));
+            $mol_assert_equal((await land.sand_encode(material)).data().length, 16);
+            $mol_assert_equal(await land.sand_decode(material), new Uint8Array([1, 2, 3]));
+            $mol_assert_equal((await land.sand_ordered({ head: $giper_baza_link.hole, peer: $giper_baza_link.hole })).length, 1);
+            const tombstone = await land.post($giper_baza_link.hole, $giper_baza_link.hole, material.self(), null);
+            $mol_assert_equal((await land.sand_encode(tombstone)).data().length, 1);
+            $mol_assert_equal(await land.sand_decode(tombstone), null);
+            $mol_assert_equal((await land.sand_ordered({ head: $giper_baza_link.hole, peer: $giper_baza_link.hole })).length, 1);
+        },
+        'Land fork & merge': $mol_wire_async(($) => {
+            const home = $.$giper_baza_glob.home().land();
+            const left = home.fork();
+            home.Data($giper_baza_list).items_vary(['foo', 'xxx']);
+            $mol_assert_equal(home.Data($giper_baza_list).items_vary(), ['foo', 'xxx']);
+            $mol_assert_equal(left.Data($giper_baza_list).items_vary(), ['foo', 'xxx']);
+            left.faces.sync(home.faces);
+            left.Data($giper_baza_list).items_vary(['foo', 'yyy']);
+            $mol_assert_equal(left.Data($giper_baza_list).items_vary(), ['foo', 'yyy']);
+            const right = home.fork();
+            right.faces.sync(left.faces);
+            right.Data($giper_baza_list).items_vary(['foo', 'zzz']);
+            $mol_assert_equal(right.Data($giper_baza_list).items_vary(), ['foo', 'zzz']);
+            const both = home.fork();
+            $mol_assert_equal(both.Data($giper_baza_list).items_vary(), ['foo', 'xxx']);
+            both.Tine().items_vary([right.link()]);
+            $mol_assert_equal(both.Data($giper_baza_list).items_vary(), ['foo', 'zzz']);
+            both.Tine().items_vary([left.link()]);
+            $mol_assert_equal(both.Data($giper_baza_list).items_vary(), ['foo', 'yyy']);
+            both.Tine().items_vary([right.link(), left.link()]);
+            $mol_assert_equal(both.Data($giper_baza_list).items_vary(), ['foo', 'yyy']);
+            both.Tine().items_vary([left.link(), right.link()]);
+            $mol_assert_equal(both.Data($giper_baza_list).items_vary(), ['foo', 'zzz']);
+        }),
+        'Inner Links are relative to forked Land': $mol_wire_async(($) => {
+            const Alice = $.$giper_baza_glob.home().land();
+            const Bella = Alice.fork();
+            const alice_val = Alice.Pawn($giper_baza_atom_text).Head(new $giper_baza_link('qwertyui'));
+            const bella_val = Bella.Pawn($giper_baza_atom_text).Head(new $giper_baza_link('qwertyui'));
+            alice_val.val('Alice');
+            bella_val.val('Bella');
+            const alice_link = Alice.Pawn($giper_baza_atom_link).Head(new $giper_baza_link('asdfghjk'));
+            const bella_link = Bella.Pawn($giper_baza_atom_link).Head(new $giper_baza_link('asdfghjk'));
+            alice_link.val(alice_val.link());
+            $mol_assert_equal(alice_link.val(), alice_val.link());
+            $mol_assert_unique(alice_link.val(), bella_link.val());
+            $mol_assert_equal(bella_link.val(), bella_val.link());
+        }),
+        async 'Land Area inherits rights'($) {
+            const area = await $mol_wire_async(() => {
+                const base = $.$giper_baza_glob.land_grab([[null, $giper_baza_rank_post('just')]]);
+                base.units_saving();
+                return base.area_make();
+            })();
+            $mol_assert_equal(area.pass_rank(area.auth().pass()), $giper_baza_rank_rule);
+            $mol_assert_equal(area.lord_rank($giper_baza_link.hole), $giper_baza_rank_post('just'));
+        },
+        async 'Gift to new Mate reaches Peer which knows Lord'($) {
+            const auth0 = $.$giper_baza_auth.grab();
+            const auth1 = $.$giper_baza_auth.grab();
+            const auth2 = $.$giper_baza_auth.grab();
+            const land0 = $giper_baza_land.make({ $, auth: () => auth0 });
+            const land1 = $giper_baza_land.make({ $, link: () => land0.link(), auth: () => auth1 });
+            land0.post($giper_baza_link.hole, $giper_baza_link.hole, new $giper_baza_link('AA111111'), new Uint8Array([1]));
+            await $mol_wire_async(land1).units_steal(land0);
+            const face = land1.faces.clone();
+            land0.give(auth2.pass(), $giper_baza_rank_post('just'));
+            const delta = await $mol_wire_async(land0).diff_units(face);
+            await $mol_wire_async(land1).diff_apply(delta);
+            $mol_assert_equal(land1.lord_rank(auth2.pass().lord()), $giper_baza_rank_post('just'));
+        },
+        // async 'Merge text changes'() {
+        // 	const base = new $giper_baza_land( 1n, 1 )
+        // 	base.chief.as( $hyoo_crowd_text ).str( 'Hello World and fun!' )
+        // 	const left = base.fork( await $hyoo_crowd_peer.generate() )
+        // 	const right = base.fork( await $hyoo_crowd_peer.generate() )
+        // 	right.clock_data.tick( right.peer().id )
+        // 	left.chief.as( $hyoo_crowd_text ).str( 'Hello Alice and fun!' )
+        // 	right.chief.as( $hyoo_crowd_text ).str( 'Bye World and fun!' )
+        // 	const left_delta = left.delta()
+        // 	const right_delta = right.delta()
+        // 	left.apply( right_delta )
+        // 	right.apply( left_delta )
+        // 	$mol_assert_equal(
+        // 		left.chief.as( $hyoo_crowd_text ).str(),
+        // 		right.chief.as( $hyoo_crowd_text ).str(),
+        // 		'Bye Alice and fun!',
+        // 	)
+        // },
+        // async 'Write into token'() {
+        // 	const store = new $giper_baza_land( 1n, 1 )
+        // 	store.chief.as( $hyoo_crowd_text ).str( 'foobar' )
+        // 	store.chief.as( $hyoo_crowd_text ).write( 'xyz', 3 )
+        // 	$mol_assert_equal( store.chief.as( $hyoo_crowd_list ).list(), [ 'fooxyzbar' ] )
+        // },
+        // async 'Write into token with split'() {
+        // 	const store = new $giper_baza_land( 1n, 1 )
+        // 	store.chief.as( $hyoo_crowd_text ).str( 'foobar' )
+        // 	store.chief.as( $hyoo_crowd_text ).write( 'XYZ', 2, 4 )
+        // 	$mol_assert_equal( store.chief.as( $hyoo_crowd_list ).list(), [ 'fo', 'XYZar' ] )
+        // },
+        // async 'Write over few tokens'() {
+        // 	const store = new $giper_baza_land( 1n, 1 )
+        // 	store.chief.as( $hyoo_crowd_text ).str( 'xxx foo bar yyy' )
+        // 	store.chief.as( $hyoo_crowd_text ).write( 'X Y Z', 6, 9 )
+        // 	$mol_assert_equal( store.chief.as( $hyoo_crowd_list ).list(), [ 'xxx', ' fo', 'X', ' Y', ' Zar', ' yyy' ] )
+        // },
+        // async 'Write whole token'() {
+        // 	const store = new $giper_baza_land( 1n, 1 )
+        // 	store.chief.as( $hyoo_crowd_text ).str( 'xxxFoo yyy' )
+        // 	store.chief.as( $hyoo_crowd_text ).write( 'bar', 3, 7 )
+        // 	$mol_assert_equal( store.chief.as( $hyoo_crowd_list ).list(), [ 'xxxbaryyy' ] )
+        // },
+        // async 'Write whole text'() {
+        // 	const store = new $giper_baza_land( 1n, 1 )
+        // 	store.chief.as( $hyoo_crowd_text ).str( 'foo bar' )
+        // 	store.chief.as( $hyoo_crowd_text ).write( 'xxx', 0, 7 )
+        // 	$mol_assert_equal( store.chief.as( $hyoo_crowd_list ).list(), [ 'xxx' ] )
+        // },
+        // async 'Write at the end'() {
+        // 	const store = new $giper_baza_land( 1n, 1 )
+        // 	store.chief.as( $hyoo_crowd_text ).str( 'foo' )
+        // 	store.chief.as( $hyoo_crowd_text ).write( 'bar' )
+        // 	$mol_assert_equal( store.chief.as( $hyoo_crowd_list ).list(), [ 'foobar' ] )
+        // },
+        // async 'Write between tokens'() {
+        // 	const store = new $giper_baza_land( 1n, 1 )
+        // 	store.chief.as( $hyoo_crowd_text ).str( 'foo bar' )
+        // 	store.chief.as( $hyoo_crowd_text ).write( 'xxx', 4 )
+        // 	$mol_assert_equal( store.chief.as( $hyoo_crowd_list ).list(), [ 'foo', ' xxxbar' ] )
+        // },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_test({
+        'gift unit type'() {
+            const gift = $giper_baza_unit_gift.make();
+            gift.rank($giper_baza_rank_rule);
+            $mol_assert_equal(gift.kind(), 'gift');
+            $mol_assert_equal(gift.rank(), $giper_baza_rank_rule);
+        },
+        'data unit type'() {
+            const unit = $giper_baza_unit_sand.make(2);
+            unit.ball(new Uint8Array([0xFF, 0xFF]));
+            $mol_assert_equal(unit.kind(), 'sand');
+            $mol_assert_equal(unit.size(), 2);
+            $mol_assert_equal(unit.ball(), new Uint8Array([0xFF, 0xFF]));
+        },
+        'big data unit type'() {
+            const unit = $giper_baza_unit_sand.make(1000);
+            unit.ball(new Uint8Array(1000));
+            $mol_assert_equal(unit.kind(), 'sand');
+            $mol_assert_equal(unit.size(), 1000);
+            $mol_assert_equal(unit.ball(), new Uint8Array(1000));
+        },
+        'gift unit fields'() {
+            const unit = $giper_baza_unit_gift.make();
+            $mol_assert_equal(unit.time(), 0);
+            $mol_assert_equal(unit.mate(), $giper_baza_link.hole);
+            unit.time_tick(0xd1d2d3d4d5d6);
+            unit.mate(new $giper_baza_link('ÆPv6æfj3_9vX08ÆLx'));
+            $mol_assert_equal(unit.time_tick(), 0xd1d2d3d4d5d6);
+            $mol_assert_equal(unit.mate(), new $giper_baza_link('ÆPv6æfj3_9vX08ÆLx'));
+        },
+        'data unit fields'() {
+            const unit = $giper_baza_unit_sand.make(0);
+            $mol_assert_equal(unit.time(), 0);
+            $mol_assert_equal(unit.head(), $giper_baza_link.hole);
+            $mol_assert_equal(unit.self(), $giper_baza_link.hole);
+            $mol_assert_equal(unit.lead(), $giper_baza_link.hole);
+            unit.time_tick(0xd1d2d3d4d5d6);
+            unit.head(new $giper_baza_link('ÆPv6æfj3'));
+            unit.self(new $giper_baza_link('Pv6æfj39'));
+            unit.lead(new $giper_baza_link('v6æfj39v'));
+            $mol_assert_equal(unit.time_tick(), 0xd1d2d3d4d5d6);
+            $mol_assert_equal(unit.head(), new $giper_baza_link('ÆPv6æfj3'));
+            $mol_assert_equal(unit.self(), new $giper_baza_link('Pv6æfj39'));
+            $mol_assert_equal(unit.lead(), new $giper_baza_link('v6æfj39v'));
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($_1) {
+    var $$;
+    (function ($$) {
+        $mol_test({
+            "Empty release"($) {
+                const pool = new $mol_memory_pool;
+                $mol_assert_equal(pool.empty(), true);
+                pool.release(0, 0);
+                $mol_assert_equal(pool.acquire(8), 0);
+                $mol_assert_equal(pool.empty(), false);
+                pool.release(0, 8);
+                $mol_assert_equal(pool.empty(), true);
+            },
+            "linear allocation"($) {
+                const pool = new $mol_memory_pool;
+                $mol_assert_equal(pool.acquire(8), 0);
+                $mol_assert_equal(pool.acquire(16), 8);
+                $mol_assert_equal(pool.acquire(32), 24);
+            },
+            "allocation in released"($) {
+                const pool = new $mol_memory_pool;
+                $mol_assert_equal(pool.acquire(8), 0);
+                $mol_assert_equal(pool.acquire(16), 8);
+                pool.release(0, 16);
+                $mol_assert_equal(pool.acquire(8), 0);
+                $mol_assert_equal(pool.acquire(16), 24);
+                $mol_assert_equal(pool.acquire(8), 8);
+            },
+            "space limitation"($) {
+                const pool = new $mol_memory_pool(10);
+                pool.acquire(8);
+                pool.release(2, 4);
+                $mol_assert_fail(() => pool.acquire(6), 'No free space\nneed: 6\nhave: 4');
+            },
+            "double release"($) {
+                const pool = new $mol_memory_pool;
+                $mol_assert_fail(() => pool.release(0, 2), 'Double release');
+                $mol_assert_fail(() => pool.release(2, 2), 'Release out of allocated');
+                pool.acquire(16);
+                pool.release(4, 8);
+                $mol_assert_fail(() => pool.release(4, 8), 'Double release');
+                $mol_assert_fail(() => pool.release(10, 4), 'Double release');
+                $mol_assert_fail(() => pool.release(2, 4), 'Double release');
+            },
+        });
+    })($$ = $_1.$$ || ($_1.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+/** @jsx $mol_jsx */
+/** @jsxFrag $mol_jsx_frag */
+var $;
+(function ($) {
+    $mol_test({
+        'same list'() {
+            const list = $mol_jsx("body", null,
+                $mol_jsx("p", { "data-rev": "old" }, "a"),
+                $mol_jsx("p", { "data-rev": "old" }, "b"),
+                $mol_jsx("p", { "data-rev": "old" }, "c"));
+            $mol_reconcile({
+                prev: [...list.children],
+                from: 0,
+                to: 3,
+                next: 'abc',
+                equal: (next, prev) => prev.textContent === next,
+                drop: (prev, lead) => list.removeChild(prev),
+                insert: (next, lead) => list.insertBefore($mol_jsx("p", { "data-rev": "new" }, next), lead ? lead.nextSibling : list.firstChild),
+                replace: (next, prev, lead) => {
+                    prev.textContent = next;
+                    prev.setAttribute('data-rev', 'up');
+                    return prev;
+                },
+            });
+            $mol_assert_equal(list.outerHTML, ($mol_jsx("body", null,
+                $mol_jsx("p", { "data-rev": "old" }, "a"),
+                $mol_jsx("p", { "data-rev": "old" }, "b"),
+                $mol_jsx("p", { "data-rev": "old" }, "c"))).outerHTML);
+        },
+        'insert items'() {
+            const list = $mol_jsx("body", null,
+                $mol_jsx("p", { "data-rev": "old" }, "a"),
+                $mol_jsx("p", { "data-rev": "old" }, "b"),
+                $mol_jsx("p", { "data-rev": "old" }, "c"),
+                $mol_jsx("p", { "data-rev": "old" }, "d"));
+            $mol_reconcile({
+                prev: [...list.children],
+                from: 1,
+                to: 3,
+                next: 'bXYc',
+                equal: (next, prev) => prev.textContent === next,
+                drop: (prev, lead) => list.removeChild(prev),
+                insert: (next, lead) => list.insertBefore($mol_jsx("p", { "data-rev": "new" }, next), lead ? lead.nextSibling : list.firstChild),
+                replace: (next, prev, lead) => {
+                    prev.textContent = next;
+                    prev.setAttribute('data-rev', 'up');
+                    return prev;
+                },
+            });
+            $mol_assert_equal(list.outerHTML, ($mol_jsx("body", null,
+                $mol_jsx("p", { "data-rev": "old" }, "a"),
+                $mol_jsx("p", { "data-rev": "old" }, "b"),
+                $mol_jsx("p", { "data-rev": "new" }, "X"),
+                $mol_jsx("p", { "data-rev": "new" }, "Y"),
+                $mol_jsx("p", { "data-rev": "old" }, "c"),
+                $mol_jsx("p", { "data-rev": "old" }, "d"))).outerHTML);
+        },
+        'append items'() {
+            const list = $mol_jsx("body", null,
+                $mol_jsx("p", { "data-rev": "old" }, "a"));
+            $mol_reconcile({
+                prev: [...list.children],
+                from: 2,
+                to: 3,
+                next: 'bc',
+                equal: (next, prev) => prev.textContent === next,
+                drop: (prev, lead) => list.removeChild(prev),
+                insert: (next, lead) => list.insertBefore($mol_jsx("p", { "data-rev": "new" }, next), lead ? lead.nextSibling : list.firstChild),
+                replace: (next, prev, lead) => {
+                    prev.textContent = next;
+                    prev.setAttribute('data-rev', 'up');
+                    return prev;
+                },
+            });
+            $mol_assert_equal(list.outerHTML, ($mol_jsx("body", null,
+                $mol_jsx("p", { "data-rev": "old" }, "a"),
+                $mol_jsx("p", { "data-rev": "new" }, "b"),
+                $mol_jsx("p", { "data-rev": "new" }, "c"))).outerHTML);
+        },
+        'split item'() {
+            const list = $mol_jsx("body", null,
+                $mol_jsx("p", { "data-rev": "old" }, "a"),
+                $mol_jsx("p", { "data-rev": "old" }, "bc"),
+                $mol_jsx("p", { "data-rev": "old" }, "d"));
+            $mol_reconcile({
+                prev: [...list.children],
+                from: 0,
+                to: 3,
+                next: 'abcd',
+                equal: (next, prev) => prev.textContent === next,
+                drop: (prev, lead) => list.removeChild(prev),
+                insert: (next, lead) => list.insertBefore($mol_jsx("p", { "data-rev": "new" }, next), lead ? lead.nextSibling : list.firstChild),
+                replace: (next, prev, lead) => {
+                    prev.textContent = next;
+                    prev.setAttribute('data-rev', 'up');
+                    return prev;
+                },
+            });
+            $mol_assert_equal(list.outerHTML, ($mol_jsx("body", null,
+                $mol_jsx("p", { "data-rev": "old" }, "a"),
+                $mol_jsx("p", { "data-rev": "new" }, "b"),
+                $mol_jsx("p", { "data-rev": "up" }, "c"),
+                $mol_jsx("p", { "data-rev": "old" }, "d"))).outerHTML);
+        },
+        'drop items'() {
+            const list = $mol_jsx("body", null,
+                $mol_jsx("p", { "data-rev": "old" }, "A"),
+                $mol_jsx("p", { "data-rev": "old" }, "B"),
+                $mol_jsx("p", { "data-rev": "old" }, "x"),
+                $mol_jsx("p", { "data-rev": "old" }, "y"),
+                $mol_jsx("p", { "data-rev": "old" }, "C"),
+                $mol_jsx("p", { "data-rev": "old" }, "D"));
+            $mol_reconcile({
+                prev: [...list.children],
+                from: 1,
+                to: 5,
+                next: 'BC',
+                equal: (next, prev) => prev.textContent === next,
+                drop: (prev, lead) => list.removeChild(prev),
+                insert: (next, lead) => list.insertBefore($mol_jsx("p", { "data-rev": "new" }, next), lead ? lead.nextSibling : list.firstChild),
+                replace: (next, prev, lead) => {
+                    prev.textContent = next;
+                    prev.setAttribute('data-rev', 'up');
+                    return prev;
+                },
+            });
+            $mol_assert_equal(list.outerHTML, ($mol_jsx("body", null,
+                $mol_jsx("p", { "data-rev": "old" }, "A"),
+                $mol_jsx("p", { "data-rev": "old" }, "B"),
+                $mol_jsx("p", { "data-rev": "old" }, "C"),
+                $mol_jsx("p", { "data-rev": "old" }, "D"))).outerHTML);
+        },
+        'update items'() {
+            const list = $mol_jsx("body", null,
+                $mol_jsx("p", { "data-rev": "old" }, "a"),
+                $mol_jsx("p", { "data-rev": "old" }, "B"),
+                $mol_jsx("p", { "data-rev": "old" }, "C"),
+                $mol_jsx("p", { "data-rev": "old" }, "d"));
+            $mol_reconcile({
+                prev: [...list.children],
+                from: 1,
+                to: 3,
+                next: 'XY',
+                equal: (next, prev) => prev.textContent === next,
+                drop: (prev, lead) => list.removeChild(prev),
+                insert: (next, lead) => list.insertBefore($mol_jsx("p", { "data-rev": "new" }, next), lead ? lead.nextSibling : list.firstChild),
+                replace: (next, prev, lead) => {
+                    prev.textContent = next;
+                    prev.setAttribute('data-rev', 'up');
+                    return prev;
+                },
+            });
+            $mol_assert_equal(list.outerHTML, ($mol_jsx("body", null,
+                $mol_jsx("p", { "data-rev": "old" }, "a"),
+                $mol_jsx("p", { "data-rev": "up" }, "X"),
+                $mol_jsx("p", { "data-rev": "up" }, "Y"),
+                $mol_jsx("p", { "data-rev": "old" }, "d"))).outerHTML);
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($_1) {
+    var $$;
+    (function ($$) {
+        $mol_test({
+            "Boolean schema"($) {
+                $mol_assert_equal('$mol_schema_boolean', $mol_schema_boolean + '', $mol_key($mol_schema_boolean));
+                $mol_assert_equal(true, $mol_schema_boolean.check(false));
+                $mol_assert_equal(true, $mol_schema_boolean.check(true));
+                $mol_assert_equal(false, $mol_schema_boolean.check('true'));
+                $mol_assert_equal(false, $mol_schema_boolean.check(0));
+                $mol_assert_equal(false, $mol_schema_boolean.cast(false));
+                $mol_assert_equal(false, $mol_schema_boolean.cast('true'));
+                $mol_assert_equal(false, $mol_schema_boolean.guard(false));
+                $mol_assert_fail(() => $mol_schema_boolean.guard(null), 'Wrong type');
+            },
+        });
+    })($$ = $_1.$$ || ($_1.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($_1) {
+    var $$;
+    (function ($$) {
+        $mol_test({
+            "Integer schema"($) {
+                $mol_assert_equal('$mol_schema_integer', $mol_schema_integer + '', $mol_key($mol_schema_integer));
+                $mol_assert_equal(true, $mol_schema_integer.check(Number.MAX_SAFE_INTEGER));
+                $mol_assert_equal(true, $mol_schema_integer.check(Number.MIN_SAFE_INTEGER));
+                $mol_assert_equal(true, $mol_schema_integer.check(0));
+                $mol_assert_equal(false, $mol_schema_integer.check(Number.EPSILON));
+                $mol_assert_equal(false, $mol_schema_integer.check(Number.POSITIVE_INFINITY));
+                $mol_assert_equal(false, $mol_schema_integer.check(Number.NEGATIVE_INFINITY));
+                $mol_assert_equal(Number.MAX_SAFE_INTEGER, $mol_schema_integer.cast(Number.MAX_SAFE_INTEGER));
+                $mol_assert_equal(0, $mol_schema_integer.cast(Number.EPSILON));
+                $mol_assert_equal(0, $mol_schema_integer.cast(1.5));
+                $mol_assert_equal(0, $mol_schema_integer.guard(0));
+                $mol_assert_fail(() => $mol_schema_integer.guard(''), 'Wrong type');
+                $mol_assert_fail(() => $mol_schema_integer.guard(Number.NaN), 'Non finite');
+                $mol_assert_fail(() => $mol_schema_integer.guard(1.5), 'Non integer');
+            },
+        });
+    })($$ = $_1.$$ || ($_1.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($_1) {
+    var $$;
+    (function ($$) {
+        $mol_test({
+            "BigInt schema"($) {
+                $mol_assert_equal('$mol_schema_bigint', $mol_schema_bigint + '', $mol_key($mol_schema_bigint));
+                $mol_assert_equal(true, $mol_schema_bigint.check(0n));
+                $mol_assert_equal(false, $mol_schema_bigint.check(0));
+                $mol_assert_equal(1n, $mol_schema_bigint.cast(1n));
+                $mol_assert_equal(1n, $mol_schema_bigint.cast(1));
+                $mol_assert_equal(0n, $mol_schema_bigint.guard(0n));
+                $mol_assert_fail(() => $mol_schema_bigint.guard(1), 'Wrong type');
+            },
+        });
+    })($$ = $_1.$$ || ($_1.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $.$mol_schema_pattern = $mol_memo_key.func(function $mol_schema_pattern(Pattern) {
+        return class $mol_schema_pattern_ extends $mol_schema_string {
+            static Pattern = Pattern;
+            static toString() {
+                if (this !== $mol_schema_pattern_)
+                    return super.toString();
+                return '$mol_schema_pattern<' + $mol_key(Pattern) + '>';
+            }
+            static guard(value) {
+                if (Pattern.test(super.guard(value)))
+                    return value;
+                return $mol_fail(new TypeError('Wrong string', { cause: { value, schema: this } }));
+            }
+            static cast(value) {
+                return super.cast(value);
+            }
+            static default = '';
+        };
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($_1) {
+    var $$;
+    (function ($$) {
+        $mol_test({
+            "Cache of pattern schema"($) {
+                $mol_assert_equal($mol_schema_pattern(/foo/), $mol_schema_pattern(/foo/));
+                $mol_assert_unique($mol_schema_pattern(/foo/), $mol_schema_pattern(/bar/));
+            },
+            "String pattern schema"($) {
+                const Email = $mol_schema_pattern(/^.*@.*$/);
+                $mol_assert_equal('$mol_schema_pattern</^.*@.*$/>', Email + '', $mol_key(Email));
+                $mol_assert_equal(true, Email.check('foo@bar'));
+                $mol_assert_equal(false, Email.check('foo'));
+                $mol_assert_equal(false, Email.check(123));
+                $mol_assert_equal('foo@bar', Email.cast('foo@bar'));
+                $mol_assert_equal('', Email.cast('foo'));
+                $mol_assert_equal('', Email.cast(123));
+                $mol_assert_equal('foo@bar', Email.guard('foo@bar'));
+                $mol_assert_fail(() => Email.guard('foo'), 'Wrong string');
+            },
+        });
+    })($$ = $_1.$$ || ($_1.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($_1) {
+    $mol_test({
+        "Cache of dict schema"($) {
+            $mol_assert_equal($mol_schema_dict([$mol_schema_string, $mol_schema_float]), $mol_schema_dict([$mol_schema_string, $mol_schema_float]));
+            $mol_assert_unique($mol_schema_dict([$mol_schema_string, $mol_schema_float]), $mol_schema_dict([$mol_schema_string, $mol_schema_string]));
+        },
+        "Dictionary schema"($) {
+            const Flags = $mol_schema_dict([$mol_schema_pattern(/^[a-z]+$/), $mol_schema_boolean]);
+            $mol_assert_equal(true, Flags.check({}));
+            $mol_assert_equal(true, Flags.check({ foo: false }));
+            $mol_assert_equal(false, Flags.check({ f00: false }));
+            $mol_assert_equal(false, Flags.check([]));
+            $mol_assert_equal(false, Flags.check({ foo: 0 }));
+            $mol_assert_equal({ foo: false }, Flags.cast({ foo: false, f00: true }));
+            $mol_assert_equal({ foo: false }, Flags.cast({ foo: 123 }));
+            $mol_assert_equal({}, Flags.guard({}));
+            $mol_assert_equal({ foo: false }, Flags.guard({ foo: false }));
+            $mol_assert_fail(() => Flags.guard({ foo: 123 }), 'Wrong val');
+            $mol_assert_fail(() => Flags.guard({ f00: 123 }), 'Wrong key');
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($_1) {
+    var $$;
+    (function ($$) {
+        $mol_test({
+            "Cache of list schema"($) {
+                $mol_assert_equal($mol_schema_list($mol_schema_float), $mol_schema_list($mol_schema_float));
+                $mol_assert_unique($mol_schema_list($mol_schema_float), $mol_schema_list($mol_schema_string));
+            },
+            "Array schema"($) {
+                const Vector = $mol_schema_list($mol_schema_float);
+                $mol_assert_equal('$mol_schema_list<$mol_schema_float>', Vector + '');
+                $mol_assert_equal(true, Vector.check([]));
+                $mol_assert_equal(true, Vector.check([123]));
+                $mol_assert_equal(false, Vector.check(['foo']));
+                $mol_assert_equal([123], Vector.cast([123]));
+                $mol_assert_equal([123, Number.NaN], Vector.cast([123, 'foo']));
+                $mol_assert_equal([], Vector.guard([]));
+                $mol_assert_equal([123], Vector.guard([123]));
+                $mol_assert_fail(() => Vector.guard(0), 'Non array');
+                $mol_assert_fail(() => Vector.guard([false]), 'Wrong item');
+            },
+        });
+    })($$ = $_1.$$ || ($_1.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($_1) {
+    function clone(base) {
+        const land = $mol_wire_sync(base.$.$giper_baza_land).make({ $: base.$ });
+        land.units_steal(base);
+        return land;
+    }
+    function sync(left, right) {
+        left.units_steal(right);
+        right.units_steal(left);
+    }
+    $mol_test({
+        'Basic list ops'($) {
+            const land = $.$giper_baza_land.make({ $ });
+            const list = land.Pawn($giper_baza_list).Data();
+            $mol_assert_equal(list.items_vary(), []);
+            list.items_vary([2, 3]);
+            $mol_assert_equal(list.items_vary(), [2, 3]);
+            $mol_assert_equal(list.has(1), false);
+            list.add(1);
+            $mol_assert_equal(list.items_vary(), [1, 2, 3]);
+            $mol_assert_equal(list.has(1), true);
+            list.add(3);
+            $mol_assert_equal(list.items_vary(), [1, 2, 3]);
+            list.splice([2]);
+            $mol_assert_equal(list.items_vary(), [1, 2, 3, 2]);
+            list.splice([2], 0);
+            $mol_assert_equal(list.items_vary(), [2, 1, 2, 3, 2]);
+            list.wipe(2);
+            $mol_assert_equal(list.items_vary(), [2, 1, 3, 2]);
+            list.move(2, 1);
+            $mol_assert_equal(list.items_vary(), [2, 3, 1, 2]);
+            list.move(1, 3);
+            $mol_assert_equal(list.items_vary(), [2, 1, 3, 2]);
+            list.cut(2);
+            $mol_assert_equal(list.items_vary(), [1, 3]);
+            $mol_assert_equal(list.has(2), false);
+            list.cut(2);
+            $mol_assert_equal(list.items_vary(), [1, 3]);
+        },
+        'Different types'($) {
+            const land = $.$giper_baza_land.make({ $ });
+            const list = land.Pawn($.$giper_baza_list).Data();
+            list.items_vary([
+                null,
+                false,
+                true,
+                0n,
+                4611686018427387904n,
+                0,
+                Math.PI,
+                Number.NaN,
+                Number.NEGATIVE_INFINITY,
+                '',
+                '1234567890123456789012345678901234567890',
+                new Uint8Array([]),
+                new Uint8Array([1, 2, 3]),
+                new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0]),
+                list.link(),
+            ]);
+            $mol_assert_equal(list.items_vary(), [
+                false,
+                true,
+                0,
+                4611686018427387904n,
+                0,
+                Math.PI,
+                Number.NaN,
+                Number.NEGATIVE_INFINITY,
+                '',
+                '1234567890123456789012345678901234567890',
+                new Uint8Array([]),
+                new Uint8Array([1, 2, 3]),
+                new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0]),
+                list.link(),
+            ]);
+        },
+        async 'List merge'($) {
+            const land1 = $.$giper_baza_land.make({ $ });
+            const land2 = $.$giper_baza_land.make({ $ });
+            const list1 = land1.Pawn($giper_baza_list).Data();
+            const list2 = land2.Pawn($giper_baza_list).Data();
+            list1.items_vary(['foo', 'xxx']);
+            land2.tick();
+            list2.items_vary(['foo', 'yyy']);
+            await $mol_wire_async(land1).units_steal(land2);
+            $mol_assert_equal(list1.items_vary(), ['foo', 'yyy', 'foo', 'xxx']);
+        },
+        'Insert before removed before changed'($) {
+            const land = $.$giper_baza_land.make({ $ });
+            const list = land.Pawn($giper_baza_list).Data();
+            list.items_vary(['foo', 'bar']);
+            list.items_vary(['xxx', 'foo', 'bar']);
+            list.items_vary(['xxx', 'bars']);
+            $mol_assert_equal(list.items_vary(), ['xxx', 'bars']);
+        },
+        'Many moves'($) {
+            const land = $.$giper_baza_land.make({ $ });
+            const list = land.Pawn($giper_baza_list).Data();
+            list.items_vary(['foo', 'bar', 'lol']);
+            list.move(2, 1);
+            list.move(2, 1);
+            list.move(0, 3);
+            list.move(2, 1);
+            $mol_assert_equal(list.items_vary(), ['bar', 'foo', 'lol']);
+        },
+        'Reorder separated sublists'($) {
+            const land = $.$giper_baza_land.make({ $ });
+            const list = land.Pawn($giper_baza_list).Data();
+            list.items_vary([1, 2, 3, 4, 5, 6]);
+            list.move(3, 5);
+            list.move(3, 5);
+            list.move(5, 4);
+            list.move(0, 2);
+            list.move(0, 2);
+            list.move(2, 1);
+            $mol_assert_equal(list.items_vary(), [1, 3, 2, 4, 6, 5]);
+        },
+        'Insert after moved right': $mol_wire_async(($) => {
+            const base = $mol_wire_sync($.$giper_baza_land).make({ $ });
+            base.Data($giper_baza_list).items_vary([1, 2, 3, 4]);
+            const left = clone(base);
+            left.Data($giper_baza_list).items_vary([1, 7, 2, 3, 4]);
+            const right = clone(base);
+            right.Data($giper_baza_list).move(0, 2);
+            sync(left, right);
+            $mol_assert_equal(left.Data($giper_baza_list).items_vary(), right.Data($giper_baza_list).items_vary(), [2, 1, 7, 3, 4]);
+        }),
+        'Insert before moved left': $mol_wire_async(($) => {
+            const base = $mol_wire_sync($.$giper_baza_land).make({ $ });
+            base.Data($giper_baza_list).items_vary([1, 2, 3, 4]);
+            const left = clone(base);
+            left.Data($giper_baza_list).move(1, 0);
+            const right = clone(base);
+            right.faces.sync(left.faces);
+            right.Data($giper_baza_list).items_vary([1, 7, 2, 3, 4]);
+            sync(left, right);
+            $mol_assert_equal(left.Data($giper_baza_list).items_vary(), right.Data($giper_baza_list).items_vary(), [2, 1, 7, 3, 4]);
+        }),
+        'Move left after inserted': $mol_wire_async(($) => {
+            const base = $mol_wire_sync($.$giper_baza_land).make({ $ });
+            base.Data($giper_baza_list).items_vary([1, 2, 3, 4]);
+            const left = clone(base);
+            left.Data($giper_baza_list).items_vary([1, 7, 2, 3, 4]);
+            const right = clone(base);
+            right.faces.sync(left.faces);
+            right.Data($giper_baza_list).move(1, 0);
+            sync(left, right);
+            $mol_assert_equal(left.Data($giper_baza_list).items_vary(), right.Data($giper_baza_list).items_vary(), [2, 1, 3, 7, 4]);
+        }),
+        'Insert before moved right': $mol_wire_async(($) => {
+            const base = $mol_wire_sync($.$giper_baza_land).make({ $ });
+            base.Data($giper_baza_list).items_vary([1, 2, 3, 4]);
+            const left = clone(base);
+            left.Data($giper_baza_list).move(1, 4);
+            const right = clone(base);
+            right.faces.sync(left.faces);
+            right.Data($giper_baza_list).items_vary([1, 7, 2, 3, 4]);
+            sync(left, right);
+            $mol_assert_equal(left.Data($giper_baza_list).items_vary(), right.Data($giper_baza_list).items_vary(), [1, 7, 3, 4, 2]);
+        }),
+        'Move right after inserted': $mol_wire_async(($) => {
+            const base = $mol_wire_sync($.$giper_baza_land).make({ $ });
+            base.Data($giper_baza_list).items_vary([1, 2, 3, 4]);
+            const left = clone(base);
+            left.Data($giper_baza_list).items_vary([1, 7, 2, 3, 4]);
+            const right = clone(base);
+            right.faces.sync(left.faces);
+            right.Data($giper_baza_list).move(1, 4);
+            sync(left, right);
+            $mol_assert_equal(left.Data($giper_baza_list).items_vary(), right.Data($giper_baza_list).items_vary(), [1, 3, 7, 4, 2]);
+        }),
+        'Insert after wiped': $mol_wire_async(($) => {
+            const base = $mol_wire_sync($.$giper_baza_land).make({ $ });
+            base.Data($giper_baza_list).items_vary([1, 2, 3, 4]);
+            const left = clone(base);
+            left.Data($giper_baza_list).items_vary([1, 3, 4]);
+            const right = clone(base);
+            right.faces.sync(left.faces);
+            right.Data($giper_baza_list).items_vary([1, 2, 7, 3, 4]);
+            sync(left, right);
+            $mol_assert_equal(left.Data($giper_baza_list).items_vary(), right.Data($giper_baza_list).items_vary(), [1, 7, 3, 4]);
+        }),
+        'Wiped before inserted': $mol_wire_async(($) => {
+            const base = $mol_wire_sync($.$giper_baza_land).make({ $ });
+            base.Data($giper_baza_list).items_vary([1, 2, 3, 4]);
+            const left = clone(base);
+            left.Data($giper_baza_list).items_vary([1, 2, 7, 3, 4]);
+            const right = clone(base);
+            right.faces.sync(left.faces);
+            right.Data($giper_baza_list).items_vary([1, 3, 4]);
+            sync(left, right);
+            $mol_assert_equal(left.Data($giper_baza_list).items_vary(), right.Data($giper_baza_list).items_vary(), [1, 7, 3, 4]);
+        }),
+        'Insert before wiped': $mol_wire_async(($) => {
+            const base = $mol_wire_sync($.$giper_baza_land).make({ $ });
+            base.Data($giper_baza_list).items_vary([1, 2, 3, 4]);
+            const left = clone(base);
+            left.Data($giper_baza_list).wipe(2);
+            const right = clone(base);
+            right.faces.sync(left.faces);
+            right.Data($giper_baza_list).items_vary([1, 2, 7, 3, 4]);
+            sync(left, right);
+            $mol_assert_equal(left.Data($giper_baza_list).items_vary(), right.Data($giper_baza_list).items_vary(), [1, 2, 7, 4]);
+        }),
+        'Wiped after inserted': $mol_wire_async(($) => {
+            const base = $mol_wire_sync($.$giper_baza_land).make({ $ });
+            base.Data($giper_baza_list).items_vary([1, 2, 3, 4]);
+            const left = clone(base);
+            left.Data($giper_baza_list).items_vary([1, 2, 7, 3, 4]);
+            const right = clone(base);
+            right.faces.sync(left.faces);
+            right.Data($giper_baza_list).wipe(2);
+            sync(left, right);
+            $mol_assert_equal(left.Data($giper_baza_list).items_vary(), right.Data($giper_baza_list).items_vary(), [1, 2, 7, 4]);
+        }),
+        'Insert after moved out': $mol_wire_async(($) => {
+            const base = $mol_wire_sync($.$giper_baza_land).make({ $ });
+            base.Data($giper_baza_list).items_vary([1, 2, 3, 4]);
+            const left = clone(base);
+            left.sand_move(left.Data($giper_baza_list).units()[1], new $giper_baza_link('11111111'), 0);
+            const right = clone(base);
+            right.faces.sync(left.faces);
+            right.Data($giper_baza_list).items_vary([1, 2, 7, 3, 4]);
+            sync(left, right);
+            $mol_assert_equal(left.Data($giper_baza_list).items_vary(), right.Data($giper_baza_list).items_vary(), [1, 7, 3, 4]);
+            $mol_assert_equal(left.Pawn($giper_baza_list).Head(new $giper_baza_link('11111111')).items_vary(), right.Pawn($giper_baza_list).Head(new $giper_baza_link('11111111')).items_vary(), [2]);
+        }),
+        'Move out before inserted': $mol_wire_async(($) => {
+            const base = $mol_wire_sync($.$giper_baza_land).make({ $ });
+            base.Data($giper_baza_list).items_vary([1, 2, 3, 4]);
+            const left = clone(base);
+            left.Data($giper_baza_list).items_vary([1, 2, 7, 3, 4]);
+            const right = clone(base);
+            right.faces.sync(left.faces);
+            right.sand_move(right.Data($giper_baza_list).units()[1], new $giper_baza_link('11111111'), 0);
+            sync(left, right);
+            $mol_assert_equal(left.Data($giper_baza_list).items_vary(), right.Data($giper_baza_list).items_vary(), [1, 7, 3, 4]);
+            $mol_assert_equal(left.Pawn($giper_baza_list).Head(new $giper_baza_link('11111111')).items_vary(), right.Pawn($giper_baza_list).Head(new $giper_baza_link('11111111')).items_vary(), [2]);
+        }),
+        'Insert before changed': $mol_wire_async(($) => {
+            const base = $mol_wire_sync($.$giper_baza_land).make({ $ });
+            base.Data($giper_baza_list).items_vary([1, 2, 3, 4]);
+            const left = clone(base);
+            left.Data($giper_baza_list).items_vary([1, 2, 7, 4]);
+            const right = clone(base);
+            right.faces.sync(left.faces);
+            right.Data($giper_baza_list).items_vary([1, 2, 13, 3, 4]);
+            sync(left, right);
+            $mol_assert_equal(left.Data($giper_baza_list).items_vary(), right.Data($giper_baza_list).items_vary(), [1, 2, 13, 7, 4]);
+        }),
+        'Change after inserted': $mol_wire_async(($) => {
+            const base = $mol_wire_sync($.$giper_baza_land).make({ $ });
+            base.Data($giper_baza_list).items_vary([1, 2, 3, 4]);
+            const left = clone(base);
+            left.Data($giper_baza_list).items_vary([1, 2, 13, 3, 4]);
+            const right = clone(base);
+            right.faces.sync(left.faces);
+            right.Data($giper_baza_list).items_vary([1, 2, 7, 4]);
+            sync(left, right);
+            $mol_assert_equal(left.Data($giper_baza_list).items_vary(), right.Data($giper_baza_list).items_vary(), [1, 2, 7, 13, 4]);
+        }),
+        'Insert between moved': $mol_wire_async(($) => {
+            const base = $mol_wire_sync($.$giper_baza_land).make({ $ });
+            base.Data($giper_baza_list).items_vary([1, 2, 3, 4, 5, 6]);
+            const left = clone(base);
+            left.Data($giper_baza_list).move(1, 5);
+            left.Data($giper_baza_list).move(1, 5);
+            const right = clone(base);
+            right.faces.sync(left.faces);
+            right.Data($giper_baza_list).items_vary([1, 2, 7, 3, 4, 5, 6]);
+            sync(left, right);
+            $mol_assert_equal(left.Data($giper_baza_list).items_vary(), right.Data($giper_baza_list).items_vary(), [1, 4, 5, 2, 7, 3, 6]);
+        }),
+        'Move near inserted': $mol_wire_async(($) => {
+            const base = $mol_wire_sync($.$giper_baza_land).make({ $ });
+            base.Data($giper_baza_list).items_vary([1, 2, 3, 4, 5, 6]);
+            const left = clone(base);
+            left.Data($giper_baza_list).items_vary([1, 2, 7, 3, 4, 5, 6]);
+            const right = clone(base);
+            right.faces.sync(left.faces);
+            right.Data($giper_baza_list).move(1, 5);
+            right.Data($giper_baza_list).move(1, 5);
+            sync(left, right);
+            $mol_assert_equal(left.Data($giper_baza_list).items_vary(), right.Data($giper_baza_list).items_vary(), [1, 4, 5, 2, 3, 7, 6]);
+        }),
+        async '3 transactions in same second must keep ordering'($) {
+            const auth_left = $.$giper_baza_auth.grab();
+            const auth_right = $.$giper_baza_auth.grab();
+            const land_left = $.$giper_baza_land.make({ $, auth: () => auth_left });
+            land_left.give(auth_right.pass(), $giper_baza_rank_post('just'));
+            const land_right = $.$giper_baza_land.make({ $, auth: () => auth_right, link: () => land_left.link() });
+            const list_left = land_left.Data($giper_baza_list);
+            const list_right = land_right.Data($giper_baza_list);
+            list_left.items_vary(['a', 'b', 'c', 'd']);
+            $mol_assert_equal(list_left.items_vary(), ['a', 'b', 'c', 'd']);
+            await $mol_wire_async(land_right).units_steal(land_left);
+            $mol_assert_equal(list_right.items_vary(), ['a', 'b', 'c', 'd']);
+            list_right.splice(['x'], 0, 0);
+            $mol_assert_equal(list_right.items_vary(), ['x', 'a', 'b', 'c', 'd']);
+            await $mol_wire_async(land_left).units_steal(land_right);
+            $mol_assert_equal(list_left.items_vary(), ['x', 'a', 'b', 'c', 'd']);
+            list_left.items_vary(['d', 'x', 'a', 'b', 'c']);
+            $mol_assert_equal(list_left.items_vary(), ['d', 'x', 'a', 'b', 'c']);
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($_1) {
+    $mol_test_mocks.push($ => {
+        class $giper_baza_mine_mock extends $.$giper_baza_mine_temp {
+        }
+        $.$giper_baza_mine = $giper_baza_mine_mock;
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($_1) {
+    var $$;
+    (function ($$) {
+        $mol_test({
+            "faces serial and parse"($) {
+                const land1 = new $giper_baza_link('12345678_12345678');
+                const land2 = new $giper_baza_link('87654321_87654321');
+                const land3 = new $giper_baza_link('87654321_00000000');
+                const peer1 = new $giper_baza_link('12345678');
+                const peer2 = new $giper_baza_link('87654321');
+                const faces1 = new $giper_baza_face_map;
+                faces1.peer_time(peer1.str, $giper_baza_time_now(), 0);
+                faces1.peer_summ(peer1.str, 0);
+                faces1.peer_time(peer2.str, $giper_baza_time_now(), 0);
+                faces1.peer_summ(peer2.str, 64_000);
+                const faces2 = new $giper_baza_face_map;
+                faces2.peer_time(peer1.str, $giper_baza_time_now(), 0);
+                faces2.peer_summ(peer1.str, 1);
+                faces2.peer_time(peer2.str, $giper_baza_time_now(), 1);
+                const faces3 = new $giper_baza_face_map;
+                const parts = [
+                    [land1.str, new $giper_baza_pack_part([], faces1)],
+                    [land2.str, new $giper_baza_pack_part([], faces2)],
+                    [land3.str, new $giper_baza_pack_part([], faces3)],
+                ];
+                const pack = $giper_baza_pack.make(parts);
+                $mol_assert_equal(parts, pack.parts());
+            },
+            "units serial and parse"($) {
+                const land = new $giper_baza_link('12345678_12345678');
+                const pass = $.$giper_baza_auth.grab().pass();
+                const gift = $giper_baza_unit_gift.make();
+                const sand_small = $giper_baza_unit_sand.make(5);
+                const ball = new Uint8Array($giper_baza_unit_sand.size_equator + 5);
+                const sand_big = $giper_baza_unit_sand.make(ball.byteLength);
+                sand_big.ball(ball);
+                const seal = $giper_baza_unit_seal.make(15, true);
+                const parts = [
+                    [land.str, new $giper_baza_pack_part([pass, gift, sand_small, sand_big, seal])],
+                ];
+                const pack = $giper_baza_pack.make(parts);
+                $mol_assert_equal(parts, pack.parts());
+            },
+        });
+    })($$ = $_1.$$ || ($_1.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($_1) {
+    $mol_test_mocks.push($ => {
+        class $giper_baza_yard_mock extends $.$giper_baza_yard {
+            master() {
+                return null;
+            }
+        }
+        $.$giper_baza_yard = $giper_baza_yard_mock;
+    });
+    $giper_baza_yard.masters_override = () => ['http://localhost:9090/'];
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $.$mol_schema_enum = $mol_memo_key.func(function $mol_schema_enum(Options) {
+        return class $mol_schema_enum_ extends $mol_schema_any {
+            static Options = Options;
+            static toString() {
+                if (this !== $mol_schema_enum_)
+                    return super.toString();
+                return '$mol_schema_enum<' + $mol_key(Options) + '>';
+            }
+            static guard(value) {
+                if (Options.some(Option => Object.is(Option, value)))
+                    return value;
+                return $mol_fail(new TypeError('Wrong option', { cause: { value, schema: this } }));
+            }
+            static cast(value) {
+                if (this.check(value))
+                    return value;
+                return Options[0];
+            }
+            static default = Options[0];
+        };
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($_1) {
+    var $$;
+    (function ($$) {
+        $mol_test({
+            "Cache of enum schema"($) {
+                $mol_assert_equal($mol_schema_enum(['foo']), $mol_schema_enum(['foo']));
+                $mol_assert_unique($mol_schema_enum(['foo']), $mol_schema_enum(['bar']));
+            },
+            "Enum options"($) {
+                const Config = $mol_schema_enum([123, 'foo']);
+                $mol_assert_equal('$mol_schema_enum<[123,"foo"]>', Config + '', $mol_key(Config));
+                $mol_assert_equal(true, Config.check(123));
+                $mol_assert_equal(true, Config.check('foo'));
+                $mol_assert_equal(false, Config.check(true));
+                $mol_assert_equal(false, Config.check(321));
+                $mol_assert_equal(false, Config.check('bar'));
+                $mol_assert_equal(Config.cast(123), 123);
+                $mol_assert_equal(Config.cast('foo'), 'foo');
+                $mol_assert_equal(Config.cast('bar'), 123);
+                $mol_assert_equal(123, Config.guard(123));
+                $mol_assert_fail(() => Config.guard(321), 'Wrong option');
+            },
+        });
+    })($$ = $_1.$$ || ($_1.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($_1) {
+    var $$;
+    (function ($$) {
+        $mol_test({
+            "Empty representation"($) {
+                const land = $giper_baza_land.make({ $ });
+                const reg = land.Pawn($giper_baza_atom_time).Data();
+                $mol_assert_equal(reg.val(), null);
+                reg.vary(null);
+                $mol_assert_equal(reg.val(), null);
+            },
+            "Validation on set, cast on get"($) {
+                const land = $.$giper_baza_glob.home().land();
+                const head = new $giper_baza_link('22222222');
+                const str = land.Pawn($giper_baza_atom.of($mol_schema_maybe($mol_schema_string))).Head(head);
+                const mail = land.Pawn($giper_baza_atom.of($mol_schema_pattern(/.+@.+/))).Head(head);
+                $mol_assert_equal(str.val(), null);
+                $mol_assert_equal(mail.val(), null);
+                $mol_assert_fail(() => str.val(123), 'Wrong type');
+                $mol_assert_fail(() => mail.val('foo'), 'Wrong string');
+                $mol_assert_equal(str.val(), null);
+                $mol_assert_equal(mail.val(), null);
+                str.val('foo');
+                $mol_assert_equal(str.val(), 'foo');
+                $mol_assert_equal(mail.val(), null);
+                mail.val('foo@bar');
+                $mol_assert_equal(str.val(), 'foo@bar');
+                $mol_assert_equal(mail.val(), 'foo@bar');
+            },
+            "Hyper link to another land"($) {
+                const land = $.$giper_baza_glob.home().land();
+                const reg = land.Pawn($giper_baza_atom_link.to(() => $giper_baza_atom)).Head(new $giper_baza_link('11111111'));
+                const remote = reg.ensure(land);
+                $mol_assert_unique(reg.land(), remote.land());
+                $mol_assert_equal(reg.vary(), remote.link());
+                $mol_assert_equal(reg.remote(), remote);
+            },
+            "Register with linked Pawns"($) {
+                const land = $.$giper_baza_glob.home().land();
+                const str = land.Pawn($giper_baza_atom_text).Head(new $giper_baza_link('11111111'));
+                const link = land.Pawn($giper_baza_atom_link.to(() => $giper_baza_atom_text)).Head(new $giper_baza_link('11111111'));
+                $mol_assert_equal(link.remote(), null);
+                link.remote(str);
+                $mol_assert_equal(link.vary(), link.remote().link(), str.link());
+            },
+            "Enumerated reg type"($) {
+                class FileType extends $giper_baza_atom.of($mol_schema_maybe($mol_schema_enum(['file', 'dir', 'link']))) {
+                }
+                const land = $.$giper_baza_glob.home().land();
+                const type = land.Data(FileType);
+                $mol_assert_equal(type.val(), null);
+                type.val('file');
+                $mol_assert_equal(type.val(), 'file');
+                $mol_assert_fail(() => type.val('drive'), 'Wrong option');
+                $mol_assert_equal(type.val(), 'file');
+                type.vary('drive');
+                $mol_assert_equal(type.val(), null);
+            },
+        });
+    })($$ = $_1.$$ || ($_1.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($_1) {
+    var $$;
+    (function ($$) {
+        $mol_test({
+            async 'Dictionary invariants'($) {
+                const land = $giper_baza_land.make({ $ });
+                const dict = land.Pawn($giper_baza_dict).Data();
+                $mol_assert_equal(dict.keys(), []);
+                dict.dive(123, $giper_baza_atom, null);
+                dict.dive('xxx', $giper_baza_atom, null);
+                $mol_assert_equal(dict.keys(), ['xxx', 123]);
+                $mol_assert_equal(dict.has(123), true);
+                $mol_assert_equal(dict.has('xxx'), true);
+                $mol_assert_equal(dict.has('yyy'), false);
+                $mol_assert_equal(dict.dive(123, $giper_baza_atom).vary(), null);
+                $mol_assert_equal(dict.dive('xxx', $giper_baza_atom).vary(), null);
+                dict.dive(123, $giper_baza_atom).vary(777);
+                $mol_assert_equal(dict.dive(123, $giper_baza_atom).vary(), 777);
+                dict.dive('xxx', $giper_baza_list).items_vary(['foo', 'bar']);
+                $mol_assert_equal(dict.dive('xxx', $giper_baza_list).items_vary(), ['foo', 'bar']);
+                dict.has(123, false);
+                $mol_assert_equal(dict.keys(), ['xxx']);
+            },
+            async 'Dictionary merge'($) {
+                const land1 = $giper_baza_land.make({ $ });
+                const land2 = $giper_baza_land.make({ $ });
+                const dict1 = land1.Pawn($giper_baza_dict).Data();
+                const dict2 = land2.Pawn($giper_baza_dict).Data();
+                dict1.dive(123, $giper_baza_atom, null).vary(666);
+                land2.tick();
+                dict2.dive(123, $giper_baza_atom, null).vary(777);
+                await $mol_wire_async(land1).units_steal(land2);
+                $mol_assert_equal(dict1.dive(123, $giper_baza_atom).vary(), 777);
+                dict1.dive('xxx', $giper_baza_list, null).items_vary(['foo']);
+                land2.tick();
+                dict2.dive('xxx', $giper_baza_list, null).items_vary(['bar']);
+                await $mol_wire_async(land1).units_steal(land2);
+                $mol_assert_equal(dict1.dive('xxx', $giper_baza_list).items_vary(), ['bar', 'foo']);
+            },
+            async "Narrowed Dictionary with linked Dictionaries and others"($) {
+                class User extends $giper_baza_dict.with({
+                    Title: $giper_baza_atom_text,
+                    Account: $giper_baza_atom_link.to(() => Account),
+                    Articles: $giper_baza_list_link.to(() => Article),
+                }) {
+                }
+                class Account extends $giper_baza_dict.with({
+                    Title: $giper_baza_atom_text,
+                    User: $giper_baza_atom_link.to(() => User),
+                }) {
+                }
+                class Article extends $giper_baza_dict.with({
+                    Title: $giper_baza_dict_to($giper_baza_atom_text),
+                    Author: $giper_baza_atom_link.to(() => User),
+                }) {
+                }
+                const land = $.$giper_baza_glob.home().land();
+                const user = land.Pawn(User).Head(new $giper_baza_link('11111111'));
+                $mol_assert_equal(user.Title()?.val() ?? null, null);
+                $mol_assert_equal(user.Account()?.remote() ?? null, null);
+                $mol_assert_equal(user.Articles()?.remote_list() ?? [], []);
+                user.Title(null).val('Jin');
+                $mol_assert_equal(user.Title().val() ?? '', 'Jin');
+                const account = (await $mol_wire_async(user.Account(null)).ensure([[null, $giper_baza_rank_read]]));
+                $mol_assert_equal(user.Account()?.remote() ?? null, account);
+                $mol_assert_equal(account.User()?.remote() ?? null, null);
+                account.User(null).remote(user);
+                $mol_assert_equal(account.User()?.remote(), user);
+                const articles = [
+                    await $mol_wire_async(user.Articles(null)).make([[null, $giper_baza_rank_read]]),
+                    await $mol_wire_async(user.Articles(null)).make([[null, $giper_baza_rank_read]]),
+                ];
+                $mol_assert_equal(user.Articles()?.remote_list().map(n => n[Symbol.toStringTag]), articles.map(n => n[Symbol.toStringTag]));
+                articles[0].Title(null).key('en', 'auto').val('Hello!');
+                $mol_assert_equal(articles[0].Title()?.key('en').val(), 'Hello!');
+                $mol_assert_equal(articles[1].Title()?.key('ru')?.val() ?? null, null);
+                $mol_assert_equal(articles[1].Title()?.key('ru')?.val() ?? null, null);
+                $mol_assert_unique(user.land(), account.land(), ...articles.map(article => article.land()));
+            },
+        });
+    })($$ = $_1.$$ || ($_1.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($_1) {
+    $mol_test_mocks.push($ => {
+        class $giper_baza_glob_mock extends $.$giper_baza_glob {
+            static $ = $;
+            static lands_touched = new $mol_wire_set();
+        }
+        $.$giper_baza_glob = $giper_baza_glob_mock;
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($_1) {
+    $mol_test({
+        async 'Close socket on oversized fragmented WebSocket message'($) {
+            const server = $mol_rest_server.make({
+                message_limit: 5
+            });
+            let closed = false;
+            const socket = {
+                pause() { },
+                resume() { },
+                end() { closed = true; },
+            };
+            const upgrade = $mol_rest_message.make({
+                uri: () => new URL('http://localhost/'),
+            });
+            const make_frame = (op, fin) => {
+                const payload = new Uint8Array(3);
+                const head = $mol_websocket_frame.make(op, payload.byteLength, false, fin).asArray();
+                const frame = new Uint8Array(head.byteLength + payload.byteLength);
+                frame.set(head);
+                frame.set(payload, head.byteLength);
+                return frame;
+            };
+            await server.ws_income(make_frame('bin', false), upgrade, socket);
+            $mol_assert_equal(closed, false);
+            await server.ws_income(make_frame('con', true), upgrade, socket);
+            $mol_assert_equal(closed, true);
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    function check(str, query) {
+        $mol_assert_like(str, $hyoo_harp_to_string(query));
+        $mol_assert_like(query, $hyoo_harp_from_string(str));
+    }
+    $mol_test({
+        'root'() {
+            check('', {});
+        },
+        'only field'() {
+            check('user%3D777', {
+                'user=777': {},
+            });
+        },
+        'primary key'() {
+            check('user=jin%2C777!=', {
+                user: {
+                    '=': [['jin,777!']],
+                },
+            });
+        },
+        'single fetch'() {
+            check('friend(age%24)', {
+                friend: {
+                    age$: {},
+                },
+            });
+        },
+        'fetch and primary key'() {
+            check('user=jin()=(friend)', {
+                'user': {
+                    '=': [['jin()']],
+                    friend: {},
+                },
+            });
+        },
+        'multiple fetch'() {
+            check('age;friend', {
+                age: {},
+                friend: {},
+            });
+        },
+        'common query string back compatible'() {
+            $mol_assert_like($hyoo_harp_from_string('user=jin&age=100500'), {
+                user: {
+                    '=': [['jin']],
+                },
+                age: {
+                    '=': [['100500']],
+                },
+            });
+        },
+        'common pathname back compatible'() {
+            $mol_assert_like($hyoo_harp_from_string('users/jin/comments'), {
+                users: {},
+                jin: {},
+                comments: {},
+            });
+        },
+        'deep fetch'() {
+            check('my(friend(age);name);stat', {
+                my: {
+                    friend: {
+                        age: {},
+                    },
+                    name: {},
+                },
+                stat: {},
+            });
+        },
+        'orders'() {
+            check('+age;-name', {
+                age: {
+                    '+': true
+                },
+                name: {
+                    '+': false
+                },
+            });
+        },
+        'filter types'() {
+            check('sex=female=;status!=married=', {
+                sex: {
+                    '=': [['female']],
+                },
+                status: {
+                    '!=': [['married']],
+                },
+            });
+        },
+        'filter ranges'() {
+            check('sex=female=;age=18@25=;weight=@50=;height=150@=;hobby=paint=singing=', {
+                sex: {
+                    '=': [['female']],
+                },
+                age: {
+                    '=': [['18', '25']],
+                },
+                weight: {
+                    '=': [['', '50']],
+                },
+                height: {
+                    '=': [['150', '']],
+                },
+                hobby: {
+                    '=': [['paint'], ['singing']],
+                },
+            });
+        },
+        'unescaped values'() {
+            $mol_assert_like($hyoo_harp_from_string('foo=jin=777=;bar=jin!=666='), {
+                foo: {
+                    '=': [['jin'], ['777']],
+                },
+                bar: {
+                    '=': [['jin!'], ['666']],
+                },
+            });
+        },
+        'slicing'() {
+            check('friend(_num=0@100=)', {
+                friend: {
+                    _num: { '=': [['0', '100']] },
+                },
+            });
+        },
+        'complex'() {
+            check('pullRequest(state=closed=merged=;+repository(name;private);-updateTime;_num=0@100=)', {
+                pullRequest: {
+                    state: {
+                        '=': [
+                            ['closed'],
+                            ['merged'],
+                        ]
+                    },
+                    repository: {
+                        '+': true,
+                        name: {},
+                        private: {},
+                    },
+                    updateTime: {
+                        '+': false,
+                    },
+                    _num: {
+                        '=': [['0', '100']],
+                    },
+                },
+            });
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_test({
+        'Is string'() {
+            $mol_data_string('');
+        },
+        'Is not string'() {
+            $mol_assert_fail(() => {
+                $mol_data_string(0);
+            }, '0 is not a string');
+        },
+        'Is object string'() {
+            $mol_assert_fail(() => {
+                $mol_data_string(new String('x'));
+            }, 'x is not a string');
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_test({
+        'Is first'() {
+            $mol_data_variant($mol_data_number, $mol_data_string)(0);
+        },
+        'Is second'() {
+            $mol_data_variant($mol_data_number, $mol_data_string)('');
+        },
+        'Is false'() {
+            $mol_assert_fail(() => {
+                $mol_data_variant($mol_data_number, $mol_data_string)(false);
+            }, 'false is not any of variants');
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    const Age = $mol_data_optional($mol_data_number);
+    const Age_or_zero = $mol_data_optional($mol_data_number, () => 0);
+    $mol_test({
+        'Is not present'() {
+            $mol_assert_equal(Age(undefined), undefined);
+        },
+        'Is present'() {
+            $mol_assert_equal(Age(0), 0);
+        },
+        'Fallbacked'() {
+            $mol_assert_equal(Age_or_zero(undefined), 0);
+        },
+        'Is null'() {
+            $mol_assert_fail(() => Age(null), 'null is not a number');
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_test({
+        'Fit to record'() {
+            const User = $mol_data_record({ age: $mol_data_number });
+            User({ age: 0 });
+        },
+        'Extends record'() {
+            const User = $mol_data_record({ age: $mol_data_number });
+            User({ age: 0, name: 'Jin' });
+        },
+        // 'Recursive record' () {
+        // 	const User = $mol_data_record({
+        // 		name : $mol_data_string ,
+        // 		get kids() { return $mol_data_array( User ) } ,
+        // 	})
+        // 	User({
+        // 		name : 'Jin' ,
+        // 		kids : [
+        // 			{
+        // 				name : 'John' ,
+        // 				kids : [] ,
+        // 			}
+        // 		] ,
+        // 	})
+        // } ,
+        'Shrinks record'() {
+            $mol_assert_fail(() => {
+                const User = $mol_data_record({ age: $mol_data_number, name: $mol_data_string });
+                User({ age: 0 });
+            }, '["name"] undefined is not a string');
+        },
+        'Shrinks deep record'() {
+            $mol_assert_fail(() => {
+                const User = $mol_data_record({ wife: $mol_data_record({ age: $mol_data_number }) });
+                User({ wife: {} });
+            }, '["wife"] ["age"] undefined is not a number');
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_test({
+        'Is empty array'() {
+            $mol_data_array($mol_data_number)([]);
+        },
+        'Is array'() {
+            $mol_data_array($mol_data_number)([1, 2]);
+        },
+        'Is not array'() {
+            $mol_assert_fail(() => {
+                $mol_data_array($mol_data_number)({ [0]: 1, length: 1, map: () => { } });
+            }, '[object Object] is not an array');
+        },
+        'Has wrong item'() {
+            $mol_assert_fail(() => {
+                $mol_data_array($mol_data_number)([1, '1']);
+            }, '[1] 1 is not a number');
+        },
+        'Has wrong deep item'() {
+            $mol_assert_fail(() => {
+                $mol_data_array($mol_data_array($mol_data_number))([[], [0, 0, false]]);
+            }, '[1] [2] false is not a number');
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_test({
+        'Is boolean - true'() {
+            $mol_data_boolean(true);
+        },
+        'Is boolean - false'() {
+            $mol_data_boolean(false);
+        },
+        'Is not boolean'() {
+            $mol_assert_fail(() => {
+                $mol_data_boolean('x');
+            }, 'x is not a boolean');
+        },
+        'Is object boolean'() {
+            $mol_assert_fail(() => {
+                $mol_data_boolean(new Boolean(''));
+            }, 'false is not a boolean');
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    /**
+     * Checks for value of given enum and returns expected type.
+     * @see https://mol.hyoo.ru/#!section=demos/demo=mol_data_enum_demo
+     */
+    function $mol_data_enum(name, dict) {
+        const index = {};
+        for (let key in dict) {
+            if (Number.isNaN(Number(key))) {
+                index[dict[key]] = key;
+            }
+        }
+        return $mol_data_setup((value) => {
+            if (typeof index[value] !== 'string') {
+                return $mol_fail(new $mol_data_error(`${value} is not value of ${name} enum`));
+            }
+            return value;
+        }, { name, dict });
+    }
+    $.$mol_data_enum = $mol_data_enum;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    let sex;
+    (function (sex) {
+        sex[sex["male"] = 0] = "male";
+        sex[sex["female"] = 1] = "female";
+    })(sex || (sex = {}));
+    let gender;
+    (function (gender) {
+        gender["bisexual"] = "bisexual";
+        gender["trans"] = "transgender";
+    })(gender || (gender = {}));
+    // Test disabled due https://github.com/microsoft/TypeScript/issues/46112
+    // const Sex = $mol_data_enum( 'sex' , sex )
+    // type sex_value =  $mol_type_assert< typeof Sex.Value , sex >
+    $mol_test({
+        'config of enum'() {
+            const Sex = $mol_data_enum('sex', sex);
+            $mol_assert_like(Sex.config, {
+                name: 'sex',
+                dict: sex,
+            });
+        },
+        'name of enum'() {
+            const Sex = $mol_data_enum('sex', sex);
+            $mol_assert_equal(Sex.config.name, 'sex');
+        },
+        'Is right value of enum'() {
+            const Sex = $mol_data_enum('sex', sex);
+            $mol_assert_equal(Sex(0), sex.male);
+        },
+        'Is wrong value of enum'() {
+            const Sex = $mol_data_enum('sex', sex);
+            $mol_assert_fail(() => Sex(2), `2 is not value of sex enum`);
+        },
+        'Is name instead of value'() {
+            const Sex = $mol_data_enum('sex', sex);
+            $mol_assert_fail(() => Sex('male'), `male is not value of sex enum`);
+        },
+        'Is common object field'() {
+            const Sex = $mol_data_enum('sex', sex);
+            $mol_assert_fail(() => Sex('__proto__'), `__proto__ is not value of sex enum`);
+        },
+    });
+    // Test disabled due https://github.com/microsoft/TypeScript/issues/46112
+    // type gender_value =  $mol_type_assert< typeof Gender.Value , gender >
+    $mol_test({
+        'config of enum'() {
+            const Gender = $mol_data_enum('gender', gender);
+            $mol_assert_like(Gender.config, {
+                name: 'gender',
+                dict: gender,
+            });
+        },
+        'Is right value of enum'() {
+            const Gender = $mol_data_enum('gender', gender);
+            $mol_assert_equal(Gender('transgender'), gender.trans);
+        },
+        'Is wrong value of enum'() {
+            const Gender = $mol_data_enum('gender', gender);
+            $mol_assert_fail(() => Gender('xxx'), `xxx is not value of gender enum`);
+        },
+        'Is name instead of value'() {
+            const Gender = $mol_data_enum('gender', gender);
+            $mol_assert_fail(() => Gender('trans'), `trans is not value of gender enum`);
+        },
+        'Is common object field'() {
+            const Gender = $mol_data_enum('gender', gender);
+            $mol_assert_fail(() => Gender('__proto__'), `__proto__ is not value of gender enum`);
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_test({
+        'type safe build & parse'() {
+            let States;
+            (function (States) {
+                States["opened"] = "opened";
+                States["closed"] = "closed";
+            })(States || (States = {}));
+            const State = $hyoo_harp_scheme({}, $mol_data_enum('States', States));
+            const Str = $hyoo_harp_scheme({}, $mol_data_string);
+            const Bool = $hyoo_harp_scheme({}, $mol_data_boolean);
+            const Repository = $hyoo_harp_scheme({
+                name: $mol_data_optional(Str),
+                isPrivate: $mol_data_optional(Bool),
+                // pullRequests: PullRequest,
+            });
+            const PullRequest = $hyoo_harp_scheme({
+                state: $mol_data_optional(State),
+                updated_at: $mol_data_optional(Str),
+                repository: $mol_data_optional(Repository),
+            });
+            const Request = $hyoo_harp_scheme({
+                pullRequest: $mol_data_optional(PullRequest),
+            });
+            const uri = 'pullRequest(state=closed=;-updated_at;repository(name;isPrivate);_num=0@100=)';
+            let query = Request({
+                pullRequest: {
+                    state: { '=': [[States.closed]] }, // filter
+                    updated_at: { '+': false }, // order
+                    repository: {
+                        name: {},
+                        isPrivate: {},
+                    },
+                    _num: { '=': [[0, 100]] }, // slice
+                }
+            });
+            $mol_assert_like(uri, Request.build(query));
+            $mol_assert_like(query, Request.parse(uri));
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($_1) {
+    $mol_test({
+        'save and load buffers'($) {
+            const land = $giper_baza_land.make({ $ });
+            const file = land.Data($giper_baza_file);
+            const source = new Uint8Array(2 ** 15 + 1);
+            source[2 ** 15] = 255;
+            file.buffer(source);
+            $mol_assert_equal(file.chunks().length, 2);
+            $mol_assert_equal(file.buffer(), source);
+        },
+        async 'save and load blobs'($) {
+            const land = $giper_baza_land.make({ $ });
+            const file = land.Data($giper_baza_file);
+            const source = new Uint8Array(2 ** 16 + 1);
+            source[2 ** 16 + 1] = 255;
+            await $mol_wire_async(file).blob(new $mol_blob([source], { type: 'test/test' }));
+            $mol_assert_equal('test/test', file.blob().type);
+            $mol_assert_equal(source, new Uint8Array(await file.blob().arrayBuffer()));
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($_1) {
+    var $$;
+    (function ($$) {
+        $mol_test({
+            'GET ?BAZA:file=<id> serves file from glob'($) {
+                const land = $.$giper_baza_glob.home().land();
+                const file = land.Pawn($giper_baza_file).Head(new $giper_baza_link('11111111'));
+                const content = $mol_charset_encode('# Hello');
+                file.buffer(content);
+                file.type('text/markdown');
+                const app = $giper_baza_app_node.make({ $ });
+                const res = [];
+                app.GET($mol_rest_message.make({
+                    method: () => 'GET',
+                    uri: () => new URL(`http://baza.giper.dev/hello.md?BAZA:file=${file.link().str}`),
+                    port: $mol_rest_port.make({
+                        send_code: code => res.push(code),
+                        send_type: type => res.push(type),
+                        send_prop: (name, value) => res.push([name, value]),
+                        send_bin: bin => res.push(bin),
+                    }),
+                }));
+                $mol_assert_equal(res, [
+                    200,
+                    $giper_baza_file_csp,
+                    'text/markdown',
+                    content,
+                ]);
+            },
+            'GET ?BAZA:file=<unknown> returns 404'($) {
+                const link = new $giper_baza_link('99999999_99999999');
+                const app = $giper_baza_app_node.make({ $ });
+                const res = [];
+                app.GET($mol_rest_message.make({
+                    method: () => 'GET',
+                    uri: () => new URL(`http://baza.giper.dev/ghost.md?BAZA:file=${link.str}`),
+                    port: $mol_rest_port.make({
+                        send_code: code => res.push(code),
+                        send_type: type => res.push(type),
+                        send_bin: bin => res.push(bin),
+                    }),
+                }));
+                $mol_assert_equal(res, [404, 'application/octet-stream', new Uint8Array]);
+            },
+            'GET ?BAZA:file=invalid returns 400'($) {
+                const app = $giper_baza_app_node.make({ $ });
+                const res = [];
+                app.GET($mol_rest_message.make({
+                    method: () => 'GET',
+                    uri: () => new URL('http://baza.giper.dev/ghost.md?BAZA:file=invalid'),
+                    port: $mol_rest_port.make({
+                        send_code: code => res.push(code),
+                    }),
+                }));
+                $mol_assert_equal(res, [400]);
+            },
+            async 'GET encrypted Land file returns 403 without content'($) {
+                const land = $.$giper_baza_glob.home().land();
+                await $mol_wire_async(land).encrypted(true);
+                const file = land.Pawn($giper_baza_file).Head(new $giper_baza_link('11111111'));
+                file.buffer($mol_charset_encode('secret'));
+                const app = $giper_baza_app_node.make({ $ });
+                const res = [];
+                app.GET($mol_rest_message.make({
+                    method: () => 'GET',
+                    uri: () => new URL(`http://baza.giper.dev/secret.bin?BAZA:file=${file.link().str}`),
+                    port: $mol_rest_port.make({
+                        send_code: code => res.push(code),
+                        send_type: type => res.push(type),
+                        send_bin: bin => res.push(bin),
+                    }),
+                }));
+                $mol_assert_equal(res, [403]);
+            },
+        });
+    })($$ = $_1.$$ || ($_1.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    const box = (left, top, width, height) => ({
+        left, top, width, height, right: left + width, bottom: top + height,
+    });
+    $mol_test({
+        'aligned compares one edge within tolerance'() {
+            $mol_assert_ok($bog_probe_aligned(box(0, 10, 100, 50), box(200, 10.5, 100, 50), 'top'));
+            $mol_assert_ok($bog_probe_aligned(box(0, 10, 100, 50), box(200, 13, 100, 50), 'top', 3));
+            $mol_assert_not($bog_probe_aligned(box(0, 10, 100, 50), box(200, 13, 100, 50), 'top'));
+            $mol_assert_ok($bog_probe_aligned(box(0, 0, 100, 50), box(0, 100, 100, 50), 'left'));
+            $mol_assert_ok($bog_probe_aligned(box(0, 0, 100, 50), box(300, 0, 100, 50), 'bottom'));
+            $mol_assert_not($bog_probe_aligned(box(0, 0, 100, 50), box(300, 0, 120, 50), 'right'));
+            $mol_assert_not($bog_probe_aligned(null, box(0, 0, 1, 1), 'top'));
+        },
+        'beside needs the right box after the left one with vertical overlap'() {
+            $mol_assert_ok($bog_probe_beside(box(0, 0, 100, 50), box(100, 0, 100, 50)));
+            $mol_assert_ok($bog_probe_beside(box(0, 0, 100, 50), box(120, 40, 100, 50)));
+            $mol_assert_ok($bog_probe_beside(box(0, 0, 100, 50), box(120, 0, 100, 50), 20));
+            $mol_assert_not($bog_probe_beside(box(0, 0, 100, 50), box(121, 0, 100, 50), 20));
+            $mol_assert_not($bog_probe_beside(box(0, 0, 100, 50), box(90, 0, 100, 50)));
+            $mol_assert_not($bog_probe_beside(box(0, 0, 100, 50), box(100, 50, 100, 50)));
+            $mol_assert_not($bog_probe_beside(box(100, 0, 100, 50), box(0, 0, 100, 50)));
+            $mol_assert_not($bog_probe_beside(box(0, 0, 100, 50), null));
+        },
+        'inside holds when every edge of the box stays within the outer one'() {
+            $mol_assert_ok($bog_probe_inside(box(10, 10, 20, 20), box(0, 0, 100, 100)));
+            $mol_assert_ok($bog_probe_inside(box(0, 0, 100, 100), box(0, 0, 100, 100)));
+            $mol_assert_not($bog_probe_inside(box(90, 10, 20, 20), box(0, 0, 100, 100)));
+            $mol_assert_not($bog_probe_inside(box(-1, 10, 20, 20), box(0, 0, 100, 100)));
+            $mol_assert_not($bog_probe_inside(null, box(0, 0, 100, 100)));
+        },
+        'fits means no horizontal scroll'() {
+            const result = (scroll, viewport) => ({
+                rects: {},
+                viewport: { width: viewport, height: 800 },
+                scroll: { width: scroll, height: 2000 },
+            });
+            $mol_assert_ok($bog_probe_fits(result(400, 400)));
+            $mol_assert_ok($bog_probe_fits(result(380, 400)));
+            $mol_assert_not($bog_probe_fits(result(401, 400)));
+        },
+        'a key carries text only when it types something'() {
+            $mol_assert_equal($bog_probe_text('Enter'), '\r');
+            $mol_assert_equal($bog_probe_text('a'), 'a');
+            $mol_assert_equal($bog_probe_text('Я'), 'Я');
+            $mol_assert_equal($bog_probe_text(' '), ' ');
+            $mol_assert_equal($bog_probe_text('Escape'), '');
+            $mol_assert_equal($bog_probe_text('Tab'), '');
+            $mol_assert_equal($bog_probe_text('ArrowLeft'), '');
+        },
+        'a key names the physical code pages read by'() {
+            $mol_assert_equal($bog_probe_code('h'), 'KeyH');
+            $mol_assert_equal($bog_probe_code('V'), 'KeyV');
+            $mol_assert_equal($bog_probe_code('7'), 'Digit7');
+            $mol_assert_equal($bog_probe_code(' '), 'Space');
+            $mol_assert_equal($bog_probe_code('Enter'), 'Enter');
+            $mol_assert_equal($bog_probe_code('Escape'), 'Escape');
+        },
+        async 'a silent browser fails the command by its name and forgets it'() {
+            const browser = new $bog_probe_browser('', '');
+            const sent = [];
+            browser.socket = { send: (text) => sent.push(text) };
+            browser.limit = 20;
+            const failed = async (task) => {
+                try {
+                    await task;
+                }
+                catch (error) {
+                    return error.message;
+                }
+                return 'answered';
+            };
+            const first = await failed(browser.send('Input.dispatchMouseEvent', { type: 'mouseMoved' }));
+            $mol_assert_ok(first.startsWith('Chrome не ответил на Input.dispatchMouseEvent за '));
+            $mol_assert_ok(first.endsWith(': браузер тоже не отвечает'));
+            const second = await failed(browser.evaluate('return 1', 30));
+            $mol_assert_ok(second.startsWith('Страница не ответила за '));
+            $mol_assert_ok(second.endsWith(': браузер тоже не отвечает'));
+            $mol_assert_equal(sent.filter(text => text.includes($bog_probe_beat)).length, 2);
+            $mol_assert_equal(browser.waits.size, 0);
+            $mol_assert_equal(browser.fails.size, 0);
+        },
+        async 'a busy page is waited out while the browser answers the heartbeat'() {
+            const browser = new $bog_probe_browser('', '');
+            const sent = [];
+            browser.socket = { send: (text) => {
+                    const message = JSON.parse(text);
+                    sent.push(message);
+                    if (message.method === $bog_probe_beat) {
+                        setTimeout(() => browser.accept({ id: message.id, result: {} }), 1);
+                    }
+                } };
+            const task = browser.evaluate('return 1', 20);
+            await new Promise(done => setTimeout(done, 120));
+            const call = sent.find(one => one.method === 'Runtime.evaluate');
+            browser.accept({ id: call.id, result: { result: { value: 7 } } });
+            $mol_assert_equal(await task, 7);
+            $mol_assert_ok(sent.filter(one => one.method === $bog_probe_beat).length >= 1);
+        },
+        async 'a slow machine stretches the waits instead of failing them'() {
+            const browser = new $bog_probe_browser('', '');
+            let answers = 0;
+            browser.socket = { send: (text) => {
+                    const message = JSON.parse(text);
+                    const asks = String(message.params?.expression ?? '');
+                    const late = asks.includes('готово') && ++answers < 3;
+                    setTimeout(() => browser.accept({
+                        id: message.id,
+                        result: { result: { value: late ? false : (asks.includes('return 1') ? 1 : true) } },
+                    }), 1);
+                } };
+            browser.stretch = 3;
+            const waited = await browser.until('готово', 40, 10);
+            $mol_assert_ok(waited >= 0);
+            $mol_assert_equal(browser.stretch, 3);
+        },
+        async 'an answer in time settles the command'() {
+            const browser = new $bog_probe_browser('', '');
+            browser.limit = 200;
+            browser.socket = {
+                send: (text) => {
+                    const { id } = JSON.parse(text);
+                    setTimeout(() => browser.accept({ id, result: { result: { value: 7 } } }), 5);
+                },
+            };
+            $mol_assert_equal(await browser.evaluate('return 7', 100), 7);
+            $mol_assert_equal(browser.waits.size, 0);
+            $mol_assert_equal(browser.fails.size, 0);
+        },
+        async 'press puts the physical code and the typed text on the wire'() {
+            const browser = new $bog_probe_browser('', '');
+            const sent = [];
+            browser.socket = {
+                send: (text) => {
+                    const message = JSON.parse(text);
+                    sent.push(message);
+                    browser.accept({ id: message.id, result: {} });
+                },
+            };
+            await browser.press('h', 72);
+            await browser.press('Escape', 27);
+            $mol_assert_like(sent.map(({ method, params }) => [method, params?.type, params?.code, params?.text ?? null]), [
+                ['Input.dispatchKeyEvent', 'keyDown', 'KeyH', 'h'],
+                ['Input.dispatchKeyEvent', 'keyUp', 'KeyH', null],
+                ['Input.dispatchKeyEvent', 'keyDown', 'Escape', null],
+                ['Input.dispatchKeyEvent', 'keyUp', 'Escape', null],
+            ]);
+        },
+        'rects script asks for every selector and the page metrics'() {
+            const script = $bog_probe_rects_script(['[a]', '[b]']);
+            $mol_assert_ok(script.includes('"[a]"'));
+            $mol_assert_ok(script.includes('"[b]"'));
+            $mol_assert_ok(script.includes('getBoundingClientRect'));
+            $mol_assert_ok(script.includes('scrollWidth'));
+            $mol_assert_ok(script.includes('innerWidth'));
+        },
+        'row of the step report carries every number it was given'() {
+            const row = $bog_probe_step_row({
+                scene: 'дальний приказ', where: $bog_probe_step_runner,
+                peak: 34.52, tick: 12.336, plans: 1521, limit: 60,
+            });
+            $mol_assert_ok(row.includes('дальний приказ'));
+            $mol_assert_ok(row.includes($bog_probe_step_runner));
+            $mol_assert_ok(row.includes('34.5'));
+            $mol_assert_ok(row.includes('12.34'));
+            $mol_assert_ok(row.includes('1521'));
+            $mol_assert_ok(row.includes('60'));
+            $mol_assert_equal(row.split('|').length, 8);
+        },
+        'report marks where it was measured, and the mark follows the environment'() {
+            $mol_assert_equal($bog_probe_step_where({}), $bog_probe_step_mine);
+            $mol_assert_equal($bog_probe_step_where({ [$bog_probe_need]: 'true' }), $bog_probe_step_runner);
+            const path = $node.path.join(String($node.fs.mkdtempSync($node.path.join($node.os.tmpdir(), 'bog-probe-where-'))), 'summary.md');
+            const frame = { scene: 'один', peak: 9.3, tick: 4.6, plans: 987, limit: 24 };
+            $bog_probe_step_add(frame, { [$bog_probe_step_env]: path });
+            $bog_probe_step_add(frame, { [$bog_probe_step_env]: path, [$bog_probe_need]: 'true' });
+            const text = String($node.fs.readFileSync(path));
+            $mol_assert_ok(text.includes(`| один | ${$bog_probe_step_mine} |`));
+            $mol_assert_ok(text.includes(`| один | ${$bog_probe_step_runner} |`));
+            $node.fs.rmSync($node.path.dirname(path), { recursive: true, force: true });
+        },
+        'report of the step appends a head once and a row every time'() {
+            const path = $node.path.join(String($node.fs.mkdtempSync($node.path.join($node.os.tmpdir(), 'bog-probe-step-'))), 'summary.md');
+            const env = { [$bog_probe_step_env]: path };
+            const first = { scene: 'один', where: $bog_probe_step_mine, peak: 9.3, tick: 4.6, plans: 987, limit: 24 };
+            const second = { scene: 'два', where: $bog_probe_step_runner, peak: 34.5, tick: 12.3, plans: 1521, limit: 60 };
+            $mol_assert_equal($bog_probe_step_add(first, env), $bog_probe_step_row(first));
+            $mol_assert_equal($bog_probe_step_add(second, env), $bog_probe_step_row(second));
+            const text = String($node.fs.readFileSync(path));
+            $mol_assert_equal(text.split($bog_probe_step_head).length, 2);
+            $mol_assert_ok(text.includes($bog_probe_step_row(first)));
+            $mol_assert_ok(text.includes($bog_probe_step_row(second)));
+            $node.fs.rmSync($node.path.dirname(path), { recursive: true, force: true });
+        },
+        'report into a named file of the pack lives beside the one for the step'() {
+            const dir = String($node.fs.mkdtempSync($node.path.join($node.os.tmpdir(), 'bog-probe-file-')));
+            const path = $node.path.join(dir, 'far.md');
+            const first = { scene: 'один', where: $bog_probe_step_mine, peak: 9.3, tick: 4.6, plans: 987, limit: 24 };
+            const second = { scene: 'два', where: $bog_probe_step_runner, peak: 34.5, tick: 12.3, plans: 1521, limit: 60 };
+            $mol_assert_equal($bog_probe_step_file(first, path), $bog_probe_step_row(first));
+            $mol_assert_equal($bog_probe_step_file(second, path), $bog_probe_step_row(second));
+            const text = String($node.fs.readFileSync(path));
+            $mol_assert_equal(text.split($bog_probe_step_head).length, 2);
+            $mol_assert_ok(text.includes($bog_probe_step_row(first)));
+            $mol_assert_ok(text.includes($bog_probe_step_row(second)));
+            $node.fs.rmSync(dir, { recursive: true, force: true });
+        },
+        'report into a file survives a path it cannot write and an empty path'() {
+            const frame = { scene: 'ничей', peak: 1, tick: 1, plans: 1, limit: 24 };
+            $mol_assert_equal($bog_probe_step_file(frame, '/нет/такого/каталога/far.md'), '');
+            $mol_assert_equal($bog_probe_step_file(frame, ''), '');
+        },
+        'without the environment variable the report writes nothing and does not throw'() {
+            $mol_assert_equal($bog_probe_step_add({ scene: 'ничей', peak: 1, tick: 1, plans: 1, limit: 24 }, {}), '');
+        },
+        'report survives a path it cannot write'() {
+            const env = { [$bog_probe_step_env]: '/нет/такого/каталога/summary.md' };
+            $mol_assert_equal($bog_probe_step_add({ scene: 'ничей', peak: 1, tick: 1, plans: 1, limit: 24 }, env), '');
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    const hosts = [
+        { name: 'a', url: 'http://a/' },
+        { name: 'b', url: 'http://b/' },
+        { name: 'c', url: 'http://c/' },
+    ];
+    $mol_test({
+        'first host is isolated root, others fall back in inventory order'() {
+            const masters = $bog_bazabench_topology(hosts);
+            $mol_assert_equal(masters.get('a'), []);
+            $mol_assert_equal(masters.get('b'), ['http://a/', 'http://c/']);
+            $mol_assert_equal(masters.get('c'), ['http://a/', 'http://b/']);
+        },
+        'explicit upstream builds a chain'() {
+            const masters = $bog_bazabench_topology([
+                hosts[0],
+                { ...hosts[1], upstream: ['a'] },
+                { ...hosts[2], upstream: ['b'] },
+            ]);
+            $mol_assert_equal(masters.get('c'), ['http://b/']);
+        },
+        'empty upstream makes another root'() {
+            const masters = $bog_bazabench_topology([hosts[0], { ...hosts[1], upstream: [] }]);
+            $mol_assert_equal(masters.get('b'), []);
+        },
+        'arg isolates root with empty list'() {
+            $mol_assert_equal($bog_bazabench_topology_arg([]), 'giper_baza_yard_masters=');
+            $mol_assert_equal($bog_bazabench_topology_arg(['http://a/', 'http://b/']), 'giper_baza_yard_masters=http://a/,http://b/');
+        },
+        'tree hangs every host on its parent with ancestors as fallback'() {
+            const five = [...hosts, { name: 'd', url: 'http://d/' }, { name: 'e', url: 'http://e/' }];
+            const masters = $bog_bazabench_topology($bog_bazabench_topology_shape(five, 'tree', 2));
+            $mol_assert_equal(masters.get('a'), []);
+            $mol_assert_equal(masters.get('b'), ['http://a/']);
+            $mol_assert_equal(masters.get('d'), ['http://b/', 'http://a/']);
+            $mol_assert_equal(masters.get('e'), ['http://b/', 'http://a/']);
+        },
+        'star shape drops explicit upstream'() {
+            const masters = $bog_bazabench_topology($bog_bazabench_topology_shape([hosts[0], { ...hosts[1], upstream: [] }], 'star'));
+            $mol_assert_equal(masters.get('b'), ['http://a/']);
+        },
+        'hops count links between masters'() {
+            const star = $bog_bazabench_topology_hops(hosts);
+            $mol_assert_equal([star(0, 0), star(0, 1), star(1, 2)], [0, 1, 2]);
+            const five = [...hosts, { name: 'd', url: 'http://d/' }, { name: 'e', url: 'http://e/' }];
+            const tree = $bog_bazabench_topology_hops($bog_bazabench_topology_shape(five, 'tree', 2));
+            $mol_assert_equal([tree(3, 4), tree(3, 2), tree(4, 0)], [2, 3, 2]);
+        },
+        'wrong inventory fails'() {
+            $mol_assert_fail(() => $bog_bazabench_topology([hosts[0], hosts[0]]), 'Имена серверов повторяются');
+            $mol_assert_fail(() => $bog_bazabench_topology([{ ...hosts[0], upstream: ['a'] }]), 'a смотрит сам на себя');
+            $mol_assert_fail(() => $bog_bazabench_topology([{ ...hosts[0], upstream: ['x'] }]), 'Нет сервера x');
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($_1) {
+    var $$;
+    (function ($$) {
+        $mol_test({
+            async "Get and parse"($) {
+                $mol_assert_equal(await $mol_wire_async($mol_fetch).text('data:text/plain,foo'), 'foo');
+            },
+        });
+    })($$ = $_1.$$ || ($_1.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_test({
+        'cpu seconds and disk growth between snapshots'() {
+            const before = { m0: { cpu_usec: 1_000_000, memory: 100 * 2 ** 20, peak: 120 * 2 ** 20, disk_kb: 500 } };
+            const after = { m0: { cpu_usec: 3_500_000, memory: 150 * 2 ** 20, peak: 180 * 2 ** 20, disk_kb: 800 } };
+            $mol_assert_equal($bog_bazabench_cost(before, after), { m0: { cpu_s: 2.5, memory_mb: 150, peak_mb: 180, disk_kb: 300 } });
+        },
+        'host without earlier snapshot has no deltas'() {
+            const after = { m1: { cpu_usec: 1, memory: 2 ** 20, peak: null, disk_kb: 10 } };
+            $mol_assert_equal($bog_bazabench_cost({}, after), { m1: { cpu_s: null, memory_mb: 1, peak_mb: null, disk_kb: null } });
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    const range = (from, to) => Array.from({ length: to - from + 1 }, (_, index) => from + index);
+    $mol_test({
+        'sketch keeps percentiles of values'() {
+            const sketch = $bog_bazabench_limit_sketch(range(1, 1000).reverse());
+            $mol_assert_equal(sketch.count, 1000);
+            $mol_assert_equal($bog_bazabench_limit_sketch_at(sketch, 0), 1);
+            $mol_assert_equal($bog_bazabench_limit_sketch_at(sketch, .5), 500);
+            $mol_assert_equal($bog_bazabench_limit_sketch_at(sketch, .95), 950);
+            $mol_assert_equal($bog_bazabench_limit_sketch_at(sketch, 1), 1000);
+        },
+        'empty sketch has no percentiles'() {
+            const sketch = $bog_bazabench_limit_sketch([]);
+            $mol_assert_equal(sketch, { count: 0, q: [] });
+            $mol_assert_equal($bog_bazabench_limit_sketch_at(sketch, .95), null);
+        },
+        'merge weights sketches by count'() {
+            const fast = $bog_bazabench_limit_sketch(Array.from({ length: 900 }, () => 10));
+            const slow = $bog_bazabench_limit_sketch(Array.from({ length: 100 }, () => 2000));
+            const both = $bog_bazabench_limit_sketch_merge([fast, slow, $bog_bazabench_limit_sketch([])]);
+            $mol_assert_equal(both.count, 1000);
+            $mol_assert_equal($bog_bazabench_limit_sketch_at(both, .5), 10);
+            $mol_assert_equal($bog_bazabench_limit_sketch_at(both, .95), 2000);
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_test({
+        'domains, masters and netem per host'() {
+            const inventory = $bog_bazabench_inventory({
+                name: 'bench',
+                hosts: [
+                    { name: 'a', ip: '1.1.1.1' },
+                    { name: 'b', ip: '2.2.2.2', netem: 'delay 100ms' },
+                ],
+            });
+            $mol_assert_equal(inventory, { all: { children: {
+                        masters: { hosts: {
+                                a: { ansible_host: '1.1.1.1', baza_domain: 'bench-a.1.1.1.1.ip.giper.dev', baza_masters: '', baza_tag: 'master' },
+                                b: { ansible_host: '2.2.2.2', baza_domain: 'bench-b.2.2.2.2.ip.giper.dev', baza_masters: 'https://bench-a.1.1.1.1.ip.giper.dev/', baza_tag: 'master', netem: 'delay 100ms' },
+                            } },
+                        gens: { hosts: {} },
+                    } } });
+        },
+        'ssh user goes to ansible_user'() {
+            const inventory = $bog_bazabench_inventory({ name: 'bench', hosts: [{ name: 'a', ip: '1.1.1.1', user: 'ubuntu' }] });
+            $mol_assert_equal(inventory.all.children.masters.hosts.a.ansible_user, 'ubuntu');
+        },
+        'tag pins image for every host'() {
+            const inventory = $bog_bazabench_inventory({ name: 'bench', tag: 'sha-2e6100b', hosts: [{ name: 'a', ip: '1.1.1.1' }] });
+            $mol_assert_equal(inventory.all.children.masters.hosts.a.baza_tag, 'sha-2e6100b');
+        },
+        'generators get index, switched off masters drop out of topology'() {
+            const inventory = $bog_bazabench_inventory({
+                name: 'bench',
+                jump: 'me@hop',
+                hosts: [
+                    { name: 'a', ip: '1.1.1.1' },
+                    { name: 'b', ip: '2.2.2.2', off: true },
+                    { name: 'c', ip: '3.3.3.3' },
+                    { name: 'g', ip: '4.4.4.4', role: 'gen', jump: 'me@pub' },
+                ],
+            });
+            $mol_assert_equal(inventory.all.vars, { ansible_ssh_common_args: '-o ProxyJump=me@hop' });
+            $mol_assert_equal(inventory.all.children.masters.hosts.b.baza_masters, '');
+            $mol_assert_equal(inventory.all.children.masters.hosts.b.baza_on, false);
+            $mol_assert_equal(inventory.all.children.masters.hosts.c.baza_masters, 'https://bench-a.1.1.1.1.ip.giper.dev/');
+            $mol_assert_equal(inventory.all.children.gens.hosts, { g: { ansible_host: '4.4.4.4', ansible_ssh_common_args: '-o ProxyJump=me@pub', gen_index: 0 } });
+        },
+        'names must fit domain'() {
+            $mol_assert_fail(() => $bog_bazabench_inventory({ name: 'Bench', hosts: [] }), 'Имя «Bench» не годится для домена');
+            $mol_assert_fail(() => $bog_bazabench_inventory({ name: 'bench', hosts: [{ name: 'a_1', ip: '1.1.1.1' }] }), 'Имя «a_1» не годится для домена');
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_test({
+        'median, p95 and max of unsorted values'() {
+            const values = Array.from({ length: 100 }, (_, index) => 100 - index);
+            $mol_assert_equal($bog_bazabench_stats(values), { count: 100, median: 51, p95: 96, max: 100 });
+        },
+        'single value'() {
+            $mol_assert_equal($bog_bazabench_stats([7]), { count: 1, median: 7, p95: 7, max: 7 });
+        },
+        'no values'() {
+            $mol_assert_equal($bog_bazabench_stats([]), { count: 0, median: null, p95: null, max: null });
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    const same = (value, count) => $bog_bazabench_limit_sketch(Array.from({ length: count }, () => value));
+    const gen = (step, agents, near, far) => ({
+        step,
+        agents,
+        from: step * 10000,
+        to: step * 10000 + 10000,
+        written: agents * 10,
+        hops: {
+            '0': { delivered: agents * 10, sketch: same(near, 100) },
+            '2': { delivered: agents * 10, sketch: same(far, 100) },
+        },
+        gen_cpu: .3,
+    });
+    const snap = (at, cpu_s) => ({ at, cpu_usec: cpu_s * 1e6, memory: 200 * 2 ** 20, cores: 2, ram_kb: 4 * 2 ** 20 });
+    const snaps = {
+        h0: [snap(0, 0), snap(10000, 2), snap(20000, 12), snap(30000, 30)],
+        h1: [snap(0, 0), snap(10000, 1), snap(20000, 3), snap(30000, 6)],
+    };
+    const options = { masters: 2, slo: 1000, cpu: .9, root: 'h0' };
+    $mol_test({
+        'cpu of master is busy cores over snapshots inside window'() {
+            $mol_assert_equal($bog_bazabench_limit_merge_cpu(snaps.h0, 10000, 20000), { cores_used: 1, share: .5, memory_mb: 200, cores: 2, ram_gb: 4 });
+            $mol_assert_equal($bog_bazabench_limit_merge_cpu(snaps.h0, 40000, 50000), null);
+        },
+        'generators of one step add up'() {
+            const steps = $bog_bazabench_limit_merge([[gen(0, 50, 40, 140)], [gen(0, 50, 60, 160)]], snaps, options);
+            $mol_assert_equal(steps.length, 1);
+            $mol_assert_equal(steps[0].written, 100);
+            $mol_assert_equal(steps[0].passed, 100);
+            $mol_assert_equal(steps[0].hops['0'].median, 60);
+            $mol_assert_equal(steps[0].latency.p95, 160);
+            $mol_assert_equal(steps[0].verdict, 'ok');
+        },
+        'own lands: passed between masters is measured against shared writes only'() {
+            const own = { ...gen(0, 50, 40, 140), far_expected: 50, hops: {
+                    '0': { delivered: 500, sketch: same(40, 100) },
+                    '2': { delivered: 40, sketch: same(140, 100) },
+                } };
+            const steps = $bog_bazabench_limit_merge([[own]], snaps, options);
+            $mol_assert_equal(steps[0].written, 50);
+            $mol_assert_equal(steps[0].passed, 40);
+            $mol_assert_equal(steps[0].verdict, 'ok');
+        },
+        'photos are reported apart from text'() {
+            const chat = { ...gen(0, 50, 40, 140), kinds: { photo: { written: 20, delivered: 40, sketch: same(900, 100) } } };
+            const steps = $bog_bazabench_limit_merge([[chat]], snaps, options);
+            $mol_assert_equal(steps[0].kinds.photo.written, 2);
+            $mol_assert_equal(steps[0].kinds.photo.delivered, 4);
+            $mol_assert_equal(steps[0].kinds.photo.p95, 900);
+            $mol_assert_equal(steps[0].latency.p95, 140);
+        },
+        'step is merged only when every generator reported it'() {
+            const steps = $bog_bazabench_limit_merge([[gen(0, 50, 40, 140), gen(1, 100, 40, 140)], [gen(0, 50, 40, 140)]], snaps, options);
+            $mol_assert_equal(steps.length, 1);
+        },
+        'slow delivery and busy master stop the ladder'() {
+            const steps = $bog_bazabench_limit_merge([[gen(0, 50, 40, 140), gen(1, 100, 40, 1400), gen(2, 200, 40, 140)]], snaps, options);
+            $mol_assert_equal(steps.map(one => one.verdict), ['ok', 'slow', 'cpu']);
+            $mol_assert_equal(steps[2].busiest, 'h0');
+        },
+        'capacity is best passing step with cpu per thousand writes and hop cost'() {
+            const steps = $bog_bazabench_limit_merge([[gen(0, 50, 40, 140), gen(1, 100, 40, 140), gen(2, 200, 40, 140)]], snaps, options);
+            const capacity = $bog_bazabench_limit_capacity(steps, 'h0');
+            $mol_assert_equal(capacity.capacity, 100);
+            $mol_assert_equal(capacity.per_master, 50);
+            $mol_assert_equal(capacity.cpu_per_1000, 12);
+            $mol_assert_equal(capacity.root_share, .5);
+            $mol_assert_equal(capacity.leaf_share, .1);
+            $mol_assert_equal(capacity.reason, 'cpu');
+            $mol_assert_equal(capacity.bottleneck, 'h0');
+            $mol_assert_equal(capacity.hop_ms, 50);
+            $mol_assert_equal([capacity.cores, capacity.ram_gb], [2, 4]);
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
 (function ($) {
     const step = (masters, shape, index, passed, p95) => ({
         scenario: 'limit', phase: 'step', masters, shape, step: index, agents: 25 * 2 ** index, passed, latency: { median: p95 / 2, p95 },
@@ -21086,6 +37796,24 @@ var $;
                 { scenario: 'limit', phase: 'capacity', masters: 1, shape: 'star', bytes: 10 * 2 ** 20, capacity: 4, per_master: 4, p95: 368, reason: 'slow', limit_written: 8, limit_p95: 1500, hop_ms: null, slo: 1000 },
             ];
             $mol_assert_equal($bog_bazabench_digest.summary($bog_bazabench_digest.split(big, ['limit']))[0], 'Один мастер держит 4 записи/с по 10 МБ, это 40 МБ/с, p95 доставки 368 мс.');
+        },
+        'chat brief tells dialogs per master against telegram-like threshold'() {
+            const chat_step = (index, agents, p95, photo, verdict) => ({
+                scenario: 'limit', phase: 'step', profile: 'chat', masters: 1, shape: 'star', step: index, agents, verdict,
+                latency: { p95 }, kinds: { photo: { p95: photo }, heavy: { max: 4200 } }, cpu: { h0: { cores_used: .8 } },
+            });
+            const chat = [
+                { phase: 'meta', scenarios: ['limit'] },
+                chat_step(0, 2, 40, 300, 'ok'),
+                chat_step(1, 200, 120, 700, 'ok'),
+                chat_step(2, 400, 450, 1500, 'slow'),
+                { scenario: 'limit', phase: 'capacity', profile: 'chat', masters: 1, shape: 'star', agents: 200, capacity: 40, reason: 'slow', heavy: 100 * 2 ** 20, interval: 5000, slo: 300 },
+            ];
+            $mol_assert_equal($bog_bazabench_digest.summary($bog_bazabench_digest.split(chat, ['limit'])), [
+                'Один мастер держит 100 диалогов, каждый участник пишет раз в 5 с: p95 текста 120 мс при пороге 300 мс. Эталон на 1 диалоге: 40 мс.',
+                'Фото p95 700 мс, самый занятый мастер использует 0,8 ядра, при 200 диалогах p95 текста 450 мс.',
+                'На каждой ступени один клиент заливал файл 100 МБ, он дошёл за 4,2 с. Задержки текста выше — с этой загрузкой.',
+            ]);
         },
         'stalled forwarding is a problem'() {
             const last = $bog_bazabench_digest.summary([section()]).pop();
@@ -21233,20 +37961,6 @@ var $;
             $mol_assert_equal($bog_bazabench_digest.diff(metric, metric), 'без изменений');
         },
     });
-})($ || ($ = {}));
-
-;
-"use strict";
-var $;
-(function ($_1) {
-    var $$;
-    (function ($$) {
-        $mol_test({
-            async "Get and parse"($) {
-                $mol_assert_equal(await $mol_wire_async($mol_fetch).text('data:text/plain,foo'), 'foo');
-            },
-        });
-    })($$ = $_1.$$ || ($_1.$$ = {}));
 })($ || ($ = {}));
 
 

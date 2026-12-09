@@ -6752,6 +6752,21 @@ declare namespace $ {
 }
 
 declare namespace $ {
+    type $bog_bazabench_limit_profile_values = {
+        steps: string;
+        interval: number;
+        per_land: number;
+        bytes: number;
+        bytes_min: number;
+        photo_every: number;
+        photo: number;
+        photo_min: number;
+        slo: number;
+    };
+    function $bog_bazabench_limit_profile(name: string): $bog_bazabench_limit_profile_values;
+}
+
+declare namespace $ {
     type Line = Record<string, unknown>;
     type Metric = {
         key: string;
