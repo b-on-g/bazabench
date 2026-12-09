@@ -3585,6 +3585,8 @@ var $;
             $mol_assert_equal(key[0].labels, ['1 мастер', '2 мастера']);
             $mol_assert_equal(key[0].series.map(one => [one.title, one.values]), [['до ПР 42', [404, 20]], ['с ПР 42', [1600, 800]]]);
             $mol_assert_equal(key[0].note, '1 мастер: 404 → 1600+, 2 мастера: 20 → 800.');
+            const four = $bog_bazabench_digest.split([...after, { scenario: 'limit', phase: 'capacity', masters: 4, shape: 'star', capacity: 200, per_master: 50, p95: 108, reason: 'slow', limit_agents: 100, limit_written: 401, limit_p95: 5774, hop_ms: 6, slo: 1000 }], ['limit']);
+            $mol_assert_equal($bog_bazabench_digest.summary(four, other)[1], 'Несколько мастеров больше не ломаются: 2 мастера 800 записей/с вместо 20, 4 мастера 200 записей/с. Ёмкость падает с числом мастеров: каждая запись идёт клиентам всех мастеров через пересылку между ними.');
             $mol_assert_equal($bog_bazabench_digest.day('2026-12-08T21:20:13.618Z'), '8 декабря');
             $mol_assert_equal($bog_bazabench_digest.key(mine, [], 'ПР 42', '')[0].title, 'Общая ёмкость по числу мастеров');
         },
