@@ -14,6 +14,7 @@ namespace $ {
 		from: number
 		to: number
 		written: number
+		far_expected?: number
 		hops: Record< string, { delivered: number, sketch: $bog_bazabench_limit_sketch } >
 		gen_cpu: number
 	}
@@ -73,7 +74,8 @@ namespace $ {
 		const written = lines.reduce( ( sum, one )=> sum + one.written, 0 ) / seconds
 		const near = hops[ '0' ]?.rate ?? 0
 		const far = keys.filter( key => key !== '0' ).reduce( ( sum, key )=> sum + hops[ key ].rate, 0 )
-		const passed = options.masters > 1 ? Math.min( near, far ) : near
+		const far_expected = lines.reduce( ( sum, one )=> sum + ( one.far_expected ?? one.written ), 0 ) / seconds
+		const passed = options.masters > 1 && far_expected ? Math.min( near, far / far_expected * written ) : near
 
 		const cpu = Object.fromEntries( Object.entries( snaps ).flatMap( ([ host, list ])=> {
 			const one = $bog_bazabench_limit_merge_cpu( list, from, to )

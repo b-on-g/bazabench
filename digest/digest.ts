@@ -635,6 +635,17 @@ namespace $ {
 		)
 	}
 
+	function volume( bytes: number ) {
+		if( bytes < 1024 ) return `${ bytes } байт`
+		if( bytes < 2 ** 20 ) return `${ Math.round( bytes / 1024 ) } КБ`
+		return `${ Math.round( bytes / 2 ** 20 ) } МБ`
+	}
+
+	function megabytes( bytes: number ) {
+		const value = bytes / 2 ** 20
+		return `${ value < 10 ? Math.round( value * 10 ) / 10 : Math.round( value ) } МБ/с`.replace( '.', ',' )
+	}
+
 	function limit_brief( lines: Line[], other: Line[] = [] ) {
 
 		const caps = capacities( lines )
@@ -659,7 +670,9 @@ namespace $ {
 			const ratio = one && then ? one / then : 0
 			const change = !ratio ? '' : ratio >= 1.1 ? ` ${ times( one, then ) } больше` : ratio <= 0.9 ? ` ${ times( then, one ) } меньше` : ' столько же'
 			const p95 = one ? `, p95 доставки ${ ms( num( single, 'p95' ) ) }` : ''
-			notes.push( `Один мастер${ sized( single ) } держит${ change }${ change ? ':' : '' } ${ held( caps, 1 ) }${ instead( 1 ) }${ p95 }.` )
+			const bytes = num( single, 'bytes' ) ?? 0
+			const flow = bytes && one ? ` по ${ volume( bytes ) }, это ${ megabytes( one * bytes ) }` : ''
+			notes.push( `Один мастер${ sized( single ) } держит${ change }${ change ? ':' : '' } ${ held( caps, 1 ) }${ flow }${ instead( 1 ) }${ p95 }.` )
 		}
 
 		const sizes = capacity_sizes( caps ).filter( size => size > 1 )

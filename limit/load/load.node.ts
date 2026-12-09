@@ -2,6 +2,7 @@ namespace $ {
 
 	type Taken = {
 		written: number
+		shared: number
 		hops: Record< string, { delivered: number, sketch: $bog_bazabench_limit_sketch } >
 	}
 
@@ -35,8 +36,20 @@ namespace $ {
 			return this.num( 'writers', 1 )
 		}
 
+		mode() {
+			return this.arg( 'mode', 'ring' ) as 'ring' | 'own'
+		}
+
+		every() {
+			return this.mode() === 'own' ? this.num( 'every', 10 ) : 0
+		}
+
 		per_land() {
-			return this.num( 'per_land', 50 )
+			return this.num( 'per_land', this.mode() === 'own' ? 1 : 50 )
+		}
+
+		bytes() {
+			return this.num( 'bytes', 0 )
 		}
 
 		slo() {
@@ -128,18 +141,24 @@ namespace $ {
 
 			const lands = this.masters().map( ( _, master )=> made.filter( ( _, index )=> this.pairs()[ index ][0] === master ) )
 			const size = this.masters().length
+			const own = this.mode() === 'own'
+
+			const shared = own ? this.Writer( 0, 0 ).call({ cmd: 'limit_make', lands: 1 }) as string : ''
 
 			$mol_wire_race( ... this.masters().map( ( _, master )=> ()=> {
 				const source = ( master + size - 1 ) % size
 				return this.Reader( master ).call({
 					cmd: 'limit_read',
 					near: lands[ master ].join( ',' ),
-					far: size > 1 && this.num( 'far', 1 ) ? lands[ source ].join( ',' ) : '',
+					far: !own && size > 1 && this.num( 'far', 1 ) ? lands[ source ].join( ',' ) : '',
 					hops: this.hops( source, master ),
+					shared,
+					shared_hops: this.masters().map( ( _, from )=> this.hops( from, master ) ).join( ',' ),
+					bytes: this.bytes(),
 				})
 			} ) )
 
-			return lands
+			return { lands, shared }
 		}
 
 		@ $mol_action
@@ -160,7 +179,7 @@ namespace $ {
 		}
 
 		@ $mol_action
-		step( index: number, start: number, lands: string[][] ) {
+		step( index: number, start: number, { lands, shared }: { lands: string[][], shared: string } ) {
 
 			const agents = this.steps()[ index ]
 			const begin = start + index * this.hold()
@@ -173,6 +192,10 @@ namespace $ {
 				interval: this.interval(),
 				per_land: this.per_land(),
 				lands: lands[ master ][ writer ],
+				shared,
+				every: this.every(),
+				who: `m${ master }w${ writer }`,
+				bytes: this.bytes(),
 			}) as { started: number } ) )
 
 			const started = Math.max( ... loaded.map( one => one.started ) )
@@ -199,6 +222,10 @@ namespace $ {
 			const p95 = $bog_bazabench_limit_sketch_at( all, .95 )
 			const verdict = p95 === null ? 'none' : p95 > this.slo() ? 'slow' : 'ok'
 
+			const written = taken.reduce( ( sum, one )=> sum + one.written, 0 )
+			const size = this.masters().length
+			const far_expected = size < 2 ? 0 : shared ? taken.reduce( ( sum, one )=> sum + one.shared, 0 ) * ( size - 1 ) : written
+
 			const line = {
 				step: index,
 				agents,
@@ -207,7 +234,8 @@ namespace $ {
 				gens: this.gens(),
 				from,
 				to,
-				written: taken.reduce( ( sum, one )=> sum + one.written, 0 ),
+				written,
+				far_expected,
 				hops,
 				gen_cpu: Math.round( ( cpu_to.busy - cpu_from.busy ) / ( cpu_to.total - cpu_from.total || 1 ) * 100 ) / 100,
 				p95,
@@ -219,9 +247,9 @@ namespace $ {
 		}
 
 		@ $mol_action
-		quiet( lands: string[][] ) {
+		quiet( { lands }: { lands: string[][] } ) {
 			$mol_wire_race( ... this.pairs().map( ([ master, writer ])=> ()=> this.Writer( master, writer ).call({
-				cmd: 'limit_load', agents: 0, interval: this.interval(), per_land: this.per_land(), lands: lands[ master ][ writer ],
+				cmd: 'limit_load', agents: 0, interval: this.interval(), per_land: this.per_land(), lands: lands[ master ][ writer ], shared: '', every: 0, who: '', bytes: this.bytes(),
 			}) ) )
 		}
 

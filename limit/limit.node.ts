@@ -160,7 +160,7 @@ namespace $ {
 		}
 
 		load_args( urls: readonly string[], shape: string, at: number ) {
-			const given = [ 'warm', 'interval', 'writers', 'per_land' ].flatMap( name => {
+			const given = [ 'warm', 'interval', 'writers', 'per_land', 'mode', 'every', 'bytes' ].flatMap( name => {
 				const value = this.$.$mol_state_arg.value( name )
 				return value === null ? [] : [ `${ name }=${ value }` ]
 			} )
@@ -344,11 +344,13 @@ namespace $ {
 
 			const run = this.run_id( size, shape )
 			const steps = $bog_bazabench_limit_merge( polled.lines, this.snaps_of( run ), this.merge_options( size ) )
-			for( const step of steps ) this.report( 'step', { shape, ... step } )
+			const bytes = this.num( 'bytes', 0 )
+			for( const step of steps ) this.report( 'step', { shape, bytes, ... step } )
 
 			const capacity = $bog_bazabench_limit_capacity( steps, this.master_hosts()[0].name )
 			this.report( 'capacity', {
 				shape,
+				bytes,
 				... capacity,
 				slo: this.slo(),
 				steps: steps.length,

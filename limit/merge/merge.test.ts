@@ -41,6 +41,17 @@ namespace $ {
 			$mol_assert_equal( steps[0].verdict, 'ok' )
 		},
 
+		'own lands: passed between masters is measured against shared writes only'() {
+			const own = { ... gen( 0, 50, 40, 140 ), far_expected: 50, hops: {
+				'0': { delivered: 500, sketch: same( 40, 100 ) },
+				'2': { delivered: 40, sketch: same( 140, 100 ) },
+			} }
+			const steps = $bog_bazabench_limit_merge( [ [ own ] ], snaps, options )
+			$mol_assert_equal( steps[0].written, 50 )
+			$mol_assert_equal( steps[0].passed, 40 )
+			$mol_assert_equal( steps[0].verdict, 'ok' )
+		},
+
 		'step is merged only when every generator reported it'() {
 			const steps = $bog_bazabench_limit_merge( [ [ gen( 0, 50, 40, 140 ), gen( 1, 100, 40, 140 ) ], [ gen( 0, 50, 40, 140 ) ] ], snaps, options )
 			$mol_assert_equal( steps.length, 1 )
