@@ -646,12 +646,58 @@ namespace $ {
 		return `${ value < 10 ? Math.round( value * 10 ) / 10 : Math.round( value ) } МБ/с`.replace( '.', ',' )
 	}
 
+	const dialogs_forms = [ 'диалог', 'диалога', 'диалогов' ] as const
+	const dialogs_where = [ 'диалоге', 'диалогах', 'диалогах' ] as const
+
+	function chat_brief( lines: Line[], caps: Line[] ) {
+
+		const notes = [] as string[]
+		const per_land = $bog_bazabench_limit_profile( 'chat' ).per_land
+		const dialogs = ( agents: number | null )=> agents === null ? null : Math.floor( agents / per_land )
+
+		for( const cap of caps ) {
+
+			const steps = ladder( lines, cap )
+			const best = steps.find( one => num( one, 'agents' ) === num( cap, 'agents' ) )
+			const limit = steps.find( one => one.verdict !== 'ok' )
+			const masters = num( cap, 'masters' ) ?? 1
+			const who = masters === 1 ? 'Один мастер' : `${ count( masters, masters_forms ) }${ cap.shape === 'tree' ? ' деревом' : '' }`
+			const every = ( num( cap, 'interval' ) ?? 5000 ) / 1000
+
+			if( !best ) {
+				notes.push( `${ who }: уже при ${ count( dialogs( num( limit, 'agents' ) ), dialogs_where ) } на мастер p95 текста ${ ms( num( limit, 'latency.p95' ) ) }, выше порога ${ ms( num( cap, 'slo' ) ) }.` )
+				continue
+			}
+
+			const lower = lower_bound( cap ) ? 'не меньше ' : ''
+			const base = num( steps[0], 'latency.p95' )
+			notes.push( `${ who } ${ masters === 1 ? 'держит' : 'держат' } ${ lower }${ count( dialogs( num( best, 'agents' ) ), dialogs_forms ) }${ masters > 1 ? ' на каждом' : '' }, каждый участник пишет раз в ${ show( every ) } с: p95 текста ${ ms( num( best, 'latency.p95' ) ) } при пороге ${ ms( num( cap, 'slo' ) ) }. Эталон на ${ count( dialogs( num( steps[0], 'agents' ) ), dialogs_where ) }: ${ ms( base ) }.` )
+
+			const photo = num( best, 'kinds.photo.p95' )
+			const cores = Object.values( ( best.cpu ?? {} ) as Record< string, { cores_used: number } > ).reduce( ( top, one )=> Math.max( top, one.cores_used ), 0 )
+			const extra = [
+				photo === null ? '' : `фото p95 ${ ms( photo ) }`,
+				cores ? `самый занятый мастер использует ${ show( cores ) } ядра` : '',
+				limit ? `при ${ count( dialogs( num( limit, 'agents' ) ), dialogs_where ) } p95 текста ${ ms( num( limit, 'latency.p95' ) ) }` : '',
+			].filter( Boolean )
+			if( extra.length ) notes.push( extra.join( ', ' ).replace( /^./, letter => letter.toUpperCase() ) + '.' )
+
+			const heavy = num( cap, 'heavy' )
+			const took = num( best, 'kinds.heavy.max' )
+			if( heavy ) notes.push( `На каждой ступени один клиент заливал файл ${ volume( heavy ) }${ took === null ? ', до читателей он не дошёл за ступень' : `, он дошёл за ${ show( took / 1000 ) } с` }. Задержки текста выше — с этой загрузкой.` )
+
+		}
+
+		return { notes, problems: [] as string[] }
+	}
+
 	function limit_brief( lines: Line[], other: Line[] = [] ) {
 
 		const caps = capacities( lines )
 		const notes = [] as string[]
 		const problems = [] as string[]
 		if( !caps.length ) return { notes, problems }
+		if( caps.some( cap => cap.profile === 'chat' ) ) return chat_brief( lines, caps )
 
 		const was = capacities( other )
 		const sized = ( cap: Line )=> num( cap, 'cores' ) ? ` на ${ master_size( cap ) }` : ''

@@ -4,6 +4,7 @@ namespace $ {
 		written: number
 		shared: number
 		hops: Record< string, { delivered: number, sketch: $bog_bazabench_limit_sketch } >
+		kinds: Record< string, { written: number, delivered: number, sketch: $bog_bazabench_limit_sketch } >
 	}
 
 	export function $bog_bazabench_limit_load_share( total: number, parts: number, index: number ) {
@@ -16,8 +17,16 @@ namespace $ {
 			return 'load'
 		}
 
+		profile() {
+			return $bog_bazabench_limit_profile( this.arg( 'profile', 'limit' ) )
+		}
+
+		pick( name: Exclude< keyof $bog_bazabench_limit_profile_values, 'steps' > ) {
+			return this.num( name, this.profile()[ name ] )
+		}
+
 		steps() {
-			return this.arg( 'steps', '10,25,50,100,200,400,800,1600' ).split( ',' ).map( Number )
+			return this.arg( 'steps', this.profile().steps ).split( ',' ).map( Number )
 		}
 
 		hold() {
@@ -29,7 +38,7 @@ namespace $ {
 		}
 
 		interval() {
-			return this.num( 'interval', 1000 )
+			return this.pick( 'interval' )
 		}
 
 		writers() {
@@ -45,15 +54,25 @@ namespace $ {
 		}
 
 		per_land() {
-			return this.num( 'per_land', this.mode() === 'own' ? 1 : 50 )
+			return this.mode() === 'own' ? this.num( 'per_land', 1 ) : this.pick( 'per_land' )
 		}
 
-		bytes() {
-			return this.num( 'bytes', 0 )
+		heavy() {
+			return this.num( 'heavy', 0 )
+		}
+
+		payload() {
+			return {
+				bytes: this.pick( 'bytes' ),
+				bytes_min: this.pick( 'bytes_min' ),
+				photo_every: this.pick( 'photo_every' ),
+				photo: this.pick( 'photo' ),
+				photo_min: this.pick( 'photo_min' ),
+			}
 		}
 
 		slo() {
-			return this.num( 'slo', 1000 )
+			return this.pick( 'slo' )
 		}
 
 		gens() {
@@ -80,8 +99,12 @@ namespace $ {
 			return $bog_bazabench_limit_load_share( agents, this.gens(), this.gen() )
 		}
 
+		uploads() {
+			return this.heavy() > 0 && this.gen() === 0
+		}
+
 		procs() {
-			return this.writers() + 1
+			return this.writers() + 1 + ( this.uploads() ? 1 : 0 )
 		}
 
 		master_of( index: number ) {
@@ -96,12 +119,17 @@ namespace $ {
 			return this.Node( this.first() + master * this.procs() + this.writers() )
 		}
 
+		Uploader() {
+			return this.Node( this.first() + this.writers() + 1 )
+		}
+
 		pairs() {
 			return this.masters().flatMap( ( _, master )=> Array.from( { length: this.writers() }, ( _, writer )=> [ master, writer ] as const ) )
 		}
 
 		all() {
-			return this.masters().flatMap( ( _, master )=> [ ... Array.from( { length: this.writers() }, ( _, writer )=> this.Writer( master, writer ) ), this.Reader( master ) ] )
+			const clients = this.masters().flatMap( ( _, master )=> [ ... Array.from( { length: this.writers() }, ( _, writer )=> this.Writer( master, writer ) ), this.Reader( master ) ] )
+			return this.uploads() ? [ ... clients, this.Uploader() ] : clients
 		}
 
 		hops( from: number, to: number ) {
@@ -144,6 +172,8 @@ namespace $ {
 			const own = this.mode() === 'own'
 
 			const shared = own ? this.Writer( 0, 0 ).call({ cmd: 'limit_make', lands: 1 }) as string : ''
+			const upload = this.uploads() ? this.Uploader().call({ cmd: 'limit_make', lands: 1 }) as string : ''
+			if( upload ) lands[0] = [ ... lands[0], upload ]
 
 			$mol_wire_race( ... this.masters().map( ( _, master )=> ()=> {
 				const source = ( master + size - 1 ) % size
@@ -154,11 +184,10 @@ namespace $ {
 					hops: this.hops( source, master ),
 					shared,
 					shared_hops: this.masters().map( ( _, from )=> this.hops( from, master ) ).join( ',' ),
-					bytes: this.bytes(),
 				})
 			} ) )
 
-			return { lands, shared }
+			return { lands, shared, upload }
 		}
 
 		@ $mol_action
@@ -179,7 +208,7 @@ namespace $ {
 		}
 
 		@ $mol_action
-		step( index: number, start: number, { lands, shared }: { lands: string[][], shared: string } ) {
+		step( index: number, start: number, { lands, shared, upload }: { lands: string[][], shared: string, upload: string } ) {
 
 			const agents = this.steps()[ index ]
 			const begin = start + index * this.hold()
@@ -195,8 +224,13 @@ namespace $ {
 				shared,
 				every: this.every(),
 				who: `m${ master }w${ writer }`,
-				bytes: this.bytes(),
+				... this.payload(),
 			}) as { started: number } ) )
+
+			if( upload ) this.Uploader().call({
+				cmd: 'limit_load', agents: 0, interval: this.interval(), per_land: 1, lands: upload, shared: '', every: 0, who: '', bytes: 0,
+				heavy: this.heavy(), heavy_at: this.warm() + 1000,
+			})
 
 			const started = Math.max( ... loaded.map( one => one.started ) )
 			const from = started + this.warm()
@@ -226,6 +260,13 @@ namespace $ {
 			const size = this.masters().length
 			const far_expected = size < 2 ? 0 : shared ? taken.reduce( ( sum, one )=> sum + one.shared, 0 ) * ( size - 1 ) : written
 
+			const names = [ ... new Set( taken.flatMap( one => Object.keys( one.kinds ?? {} ) ) ) ]
+			const kinds = Object.fromEntries( names.map( name => [ name, {
+				written: taken.reduce( ( sum, one )=> sum + ( one.kinds?.[ name ]?.written ?? 0 ), 0 ),
+				delivered: taken.reduce( ( sum, one )=> sum + ( one.kinds?.[ name ]?.delivered ?? 0 ), 0 ),
+				sketch: $bog_bazabench_limit_sketch_merge( taken.flatMap( one => one.kinds?.[ name ] ? [ one.kinds[ name ].sketch ] : [] ) ),
+			} ] ) )
+
 			const line = {
 				step: index,
 				agents,
@@ -237,6 +278,7 @@ namespace $ {
 				written,
 				far_expected,
 				hops,
+				kinds,
 				gen_cpu: Math.round( ( cpu_to.busy - cpu_from.busy ) / ( cpu_to.total - cpu_from.total || 1 ) * 100 ) / 100,
 				p95,
 				verdict,
@@ -249,7 +291,7 @@ namespace $ {
 		@ $mol_action
 		quiet( { lands }: { lands: string[][] } ) {
 			$mol_wire_race( ... this.pairs().map( ([ master, writer ])=> ()=> this.Writer( master, writer ).call({
-				cmd: 'limit_load', agents: 0, interval: this.interval(), per_land: this.per_land(), lands: lands[ master ][ writer ], shared: '', every: 0, who: '', bytes: this.bytes(),
+				cmd: 'limit_load', agents: 0, interval: this.interval(), per_land: this.per_land(), lands: lands[ master ][ writer ], shared: '', every: 0, who: '', bytes: 0, heavy: 0,
 			}) ) )
 		}
 

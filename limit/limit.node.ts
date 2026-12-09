@@ -30,8 +30,12 @@ namespace $ {
 			return this.num( 'branch', 2 )
 		}
 
+		profile() {
+			return $bog_bazabench_limit_profile( this.arg( 'profile', 'limit' ) )
+		}
+
 		steps() {
-			return this.arg( 'steps', '10,25,50,100,200,400,800,1600' ).split( ',' ).map( Number )
+			return this.arg( 'steps', this.profile().steps ).split( ',' ).map( Number )
 		}
 
 		hold() {
@@ -39,7 +43,7 @@ namespace $ {
 		}
 
 		slo() {
-			return this.num( 'slo', 1000 )
+			return this.num( 'slo', this.profile().slo )
 		}
 
 		cpu_limit() {
@@ -160,7 +164,7 @@ namespace $ {
 		}
 
 		load_args( urls: readonly string[], shape: string, at: number ) {
-			const given = [ 'warm', 'interval', 'writers', 'per_land', 'mode', 'every', 'bytes' ].flatMap( name => {
+			const given = [ 'warm', 'interval', 'writers', 'per_land', 'mode', 'every', 'bytes', 'bytes_min', 'photo_every', 'photo', 'photo_min', 'heavy', 'profile' ].flatMap( name => {
 				const value = this.$.$mol_state_arg.value( name )
 				return value === null ? [] : [ `${ name }=${ value }` ]
 			} )
@@ -344,13 +348,19 @@ namespace $ {
 
 			const run = this.run_id( size, shape )
 			const steps = $bog_bazabench_limit_merge( polled.lines, this.snaps_of( run ), this.merge_options( size ) )
-			const bytes = this.num( 'bytes', 0 )
-			for( const step of steps ) this.report( 'step', { shape, bytes, ... step } )
+			const bytes = this.num( 'bytes', this.profile().bytes )
+			const profile = this.arg( 'profile', 'limit' )
+			const interval = this.num( 'interval', this.profile().interval )
+			const heavy = this.num( 'heavy', 0 )
+			for( const step of steps ) this.report( 'step', { shape, profile, bytes, heavy, interval, ... step } )
 
 			const capacity = $bog_bazabench_limit_capacity( steps, this.master_hosts()[0].name )
 			this.report( 'capacity', {
 				shape,
+				profile,
 				bytes,
+				heavy,
+				interval,
 				... capacity,
 				slo: this.slo(),
 				steps: steps.length,

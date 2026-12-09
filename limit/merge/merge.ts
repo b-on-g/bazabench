@@ -16,6 +16,7 @@ namespace $ {
 		written: number
 		far_expected?: number
 		hops: Record< string, { delivered: number, sketch: $bog_bazabench_limit_sketch } >
+		kinds?: Record< string, { written: number, delivered: number, sketch: $bog_bazabench_limit_sketch } >
 		gen_cpu: number
 	}
 
@@ -63,7 +64,7 @@ namespace $ {
 			const sketch = $bog_bazabench_limit_sketch_merge( lines.flatMap( one => one.hops[ key ] ? [ one.hops[ key ].sketch ] : [] ) )
 			const delivered = lines.reduce( ( sum, one )=> sum + ( one.hops[ key ]?.delivered ?? 0 ), 0 )
 			return [ key, {
-				rate: round( delivered / seconds ),
+				rate: round( delivered / seconds, 1 ),
 				median: $bog_bazabench_limit_sketch_at( sketch, .5 ),
 				p95: $bog_bazabench_limit_sketch_at( sketch, .95 ),
 				sketch,
@@ -85,6 +86,18 @@ namespace $ {
 		const cpu_max = shares[0]?.[1].share ?? null
 		const gen_cpu = Math.max( ... lines.map( one => one.gen_cpu ) )
 
+		const names = [ ... new Set( lines.flatMap( one => Object.keys( one.kinds ?? {} ) ) ) ]
+		const kinds = Object.fromEntries( names.map( name => {
+			const sketch = $bog_bazabench_limit_sketch_merge( lines.flatMap( one => one.kinds?.[ name ] ? [ one.kinds[ name ].sketch ] : [] ) )
+			return [ name, {
+				written: round( lines.reduce( ( sum, one )=> sum + ( one.kinds?.[ name ]?.written ?? 0 ), 0 ) / seconds, 1 ),
+				delivered: round( lines.reduce( ( sum, one )=> sum + ( one.kinds?.[ name ]?.delivered ?? 0 ), 0 ) / seconds, 1 ),
+				median: $bog_bazabench_limit_sketch_at( sketch, .5 ),
+				p95: $bog_bazabench_limit_sketch_at( sketch, .95 ),
+				max: $bog_bazabench_limit_sketch_at( sketch, 1 ),
+			} ]
+		} ) )
+
 		const latency = {
 			median: $bog_bazabench_limit_sketch_at( all, .5 ),
 			p95: $bog_bazabench_limit_sketch_at( all, .95 ),
@@ -105,10 +118,11 @@ namespace $ {
 			gens: lines.length,
 			from,
 			to,
-			written: round( written ),
-			passed: round( passed ),
+			written: round( written, 1 ),
+			passed: round( passed, 1 ),
 			latency,
 			hops: Object.fromEntries( Object.entries( hops ).map( ([ key, { sketch, ... rest } ])=> [ key, rest ] ) ),
+			kinds,
 			cpu,
 			cpu_max,
 			busiest: shares[0]?.[0] ?? null,

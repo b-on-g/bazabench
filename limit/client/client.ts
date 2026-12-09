@@ -10,7 +10,21 @@ namespace $ {
 		every: number
 		who: string
 		bytes: number
+		bytes_min: number
+		photo_every: number
+		photo: number
+		photo_min: number
+		heavy: number
+		heavy_at: number
 	}
+
+	type Kind = 'main' | 'photo' | 'heavy'
+
+	const kinds = { a: 'main', b: 'main', p: 'photo', h: 'heavy' } as Record< string, Kind >
+
+	const mark_of = ( key: string )=> /([abph])\d+$/.exec( key )?.[1] ?? 'a'
+
+	const between = ( min: number, max: number )=> min >= max ? max : Math.floor( min + Math.random() * ( max - min + 1 ) )
 
 	export class $bog_bazabench_limit_client extends $bog_bazabench_part {
 
@@ -30,12 +44,14 @@ namespace $ {
 
 		pumped = null as Load | null
 		done = 0
+		heavy_done = false
 		readonly ticks = new Map< number, number >()
 		readonly seqs = new Map< string, number >()
 		readonly written = [] as number[]
 		readonly shared = [] as number[]
 		readonly last = new Map< string, number >()
-		readonly samples = [] as [ seen: number, latency: number, hops: number, count: number ][]
+		readonly extra = [] as [ at: number, kind: Kind ][]
+		readonly samples = [] as [ seen: number, latency: number, hops: number, count: number, kind: Kind ][]
 
 		auto() {
 			this.pump()
@@ -45,33 +61,53 @@ namespace $ {
 		pump() {
 
 			const load = this.load()
-			if( !load?.agents ) return
+			if( !load ) return
 
 			if( this.pumped !== load ) {
 				this.pumped = load
 				this.done = 0
+				this.heavy_done = false
 			}
 
 			const now = Date.now()
+			if( load.heavy && !this.heavy_done && now - load.start >= load.heavy_at ) {
+				this.heavy_done = true
+				this.message( load.lands[0], 'h0', load.heavy, 'heavy' )
+			}
+			if( !load.agents ) return
 			const due = Math.floor( ( now - load.start ) / load.interval * load.agents )
 			if( due - this.done > load.agents ) this.done = due - load.agents
 
 			for( ; this.done < due; ++ this.done ) {
+
 				const agent = this.done % load.agents
 				const tick = ( this.ticks.get( agent ) ?? 0 ) + 1
 				this.ticks.set( agent, tick )
 
+				const land = load.lands[ Math.floor( agent / load.per_land ) % load.lands.length ]
+				if( load.photo_every > 0 && tick % load.photo_every === 0 ) {
+					this.message( land, 'p' + agent, between( load.photo_min || load.photo, load.photo ), 'photo' )
+					continue
+				}
+
 				const shared = !!load.shared && load.every > 0 && tick % load.every === 0 && this.Dict( load.shared ).can_change()
-				const land = shared ? load.shared : load.lands[ Math.floor( agent / load.per_land ) % load.lands.length ]
-				const key = shared ? `${ load.who }a${ agent }` : 'a' + agent
-				const seq = ( this.seqs.get( `${ land }/${ key }` ) ?? 0 ) + 1
-				this.put( land, key, seq, now, load.bytes )
-				this.seqs.set( `${ land }/${ key }`, seq )
+				const bytes = between( load.bytes_min || load.bytes, load.bytes )
+				const mark = bytes > $bog_bazabench_limit_client.chunk ? 'b' : 'a'
+				this.message( shared ? load.shared : land, shared ? `${ load.who }${ mark }${ agent }` : mark + agent, bytes, 'main' )
 
 				this.written.push( now )
 				if( shared ) this.shared.push( now )
+
 			}
 
+		}
+
+		message( land: string, key: string, bytes: number, kind: Kind ) {
+			const now = Date.now()
+			const seq = ( this.seqs.get( `${ land }/${ key }` ) ?? 0 ) + 1
+			this.put( land, key, seq, now, bytes )
+			this.seqs.set( `${ land }/${ key }`, seq )
+			if( kind !== 'main' ) this.extra.push([ now, kind ])
 		}
 
 		@ $mol_mem_key
@@ -90,7 +126,7 @@ namespace $ {
 				const was = this.last.get( id ) ?? 0
 				if( seq <= was ) continue
 				this.last.set( id, seq )
-				this.samples.push([ now, now - at, hops, was ? seq - was : 1 ])
+				this.samples.push([ now, now - at, hops, was ? seq - was : 1, kinds[ mark_of( key ) ] ])
 			}
 
 			return null
@@ -101,34 +137,30 @@ namespace $ {
 		put( land: string, key: string, seq: number, now: number, bytes: number ) {
 
 			const dict = this.Dict( land )
-			if( bytes <= $bog_bazabench_limit_client.chunk ) {
+			if( mark_of( key ) === 'a' ) {
 				dict.dive( key, $giper_baza_atom_text, null )!.val( `${ seq } ${ now } `.padEnd( bytes, 'x' ).trimEnd() )
 				return
 			}
 
 			const size = $bog_bazabench_limit_client.chunk
-			const chunks = Array.from( { length: Math.ceil( bytes / size ) }, ( _, index )=> {
-				const chunk = new Uint8Array( Math.max( 16, Math.min( size, bytes - index * size ) ) )
+			const count = Math.ceil( bytes / size )
+			const chunks = Array.from( { length: count }, ( _, index )=> {
+				const chunk = new Uint8Array( Math.max( 24, Math.min( size, bytes - index * size ) ) )
 				const view = new DataView( chunk.buffer )
 				view.setFloat64( 0, seq )
 				view.setFloat64( 8, now )
+				view.setFloat64( 16, count )
 				return chunk
 			} )
 			dict.dive( key, $giper_baza_file, null )!.chunks( chunks )
 
 		}
 
-		@ $mol_mem
-		bytes( next = 0 ) {
-			return next
-		}
-
 		stamp( land: string, key: string ): readonly [ seq: number, at: number ] | null {
 
 			const dict = this.Dict( land )
-			const bytes = this.bytes()
 
-			if( bytes <= $bog_bazabench_limit_client.chunk ) {
+			if( mark_of( key ) === 'a' ) {
 				const text = dict.dive( key, $giper_baza_atom_text )?.val()
 				if( !text ) return null
 				const [ seq, at ] = text.split( ' ' ).map( Number )
@@ -136,11 +168,12 @@ namespace $ {
 			}
 
 			const chunks = dict.dive( key, $giper_baza_file )?.chunks() ?? []
-			if( chunks.length < Math.ceil( bytes / $bog_bazabench_limit_client.chunk ) ) return null
+			if( !chunks.length || chunks[0].byteLength < 24 ) return null
 
 			const heads = chunks.map( chunk => new DataView( chunk.buffer, chunk.byteOffset, chunk.byteLength ) )
 			const seq = heads[0].getFloat64( 0 )
-			if( heads.some( head => head.byteLength < 16 || head.getFloat64( 0 ) !== seq ) ) return null
+			if( chunks.length < heads[0].getFloat64( 16 ) ) return null
+			if( heads.some( head => head.byteLength < 24 || head.getFloat64( 0 ) !== seq ) ) return null
 			return [ seq, heads[0].getFloat64( 8 ) ]
 
 		}
@@ -172,13 +205,23 @@ namespace $ {
 
 			const latency = {} as Record< number, number[] >
 			const delivered = {} as Record< number, number >
-			for( const [ seen, ms, hops, count ] of this.samples ) {
+			const other = {} as Record< string, { written: number, delivered: number, latency: number[] } >
+			const slot = ( kind: string )=> other[ kind ] ??= { written: 0, delivered: 0, latency: [] }
+
+			for( const [ seen, ms, hops, count, kind ] of this.samples ) {
 				if( !inside( seen ) ) continue
+				if( kind !== 'main' ) {
+					slot( kind ).latency.push( ms )
+					slot( kind ).delivered += count
+					continue
+				}
 				;( latency[ hops ] ??= [] ).push( ms )
 				delivered[ hops ] = ( delivered[ hops ] ?? 0 ) + count
 			}
+			for( const [ at, kind ] of this.extra ) if( inside( at ) ) ++ slot( kind ).written
 
 			this.written.splice( 0, this.written.filter( at => at < to ).length )
+			this.extra.splice( 0, this.extra.filter( ([ at ])=> at < to ).length )
 			this.samples.splice( 0, this.samples.filter( ([ seen ])=> seen < to ).length )
 
 			return {
@@ -187,6 +230,11 @@ namespace $ {
 				hops: Object.fromEntries( Object.keys( latency ).map( hops => [ hops, {
 					delivered: delivered[ Number( hops ) ],
 					sketch: $bog_bazabench_limit_sketch( latency[ Number( hops ) ] ),
+				} ] ) ),
+				kinds: Object.fromEntries( Object.entries( other ).map( ([ kind, one ])=> [ kind, {
+					written: one.written,
+					delivered: one.delivered,
+					sketch: $bog_bazabench_limit_sketch( one.latency ),
 				} ] ) ),
 			}
 		}
@@ -210,10 +258,16 @@ namespace $ {
 						every: this.num( command, 'every' ),
 						who: this.text( command, 'who' ),
 						bytes: this.num( command, 'bytes' ) || 0,
+						bytes_min: this.num( command, 'bytes_min' ) || 0,
+						photo_every: this.num( command, 'photo_every' ) || 0,
+						photo: this.num( command, 'photo' ) || 0,
+						photo_min: this.num( command, 'photo_min' ) || 0,
+						heavy: this.num( command, 'heavy' ) || 0,
+						heavy_at: this.num( command, 'heavy_at' ) || 0,
 					})
 					return { started }
 				}
-				case 'limit_read': this.bytes( this.num( command, 'bytes' ) || 0 ); return this.read(
+				case 'limit_read': return this.read(
 					this.list( command, 'near' ),
 					this.list( command, 'far' ),
 					this.num( command, 'hops' ),

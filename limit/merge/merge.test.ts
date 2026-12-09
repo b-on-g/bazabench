@@ -52,6 +52,15 @@ namespace $ {
 			$mol_assert_equal( steps[0].verdict, 'ok' )
 		},
 
+		'photos are reported apart from text'() {
+			const chat = { ... gen( 0, 50, 40, 140 ), kinds: { photo: { written: 20, delivered: 40, sketch: same( 900, 100 ) } } }
+			const steps = $bog_bazabench_limit_merge( [ [ chat ] ], snaps, options )
+			$mol_assert_equal( steps[0].kinds.photo.written, 2 )
+			$mol_assert_equal( steps[0].kinds.photo.delivered, 4 )
+			$mol_assert_equal( steps[0].kinds.photo.p95, 900 )
+			$mol_assert_equal( steps[0].latency.p95, 140 )
+		},
+
 		'step is merged only when every generator reported it'() {
 			const steps = $bog_bazabench_limit_merge( [ [ gen( 0, 50, 40, 140 ), gen( 1, 100, 40, 140 ) ], [ gen( 0, 50, 40, 140 ) ] ], snaps, options )
 			$mol_assert_equal( steps.length, 1 )
