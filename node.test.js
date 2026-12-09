@@ -15930,6 +15930,17 @@ var $;
         const sizes = capacity_sizes(caps);
         return figure('Записей в секунду: до и после', '', sizes.map(size => count(size, masters_forms)), [bar(other_title, sizes.map(size => best_capacity(was, size).value)), bar(mine_title, sizes.map(size => best_capacity(caps, size).value))], sizes.map(size => `${count(size, masters_forms)}: ${capacity_short(was, size)} → ${capacity_short(caps, size)}`).join(', ') + '.');
     }
+    function volume(bytes) {
+        if (bytes < 1024)
+            return `${bytes} байт`;
+        if (bytes < 2 ** 20)
+            return `${Math.round(bytes / 1024)} КБ`;
+        return `${Math.round(bytes / 2 ** 20)} МБ`;
+    }
+    function megabytes(bytes) {
+        const value = bytes / 2 ** 20;
+        return `${value < 10 ? Math.round(value * 10) / 10 : Math.round(value)} МБ/с`.replace('.', ',');
+    }
     function limit_brief(lines, other = []) {
         const caps = capacities(lines);
         const notes = [];
@@ -15952,7 +15963,9 @@ var $;
             const ratio = one && then ? one / then : 0;
             const change = !ratio ? '' : ratio >= 1.1 ? ` ${times(one, then)} больше` : ratio <= 0.9 ? ` ${times(then, one)} меньше` : ' столько же';
             const p95 = one ? `, p95 доставки ${ms(num(single, 'p95'))}` : '';
-            notes.push(`Один мастер${sized(single)} держит${change}${change ? ':' : ''} ${held(caps, 1)}${instead(1)}${p95}.`);
+            const bytes = num(single, 'bytes') ?? 0;
+            const flow = bytes && one ? ` по ${volume(bytes)}, это ${megabytes(one * bytes)}` : '';
+            notes.push(`Один мастер${sized(single)} держит${change}${change ? ':' : ''} ${held(caps, 1)}${flow}${instead(1)}${p95}.`);
         }
         const sizes = capacity_sizes(caps).filter(size => size > 1);
         const scales = sizes.length > 0 && sizes.every(size => best(size) > one);
@@ -21066,6 +21079,13 @@ var $;
             $mol_assert_equal($bog_bazabench_digest.summary(four, other)[1], 'Несколько мастеров больше не ломаются: 2 мастера 800 записей/с вместо 20, 4 мастера 200 записей/с. Ёмкость падает с числом мастеров: каждая запись идёт клиентам всех мастеров через пересылку между ними.');
             $mol_assert_equal($bog_bazabench_digest.day('2026-12-08T21:20:13.618Z'), '8 декабря');
             $mol_assert_equal($bog_bazabench_digest.key(mine, [], 'ПР 42', '')[0].title, 'Общая ёмкость по числу мастеров');
+        },
+        'brief tells throughput in megabytes for big records'() {
+            const big = [
+                { phase: 'meta', scenarios: ['limit'] },
+                { scenario: 'limit', phase: 'capacity', masters: 1, shape: 'star', bytes: 10 * 2 ** 20, capacity: 4, per_master: 4, p95: 368, reason: 'slow', limit_written: 8, limit_p95: 1500, hop_ms: null, slo: 1000 },
+            ];
+            $mol_assert_equal($bog_bazabench_digest.summary($bog_bazabench_digest.split(big, ['limit']))[0], 'Один мастер держит 4 записи/с по 10 МБ, это 40 МБ/с, p95 доставки 368 мс.');
         },
         'stalled forwarding is a problem'() {
             const last = $bog_bazabench_digest.summary([section()]).pop();

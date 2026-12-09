@@ -3590,6 +3590,13 @@ var $;
             $mol_assert_equal($bog_bazabench_digest.day('2026-12-08T21:20:13.618Z'), '8 декабря');
             $mol_assert_equal($bog_bazabench_digest.key(mine, [], 'ПР 42', '')[0].title, 'Общая ёмкость по числу мастеров');
         },
+        'brief tells throughput in megabytes for big records'() {
+            const big = [
+                { phase: 'meta', scenarios: ['limit'] },
+                { scenario: 'limit', phase: 'capacity', masters: 1, shape: 'star', bytes: 10 * 2 ** 20, capacity: 4, per_master: 4, p95: 368, reason: 'slow', limit_written: 8, limit_p95: 1500, hop_ms: null, slo: 1000 },
+            ];
+            $mol_assert_equal($bog_bazabench_digest.summary($bog_bazabench_digest.split(big, ['limit']))[0], 'Один мастер держит 4 записи/с по 10 МБ, это 40 МБ/с, p95 доставки 368 мс.');
+        },
         'stalled forwarding is a problem'() {
             const last = $bog_bazabench_digest.summary([section()]).pop();
             $mol_assert_equal(last, 'Найдены проблемы: на 4 мастерах деревом пересылка между мастерами не шла, это известное зависание из stall/README.md.');
